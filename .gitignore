@@ -1,0 +1,37 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme çıktıları
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# Ortam değişkenleri (örnekler hariç)
+.env
+.env.*
+!.env.example
+
+# Prisma üretilen istemci
+apps/api/src/generated/
+
+# Expo
+.expo/
+web-build/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+.metro-health-check*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Editör ve sistem
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

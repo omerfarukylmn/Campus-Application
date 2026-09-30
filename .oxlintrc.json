@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "oxc", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-console": "error",
+    "no-debugger": "error",
+    "typescript/no-explicit-any": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "apps/api/src/generated/**",
+    "packages/api-types/src/schema.d.ts",
+    "apps/mobile/.expo/**"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/api/src/scripts/**", "apps/api/prisma/seed/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

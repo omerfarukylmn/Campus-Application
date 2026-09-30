@@ -1,0 +1,6 @@
+// =============================================================================
+// events.prisma — Sahibi: Üye 3
+// Etkinlikler, onay akışı, katılım
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

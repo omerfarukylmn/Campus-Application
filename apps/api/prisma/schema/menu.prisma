@@ -1,0 +1,6 @@
+// =============================================================================
+// menu.prisma — Sahibi: Üye 5
+// Yemekhane menüsü, öğünler, CSV içe aktarma
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

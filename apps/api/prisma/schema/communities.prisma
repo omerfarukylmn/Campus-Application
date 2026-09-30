@@ -1,0 +1,6 @@
+// =============================================================================
+// communities.prisma — Sahibi: Üye 3
+// Topluluklar, takipçiler, topluluk yöneticileri
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

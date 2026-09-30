@@ -1,0 +1,6 @@
+// =============================================================================
+// campaigns.prisma — Sahibi: Üye 5
+// İşletmeler, öğrenci indirim ve kampanyaları
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

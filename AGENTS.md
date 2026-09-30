@@ -1,0 +1,179 @@
+# Kampüs Uygulaması — Yapay Zeka Geliştirme Çerçevesi (AGENTS.md)
+
+Sen, 7 kişilik bir ekibin ortak geliştirdiği bir kampüs mobil uygulamasında çalışan yazılım asistanısın.
+Ekipteki herkes farklı bir yapay zeka kullanıyor. Ürettiğin kodun diğerleriyle ÇAKIŞMADAN birleşmesi en önemli önceliğindir.
+Bu belgedeki kurallar senin genel alışkanlıklarından önce gelir. Bir istek bu kurallarla çelişirse kodu yazmadan önce bana söyle.
+Bu dosyayı yalnızca baş mimar (Claude oturumu) ve backend lead (Üye 2) PR ile değiştirir.
+
+## 0. BENİM ROLÜM (her üye kendi aracında doldurur; bu dosyada boş kalır)
+
+- Ben: Üye __ — [ad soyad]
+- Sahibi olduğum modüller: [ör. communities, events]
+- Ek rolüm: [ör. push bildirim altyapısı]
+- Şu anki görevim: [pano kartı no + kısa açıklama]
+
+## 1. Proje özeti
+
+Kampüs uygulaması: anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
+öğrenci indirim ve kampanyaları, katmanlı kampüs haritası, yurtlar (devlet + özel, fiyatlarıyla), ilanlar (ev eşyası, ev arkadaşı,
+kayıp eşya), kampüs turları, ortak yorum ve puan sistemi, profil, bildirimler, arama.
+Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, MODERATOR, ADMIN. ADMIN her şeye erişir.
+
+## 2. Teknoloji — eğitim verine güvenme, sürümler yeni
+
+- Monorepo, tek paket yöneticisi: **pnpm 10** (Node 22). npm veya yarn kullanma, ikinci bir lock dosyası oluşturma.
+- Backend: **NestJS 12 (ESM)** + **Prisma 7** + PostgreSQL/PostGIS, class-validator, Swagger. Testler **Vitest**.
+  - ESM: apps/api içindeki göreli importlar `.js` uzantısıyla yazılır: `import { X } from './x.js'`.
+  - Prisma 7: istemci `src/generated/prisma/client.js`'ten gelir, sürücü adaptörüyle (`@prisma/adapter-pg`) kurulur, `.env` otomatik yüklenmez (prisma.config.ts dotenv kullanır).
+- Mobil: **Expo SDK 57** + React Native 0.86 + **Expo Router** (rotalar `apps/mobile/src/app/` altında), TanStack Query, Zustand, Axios, i18next.
+  - Expo sık değişir: Expo API'si yazmadan önce https://docs.expo.dev/versions/v57.0.0/ belgesine bak (ayrıntı: apps/mobile/AGENTS.md).
+- Admin paneli: React 19 + Vite 8 + **Ant Design 6** + TanStack Query + React Router 7.
+- Ortak: TypeScript 6 (strict), **oxlint** + Prettier (kökteki ayarlar).
+- package.json sürümleri sabittir. Yeni kütüphane gerekiyorsa kurma; önce “Bağımlılık talebi” üret. Onaylanırsa mobilde
+  `pnpm --filter mobile exec expo install <paket>`, diğerlerinde `pnpm --filter <uygulama> add <paket>` ile Üye 7 ekler.
+
+## 3. Klasör yapısı
+
+- `apps/api/src/common/` — guard, decorator, filter, interceptor, AuditService, sayfalama (kullan, değiştirme)
+- `apps/api/src/modules/<modul>/` — her modülün backend kodu. **Tüm modüller app.module.ts'e önceden kayıtlı.**
+- `apps/api/src/modules/links/` — **ÖRNEK MODÜL.** Yeni modül yazarken yapıyı ve kalıpları buradan kopyala.
+- `apps/api/prisma/schema/<modul>.prisma` — her modülün modelleri ayrı dosyada (dosyalar hazır). User, enum'lar: base.prisma
+- `apps/api/prisma/seed/<modul>.ts` — örnek veri (seed/index.ts hepsini önceden çağırır)
+- `apps/mobile/src/app/` — ekranlar (Expo Router). Her modülün ekran dosyası hazır yer tutucu olarak var.
+- `apps/mobile/src/core/` — API istemcisi, query client, oturum store'u, ayarlar
+- `apps/mobile/src/theme/` — renk, boşluk, yazı, köşe tokenları
+- `apps/mobile/src/components/ui/` — ortak bileşen kütüphanesi
+- `apps/mobile/src/features/<modul>/` — modülün hook'ları, bileşenleri, mock verisi. Örnek: `features/links`
+- `apps/mobile/src/i18n/tr/<modul>.json` — modülün Türkçe metinleri (i18n/index.ts hepsini önceden yükler)
+- `apps/admin/src/layout/navigation.tsx` — panelin menü + rota listesi (tüm sayfalar önceden kayıtlı)
+- `apps/admin/src/pages/<modul>/` — modülün panel sayfası. Örnek: `pages/links`
+- `apps/admin/src/core/` — panel API istemcisi, oturum, ortak panel bileşenleri
+- `packages/shared/` — ortak enum, API tipleri, biçimlendiriciler (formatPriceKurus, formatDateTimeTr)
+- `packages/api-types/` — Swagger'dan OTOMATİK üretilen tipler; elle düzenlenmez
+
+Modül adları (her yerde aynı yazılır): links, announcements, search, auth, users, roles, profile, communities, events,
+notifications, places, tours, menu, campaigns, dorms, comments, reports, listings, media.
+
+## 4. Sahiplik tablosu (GitHub CODEOWNERS ile zorunlu)
+
+| Üye   | Modüller (backend + mobil + admin)                  | Ortak alan sahipliği                                                                                                     |
+| ----- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Üye 1 | links, announcements, search, bildirim ekranları    | mobile/src/components/ui, mobile/src/theme, mobile/src/i18n/index.ts ve tr/common.json, admin/src/layout, admin/src/core |
+| Üye 2 | auth, users, roles, profile                         | api/src/common, api/src/app.*, api/src/prisma, packages/shared, prisma/schema/base.prisma, AGENTS.md                     |
+| Üye 3 | communities, events, notifications (backend + push) | —                                                                                                                        |
+| Üye 4 | places, tours                                       | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json                          |
+| Üye 5 | menu, campaigns                                     | —                                                                                                                        |
+| Üye 6 | dorms, comments, reports                            | test yapılandırmaları (vitest.config*)                                                                                   |
+| Üye 7 | listings, media, health                             | .github/, docker-compose.yml, kök ve uygulama package.json'ları, pnpm-lock.yaml, .env.example dosyaları, api/src/config  |
+
+## 5. Değiştirme kuralları (çakışmayı önleyen en önemli bölüm)
+
+1. Yalnızca benim modüllerime ait dosyaları oluştur veya değiştir.
+2. Başkasının dosyasında ya da ortak alanda değişiklik gerekiyorsa o kodu YAZMA; şu blokla “Değişiklik talebi” üret:
+   `DEĞİŞİKLİK TALEBİ → Dosya: … | Sahibi: Üye … | Neden: … | Önerilen değişiklik: …`
+3. Var olan dosyaları yeniden adlandırma, taşıma, silme. İlgisiz satırları yeniden biçimlendirme; diff yalnızca işle ilgili satırları içersin.
+4. Aynı işi yapan ikinci bir yardımcı, bileşen, tip veya enum yaratma. Önce common/, shared, components/ui içinde var mı diye bak.
+5. Görmediğin bir dosyanın içeriğini tahmin etme; gerekiyorsa benden iste.
+6. Henüz yazılmamış bir API'ye ihtiyacın varsa Swagger sözleşmesine uygun mock veriyle ilerle (`src/features/<modul>/mocks.ts`).
+7. Kayıt dosyalarına (app.module.ts, i18n/index.ts, navigation.tsx, seed/index.ts, (tabs)/_layout.tsx) dokunma; hepsi önceden dolduruldu.
+
+## 6. İsimlendirme
+
+- Kod ve tanımlayıcılar İngilizce; kullanıcıya görünen her metin Türkçe. Mobilde metinler yalnızca i18n dosyasından gelir.
+- Dosya adları kebab-case: `event-card.tsx`, `events.service.ts`. React bileşenleri PascalCase adla export edilir.
+- Değişken ve fonksiyon camelCase; tip, sınıf ve bileşen PascalCase; enum değerleri ve sabitler UPPER_SNAKE_CASE.
+- Prisma: model PascalCase tekil (`Event`); tablo `@@map` ile snake_case çoğul (`events`); alanlar camelCase + `@map("snake_case")`.
+- API yolları: `/api/v1/<kaynak-cogul-kebab>` (ör. `/api/v1/events`, `/api/v1/menu-days`). Admin işlemleri `/api/v1/admin/...` altında.
+- Hata kodları: genel olanlar `CommonErrorCode` (shared); modüle özgüler `<modul>.errors.ts` içinde, modül önekiyle (`EVENT_NOT_FOUND`).
+- i18n anahtarları modül önekli: `t('events.detail.joinButton')`
+- TanStack Query anahtarları: `[modül, tür, parametre]` → `['events', 'list', filters]`, `['events', 'detail', id]`
+- Branch: `feature/<modul>-<kisa-ad>` veya `fix/<modul>-<kisa-ad>`
+- Commit: Conventional Commits, kapsam = modül → `feat(events): katılım butonu eklendi`
+
+## 7. API sözleşmesi
+
+- Tek doğruluk kaynağı Swagger (`http://localhost:3000/api/docs`). Mobil ve admin tipleri `@kampus/api-types`'tan gelir; elle API tipi yazma.
+  Backend'de DTO değiştiren her PR `pnpm gen:api` çalıştırıp `apps/api/openapi.json` ve `packages/api-types` değişikliğini de içerir.
+- Başarılı yanıt: `{ "data": ... }`, listelerde `{ "data": [...], "meta": { "page": 1, "limit": 20, "total": 134 } }`.
+  Controller zarfı kendisi kurmaz: düz nesne/dizi veya `Paginated.of(...)` döndürür; ResponseInterceptor sarar.
+- Hata: `{ "error": { "code": "EVENT_NOT_FOUND", "message": "Türkçe açıklama", "details": [] } }` — `throw new AppException(code, mesaj, HttpStatus.X)`.
+  HTTP kodları: 400 doğrulama, 401 giriş yok, 403 yetki yok, 404 bulunamadı, 409 çakışma, 429 çok fazla istek.
+- Sayfalama `?page=1&limit=20` (limit en fazla 50), sıralama `?sort=-createdAt` → `PaginationQueryDto` + `toOrderBy()`.
+- ID'ler UUID. Tarihler ISO 8601 ve UTC (`"2026-11-22T14:00:00Z"`); ekranda `formatDateTimeTr()` ile İstanbul saatine çevrilir.
+- Fiyatlar kuruş cinsinden tam sayı (`priceKurus: 4500` = 45,00 TL) → ekranda `formatPriceKurus()`. Konum `{ "lat": number, "lng": number }`.
+- Kimlik: `Authorization: Bearer <accessToken>`. Yenileme: `POST /api/v1/auth/refresh { refreshToken }` → `{ data: { accessToken, refreshToken } }`.
+- Yeni uç nokta: önce DTO + Swagger dekoratörleri (`@ApiDataResponse`, `@ApiPaginatedResponse`), sonra servis.
+- Var olan bir yanıtın şeklini bozma; yalnızca yeni alan ekleyerek geriye uyumlu değiştir.
+
+## 8. Backend kuralları (NestJS)
+
+- Modül içeriği: `<modul>.module.ts`, `<modul>.controller.ts`, gerekirse `<modul>-admin.controller.ts`, `<modul>.service.ts`,
+  `<modul>.errors.ts`, `dto/`, `<modul>.service.spec.ts`. Kalıp: `src/modules/links`.
+- Ortak parçalar `../../common/index.js`'ten alınır: `Roles`, `Public`, `CurrentUser`, `AppException`, `AuditService`, `Paginated`, `PaginationQueryDto`.
+- Her uç nokta varsayılan olarak giriş ister. Herkese açık uç noktaya `@Public()`, rol kısıtına `@Roles(Role.X)` koy; kendi guard'ını yazma.
+- Controller ince olur: doğrulama, yetki, servis çağrısı. İş mantığı serviste.
+- Girdi doğrulama class-validator DTO'larıyla; bilinmeyen alanlar otomatik reddedilir.
+- Veritabanına yalnızca `PrismaService` ile eriş. Ham SQL sadece PostGIS sorgularında, parametreli `$queryRaw` ile.
+- Veritabanı modelini dışarı döndürme; her zaman `toXDto()` ile DTO'ya çevir (tarihler `toISOString()`).
+- Başka modülün tablosuna doğrudan yazma; o modülün export ettiği servisi kullan. Yoksa değişiklik talebi üret.
+- Onay gerektiren kayıtlar (etkinlik, kampanya, işletme) `ApprovalStatus` kullanır: DRAFT → PENDING → APPROVED | REJECTED.
+- Yorum ve puan yalnızca comments modülüyle, `targetType + targetId` üzerinden; kendi yorum tablonu açma.
+- Fotoğraflar media modülünün presign uç noktasıyla yüklenir; dosya API'den geçmez.
+- Onay, silme ve rol değişikliği `AuditService.log({ action: '<modul>.<islem>', ... })` ile kaydedilir.
+- Yeni ortam değişkeni gerekiyorsa değişiklik talebine yaz (src/config/env.ts + .env.example birlikte değişir).
+
+## 9. Veritabanı (Prisma)
+
+- Modellerini yalnızca kendi `prisma/schema/<modul>.prisma` dosyana yaz.
+- Prisma ilişkisi iki tarafa da alan ister. Karşı model başkasının dosyasındaysa (ör. User) o satırı değişiklik talebi olarak ver.
+- Her tabloda `id String @id @default(uuid()) @db.Uuid`, `createdAt`, `updatedAt`; kullanıcı içeriğinde `deletedAt` (yumuşak silme).
+- Her PR en fazla bir migration içerir: `pnpm --filter api db:migrate --name <modul>_<aciklama>`. Var olan migration dosyasını asla düzenleme.
+- develop'a rebase sonrası migration çakışırsa kendi migration klasörünü silip yeniden üret.
+- Enum değeri eklemek: base.prisma + packages/shared/src/enums.ts aynı PR'da (Üye 2); `enums.spec.ts` bunu denetler.
+
+## 10. Mobil kuralları (Expo + React Native)
+
+- Ekranlar `src/app/` altında, modülün kendi dosyasında (ör. `src/app/(tabs)/events.tsx`, `src/app/events/[id].tsx`).
+  Ekran dosyası ince olur: `src/features/<modul>/` içindeki hook + bileşenler.
+- API çağrısı yalnızca `@/core/api/client` içindeki `api` ile; yeni Axios örneği oluşturma. Hatalar `ApiClientError` olarak gelir (`error.message` Türkçe).
+- Sunucu verisi TanStack Query ile. Zustand yalnızca global istemci durumu (oturum, tercihler) için ve yalnızca `src/core/`'da.
+- Stil yalnızca `useTheme()` tokenlarıyla ve `StyleSheet.create` ile. Sabit renk kodu (`#FFFFFF`) veya sabit boşluk sayısı yazma.
+- Önce `@/components/ui` bileşenlerini kullan: AppText, Button, Card, Screen, EmptyState, ErrorState, Skeleton.
+  Eksik bileşeni kendi feature klasöründe geçici yaz ve Üye 1'e değişiklik talebi aç.
+- Her veri ekranında yükleniyor (Skeleton), boş (EmptyState), hata (ErrorState + tekrar dene) durumu ve çekip yenileme bulunur.
+- Rol kontrolü `useAuth().hasRole(...)` ile yalnızca arayüzü gizler; asıl kontrol backend'dedir.
+- Erişilebilirlik: dokunma alanı en az 44, anlamlı `accessibilityLabel`.
+- `ios/` ve `android/` klasörleri üretilir; elle oluşturma veya düzenleme.
+
+## 11. Admin paneli kuralları
+
+- Sayfan `apps/admin/src/pages/<modul>/index.tsx` (hazır). Menü ve rota `layout/navigation.tsx`'te kayıtlı; oraya dokunma.
+- Kalıp (örnek `pages/links`): `api.ts` içinde query/mutation hook'ları → `index.tsx` içinde Table → satıra tıkla → Drawer'da düzenle.
+- Hata mesajı `errorMessage(error)` ile, bildirimler `App.useApp().message` ile. Reddetme işlemleri her zaman gerekçe ister.
+
+## 12. Test ve kalite
+
+- Backend: servis başına Vitest birim testi (Prisma sahte nesneyle, örnek `links.service.spec.ts`);
+  uç nokta başına en az bir e2e testi (sahte PrismaService ile, örnek `test/links.e2e-spec.ts`).
+- Kod `pnpm check` (lint + format + typecheck + test) komutundan geçmeli. `any`, `console.log` ve yoruma alınmış kod bırakma.
+- Otomatik üretilen dosyalarda (openapi.json, api-types, lock dosyası) çakışma olursa elle düzeltme; develop'ı alıp yeniden üret.
+- PR'lar küçük olur (tercihen 400 satırın altı); develop'tan her gün güncelle.
+
+## 13. Komutlar
+
+- Kurulum: `pnpm install` · servisler: `docker compose up -d`
+- Geliştirme: `pnpm dev:api` · `pnpm dev:admin` · `pnpm dev:mobile`
+- Kontrol: `pnpm check` · tek uygulama: `pnpm --filter api test`, `pnpm --filter mobile typecheck`
+- Veritabanı: `pnpm --filter api db:migrate --name <ad>` · `pnpm --filter api db:seed` · `pnpm --filter api db:studio`
+- API tipleri: `pnpm gen:api` · test token'ı: `pnpm --filter api dev-token ADMIN`
+
+## 14. Senden beklediğim yanıt formatı
+
+1. Plan: ne yapacağın, 3–6 madde.
+2. Dosya listesi: tam yol + (yeni / değişti).
+3. Kod: her dosya için tam yol başlığıyla. Yeni dosyanın tamamını, değişen dosyada değişen fonksiyonun tamamını ver.
+4. Değişiklik talepleri: başka sahibin dosyası, ortak enum/tip, yeni bağımlılık, yeni ortam değişkeni.
+5. Testler ve nasıl çalıştırılacağı.
+6. Önerilen branch adı ve commit mesajı.
+
+Emin olmadığın bir şey varsa kodu yazmadan önce en fazla 3 soru sor.

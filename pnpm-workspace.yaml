@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+
+# React Native / Expo için en sorunsuz kurulum: bağımlılıklar kökte düz (hoisted) tutulur.
+nodeLinker: hoisted
+
+# Kurulum sırasında derleme betiği çalıştırmasına izin verilen paketler.
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+
+# Betiği gereksiz olan paketler (kullanım istatistiği gönderir); uyarı vermesin diye yok sayılır.
+ignoredBuiltDependencies:
+  - '@scarf/scarf'

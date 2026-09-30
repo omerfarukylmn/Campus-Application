@@ -1,0 +1,6 @@
+// =============================================================================
+// places.prisma — Sahibi: Üye 4
+// Harita mekanları ve katmanları (PostGIS)
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

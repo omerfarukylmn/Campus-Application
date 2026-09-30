@@ -1,0 +1,185 @@
+# Kod sahipliği: bir dosyayı değiştiren PR, o dosyanın sahibinin onayı olmadan birleşmez.
+# @uyeN-github yerine ekip üyelerinin GitHub kullanıcı adlarını yazın (Üye 7).
+# GitHub'da en son eşleşen satır geçerlidir; bu yüzden genelden özele doğru sıralıdır.
+
+# Varsayılan: baş mimari onayı (backend lead)
+*                                                    @uye2-github
+
+# Modüller: backend + prisma + seed + mobil feature + i18n
+# links — Üye 1
+/apps/api/src/modules/links/                         @uye1-github
+/apps/api/prisma/schema/links.prisma                 @uye1-github
+/apps/api/prisma/seed/links.ts                       @uye1-github
+/apps/mobile/src/features/links/                     @uye1-github
+/apps/mobile/src/i18n/tr/links.json                  @uye1-github
+# announcements — Üye 1
+/apps/api/src/modules/announcements/                 @uye1-github
+/apps/api/prisma/schema/announcements.prisma         @uye1-github
+/apps/api/prisma/seed/announcements.ts               @uye1-github
+/apps/mobile/src/features/announcements/             @uye1-github
+/apps/mobile/src/i18n/tr/announcements.json          @uye1-github
+# search — Üye 1
+/apps/api/src/modules/search/                        @uye1-github
+/apps/mobile/src/features/search/                    @uye1-github
+/apps/mobile/src/i18n/tr/search.json                 @uye1-github
+# auth — Üye 2
+/apps/api/src/modules/auth/                          @uye2-github
+/apps/api/prisma/schema/auth.prisma                  @uye2-github
+/apps/mobile/src/features/auth/                      @uye2-github
+/apps/mobile/src/i18n/tr/auth.json                   @uye2-github
+# users — Üye 2
+/apps/api/src/modules/users/                         @uye2-github
+/apps/api/prisma/seed/users.ts                       @uye2-github
+/apps/mobile/src/features/users/                     @uye2-github
+/apps/mobile/src/i18n/tr/users.json                  @uye2-github
+# roles — Üye 2
+/apps/api/src/modules/roles/                         @uye2-github
+/apps/mobile/src/features/roles/                     @uye2-github
+/apps/mobile/src/i18n/tr/roles.json                  @uye2-github
+# profile — Üye 2
+/apps/api/src/modules/profile/                       @uye2-github
+/apps/api/prisma/schema/profile.prisma               @uye2-github
+/apps/mobile/src/features/profile/                   @uye2-github
+/apps/mobile/src/i18n/tr/profile.json                @uye2-github
+# communities — Üye 3
+/apps/api/src/modules/communities/                   @uye3-github
+/apps/api/prisma/schema/communities.prisma           @uye3-github
+/apps/api/prisma/seed/communities.ts                 @uye3-github
+/apps/mobile/src/features/communities/               @uye3-github
+/apps/mobile/src/i18n/tr/communities.json            @uye3-github
+# events — Üye 3
+/apps/api/src/modules/events/                        @uye3-github
+/apps/api/prisma/schema/events.prisma                @uye3-github
+/apps/api/prisma/seed/events.ts                      @uye3-github
+/apps/mobile/src/features/events/                    @uye3-github
+/apps/mobile/src/i18n/tr/events.json                 @uye3-github
+# notifications — Üye 3
+/apps/api/src/modules/notifications/                 @uye3-github
+/apps/api/prisma/schema/notifications.prisma         @uye3-github
+/apps/mobile/src/features/notifications/             @uye3-github
+/apps/mobile/src/i18n/tr/notifications.json          @uye3-github
+# places — Üye 4
+/apps/api/src/modules/places/                        @uye4-github
+/apps/api/prisma/schema/places.prisma                @uye4-github
+/apps/api/prisma/seed/places.ts                      @uye4-github
+/apps/mobile/src/features/places/                    @uye4-github
+/apps/mobile/src/i18n/tr/places.json                 @uye4-github
+# tours — Üye 4
+/apps/api/src/modules/tours/                         @uye4-github
+/apps/api/prisma/schema/tours.prisma                 @uye4-github
+/apps/api/prisma/seed/tours.ts                       @uye4-github
+/apps/mobile/src/features/tours/                     @uye4-github
+/apps/mobile/src/i18n/tr/tours.json                  @uye4-github
+# menu — Üye 5
+/apps/api/src/modules/menu/                          @uye5-github
+/apps/api/prisma/schema/menu.prisma                  @uye5-github
+/apps/api/prisma/seed/menu.ts                        @uye5-github
+/apps/mobile/src/features/menu/                      @uye5-github
+/apps/mobile/src/i18n/tr/menu.json                   @uye5-github
+# campaigns — Üye 5
+/apps/api/src/modules/campaigns/                     @uye5-github
+/apps/api/prisma/schema/campaigns.prisma             @uye5-github
+/apps/api/prisma/seed/campaigns.ts                   @uye5-github
+/apps/mobile/src/features/campaigns/                 @uye5-github
+/apps/mobile/src/i18n/tr/campaigns.json              @uye5-github
+# dorms — Üye 6
+/apps/api/src/modules/dorms/                         @uye6-github
+/apps/api/prisma/schema/dorms.prisma                 @uye6-github
+/apps/api/prisma/seed/dorms.ts                       @uye6-github
+/apps/mobile/src/features/dorms/                     @uye6-github
+/apps/mobile/src/i18n/tr/dorms.json                  @uye6-github
+# comments — Üye 6
+/apps/api/src/modules/comments/                      @uye6-github
+/apps/api/prisma/schema/comments.prisma              @uye6-github
+/apps/mobile/src/features/comments/                  @uye6-github
+/apps/mobile/src/i18n/tr/comments.json               @uye6-github
+# reports — Üye 6
+/apps/api/src/modules/reports/                       @uye6-github
+/apps/api/prisma/schema/reports.prisma               @uye6-github
+/apps/mobile/src/features/reports/                   @uye6-github
+/apps/mobile/src/i18n/tr/reports.json                @uye6-github
+# listings — Üye 7
+/apps/api/src/modules/listings/                      @uye7-github
+/apps/api/prisma/schema/listings.prisma              @uye7-github
+/apps/api/prisma/seed/listings.ts                    @uye7-github
+/apps/mobile/src/features/listings/                  @uye7-github
+/apps/mobile/src/i18n/tr/listings.json               @uye7-github
+# media — Üye 7
+/apps/api/src/modules/media/                         @uye7-github
+/apps/api/prisma/schema/media.prisma                 @uye7-github
+/apps/mobile/src/features/media/                     @uye7-github
+/apps/mobile/src/i18n/tr/media.json                  @uye7-github
+# health — Üye 7
+/apps/api/src/modules/health/                        @uye7-github
+
+# Mobil ekranlar
+/apps/mobile/src/app/(tabs)/index.tsx                @uye1-github
+/apps/mobile/src/app/notifications.tsx               @uye1-github
+/apps/mobile/src/app/search.tsx                      @uye1-github
+/apps/mobile/src/app/(auth)/                         @uye2-github
+/apps/mobile/src/app/(tabs)/profile.tsx              @uye2-github
+/apps/mobile/src/app/(tabs)/events.tsx               @uye3-github
+/apps/mobile/src/app/events/                         @uye3-github
+/apps/mobile/src/app/communities/                    @uye3-github
+/apps/mobile/src/app/(tabs)/map.tsx                  @uye4-github
+/apps/mobile/src/app/tours/                          @uye4-github
+/apps/mobile/src/app/menu/                           @uye5-github
+/apps/mobile/src/app/campaigns/                      @uye5-github
+/apps/mobile/src/app/dorms/                          @uye6-github
+/apps/mobile/src/app/(tabs)/listings.tsx             @uye7-github
+/apps/mobile/src/app/listings/                       @uye7-github
+
+# Admin paneli sayfaları
+/apps/admin/src/pages/dashboard/                     @uye1-github
+/apps/admin/src/pages/links/                         @uye1-github
+/apps/admin/src/pages/announcements/                 @uye1-github
+/apps/admin/src/pages/users/                         @uye2-github
+/apps/admin/src/pages/audit-logs/                    @uye2-github
+/apps/admin/src/pages/login/                         @uye2-github
+/apps/admin/src/pages/approvals/                     @uye3-github
+/apps/admin/src/pages/communities/                   @uye3-github
+/apps/admin/src/pages/notifications/                 @uye3-github
+/apps/admin/src/pages/places/                        @uye4-github
+/apps/admin/src/pages/tours/                         @uye4-github
+/apps/admin/src/pages/menu/                          @uye5-github
+/apps/admin/src/pages/campaigns/                     @uye5-github
+/apps/admin/src/pages/dorms/                         @uye6-github
+/apps/admin/src/pages/moderation/                    @uye6-github
+/apps/admin/src/pages/listings/                      @uye7-github
+
+# Ortak alanlar
+/AGENTS.md                                           @uye2-github
+/CLAUDE.md                                           @uye2-github
+/.cursor/                                            @uye2-github
+/packages/shared/                                    @uye2-github
+/packages/api-types/                                 @uye2-github
+/apps/api/src/common/                                @uye2-github
+/apps/api/src/prisma/                                @uye2-github
+/apps/api/src/app.module.ts                          @uye2-github
+/apps/api/src/app.setup.ts                           @uye2-github
+/apps/api/src/main.ts                                @uye2-github
+/apps/api/src/scripts/                               @uye2-github
+/apps/api/prisma/schema/base.prisma                  @uye2-github
+/apps/api/prisma/seed/index.ts                       @uye2-github
+/apps/api/prisma/migrations/                         @uye2-github
+/apps/api/src/config/                                @uye7-github
+/apps/api/vitest.config*.ts                          @uye6-github
+/apps/mobile/src/components/ui/                      @uye1-github
+/apps/mobile/src/theme/                              @uye1-github
+/apps/mobile/src/i18n/index.ts                       @uye1-github
+/apps/mobile/src/i18n/tr/common.json                 @uye1-github
+/apps/mobile/src/core/                               @uye4-github
+/apps/mobile/src/app/_layout.tsx                     @uye4-github
+/apps/mobile/src/app/(tabs)/_layout.tsx              @uye4-github
+/apps/mobile/app.json                                @uye4-github
+/apps/mobile/AGENTS.md                               @uye4-github
+/apps/admin/src/core/                                @uye1-github
+/apps/admin/src/layout/                              @uye1-github
+/apps/admin/src/main.tsx                             @uye1-github
+/.github/                                            @uye7-github
+/docker-compose.yml                                  @uye7-github
+/package.json                                        @uye7-github
+/pnpm-lock.yaml                                      @uye7-github
+/pnpm-workspace.yaml                                 @uye7-github
+**/package.json                                      @uye7-github
+**/.env.example                                      @uye7-github

@@ -1,0 +1,6 @@
+// =============================================================================
+// dorms.prisma — Sahibi: Üye 6
+// Devlet ve özel yurtlar, fiyatlar
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

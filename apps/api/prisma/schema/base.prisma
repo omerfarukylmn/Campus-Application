@@ -1,0 +1,88 @@
+// =============================================================================
+// base.prisma — Sahibi: Üye 2 (backend lead)
+// Generator, veritabanı bağlantısı, ortak enum'lar, User ve AuditLog burada durur.
+// Başka bir modül User ile ilişki kuracaksa karşı taraftaki alanı (ör. `events Event[]`)
+// Üye 2'ye değişiklik talebi olarak iletin; bu dosyayı kendiniz değiştirmeyin.
+// Enum değerleri packages/shared/src/enums.ts ile birebir aynı olmalıdır.
+// =============================================================================
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  GUEST
+  STUDENT
+  COMMUNITY_MANAGER
+  BUSINESS
+  MODERATOR
+  ADMIN
+}
+
+enum ApprovalStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TargetType {
+  MEAL
+  EVENT
+  PLACE
+  DORM
+  LISTING
+  CAMPAIGN
+  TOUR
+  COMMENT
+}
+
+model User {
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique
+  passwordHash    String    @map("password_hash")
+  fullName        String    @map("full_name")
+  isEmailVerified Boolean   @default(false) @map("is_email_verified")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  roles     UserRole[]
+  auditLogs AuditLog[]
+
+  @@map("users")
+}
+
+model UserRole {
+  userId    String   @map("user_id") @db.Uuid
+  role      Role
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@map("user_roles")
+}
+
+/// Onay, silme ve rol değişikliği gibi kritik işlemlerin kaydı (AuditService yazar).
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String
+  targetType String   @map("target_type")
+  targetId   String   @map("target_id")
+  meta       Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([targetType, targetId])
+  @@map("audit_logs")
+}

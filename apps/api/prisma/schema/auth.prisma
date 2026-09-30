@@ -1,0 +1,6 @@
+// =============================================================================
+// auth.prisma — Sahibi: Üye 2
+// Kayıt, giriş, e-posta doğrulama, token yenileme
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

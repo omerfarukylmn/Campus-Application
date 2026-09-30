@@ -1,0 +1,6 @@
+// =============================================================================
+// comments.prisma — Sahibi: Üye 6
+// Ortak yorum ve puan sistemi (targetType + targetId)
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

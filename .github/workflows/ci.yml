@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      JWT_ACCESS_SECRET: ci-icin-gecici-anahtar-en-az-32-karakter
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Bağımlılıkları kur
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Biçim kontrolü
+        run: pnpm format:check
+
+      - name: Tip kontrolü
+        run: pnpm typecheck
+
+      - name: Birim testleri
+        run: pnpm test
+
+      - name: API e2e testleri
+        run: pnpm --filter api test:e2e
+
+      - name: Prisma şeması
+        run: pnpm --filter api prisma:validate
+
+      - name: API sözleşmesi güncel mi?
+        run: |
+          pnpm gen:api
+          git diff --exit-code -- apps/api/openapi.json packages/api-types/src/schema.d.ts \
+            || (echo "::error::DTO değişmiş ama 'pnpm gen:api' çalıştırılmamış. Çalıştırıp çıkan dosyaları commit edin." && exit 1)
+
+      - name: Admin paneli derlemesi
+        run: pnpm --filter admin build

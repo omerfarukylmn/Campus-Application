@@ -1,0 +1,9 @@
+---
+description: Kampüs uygulaması ekip kuralları
+alwaysApply: true
+---
+
+Bu projenin bütün kuralları depo kökündeki @AGENTS.md dosyasındadır; her görevde önce onu oku ve uygula.
+Mobil uygulama için ek olarak @apps/mobile/AGENTS.md dosyasını da oku.
+Yalnızca kendi modülünün dosyalarını değiştir; ortak dosyalar için "Değişiklik talebi" üret.
+Örnek kalıplar: apps/api/src/modules/links, apps/mobile/src/features/links, apps/admin/src/pages/links.

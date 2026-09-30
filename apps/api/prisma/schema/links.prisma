@@ -1,0 +1,20 @@
+// =============================================================================
+// links.prisma — Sahibi: Üye 1
+// ÖRNEK MODÜL: yeni modeller bu dosyadaki kalıbı izler
+// (PascalCase tekil model, @@map ile snake_case çoğul tablo, alanlarda @map).
+// =============================================================================
+
+/// Anasayfadaki önemli linkler (OBS, UZEM, kütüphane, akademik takvim ...).
+model Link {
+  id        String   @id @default(uuid()) @db.Uuid
+  title     String
+  url       String
+  icon      String?
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("links")
+}

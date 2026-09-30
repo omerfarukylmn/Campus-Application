@@ -1,0 +1,6 @@
+// =============================================================================
+// listings.prisma — Sahibi: Üye 7
+// İlanlar: ev eşyası, ev arkadaşı, kayıp eşya
+// Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
+// Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
+// =============================================================================

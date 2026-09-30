@@ -1,0 +1,20 @@
+{
+  "appName": "Kampüs",
+  "tabs": {
+    "home": "Anasayfa",
+    "map": "Harita",
+    "events": "Etkinlikler",
+    "listings": "İlanlar",
+    "profile": "Profil"
+  },
+  "home": {
+    "greeting": "Merhaba",
+    "quickAccess": "Hızlı erişim",
+    "importantLinks": "Önemli linkler"
+  },
+  "comingSoon": "Bu ekranı {{owner}} geliştirecek.",
+  "retry": "Tekrar dene",
+  "errorTitle": "Bir sorun oluştu",
+  "errorGeneric": "Bilgiler yüklenemedi. Lütfen tekrar deneyin.",
+  "back": "Geri"
+}
