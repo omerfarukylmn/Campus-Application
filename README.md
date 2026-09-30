@@ -1,6 +1,6 @@
 # Kampüs Uygulaması
 
-7 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
+6 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
 
 | Klasör               | İçerik                               | Teknoloji                                 |
 | -------------------- | ------------------------------------ | ----------------------------------------- |
@@ -9,6 +9,17 @@
 | `apps/admin`         | Web yönetim paneli                   | React 19, Vite 8, Ant Design 6            |
 | `packages/shared`    | Ortak enum, tip ve biçimlendiriciler | TypeScript                                |
 | `packages/api-types` | Swagger'dan üretilen API tipleri     | openapi-typescript                        |
+
+## Ekip
+
+| Üye   | Kişi                 | GitHub           | Sorumlu olduğu bölümler                                      | Ek rol                            |
+| ----- | -------------------- | ---------------- | ------------------------------------------------------------ | --------------------------------- |
+| Üye 1 | Ömer Faruk Yelman    | @omerfarukylmn   | Anasayfa, önemli linkler, duyurular, bildirimler, arama      | Proje yöneticisi, tasarım sistemi |
+| Üye 2 | Tayyar Efe İnce      | @efe-ince23      | Giriş/kayıt, kullanıcılar ve roller, profil                  | Backend lead, DevOps              |
+| Üye 3 | Metin Deder          | @metindeder      | Etkinlikler, topluluklar, push bildirimleri                  | Push altyapısı                    |
+| Üye 4 | Gurbet Fidan         | @4613GURBET      | Harita, turlar                                               | Mobil mimari lead, mağaza yayını  |
+| Üye 5 | Helin Mengüoğlu      | @HelinMengulogul | Yemekhane, indirim ve kampanyalar, ilanlar                   | —                                 |
+| Üye 6 | Maral Lizge Çalışkan | @marallizge      | Yurtlar, yorum ve puan, şikayet/moderasyon, fotoğraf yükleme | Test ve kalite lead               |
 
 **Kod yazmadan önce `AGENTS.md` dosyasını okuyun.** Klasör sahipliği, isimlendirme, API sözleşmesi ve yapay zeka
 araçlarının uyacağı kurallar oradadır. Kullandığınız yapay zeka aracı bu dosyayı otomatik okur
@@ -52,6 +63,22 @@ pnpm --filter api dev-token ADMIN
 ```
 
 Çıkan token'ı Swagger'daki **Authorize** butonuna veya admin panelinin giriş ekranına yapıştırın.
+
+## Depo ayarları (bir kez, depo sahibi)
+
+Özel depoda `CODEOWNERS` ve korumalı dallar yalnızca GitHub Pro veya Team planında çalışır.
+Öğrenciler GitHub Pro'yu [GitHub Student Developer Pack](https://education.github.com/pack) ile ücretsiz alır.
+
+1. Depo sahibi Student Developer Pack'e üniversite e-postasıyla başvurur.
+2. `develop` dalını oluşturur: `git checkout -b develop && git push -u origin develop`
+3. Settings → Branches → `main` ve `develop` için kural ekler:
+   - Require a pull request before merging, en az 1 onay
+   - Require review from Code Owners
+   - Require status checks to pass → `check` (CI)
+4. Settings → General → Default branch: `develop`
+
+GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'ta her dosyanın bir sahibi ve bir inceleme eşi var:
+Ömer ↔ Helin, Tayyar ↔ Maral, Metin ↔ Gurbet. Kendi dosyanı değiştiren PR'ı eşin onaylar.
 
 ## Günlük akış
 

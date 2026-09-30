@@ -1,6 +1,6 @@
 # Kampüs Uygulaması — Yapay Zeka Geliştirme Çerçevesi (AGENTS.md)
 
-Sen, 7 kişilik bir ekibin ortak geliştirdiği bir kampüs mobil uygulamasında çalışan yazılım asistanısın.
+Sen, 6 kişilik bir ekibin ortak geliştirdiği bir kampüs mobil uygulamasında çalışan yazılım asistanısın.
 Ekipteki herkes farklı bir yapay zeka kullanıyor. Ürettiğin kodun diğerleriyle ÇAKIŞMADAN birleşmesi en önemli önceliğindir.
 Bu belgedeki kurallar senin genel alışkanlıklarından önce gelir. Bir istek bu kurallarla çelişirse kodu yazmadan önce bana söyle.
 Bu dosyayı yalnızca baş mimar (Claude oturumu) ve backend lead (Üye 2) PR ile değiştirir.
@@ -30,7 +30,7 @@ Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, 
 - Admin paneli: React 19 + Vite 8 + **Ant Design 6** + TanStack Query + React Router 7.
 - Ortak: TypeScript 6 (strict), **oxlint** + Prettier (kökteki ayarlar).
 - package.json sürümleri sabittir. Yeni kütüphane gerekiyorsa kurma; önce “Bağımlılık talebi” üret. Onaylanırsa mobilde
-  `pnpm --filter mobile exec expo install <paket>`, diğerlerinde `pnpm --filter <uygulama> add <paket>` ile Üye 7 ekler.
+  `pnpm --filter mobile exec expo install <paket>` ile Üye 4, diğerlerinde `pnpm --filter <uygulama> add <paket>` ile Üye 2 ekler.
 
 ## 3. Klasör yapısı
 
@@ -54,17 +54,20 @@ Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, 
 Modül adları (her yerde aynı yazılır): links, announcements, search, auth, users, roles, profile, communities, events,
 notifications, places, tours, menu, campaigns, dorms, comments, reports, listings, media.
 
-## 4. Sahiplik tablosu (GitHub CODEOWNERS ile zorunlu)
+## 4. Ekip ve sahiplik tablosu (GitHub CODEOWNERS ile zorunlu)
 
-| Üye   | Modüller (backend + mobil + admin)                  | Ortak alan sahipliği                                                                                                     |
-| ----- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Üye 1 | links, announcements, search, bildirim ekranları    | mobile/src/components/ui, mobile/src/theme, mobile/src/i18n/index.ts ve tr/common.json, admin/src/layout, admin/src/core |
-| Üye 2 | auth, users, roles, profile                         | api/src/common, api/src/app.*, api/src/prisma, packages/shared, prisma/schema/base.prisma, AGENTS.md                     |
-| Üye 3 | communities, events, notifications (backend + push) | —                                                                                                                        |
-| Üye 4 | places, tours                                       | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json                          |
-| Üye 5 | menu, campaigns                                     | —                                                                                                                        |
-| Üye 6 | dorms, comments, reports                            | test yapılandırmaları (vitest.config*)                                                                                   |
-| Üye 7 | listings, media, health                             | .github/, docker-compose.yml, kök ve uygulama package.json'ları, pnpm-lock.yaml, .env.example dosyaları, api/src/config  |
+| Üye   | Kişi                 | Modüller (backend + mobil + admin)                  | Ek rol                                    | Ortak alan sahipliği                                                                                                                                                                                                     |
+| ----- | -------------------- | --------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Üye 1 | Ömer Faruk Yelman    | links, announcements, search, bildirim ekranları    | Proje yöneticisi, tasarım sistemi         | mobile/src/components/ui, mobile/src/theme, mobile/src/i18n/index.ts ve tr/common.json, admin/src/layout, admin/src/core, admin/package.json                                                                             |
+| Üye 2 | Tayyar Efe İnce      | auth, users, roles, profile, health                 | Backend lead, DevOps (Docker, CI, sunucu) | api/src/common, api/src/app.*, api/src/prisma, api/src/config, packages/shared, prisma/schema/base.prisma, AGENTS.md, .github/, docker-compose.yml, kök package.json, pnpm-lock.yaml, api/package.json, api/.env.example |
+| Üye 3 | Metin Deder          | communities, events, notifications (backend + push) | Push bildirim altyapısı                   | —                                                                                                                                                                                                                        |
+| Üye 4 | Gurbet Fidan         | places, tours                                       | Mobil mimari lead, mağaza yayını (EAS)    | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json, mobile/package.json, mobile/.env.example                                                                                |
+| Üye 5 | Helin Mengüoğlu      | menu, campaigns, listings                           | —                                         | —                                                                                                                                                                                                                        |
+| Üye 6 | Maral Lizge Çalışkan | dorms, comments, reports, media                     | Test ve kalite lead                       | test yapılandırmaları (vitest.config*)                                                                                                                                                                                   |
+
+Kodda sahipler “Sahibi: Üye N” olarak yazılır; kişi değişirse yalnızca bu tablo ve CODEOWNERS güncellenir.
+
+İnceleme eşleri: Ömer ↔ Helin, Tayyar ↔ Maral, Metin ↔ Gurbet. GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 
 ## 5. Değiştirme kuralları (çakışmayı önleyen en önemli bölüm)
 

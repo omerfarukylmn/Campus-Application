@@ -1,5 +1,5 @@
 /**
- * Ortam değişkenlerinin doğrulaması. Sahibi: Üye 7
+ * Ortam değişkenlerinin doğrulaması. Sahibi: Üye 2
  * Yeni bir değişken gerekiyorsa değişiklik talebi açın: buraya ve .env.example'a birlikte eklenir.
  */
 export interface Env {

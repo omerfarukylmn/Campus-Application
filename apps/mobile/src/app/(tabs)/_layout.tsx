@@ -16,7 +16,7 @@ const tabIcon =
 /**
  * Alt menü (5 sekme) — Sahibi: Üye 4
  * Sekme ekranlarının içeriği sahiplerine aittir: index (Üye 1), map (Üye 4), events (Üye 3),
- * listings (Üye 7), profile (Üye 2). Sekme eklemek veya sırasını değiştirmek için Üye 4'e talep açın.
+ * listings (Üye 5), profile (Üye 2). Sekme eklemek veya sırasını değiştirmek için Üye 4'e talep açın.
  */
 export default function TabsLayout() {
   const { t } = useTranslation();

@@ -1,185 +1,193 @@
-# Kod sahipliği: bir dosyayı değiştiren PR, o dosyanın sahibinin onayı olmadan birleşmez.
-# @uyeN-github yerine ekip üyelerinin GitHub kullanıcı adlarını yazın (Üye 7).
+# Kod sahipliği: bir dosyayı değiştiren PR, o dosyanın sahibinin veya inceleme eşinin onayı olmadan birleşmez.
+# Kullanıcı adı değişirse yalnızca bu dosya güncellenir (Üye 2). Sahiplerin depoya yazma yetkisi olmalı.
+# Üye 1 = Ömer Faruk Yelman, Üye 2 = Tayyar Efe İnce, Üye 3 = Metin Deder,
+# Üye 4 = Gurbet Fidan, Üye 5 = Helin Mengüoğlu, Üye 6 = Maral Lizge Çalışkan
+# Her satırda önce sahip, sonra inceleme eşi yazılır; ikisinden birinin onayı yeterlidir.
+# Eşler: Ömer ↔ Helin, Tayyar ↔ Maral, Metin ↔ Gurbet (kendi PR'ını eşin onaylar).
 # GitHub'da en son eşleşen satır geçerlidir; bu yüzden genelden özele doğru sıralıdır.
 
 # Varsayılan: baş mimari onayı (backend lead)
-*                                                    @uye2-github
+*                                                    @efe-ince23 @marallizge
 
 # Modüller: backend + prisma + seed + mobil feature + i18n
-# links — Üye 1
-/apps/api/src/modules/links/                         @uye1-github
-/apps/api/prisma/schema/links.prisma                 @uye1-github
-/apps/api/prisma/seed/links.ts                       @uye1-github
-/apps/mobile/src/features/links/                     @uye1-github
-/apps/mobile/src/i18n/tr/links.json                  @uye1-github
-# announcements — Üye 1
-/apps/api/src/modules/announcements/                 @uye1-github
-/apps/api/prisma/schema/announcements.prisma         @uye1-github
-/apps/api/prisma/seed/announcements.ts               @uye1-github
-/apps/mobile/src/features/announcements/             @uye1-github
-/apps/mobile/src/i18n/tr/announcements.json          @uye1-github
-# search — Üye 1
-/apps/api/src/modules/search/                        @uye1-github
-/apps/mobile/src/features/search/                    @uye1-github
-/apps/mobile/src/i18n/tr/search.json                 @uye1-github
-# auth — Üye 2
-/apps/api/src/modules/auth/                          @uye2-github
-/apps/api/prisma/schema/auth.prisma                  @uye2-github
-/apps/mobile/src/features/auth/                      @uye2-github
-/apps/mobile/src/i18n/tr/auth.json                   @uye2-github
-# users — Üye 2
-/apps/api/src/modules/users/                         @uye2-github
-/apps/api/prisma/seed/users.ts                       @uye2-github
-/apps/mobile/src/features/users/                     @uye2-github
-/apps/mobile/src/i18n/tr/users.json                  @uye2-github
-# roles — Üye 2
-/apps/api/src/modules/roles/                         @uye2-github
-/apps/mobile/src/features/roles/                     @uye2-github
-/apps/mobile/src/i18n/tr/roles.json                  @uye2-github
-# profile — Üye 2
-/apps/api/src/modules/profile/                       @uye2-github
-/apps/api/prisma/schema/profile.prisma               @uye2-github
-/apps/mobile/src/features/profile/                   @uye2-github
-/apps/mobile/src/i18n/tr/profile.json                @uye2-github
-# communities — Üye 3
-/apps/api/src/modules/communities/                   @uye3-github
-/apps/api/prisma/schema/communities.prisma           @uye3-github
-/apps/api/prisma/seed/communities.ts                 @uye3-github
-/apps/mobile/src/features/communities/               @uye3-github
-/apps/mobile/src/i18n/tr/communities.json            @uye3-github
-# events — Üye 3
-/apps/api/src/modules/events/                        @uye3-github
-/apps/api/prisma/schema/events.prisma                @uye3-github
-/apps/api/prisma/seed/events.ts                      @uye3-github
-/apps/mobile/src/features/events/                    @uye3-github
-/apps/mobile/src/i18n/tr/events.json                 @uye3-github
-# notifications — Üye 3
-/apps/api/src/modules/notifications/                 @uye3-github
-/apps/api/prisma/schema/notifications.prisma         @uye3-github
-/apps/mobile/src/features/notifications/             @uye3-github
-/apps/mobile/src/i18n/tr/notifications.json          @uye3-github
-# places — Üye 4
-/apps/api/src/modules/places/                        @uye4-github
-/apps/api/prisma/schema/places.prisma                @uye4-github
-/apps/api/prisma/seed/places.ts                      @uye4-github
-/apps/mobile/src/features/places/                    @uye4-github
-/apps/mobile/src/i18n/tr/places.json                 @uye4-github
-# tours — Üye 4
-/apps/api/src/modules/tours/                         @uye4-github
-/apps/api/prisma/schema/tours.prisma                 @uye4-github
-/apps/api/prisma/seed/tours.ts                       @uye4-github
-/apps/mobile/src/features/tours/                     @uye4-github
-/apps/mobile/src/i18n/tr/tours.json                  @uye4-github
-# menu — Üye 5
-/apps/api/src/modules/menu/                          @uye5-github
-/apps/api/prisma/schema/menu.prisma                  @uye5-github
-/apps/api/prisma/seed/menu.ts                        @uye5-github
-/apps/mobile/src/features/menu/                      @uye5-github
-/apps/mobile/src/i18n/tr/menu.json                   @uye5-github
-# campaigns — Üye 5
-/apps/api/src/modules/campaigns/                     @uye5-github
-/apps/api/prisma/schema/campaigns.prisma             @uye5-github
-/apps/api/prisma/seed/campaigns.ts                   @uye5-github
-/apps/mobile/src/features/campaigns/                 @uye5-github
-/apps/mobile/src/i18n/tr/campaigns.json              @uye5-github
-# dorms — Üye 6
-/apps/api/src/modules/dorms/                         @uye6-github
-/apps/api/prisma/schema/dorms.prisma                 @uye6-github
-/apps/api/prisma/seed/dorms.ts                       @uye6-github
-/apps/mobile/src/features/dorms/                     @uye6-github
-/apps/mobile/src/i18n/tr/dorms.json                  @uye6-github
-# comments — Üye 6
-/apps/api/src/modules/comments/                      @uye6-github
-/apps/api/prisma/schema/comments.prisma              @uye6-github
-/apps/mobile/src/features/comments/                  @uye6-github
-/apps/mobile/src/i18n/tr/comments.json               @uye6-github
-# reports — Üye 6
-/apps/api/src/modules/reports/                       @uye6-github
-/apps/api/prisma/schema/reports.prisma               @uye6-github
-/apps/mobile/src/features/reports/                   @uye6-github
-/apps/mobile/src/i18n/tr/reports.json                @uye6-github
-# listings — Üye 7
-/apps/api/src/modules/listings/                      @uye7-github
-/apps/api/prisma/schema/listings.prisma              @uye7-github
-/apps/api/prisma/seed/listings.ts                    @uye7-github
-/apps/mobile/src/features/listings/                  @uye7-github
-/apps/mobile/src/i18n/tr/listings.json               @uye7-github
-# media — Üye 7
-/apps/api/src/modules/media/                         @uye7-github
-/apps/api/prisma/schema/media.prisma                 @uye7-github
-/apps/mobile/src/features/media/                     @uye7-github
-/apps/mobile/src/i18n/tr/media.json                  @uye7-github
-# health — Üye 7
-/apps/api/src/modules/health/                        @uye7-github
+# links — Üye 1 (Ömer Faruk Yelman)
+/apps/api/src/modules/links/                         @omerfarukylmn @HelinMengulogul
+/apps/api/prisma/schema/links.prisma                 @omerfarukylmn @HelinMengulogul
+/apps/api/prisma/seed/links.ts                       @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/features/links/                     @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/i18n/tr/links.json                  @omerfarukylmn @HelinMengulogul
+# announcements — Üye 1 (Ömer Faruk Yelman)
+/apps/api/src/modules/announcements/                 @omerfarukylmn @HelinMengulogul
+/apps/api/prisma/schema/announcements.prisma         @omerfarukylmn @HelinMengulogul
+/apps/api/prisma/seed/announcements.ts               @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/features/announcements/             @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/i18n/tr/announcements.json          @omerfarukylmn @HelinMengulogul
+# search — Üye 1 (Ömer Faruk Yelman)
+/apps/api/src/modules/search/                        @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/features/search/                    @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/i18n/tr/search.json                 @omerfarukylmn @HelinMengulogul
+# auth — Üye 2 (Tayyar Efe İnce)
+/apps/api/src/modules/auth/                          @efe-ince23 @marallizge
+/apps/api/prisma/schema/auth.prisma                  @efe-ince23 @marallizge
+/apps/mobile/src/features/auth/                      @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/auth.json                   @efe-ince23 @marallizge
+# users — Üye 2 (Tayyar Efe İnce)
+/apps/api/src/modules/users/                         @efe-ince23 @marallizge
+/apps/api/prisma/seed/users.ts                       @efe-ince23 @marallizge
+/apps/mobile/src/features/users/                     @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/users.json                  @efe-ince23 @marallizge
+# roles — Üye 2 (Tayyar Efe İnce)
+/apps/api/src/modules/roles/                         @efe-ince23 @marallizge
+/apps/mobile/src/features/roles/                     @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/roles.json                  @efe-ince23 @marallizge
+# profile — Üye 2 (Tayyar Efe İnce)
+/apps/api/src/modules/profile/                       @efe-ince23 @marallizge
+/apps/api/prisma/schema/profile.prisma               @efe-ince23 @marallizge
+/apps/mobile/src/features/profile/                   @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/profile.json                @efe-ince23 @marallizge
+# communities — Üye 3 (Metin Deder)
+/apps/api/src/modules/communities/                   @metindeder @4613GURBET
+/apps/api/prisma/schema/communities.prisma           @metindeder @4613GURBET
+/apps/api/prisma/seed/communities.ts                 @metindeder @4613GURBET
+/apps/mobile/src/features/communities/               @metindeder @4613GURBET
+/apps/mobile/src/i18n/tr/communities.json            @metindeder @4613GURBET
+# events — Üye 3 (Metin Deder)
+/apps/api/src/modules/events/                        @metindeder @4613GURBET
+/apps/api/prisma/schema/events.prisma                @metindeder @4613GURBET
+/apps/api/prisma/seed/events.ts                      @metindeder @4613GURBET
+/apps/mobile/src/features/events/                    @metindeder @4613GURBET
+/apps/mobile/src/i18n/tr/events.json                 @metindeder @4613GURBET
+# notifications — Üye 3 (Metin Deder)
+/apps/api/src/modules/notifications/                 @metindeder @4613GURBET
+/apps/api/prisma/schema/notifications.prisma         @metindeder @4613GURBET
+/apps/mobile/src/features/notifications/             @metindeder @4613GURBET
+/apps/mobile/src/i18n/tr/notifications.json          @metindeder @4613GURBET
+# places — Üye 4 (Gurbet Fidan)
+/apps/api/src/modules/places/                        @4613GURBET @metindeder
+/apps/api/prisma/schema/places.prisma                @4613GURBET @metindeder
+/apps/api/prisma/seed/places.ts                      @4613GURBET @metindeder
+/apps/mobile/src/features/places/                    @4613GURBET @metindeder
+/apps/mobile/src/i18n/tr/places.json                 @4613GURBET @metindeder
+# tours — Üye 4 (Gurbet Fidan)
+/apps/api/src/modules/tours/                         @4613GURBET @metindeder
+/apps/api/prisma/schema/tours.prisma                 @4613GURBET @metindeder
+/apps/api/prisma/seed/tours.ts                       @4613GURBET @metindeder
+/apps/mobile/src/features/tours/                     @4613GURBET @metindeder
+/apps/mobile/src/i18n/tr/tours.json                  @4613GURBET @metindeder
+# menu — Üye 5 (Helin Mengüoğlu)
+/apps/api/src/modules/menu/                          @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/schema/menu.prisma                  @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/seed/menu.ts                        @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/features/menu/                      @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/i18n/tr/menu.json                   @HelinMengulogul @omerfarukylmn
+# campaigns — Üye 5 (Helin Mengüoğlu)
+/apps/api/src/modules/campaigns/                     @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/schema/campaigns.prisma             @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/seed/campaigns.ts                   @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/features/campaigns/                 @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/i18n/tr/campaigns.json              @HelinMengulogul @omerfarukylmn
+# dorms — Üye 6 (Maral Lizge Çalışkan)
+/apps/api/src/modules/dorms/                         @marallizge @efe-ince23
+/apps/api/prisma/schema/dorms.prisma                 @marallizge @efe-ince23
+/apps/api/prisma/seed/dorms.ts                       @marallizge @efe-ince23
+/apps/mobile/src/features/dorms/                     @marallizge @efe-ince23
+/apps/mobile/src/i18n/tr/dorms.json                  @marallizge @efe-ince23
+# comments — Üye 6 (Maral Lizge Çalışkan)
+/apps/api/src/modules/comments/                      @marallizge @efe-ince23
+/apps/api/prisma/schema/comments.prisma              @marallizge @efe-ince23
+/apps/mobile/src/features/comments/                  @marallizge @efe-ince23
+/apps/mobile/src/i18n/tr/comments.json               @marallizge @efe-ince23
+# reports — Üye 6 (Maral Lizge Çalışkan)
+/apps/api/src/modules/reports/                       @marallizge @efe-ince23
+/apps/api/prisma/schema/reports.prisma               @marallizge @efe-ince23
+/apps/mobile/src/features/reports/                   @marallizge @efe-ince23
+/apps/mobile/src/i18n/tr/reports.json                @marallizge @efe-ince23
+# listings — Üye 5 (Helin Mengüoğlu)
+/apps/api/src/modules/listings/                      @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/schema/listings.prisma              @HelinMengulogul @omerfarukylmn
+/apps/api/prisma/seed/listings.ts                    @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/features/listings/                  @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/i18n/tr/listings.json               @HelinMengulogul @omerfarukylmn
+# media — Üye 6 (Maral Lizge Çalışkan)
+/apps/api/src/modules/media/                         @marallizge @efe-ince23
+/apps/api/prisma/schema/media.prisma                 @marallizge @efe-ince23
+/apps/mobile/src/features/media/                     @marallizge @efe-ince23
+/apps/mobile/src/i18n/tr/media.json                  @marallizge @efe-ince23
+# health — Üye 2 (Tayyar Efe İnce)
+/apps/api/src/modules/health/                        @efe-ince23 @marallizge
 
 # Mobil ekranlar
-/apps/mobile/src/app/(tabs)/index.tsx                @uye1-github
-/apps/mobile/src/app/notifications.tsx               @uye1-github
-/apps/mobile/src/app/search.tsx                      @uye1-github
-/apps/mobile/src/app/(auth)/                         @uye2-github
-/apps/mobile/src/app/(tabs)/profile.tsx              @uye2-github
-/apps/mobile/src/app/(tabs)/events.tsx               @uye3-github
-/apps/mobile/src/app/events/                         @uye3-github
-/apps/mobile/src/app/communities/                    @uye3-github
-/apps/mobile/src/app/(tabs)/map.tsx                  @uye4-github
-/apps/mobile/src/app/tours/                          @uye4-github
-/apps/mobile/src/app/menu/                           @uye5-github
-/apps/mobile/src/app/campaigns/                      @uye5-github
-/apps/mobile/src/app/dorms/                          @uye6-github
-/apps/mobile/src/app/(tabs)/listings.tsx             @uye7-github
-/apps/mobile/src/app/listings/                       @uye7-github
+/apps/mobile/src/app/(tabs)/index.tsx                @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/app/notifications.tsx               @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/app/search.tsx                      @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/app/(auth)/                         @efe-ince23 @marallizge
+/apps/mobile/src/app/(tabs)/profile.tsx              @efe-ince23 @marallizge
+/apps/mobile/src/app/(tabs)/events.tsx               @metindeder @4613GURBET
+/apps/mobile/src/app/events/                         @metindeder @4613GURBET
+/apps/mobile/src/app/communities/                    @metindeder @4613GURBET
+/apps/mobile/src/app/(tabs)/map.tsx                  @4613GURBET @metindeder
+/apps/mobile/src/app/tours/                          @4613GURBET @metindeder
+/apps/mobile/src/app/menu/                           @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/app/campaigns/                      @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/app/dorms/                          @marallizge @efe-ince23
+/apps/mobile/src/app/(tabs)/listings.tsx             @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/app/listings/                       @HelinMengulogul @omerfarukylmn
 
 # Admin paneli sayfaları
-/apps/admin/src/pages/dashboard/                     @uye1-github
-/apps/admin/src/pages/links/                         @uye1-github
-/apps/admin/src/pages/announcements/                 @uye1-github
-/apps/admin/src/pages/users/                         @uye2-github
-/apps/admin/src/pages/audit-logs/                    @uye2-github
-/apps/admin/src/pages/login/                         @uye2-github
-/apps/admin/src/pages/approvals/                     @uye3-github
-/apps/admin/src/pages/communities/                   @uye3-github
-/apps/admin/src/pages/notifications/                 @uye3-github
-/apps/admin/src/pages/places/                        @uye4-github
-/apps/admin/src/pages/tours/                         @uye4-github
-/apps/admin/src/pages/menu/                          @uye5-github
-/apps/admin/src/pages/campaigns/                     @uye5-github
-/apps/admin/src/pages/dorms/                         @uye6-github
-/apps/admin/src/pages/moderation/                    @uye6-github
-/apps/admin/src/pages/listings/                      @uye7-github
+/apps/admin/src/pages/dashboard/                     @omerfarukylmn @HelinMengulogul
+/apps/admin/src/pages/links/                         @omerfarukylmn @HelinMengulogul
+/apps/admin/src/pages/announcements/                 @omerfarukylmn @HelinMengulogul
+/apps/admin/src/pages/users/                         @efe-ince23 @marallizge
+/apps/admin/src/pages/audit-logs/                    @efe-ince23 @marallizge
+/apps/admin/src/pages/login/                         @efe-ince23 @marallizge
+/apps/admin/src/pages/approvals/                     @metindeder @4613GURBET
+/apps/admin/src/pages/communities/                   @metindeder @4613GURBET
+/apps/admin/src/pages/notifications/                 @metindeder @4613GURBET
+/apps/admin/src/pages/places/                        @4613GURBET @metindeder
+/apps/admin/src/pages/tours/                         @4613GURBET @metindeder
+/apps/admin/src/pages/menu/                          @HelinMengulogul @omerfarukylmn
+/apps/admin/src/pages/campaigns/                     @HelinMengulogul @omerfarukylmn
+/apps/admin/src/pages/dorms/                         @marallizge @efe-ince23
+/apps/admin/src/pages/moderation/                    @marallizge @efe-ince23
+/apps/admin/src/pages/listings/                      @HelinMengulogul @omerfarukylmn
 
 # Ortak alanlar
-/AGENTS.md                                           @uye2-github
-/CLAUDE.md                                           @uye2-github
-/.cursor/                                            @uye2-github
-/packages/shared/                                    @uye2-github
-/packages/api-types/                                 @uye2-github
-/apps/api/src/common/                                @uye2-github
-/apps/api/src/prisma/                                @uye2-github
-/apps/api/src/app.module.ts                          @uye2-github
-/apps/api/src/app.setup.ts                           @uye2-github
-/apps/api/src/main.ts                                @uye2-github
-/apps/api/src/scripts/                               @uye2-github
-/apps/api/prisma/schema/base.prisma                  @uye2-github
-/apps/api/prisma/seed/index.ts                       @uye2-github
-/apps/api/prisma/migrations/                         @uye2-github
-/apps/api/src/config/                                @uye7-github
-/apps/api/vitest.config*.ts                          @uye6-github
-/apps/mobile/src/components/ui/                      @uye1-github
-/apps/mobile/src/theme/                              @uye1-github
-/apps/mobile/src/i18n/index.ts                       @uye1-github
-/apps/mobile/src/i18n/tr/common.json                 @uye1-github
-/apps/mobile/src/core/                               @uye4-github
-/apps/mobile/src/app/_layout.tsx                     @uye4-github
-/apps/mobile/src/app/(tabs)/_layout.tsx              @uye4-github
-/apps/mobile/app.json                                @uye4-github
-/apps/mobile/AGENTS.md                               @uye4-github
-/apps/admin/src/core/                                @uye1-github
-/apps/admin/src/layout/                              @uye1-github
-/apps/admin/src/main.tsx                             @uye1-github
-/.github/                                            @uye7-github
-/docker-compose.yml                                  @uye7-github
-/package.json                                        @uye7-github
-/pnpm-lock.yaml                                      @uye7-github
-/pnpm-workspace.yaml                                 @uye7-github
-**/package.json                                      @uye7-github
-**/.env.example                                      @uye7-github
+/AGENTS.md                                           @efe-ince23 @marallizge
+/CLAUDE.md                                           @efe-ince23 @marallizge
+/.cursor/                                            @efe-ince23 @marallizge
+/packages/shared/                                    @efe-ince23 @marallizge
+/packages/api-types/                                 @efe-ince23 @marallizge
+/apps/api/src/common/                                @efe-ince23 @marallizge
+/apps/api/src/prisma/                                @efe-ince23 @marallizge
+/apps/api/src/app.module.ts                          @efe-ince23 @marallizge
+/apps/api/src/app.setup.ts                           @efe-ince23 @marallizge
+/apps/api/src/main.ts                                @efe-ince23 @marallizge
+/apps/api/src/scripts/                               @efe-ince23 @marallizge
+/apps/api/prisma/schema/base.prisma                  @efe-ince23 @marallizge
+/apps/api/prisma/seed/index.ts                       @efe-ince23 @marallizge
+/apps/api/prisma/migrations/                         @efe-ince23 @marallizge
+/apps/api/src/config/                                @efe-ince23 @marallizge
+/apps/api/vitest.config*.ts                          @marallizge @efe-ince23
+/apps/mobile/src/components/ui/                      @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/theme/                              @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/i18n/index.ts                       @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/i18n/tr/common.json                 @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/core/                               @4613GURBET @metindeder
+/apps/mobile/src/app/_layout.tsx                     @4613GURBET @metindeder
+/apps/mobile/src/app/(tabs)/_layout.tsx              @4613GURBET @metindeder
+/apps/mobile/app.json                                @4613GURBET @metindeder
+/apps/mobile/AGENTS.md                               @4613GURBET @metindeder
+/apps/admin/src/core/                                @omerfarukylmn @HelinMengulogul
+/apps/admin/src/layout/                              @omerfarukylmn @HelinMengulogul
+/apps/admin/src/main.tsx                             @omerfarukylmn @HelinMengulogul
+/.github/                                            @efe-ince23 @marallizge
+/docker-compose.yml                                  @efe-ince23 @marallizge
+/package.json                                        @efe-ince23 @marallizge
+/pnpm-lock.yaml                                      @efe-ince23 @marallizge
+/pnpm-workspace.yaml                                 @efe-ince23 @marallizge
+**/package.json                                      @efe-ince23 @marallizge
+**/.env.example                                      @efe-ince23 @marallizge
+/apps/mobile/package.json                            @4613GURBET @metindeder
+/apps/mobile/.env.example                            @4613GURBET @metindeder
+/apps/admin/package.json                             @omerfarukylmn @HelinMengulogul
+/apps/admin/.env.example                             @omerfarukylmn @HelinMengulogul

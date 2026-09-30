@@ -17,7 +17,7 @@ Expo, EAS veya React Native API'sine dokunan kod yazmadan önce:
 pnpm --filter mobile start                        # geliştirme sunucusu (Expo Go ile QR okut)
 pnpm --filter mobile typecheck                    # tip kontrolü
 pnpm lint                                         # kökten oxlint
-pnpm --filter mobile exec expo install <paket>    # SDK ile uyumlu sürümü kurar — yalnızca onaylı bağımlılık talebinde (Üye 7)
+pnpm --filter mobile exec expo install <paket>    # SDK ile uyumlu sürümü kurar — yalnızca onaylı bağımlılık talebinde (Üye 4)
 pnpm --filter mobile exec expo install --fix      # uyumsuz sürümleri düzeltir
 pnpm --filter mobile doctor                       # bağımlılık ve yapılandırma teşhisi
 ```

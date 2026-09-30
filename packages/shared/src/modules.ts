@@ -14,11 +14,11 @@ export const MODULE_OWNERS = {
   tours: 'Üye 4',
   menu: 'Üye 5',
   campaigns: 'Üye 5',
+  listings: 'Üye 5',
   dorms: 'Üye 6',
   comments: 'Üye 6',
   reports: 'Üye 6',
-  listings: 'Üye 7',
-  media: 'Üye 7',
+  media: 'Üye 6',
 } as const;
 
 export type ModuleKey = keyof typeof MODULE_OWNERS;
