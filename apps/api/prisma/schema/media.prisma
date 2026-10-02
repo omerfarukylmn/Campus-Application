@@ -1,5 +1,5 @@
 // =============================================================================
-// media.prisma — Sahibi: Üye 6
+// media.prisma — Sahibi: Üye 7
 // Fotoğraf yükleme (S3/MinIO presign)
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.

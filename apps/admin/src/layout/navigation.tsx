@@ -111,7 +111,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     path: '/listings',
     label: 'İlanlar',
-    owner: 'Üye 5',
+    owner: 'Üye 7',
     icon: <ShopOutlined />,
     page: lazy(() => import('../pages/listings')),
   },

@@ -10,7 +10,7 @@ export class HealthDto {
   time: string;
 }
 
-/** Sunucu ayakta mı? Docker ve CI bu uç noktayı kullanır. Sahibi: Üye 2 */
+/** Sunucu ayakta mı? Docker ve CI bu uç noktayı kullanır. Sahibi: Üye 7 */
 @ApiTags('health')
 @Controller('health')
 export class HealthController {

@@ -1,6 +1,6 @@
 # Kampüs Uygulaması
 
-6 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
+7 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
 
 | Klasör               | İçerik                               | Teknoloji                                 |
 | -------------------- | ------------------------------------ | ----------------------------------------- |
@@ -12,14 +12,15 @@
 
 ## Ekip
 
-| Üye   | Kişi                 | GitHub           | Sorumlu olduğu bölümler                                      | Ek rol                            |
-| ----- | -------------------- | ---------------- | ------------------------------------------------------------ | --------------------------------- |
-| Üye 1 | Ömer Faruk Yelman    | @omerfarukylmn   | Anasayfa, önemli linkler, duyurular, bildirimler, arama      | Proje yöneticisi, tasarım sistemi |
-| Üye 2 | Tayyar Efe İnce      | @efe-ince23      | Giriş/kayıt, kullanıcılar ve roller, profil                  | Backend lead, DevOps              |
-| Üye 3 | Metin Deder          | @metindeder      | Etkinlikler, topluluklar, push bildirimleri                  | Push altyapısı                    |
-| Üye 4 | Gurbet Fidan         | @4613GURBET      | Harita, turlar                                               | Mobil mimari lead, mağaza yayını  |
-| Üye 5 | Helin Mengüoğlu      | @HelinMengulogul | Yemekhane, indirim ve kampanyalar, ilanlar                   | —                                 |
-| Üye 6 | Maral Lizge Çalışkan | @marallizge      | Yurtlar, yorum ve puan, şikayet/moderasyon, fotoğraf yükleme | Test ve kalite lead               |
+| Üye   | Kişi                 | GitHub           | Sorumlu olduğu bölümler                                                                | Ek rol                            |
+| ----- | -------------------- | ---------------- | -------------------------------------------------------------------------------------- | --------------------------------- |
+| Üye 1 | Ömer Faruk Yelman    | @omerfarukylmn   | Anasayfa, önemli linkler, duyurular, bildirimler, arama                                | Proje yöneticisi, tasarım sistemi |
+| Üye 2 | Tayyar Efe İnce      | @efe-ince23      | Giriş/kayıt, kullanıcılar ve roller, profil                                            | Backend lead                      |
+| Üye 3 | Metin Deder          | @metindeder      | Etkinlikler, topluluklar, push bildirimleri                                            | Push altyapısı                    |
+| Üye 4 | Gurbet Fidan         | @4613GURBET      | Harita, turlar                                                                         | Mobil mimari lead, mağaza yayını  |
+| Üye 5 | Helin Mengüoğlu      | @HelinMengulogul | Yemekhane, indirim ve kampanyalar                                                      | —                                 |
+| Üye 6 | Maral Lizge Çalışkan | @marallizge      | Yurtlar, yorum ve puan, şikayet/moderasyon                                             | Test ve kalite lead               |
+| Üye 7 | Elif Gül             | (eklenecek)      | İlanlar (ev eşyası, ev arkadaşı, kayıp eşya), fotoğraf yükleme, sunucu sağlık kontrolü | DevOps (Docker, CI, sunucu)       |
 
 **Kod yazmadan önce `AGENTS.md` dosyasını okuyun.** Klasör sahipliği, isimlendirme, API sözleşmesi ve yapay zeka
 araçlarının uyacağı kurallar oradadır. Kullandığınız yapay zeka aracı bu dosyayı otomatik okur
@@ -78,7 +79,7 @@ pnpm --filter api dev-token ADMIN
 4. Settings → General → Default branch: `develop`
 
 GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'ta her dosyanın bir sahibi ve bir inceleme eşi var:
-Ömer ↔ Helin, Tayyar ↔ Maral, Metin ↔ Gurbet. Kendi dosyanı değiştiren PR'ı eşin onaylar.
+Ömer ↔ Helin, Metin ↔ Gurbet; Tayyar, Maral ve Elif üçlü grup. Kendi dosyanı değiştiren PR'ı eşin (üçlüde diğer ikisinden biri) onaylar.
 
 ## Günlük akış
 

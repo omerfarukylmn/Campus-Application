@@ -1,9 +1,10 @@
 # Kod sahipliği: bir dosyayı değiştiren PR, o dosyanın sahibinin veya inceleme eşinin onayı olmadan birleşmez.
 # Kullanıcı adı değişirse yalnızca bu dosya güncellenir (Üye 2). Sahiplerin depoya yazma yetkisi olmalı.
 # Üye 1 = Ömer Faruk Yelman, Üye 2 = Tayyar Efe İnce, Üye 3 = Metin Deder,
-# Üye 4 = Gurbet Fidan, Üye 5 = Helin Mengüoğlu, Üye 6 = Maral Lizge Çalışkan
-# Her satırda önce sahip, sonra inceleme eşi yazılır; ikisinden birinin onayı yeterlidir.
-# Eşler: Ömer ↔ Helin, Tayyar ↔ Maral, Metin ↔ Gurbet (kendi PR'ını eşin onaylar).
+# Üye 4 = Gurbet Fidan, Üye 5 = Helin Mengüoğlu, Üye 6 = Maral Lizge Çalışkan, Üye 7 = Elif Gül
+# Her satırda önce sahip, sonra inceleme eşi yazılır; birinin onayı yeterlidir.
+# Eşler: Ömer ↔ Helin, Metin ↔ Gurbet; Tayyar, Maral ve Elif üçlü grup (kendi PR'ını eşin onaylar).
+# Üye 7 (Elif) kullanıcı adı henüz yok: onun satırlarında şimdilik yalnızca üçlüdeki eşleri var.
 # GitHub'da en son eşleşen satır geçerlidir; bu yüzden genelden özele doğru sıralıdır.
 
 # Varsayılan: baş mimari onayı (backend lead)
@@ -102,18 +103,18 @@
 /apps/api/prisma/schema/reports.prisma               @marallizge @efe-ince23
 /apps/mobile/src/features/reports/                   @marallizge @efe-ince23
 /apps/mobile/src/i18n/tr/reports.json                @marallizge @efe-ince23
-# listings — Üye 5 (Helin Mengüoğlu)
-/apps/api/src/modules/listings/                      @HelinMengulogul @omerfarukylmn
-/apps/api/prisma/schema/listings.prisma              @HelinMengulogul @omerfarukylmn
-/apps/api/prisma/seed/listings.ts                    @HelinMengulogul @omerfarukylmn
-/apps/mobile/src/features/listings/                  @HelinMengulogul @omerfarukylmn
-/apps/mobile/src/i18n/tr/listings.json               @HelinMengulogul @omerfarukylmn
-# media — Üye 6 (Maral Lizge Çalışkan)
-/apps/api/src/modules/media/                         @marallizge @efe-ince23
-/apps/api/prisma/schema/media.prisma                 @marallizge @efe-ince23
-/apps/mobile/src/features/media/                     @marallizge @efe-ince23
-/apps/mobile/src/i18n/tr/media.json                  @marallizge @efe-ince23
-# health — Üye 2 (Tayyar Efe İnce)
+# listings — Üye 7 (Elif Gül)
+/apps/api/src/modules/listings/                      @efe-ince23 @marallizge
+/apps/api/prisma/schema/listings.prisma              @efe-ince23 @marallizge
+/apps/api/prisma/seed/listings.ts                    @efe-ince23 @marallizge
+/apps/mobile/src/features/listings/                  @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/listings.json               @efe-ince23 @marallizge
+# media — Üye 7 (Elif Gül)
+/apps/api/src/modules/media/                         @efe-ince23 @marallizge
+/apps/api/prisma/schema/media.prisma                 @efe-ince23 @marallizge
+/apps/mobile/src/features/media/                     @efe-ince23 @marallizge
+/apps/mobile/src/i18n/tr/media.json                  @efe-ince23 @marallizge
+# health — Üye 7 (Elif Gül)
 /apps/api/src/modules/health/                        @efe-ince23 @marallizge
 
 # Mobil ekranlar
@@ -130,8 +131,8 @@
 /apps/mobile/src/app/menu/                           @HelinMengulogul @omerfarukylmn
 /apps/mobile/src/app/campaigns/                      @HelinMengulogul @omerfarukylmn
 /apps/mobile/src/app/dorms/                          @marallizge @efe-ince23
-/apps/mobile/src/app/(tabs)/listings.tsx             @HelinMengulogul @omerfarukylmn
-/apps/mobile/src/app/listings/                       @HelinMengulogul @omerfarukylmn
+/apps/mobile/src/app/(tabs)/listings.tsx             @efe-ince23 @marallizge
+/apps/mobile/src/app/listings/                       @efe-ince23 @marallizge
 
 # Admin paneli sayfaları
 /apps/admin/src/pages/dashboard/                     @omerfarukylmn @HelinMengulogul
@@ -149,7 +150,7 @@
 /apps/admin/src/pages/campaigns/                     @HelinMengulogul @omerfarukylmn
 /apps/admin/src/pages/dorms/                         @marallizge @efe-ince23
 /apps/admin/src/pages/moderation/                    @marallizge @efe-ince23
-/apps/admin/src/pages/listings/                      @HelinMengulogul @omerfarukylmn
+/apps/admin/src/pages/listings/                      @efe-ince23 @marallizge
 
 # Ortak alanlar
 /AGENTS.md                                           @efe-ince23 @marallizge
@@ -181,6 +182,7 @@
 /apps/admin/src/layout/                              @omerfarukylmn @HelinMengulogul
 /apps/admin/src/main.tsx                             @omerfarukylmn @HelinMengulogul
 /.github/                                            @efe-ince23 @marallizge
+/.github/workflows/                                  @efe-ince23 @marallizge
 /docker-compose.yml                                  @efe-ince23 @marallizge
 /package.json                                        @efe-ince23 @marallizge
 /pnpm-lock.yaml                                      @efe-ince23 @marallizge

@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 
 /**
- * media modülü — Sahibi: Üye 6
+ * media modülü — Sahibi: Üye 7
  * Fotoğraf yükleme (S3/MinIO presign)
  *
  * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
