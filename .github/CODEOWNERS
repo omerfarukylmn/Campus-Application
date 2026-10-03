@@ -119,6 +119,8 @@
 
 # Mobil ekranlar
 /apps/mobile/src/app/(tabs)/index.tsx                @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/features/home/                      @omerfarukylmn @HelinMengulogul
+/apps/mobile/src/app/dev/                            @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/app/notifications.tsx               @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/app/search.tsx                      @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/app/(auth)/                         @efe-ince23 @marallizge
@@ -170,6 +172,7 @@
 /apps/api/src/config/                                @efe-ince23 @marallizge
 /apps/api/vitest.config*.ts                          @marallizge @efe-ince23
 /apps/mobile/src/components/ui/                      @omerfarukylmn @HelinMengulogul
+/design/                                             @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/theme/                              @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/i18n/index.ts                       @omerfarukylmn @HelinMengulogul
 /apps/mobile/src/i18n/tr/common.json                 @omerfarukylmn @HelinMengulogul

@@ -7,3 +7,4 @@ apps/api/openapi.json
 apps/api/prisma/migrations
 packages/api-types/src/schema.d.ts
 apps/mobile/.expo
+design/make/src

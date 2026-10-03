@@ -16,7 +16,8 @@
     "**/dist/**",
     "apps/api/src/generated/**",
     "packages/api-types/src/schema.d.ts",
-    "apps/mobile/.expo/**"
+    "apps/mobile/.expo/**",
+    "design/**"
   ],
   "overrides": [
     {

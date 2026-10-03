@@ -9,6 +9,7 @@
 | `apps/admin`         | Web yönetim paneli                   | React 19, Vite 8, Ant Design 6            |
 | `packages/shared`    | Ortak enum, tip ve biçimlendiriciler | TypeScript                                |
 | `packages/api-types` | Swagger'dan üretilen API tipleri     | openapi-typescript                        |
+| `design/make`        | Figma Make tasarım kodu (örnek)      | yalnızca okunur, uygulamaya girmez        |
 
 ## Ekip
 
@@ -96,6 +97,14 @@ GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'
 - API: `apps/api/src/modules/links` (public + admin controller, servis, DTO, hata kodları, testler)
 - Mobil: `apps/mobile/src/features/links` (TanStack Query hook'u, yükleniyor/boş/hata durumlu bileşen)
 - Panel: `apps/admin/src/pages/links` (tablo + çekmece ile ekle/düzenle/sil)
+
+## Tasarım ve ekran aktarma
+
+- Tasarım: [Figma Make önizlemesi](https://client-wages-15580555.figma.site/), kodu `design/make/src/kampus/`.
+  Hangi ekranı kimin aktaracağı `design/make/README.md`'de, aktarma kuralları ve yapay zekaya verilecek istem `AGENTS.md` → bölüm 15'te.
+- Örnek aktarılmış ekran: Anasayfa (`apps/mobile/src/app/(tabs)/index.tsx` + `apps/mobile/src/features/home`).
+- Bileşen vitrini: uygulamayı geliştirme modunda açın, Anasayfa'nın en altındaki **Bileşen vitrini** butonuna basın
+  (rota `/dev/components`). Bütün butonlar, formlar, alt sayfa ve animasyonlar orada denenir; yayın sürümünde görünmez.
 
 ## Sorun giderme
 

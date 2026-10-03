@@ -1,37 +1,47 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
+import { PressableScale } from './pressable-scale';
 
 export interface CardProps {
   children: ReactNode;
+  /** Verilirse kart dokunulabilir olur ve basınca 0,98'e küçülür */
   onPress?: () => void;
   accessibilityLabel?: string;
+  /** İç boşluk (16 px); fotoğraflı kartlarda false verip içeriği kendiniz yerleştirin */
+  padded?: boolean;
+  style?: StyleProp<ViewStyle>;
 }
 
-/** Liste ve anasayfa kartları. onPress verilirse dokunulabilir olur. */
-export function Card({ children, onPress, accessibilityLabel }: CardProps) {
-  const { colors, spacing, radius } = useTheme();
-  const style = {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-  };
+/** Kart: surface zemin, 1 px border, 20 köşe, gölgesiz */
+export function Card({ children, onPress, accessibilityLabel, padded = true, style }: CardProps) {
+  const { colors, spacing, radius, motion } = useTheme();
+  const base = [
+    styles.base,
+    {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      padding: padded ? spacing.lg : 0,
+    },
+    style,
+  ];
 
-  if (!onPress) return <View style={[styles.base, style]}>{children}</View>;
+  if (!onPress) return <View style={base}>{children}</View>;
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      style={({ pressed }) => [styles.base, style, { opacity: pressed ? 0.85 : 1 }]}
+      scaleTo={motion.pressScale.card}
+      style={base}
     >
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { borderWidth: StyleSheet.hairlineWidth },
+  base: { borderWidth: 1, overflow: 'hidden' },
 });

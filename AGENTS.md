@@ -50,6 +50,7 @@ Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, 
 - `apps/admin/src/core/` — panel API istemcisi, oturum, ortak panel bileşenleri
 - `packages/shared/` — ortak enum, API tipleri, biçimlendiriciler (formatPriceKurus, formatDateTimeTr)
 - `packages/api-types/` — Swagger'dan OTOMATİK üretilen tipler; elle düzenlenmez
+- `design/make/` — Figma Make tasarım kodu (tarayıcı kodu, YALNIZCA ÖRNEK; uygulamaya girmez). Aktarma: bölüm 15
 
 Modül adları (her yerde aynı yazılır): links, announcements, search, auth, users, roles, profile, communities, events,
 notifications, places, tours, menu, campaigns, dorms, comments, reports, listings, media.
@@ -143,8 +144,18 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 - API çağrısı yalnızca `@/core/api/client` içindeki `api` ile; yeni Axios örneği oluşturma. Hatalar `ApiClientError` olarak gelir (`error.message` Türkçe).
 - Sunucu verisi TanStack Query ile. Zustand yalnızca global istemci durumu (oturum, tercihler) için ve yalnızca `src/core/`'da.
 - Stil yalnızca `useTheme()` tokenlarıyla ve `StyleSheet.create` ile. Sabit renk kodu (`#FFFFFF`) veya sabit boşluk sayısı yazma.
-- Önce `@/components/ui` bileşenlerini kullan: AppText, Button, Card, Screen, EmptyState, ErrorState, Skeleton.
-  Eksik bileşeni kendi feature klasöründe geçici yaz ve Üye 1'e değişiklik talebi aç.
+- Önce `@/components/ui` bileşenlerini kullan (hepsi telefonda: geliştirme modunda Anasayfa → "Bileşen vitrini", rota `/dev/components`):
+  - Yazı ve kap: AppText, Screen, LargeTitleScreen, TopBar, FormScreen, Card, ListGroup + ListRow, Appear, FadeSwap
+  - Eylem: Button, ActionButton, IconButton, LikeButton, Fab, PressableScale
+  - Form: TextField, SearchBar, Select, Chip, FilterChips, Tabs, Segmented, Switch, Checkbox, RadioMark
+  - Gösterim: Badge, StatusBadge, Avatar, Rating, CountUp, CountText, Photo, ImageCard
+  - Durum ve pencere: Skeleton, EmptyState, ErrorState, Sheet, useSnackbar
+- Eksik bileşeni kendi feature klasöründe geçici yaz ve Üye 1'e değişiklik talebi aç.
+- Simgeler yalnızca `lucide-react-native`'den (`<Heart size={20} color={colors.text} />`); @expo/vector-icons kullanma.
+- Animasyon yalnızca Reanimated 4 ile ve `useTheme().motion` tokenlarıyla (süre, eğri, yay). Paylaşılan değer `.get()` ile
+  okunur, `.set()` ile yazılır (`.value` lint hatası verir). Hazır giriş animasyonları: `enter.rise(i)`, `enter.grow` vb. (`animations.ts`).
+- Alt menüdeki ekranlarda (`src/app/(tabs)/`) kaydırılan içeriğin altına `useTabBarSpace()` kadar boşluk bırak; alt menü
+  ekranın üstünde yüzer. LargeTitleScreen bunu kendisi yapar.
 - Her veri ekranında yükleniyor (Skeleton), boş (EmptyState), hata (ErrorState + tekrar dene) durumu ve çekip yenileme bulunur.
 - Rol kontrolü `useAuth().hasRole(...)` ile yalnızca arayüzü gizler; asıl kontrol backend'dedir.
 - Erişilebilirlik: dokunma alanı en az 44, anlamlı `accessibilityLabel`.
@@ -182,3 +193,66 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 6. Önerilen branch adı ve commit mesajı.
 
 Emin olmadığın bir şey varsa kodu yazmadan önce en fazla 3 soru sor.
+
+## 15. Figma Make tasarımını React Native'e aktarma
+
+Tasarım kodu `design/make/src/kampus/*.tsx` (tarayıcı için React + Tailwind) · canlı: https://client-wages-15580555.figma.site/
+Hangi ekranı kimin, hangi dosyaya aktaracağı: `design/make/README.md`. **Örnek aktarılmış ekran:** Make'teki `Home.tsx` →
+`apps/mobile/src/app/(tabs)/index.tsx` + `src/features/home/`. Yeni ekrana başlamadan bu ikisini yan yana oku.
+
+1. Make kodu yalnızca örnektir: kopyalama, import etme, `design/` altını değiştirme. Ekranı RN bileşenleriyle yeniden yaz.
+2. `m3.tsx`'teki her ortak bileşenin aynı adlı karşılığı `@/components/ui`'da var; yeniden yazma. Prop farkları:
+
+| Make (`m3.tsx`)                                              | React Native (`@/components/ui`)                                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `<Button variant full loading state="success">Yazı</Button>` | `<Button label="…" variant fullWidth loading success onPress />`                                 |
+| `ActionButton successLabel onDone`                           | `ActionButton label successLabel onAction={() => mutation.mutateAsync()}`                        |
+| `IconButton`, `Fab` (`onClick`)                              | aynı adlar, `onPress`                                                                            |
+| `LikeButton initial`                                         | `LikeButton liked onToggle label` (durum ekranda tutulur)                                        |
+| `TextField value state="error" onValueChange`                | `TextField value onChangeText error="mesaj" helper disabled shakeKey`                            |
+| `SearchBar`                                                  | `SearchBar` (`onChangeText` verilirse kutu, verilmezse arama ekranına giden buton)               |
+| `Select label value error`                                   | `Select label options value onChange error`                                                      |
+| `Chip`, `FilterChips items initial`                          | `Chip label selected onPress`, `FilterChips items value onChange`                                |
+| `Tabs`, `Segmented`                                          | aynı (`items value onChange`)                                                                    |
+| `Switch on onChange`, `Checkbox`, `Radio`                    | `Switch value onValueChange label`, `Checkbox checked onChange`, `RadioMark selected`            |
+| `Badge tone>Yazı`, `StatusBadge s`                           | `Badge label tone`, `StatusBadge status`                                                         |
+| `Card className`, `ListRow last`                             | `Card onPress padded style`; satırlar `ListGroup` içinde `ListRow` (ayracı ListGroup çizer)      |
+| `EmptyState text action`, `ErrorState`                       | `EmptyState description actionLabel onAction`, `ErrorState message onRetry`                      |
+| `Snackbar text action`                                       | `useSnackbar().show({ message, actionLabel, onAction })`                                         |
+| `{open && <Sheet onClose>}`                                  | `<Sheet visible={open} onClose title footer>` (her zaman çiz)                                    |
+| `LargeTitle`, `TopBar`, `FormScreen`                         | `LargeTitleScreen`, `TopBar`, `FormScreen` + `<Stack.Screen options={{ headerShown: false }} />` |
+| `Img id w h`                                                 | `Photo uri alt style` (adres API'den veya mock'tan)                                              |
+| `Num`, `CountText`, `FadeSwap`                               | `CountUp value decimals suffix`, `CountText`, `FadeSwap value`                                   |
+| `className="m-enter"` + `--i`, `m-stagger`                   | `<Appear index={i}>`                                                                             |
+| `EventCard`, `MapMarker`, `ReviewSection`, `ReportSheet`…    | modül parçası: `design/make/README.md` tablosuna göre kendi `features/<modul>/` klasörüne        |
+| `Phone`, `StatusBar`, `TabBar`, `Screen`, `Logo`             | yazma: çerçeve, durum çubuğu ve alt menü uygulamada hazır; logo = `AppText`                      |
+
+3. Etiket ve stil çevirisi:
+   - `div` → `View` (RN'de varsayılan dikey; Tailwind `flex` → `flexDirection: 'row'`). `span`, `p`, `h1` → `AppText`:
+     `m-display`→`display`, `m-title`→`title`, `m-heading`→`heading`, `m-body`→`body`, `m-label`→`label`, `m-caption`→`caption`,
+     `m-small`→`small`; `text-m-text-muted` → `muted`.
+   - Sınıflar → `StyleSheet.create` + `useTheme()`. Renk: `bg-m-surface-muted` → `colors.surfaceMuted` (tire → camelCase).
+     Boşluk: `1`→`spacing.xs` (4), `2`→`sm` (8), `3`→`md` (12), `4`→`lg` (16), `6`→`xl` (24), `8`→`xxl` (32); arada kalan
+     (`1.5`, `5`) en yakın tokena. Köşe: `[8px]`→`radius.sm`, `[12px]`→`md`, `[20px]`→`lg`, `[28px]`→`xl`, `rounded-full`→`pill`.
+     Bileşen boyutları (`w-14`, `h-12`) sayı olarak yazılabilir; 48 yükseklik = `controlHeight`. `m-float` → `boxShadow: shadow.float`.
+   - `lucide-react` → `lucide-react-native` (simge adları aynı; `className` yerine `size` ve `color`). `onClick` → `onPress`.
+     `m-press` → `PressableScale` (`m-press-98` → `scaleTo={motion.pressScale.card}`). `hover:` sınıflarını at.
+   - Yatay kayan şerit (`overflow-x-auto`) → `ScrollView horizontal`; uzun liste → `FlatList`.
+4. Veri ve metin:
+   - Make'teki `state` prop'u (`ready`/`loading`/`empty`/`error`) yalnızca demo içindir. Gerçekte `useQuery`'den gelir:
+     `isPending` → `Skeleton`, boş liste → `EmptyState`, `isError` → `ErrorState onRetry={refetch}`.
+   - Sabit veriler → `features/<modul>/mocks.ts` (API hazır olunca hook'a geçer). Metinler → `i18n/tr/<modul>.json`.
+     Fiyat `formatPriceKurus` (45,00 TL) / `formatPriceShortKurus` (7.500 TL), tarih `formatDateTimeTr`.
+5. Bitirmeden önce: ekranı telefonda açık ve koyu temada Make ile karşılaştır; `pnpm check` geçsin. Tasarımda bir şey
+   bileşenlerle yapılamıyorsa kendi kopyanı yazma; Üye 1'e değişiklik talebi aç.
+
+Her üyenin kendi yapay zekasına vereceği standart istem:
+
+```text
+AGENTS.md'yi oku (özellikle bölüm 5, 10 ve 15). Ben Üye N'yim; modüllerim: <modüller>.
+Görev: design/make/src/kampus/<Dosya>.tsx içindeki "<Ekran adı>" ekranını React Native'e aktar.
+Hedef: apps/mobile/src/app/<yol>.tsx; bileşenler ve mock veri apps/mobile/src/features/<modul>/ altına,
+metinler apps/mobile/src/i18n/tr/<modul>.json'a. Örnek olarak (tabs)/index.tsx ve features/home/ klasörüne bak.
+Make kodunu kopyalama; yalnızca @/components/ui bileşenleri ve useTheme() tokenlarıyla yaz.
+Yükleniyor, boş ve hata durumlarını ekle. Dosya listesini ve pnpm check sonucunu ver.
+```

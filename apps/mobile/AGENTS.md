@@ -38,7 +38,9 @@ Bir görevi bitti saymadan önce lint ve typecheck çalıştır.
 - Expo Go yalnızca kendi paketlediği yerel modülleri içerir. Yerel kod içeren bir kütüphane eklenirse development build gerekir:
   `npx expo run:ios|android` veya `eas build --profile development`.
 - Üçüncü taraf kütüphane yerine önerilen Expo modüllerini tercih et. Hazır kurulu olanlar: expo-router, expo-image,
-  expo-image-picker, expo-notifications, expo-secure-store, expo-haptics, react-native-maps, @expo/vector-icons.
+  expo-image-picker, expo-notifications, expo-secure-store, expo-haptics, expo-linear-gradient, react-native-maps,
+  react-native-reanimated 4 (+ react-native-worklets), react-native-gesture-handler, react-native-svg, lucide-react-native.
+  Simgeler lucide-react-native'den; animasyonlar Reanimated ile `useTheme().motion` tokenlarıyla (kök AGENTS.md bölüm 10 ve 15).
 - Telefonda denerken `apps/mobile/.env` içindeki `EXPO_PUBLIC_API_URL` bilgisayarın yerel IP adresini göstermeli.
 
 ## EAS ile derleme

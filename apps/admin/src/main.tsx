@@ -17,7 +17,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
 /** Panel girişi ve rotalar — Sahibi: Üye 1. Rotalar layout/navigation.tsx'ten üretilir. */
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ConfigProvider locale={trTR} theme={{ token: { colorPrimary: '#1F5EFF' } }}>
+    <ConfigProvider locale={trTR} theme={{ token: { colorPrimary: '#00677C', borderRadius: 8 } }}>
       <AntApp>
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>

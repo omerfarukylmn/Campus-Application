@@ -10,11 +10,33 @@
   "home": {
     "greeting": "Merhaba",
     "quickAccess": "Hızlı erişim",
-    "importantLinks": "Önemli linkler"
+    "importantLinks": "Önemli linkler",
+    "searchPlaceholder": "Etkinlik, mekan, ilan ara",
+    "upcomingEvents": "Yaklaşan etkinlikler",
+    "campaigns": "Kampanyalar",
+    "announcements": "Duyurular",
+    "seeAll": "Tümü",
+    "todayMenu": "{{meal}} · {{price}}",
+    "lunch": "Öğle",
+    "dinner": "Akşam"
   },
   "comingSoon": "Bu ekranı {{owner}} geliştirecek.",
   "retry": "Tekrar dene",
   "errorTitle": "Bir sorun oluştu",
   "errorGeneric": "Bilgiler yüklenemedi. Lütfen tekrar deneyin.",
-  "back": "Geri"
+  "back": "Geri",
+  "close": "Kapat",
+  "clear": "Temizle",
+  "select": "Seç",
+  "loading": "Yükleniyor",
+  "done": "Tamamlandı",
+  "dragToClose": "Kapatmak için aşağı çek",
+  "unreadCount": "{{label}}, {{count}} okunmamış",
+  "ratingOf": "5 üzerinden {{value}}",
+  "approval": {
+    "DRAFT": "Taslak",
+    "PENDING": "Onay bekliyor",
+    "APPROVED": "Onaylandı",
+    "REJECTED": "Reddedildi"
+  }
 }

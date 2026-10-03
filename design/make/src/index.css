@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Kampüs 2 tasarım dili — Material 3 renk rolleri */
+.m3-light {
+  --m-background: #F8F9FB;
+  --m-surface: #FFFFFF;
+  --m-surface-muted: #ECEEEF;
+  --m-surface-high: #E7E8EA;
+  --m-border: #E1E3E4;
+  --m-outline: #BFC8CC;
+  --m-text: #191C1D;
+  --m-text-muted: #40484B;
+  --m-primary: #00677C;
+  --m-on-primary: #FFFFFF;
+  --m-primary-container: #B2EBFF;
+  --m-on-primary-container: #004E5E;
+  --m-secondary-container: #CEE7F0;
+  --m-on-secondary-container: #344A51;
+  --m-tertiary: #585C7E;
+  --m-tertiary-container: #DFE0FF;
+  --m-on-tertiary-container: #404565;
+  --m-inverse-surface: #2E3132;
+  --m-inverse-text: #EFF1F2;
+  --m-success: #006D3A;
+  --m-success-container: #85FAAC;
+  --m-on-success-container: #00522A;
+  --m-warning: #825500;
+  --m-warning-container: #FFDDB4;
+  --m-on-warning-container: #633F00;
+  --m-danger: #BA1A1A;
+  --m-danger-container: #FFDAD6;
+  --m-on-danger-container: #93000A;
+  --m-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.m3-dark {
+  --m-background: #111415;
+  --m-surface: #1D2021;
+  --m-surface-muted: #272A2C;
+  --m-surface-high: #323536;
+  --m-border: #323536;
+  --m-outline: #40484B;
+  --m-text: #E1E3E4;
+  --m-text-muted: #BFC8CC;
+  --m-primary: #86D1E9;
+  --m-on-primary: #003642;
+  --m-primary-container: #004E5E;
+  --m-on-primary-container: #B2EBFF;
+  --m-secondary-container: #344A51;
+  --m-on-secondary-container: #CEE7F0;
+  --m-tertiary: #C1C4EB;
+  --m-tertiary-container: #404565;
+  --m-on-tertiary-container: #DFE0FF;
+  --m-inverse-surface: #E1E3E4;
+  --m-inverse-text: #2E3132;
+  --m-success: #69DD92;
+  --m-success-container: #00522A;
+  --m-on-success-container: #85FAAC;
+  --m-warning: #FFB953;
+  --m-warning-container: #633F00;
+  --m-on-warning-container: #FFDDB4;
+  --m-danger: #FFB4AB;
+  --m-danger-container: #93000A;
+  --m-on-danger-container: #FFDAD6;
+  --m-shadow: none;
+}
+@theme inline {
+  --color-m-background: var(--m-background);
+  --color-m-surface: var(--m-surface);
+  --color-m-surface-muted: var(--m-surface-muted);
+  --color-m-surface-high: var(--m-surface-high);
+  --color-m-border: var(--m-border);
+  --color-m-outline: var(--m-outline);
+  --color-m-text: var(--m-text);
+  --color-m-text-muted: var(--m-text-muted);
+  --color-m-primary: var(--m-primary);
+  --color-m-on-primary: var(--m-on-primary);
+  --color-m-primary-container: var(--m-primary-container);
+  --color-m-on-primary-container: var(--m-on-primary-container);
+  --color-m-secondary-container: var(--m-secondary-container);
+  --color-m-on-secondary-container: var(--m-on-secondary-container);
+  --color-m-tertiary: var(--m-tertiary);
+  --color-m-tertiary-container: var(--m-tertiary-container);
+  --color-m-on-tertiary-container: var(--m-on-tertiary-container);
+  --color-m-inverse-surface: var(--m-inverse-surface);
+  --color-m-inverse-text: var(--m-inverse-text);
+  --color-m-success: var(--m-success);
+  --color-m-success-container: var(--m-success-container);
+  --color-m-on-success-container: var(--m-on-success-container);
+  --color-m-warning: var(--m-warning);
+  --color-m-warning-container: var(--m-warning-container);
+  --color-m-on-warning-container: var(--m-on-warning-container);
+  --color-m-danger: var(--m-danger);
+  --color-m-danger-container: var(--m-danger-container);
+  --color-m-on-danger-container: var(--m-on-danger-container);
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer components {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Kampüs 2 — yazı stilleri (Inter) */
+@layer components {
+  .m-display { font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.5px; }
+  .m-title { font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.2px; }
+  .m-heading { font-size: 18px; line-height: 24px; font-weight: 600; }
+  .m-body { font-size: 15px; line-height: 22px; font-weight: 400; }
+  .m-label { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .m-caption { font-size: 13px; line-height: 18px; font-weight: 400; }
+  .m-small { font-size: 12px; line-height: 16px; font-weight: 600; }
+  .m-tab { font-size: 11px; line-height: 14px; font-weight: 600; }
+  .m-float { box-shadow: var(--m-shadow); }
+}
+/* ---------- Hareket ----------
+   Süreler: 150 / 250 / 400 ms. Eğriler M3 vurgulu giriş/çıkış + standart.
+   Yay: sertlik 300, sönüm 20, kütle 1 (ζ≈0,58) — 400 ms'de örneklenmiş linear(). Reanimated: withSpring({ stiffness: 300, damping: 20 }) */
+:root {
+  --m-fast: 150ms; --m-normal: 250ms; --m-slow: 400ms;
+  --m-ease-in: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m-ease-out: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --m-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m-spring: linear(0, 0.014, 0.052, 0.109, 0.18, 0.26, 0.346, 0.434, 0.521, 0.606, 0.686, 0.76, 0.827, 0.886, 0.938, 0.982, 1.019, 1.048, 1.071, 1.088, 1.099, 1.106, 1.108, 1.108, 1.104, 1.098, 1.091, 1.082, 1.073, 1.063, 1.054, 1.045, 1.036, 1.028, 1.02, 1.014, 1.008, 1.003, 0.999, 0.995, 1);
+}
+@keyframes m-shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+@keyframes m-fade { from { opacity: 0 } }
+@keyframes m-fade-out { to { opacity: 0 } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(12px) } }
+@keyframes m-drop { from { opacity: 0; transform: translateY(-6px) } }
+@keyframes m-slide-l { from { opacity: 0; transform: translateX(-8px) } }
+@keyframes m-grow { from { opacity: 0; transform: scale(0.6) } }
+@keyframes m-pop { from { transform: scale(1.3) } }
+@keyframes m-shake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-6px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+@keyframes m-ring { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(16deg) } 40% { transform: rotate(-14deg) } 60% { transform: rotate(9deg) } 80% { transform: rotate(-5deg) } }
+@keyframes m-spin1 { to { transform: rotate(360deg) } }
+@keyframes m-pulse { from { opacity: 0.6; transform: scale(1) } to { opacity: 0; transform: scale(1.5) } }
+
+@layer components {
+  .m-skel { position: relative; overflow: hidden; background: var(--m-surface-high); }
+  .m-skel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--m-surface-muted) 50%, transparent); transform: translateX(-100%); animation: m-shimmer 1.6s var(--m-ease) infinite; }
+
+  /* Renk/opaklık geçişleri */
+  .m-tr { transition-property: color, background-color, border-color, opacity, fill, stroke, fill-opacity, box-shadow; transition-duration: var(--m-normal); transition-timing-function: var(--m-ease); }
+  .m-tr-fast { transition-property: color, background-color, border-color, opacity, fill, stroke, fill-opacity, box-shadow; transition-duration: var(--m-fast); transition-timing-function: var(--m-ease); }
+
+  /* Basma: 150 ms'de küçül, bırakınca yayla otur; ::after %12 durum katmanı */
+  .m-press { --m-scale: 0.96; position: relative; isolation: isolate; transition: transform var(--m-slow) var(--m-spring), background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease), opacity var(--m-fast) var(--m-ease); }
+  .m-press::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--m-state, var(--m-primary)); opacity: 0; transition: opacity var(--m-fast) var(--m-ease); pointer-events: none; z-index: -1; }
+  .m-press:not(:disabled):active, .m-press[data-pressed] { transform: scale(var(--m-scale)); transition-duration: var(--m-fast); transition-timing-function: var(--m-ease); }
+  .m-press:not(:disabled):active::after, .m-press[data-pressed]::after { opacity: 0.12; }
+  .m-press-98 { --m-scale: 0.98; }
+  .m-press-flat::after { display: none; }
+  .m-spring { transition: transform var(--m-slow) var(--m-spring), background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease); }
+
+  .m-enter { animation: m-rise var(--m-normal) var(--m-ease-in) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+  .m-fade-in { animation: m-fade 200ms var(--m-ease) both; }
+  .m-fade-out { animation: m-fade-out 200ms var(--m-ease-out) both; }
+  .m-drop { animation: m-drop var(--m-normal) var(--m-ease-in) both; }
+  .m-slide-l { animation: m-slide-l var(--m-normal) var(--m-ease-in) both; }
+  .m-grow { animation: m-grow var(--m-slow) var(--m-spring) both; }
+  .m-pop { animation: m-pop var(--m-slow) var(--m-spring); }
+  .m-shake { animation: m-shake 300ms var(--m-ease); }
+  .m-ring { animation: m-ring var(--m-slow) var(--m-ease); transform-origin: 50% 10%; }
+  .m-spin1 { animation: m-spin1 var(--m-slow) var(--m-ease); }
+
+  /* Alt menü */
+  .m-tabicon { transition: transform var(--m-slow) var(--m-spring), color var(--m-fast) var(--m-ease); }
+  .m-tabicon svg { fill: currentColor; fill-opacity: 0; transition: fill-opacity var(--m-fast) var(--m-ease); }
+  [aria-current] > .m-tabicon svg { fill-opacity: 0.3; }
+  button:active > .m-tabicon { transform: scale(0.85); transition-duration: var(--m-fast); transition-timing-function: var(--m-ease); }
+  .m-fab { --m-glow: color-mix(in srgb, var(--m-primary) 35%, transparent); box-shadow: 0 0 24px var(--m-glow); }
+  .m3-dark .m-fab { --m-glow: color-mix(in srgb, var(--m-primary) 50%, transparent); }
+  .m-fab-pulse { animation: m-pulse var(--m-slow) var(--m-ease-out) both; box-shadow: 0 0 24px var(--m-glow); }
+}
+
+
+@keyframes m-sheet { from { transform: translateY(100%) } }
+@keyframes m-sheet-out { to { transform: translateY(100%) } }
+@keyframes m-snack { from { opacity: 0; transform: translateY(calc(100% + 24px)) } }
+@keyframes m-snack-out { to { opacity: 0; transform: translateY(calc(100% + 24px)) } }
+@keyframes m-pin { from { opacity: 0; transform: translateY(-28px) } 40% { opacity: 1 } }
+@keyframes m-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes m-slide-x { from { opacity: 0; transform: translateX(var(--dx, 40px)) } }
+@keyframes m-pop-soft { from { transform: scale(1.12) } }
+@keyframes m-num { from { opacity: 0; transform: translateY(-60%) } }
+@layer components {
+  /* Liste/ızgara: çocuklar 40 ms arayla aşağıdan gelir (ilk 12) */
+  .m-stagger > * { animation: m-rise var(--m-normal) var(--m-ease-in) backwards; }
+  .m-stagger > :nth-child(2) { animation-delay: 40ms } .m-stagger > :nth-child(3) { animation-delay: 80ms } .m-stagger > :nth-child(4) { animation-delay: 120ms }
+  .m-stagger > :nth-child(5) { animation-delay: 160ms } .m-stagger > :nth-child(6) { animation-delay: 200ms } .m-stagger > :nth-child(7) { animation-delay: 240ms }
+  .m-stagger > :nth-child(8) { animation-delay: 280ms } .m-stagger > :nth-child(9) { animation-delay: 320ms } .m-stagger > :nth-child(10) { animation-delay: 360ms }
+  .m-stagger > :nth-child(11) { animation-delay: 400ms } .m-stagger > :nth-child(n+12) { animation-delay: 440ms }
+  .m-sheet-in { animation: m-sheet var(--m-slow) var(--m-spring) backwards; }
+  .m-sheet-in::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 80px; background: var(--m-surface); }
+  .m-sheet-out { animation: m-sheet-out var(--m-normal) var(--m-ease-out) forwards; }
+  .m-scrim-in { animation: m-fade var(--m-normal) var(--m-ease) backwards; }
+  .m-scrim-out { animation: m-fade-out var(--m-normal) var(--m-ease-out) forwards; }
+  .m-snack-in { animation: m-snack var(--m-slow) var(--m-ease-in) backwards; }
+  .m-snack-out { animation: m-snack-out var(--m-normal) var(--m-ease-out) forwards; }
+  .m-pin { animation: m-pin var(--m-slow) var(--m-spring) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+  .m-draw { stroke-dasharray: 1; animation: m-draw var(--m-slow) var(--m-ease-in) backwards; animation-delay: 150ms; }
+  .m-slide-x { animation: m-slide-x var(--m-slow) var(--m-ease-in) backwards; }
+  .m-pop-soft { animation: m-pop-soft var(--m-slow) var(--m-spring); }
+  .m-num { display: inline-block; animation: m-num var(--m-normal) var(--m-ease-in); }
+  .m-fade-out-fast { animation: m-fade-out var(--m-fast) var(--m-ease-out) forwards; }
+}
+
+/* Hareketi azalt: her şey yalnızca opaklık geçişine döner (sistem ayarı veya .m-reduce önizlemesi) */
+@layer components {
+  .m-reduce *, .m-reduce *::after { transition-property: opacity, color, background-color, border-color, fill, fill-opacity, stroke, box-shadow !important; transition-duration: var(--m-normal) !important; transition-timing-function: var(--m-ease) !important; }
+  .m-reduce .m-stagger > *, .m-reduce [class*='m-'] { animation-name: m-fade !important; animation-iteration-count: 1 !important; }
+  .m-reduce .m-press:active, .m-reduce .m-press[data-pressed], .m-reduce button:active > .m-tabicon { transform: none !important; }
+  .m-reduce .m-skel::after { animation: none !important; opacity: 0; }
+  .m-reduce .m-fab-pulse { display: none; }
+  .m-reduce .animate-spin { animation: m-pulse-o 1.2s ease-in-out infinite alternate !important; }
+}
+@keyframes m-pulse-o { to { opacity: 0.4 } }
+@media (prefers-reduced-motion: reduce) {
+  .m3-light *, .m3-dark *, .m3-light *::after, .m3-dark *::after { transition-property: opacity, color, background-color, border-color, fill, fill-opacity, stroke, box-shadow !important; transition-duration: var(--m-normal) !important; }
+  .m-stagger > *, .m3-light [class*='m-'], .m3-dark [class*='m-'] { animation-name: m-fade !important; animation-iteration-count: 1 !important; }
+  .m-press:active, .m-press[data-pressed], button:active > .m-tabicon { transform: none !important; }
+  .m-skel::after { animation: none !important; opacity: 0; }
+  .m-fab-pulse { display: none; }
+  .animate-spin { animation: m-pulse-o 1.2s ease-in-out infinite alternate !important; }
+}

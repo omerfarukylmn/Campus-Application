@@ -1,7 +1,7 @@
 import { Text, type TextProps } from 'react-native';
-import { useTheme } from '@/theme';
+import { type Theme, useTheme } from '@/theme';
 
-type Variant = 'title' | 'heading' | 'body' | 'label' | 'caption';
+type Variant = keyof Theme['typography'];
 
 export interface AppTextProps extends TextProps {
   variant?: Variant;

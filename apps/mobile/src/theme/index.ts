@@ -1,13 +1,17 @@
 import { useColorScheme } from 'react-native';
 import {
   type ColorTokens,
+  controlHeight,
   darkColors,
+  fontFamily,
   lightColors,
   minTouchSize,
   radius,
+  shadows,
   spacing,
   typography,
 } from './tokens';
+import { motion } from './motion';
 
 export interface Theme {
   colors: ColorTokens;
@@ -15,6 +19,10 @@ export interface Theme {
   radius: typeof radius;
   typography: typeof typography;
   minTouchSize: number;
+  controlHeight: number;
+  motion: typeof motion;
+  /** float: yüzen öğe gölgesi (koyu temada yok) */
+  shadow: { float: string | undefined };
   isDark: boolean;
 }
 
@@ -27,9 +35,22 @@ export function useTheme(): Theme {
     radius,
     typography,
     minTouchSize,
+    controlHeight,
+    motion,
+    shadow: isDark ? shadows.dark : shadows.light,
     isDark,
   };
 }
 
-export { darkColors, lightColors, minTouchSize, radius, spacing, typography };
+export {
+  controlHeight,
+  darkColors,
+  fontFamily,
+  lightColors,
+  minTouchSize,
+  motion,
+  radius,
+  spacing,
+  typography,
+};
 export type { ColorTokens };
