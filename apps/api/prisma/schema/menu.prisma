@@ -1,6 +1,90 @@
 // =============================================================================
 // menu.prisma — Sahibi: Üye 5
-// Yemekhane menüsü, öğünler, CSV içe aktarma
+// Yemekhane menüsü, öğünler, yemek kataloğu, fiyatlar, CSV içe aktarma
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → MEAL_TYPES ile aynıdır
+enum MealType {
+  LUNCH
+  DINNER
+}
+
+/// Değerler packages/shared → DISH_CATEGORIES ile aynıdır
+enum DishCategory {
+  SOUP
+  MAIN
+  SIDE
+  SALAD
+  DESSERT
+  DRINK
+}
+
+/// Yemek kataloğu. Menüye eklenen her yemek buradan seçilir; puan ve yorumlar yemeğe bağlanır
+/// (comments → targetType MEAL, targetId = Dish.id) ve günler boyunca birikir.
+model Dish {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String       @unique
+  category     DishCategory
+  calories     Int?
+  isVegetarian Boolean      @default(false) @map("is_vegetarian")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+  deletedAt    DateTime?    @map("deleted_at")
+
+  mealItems MealItem[]
+
+  @@map("dishes")
+}
+
+/// Bir günün bir öğünü. O gün hiç öğün yoksa yemekhane kapalı sayılır.
+model Meal {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// İstanbul takvim günü
+  date      DateTime @db.Date
+  type      MealType
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items MealItem[]
+
+  @@unique([date, type])
+  @@map("meals")
+}
+
+model MealItem {
+  mealId    String @map("meal_id") @db.Uuid
+  dishId    String @map("dish_id") @db.Uuid
+  sortOrder Int    @default(0) @map("sort_order")
+
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  dish Dish @relation(fields: [dishId], references: [id], onDelete: Restrict)
+
+  @@id([mealId, dishId])
+  @@index([dishId])
+  @@map("meal_items")
+}
+
+/// Tatil vb. nedenle yemek çıkmayan gün ve gerekçesi ("Cumhuriyet Bayramı")
+model MenuClosure {
+  date      DateTime @id @db.Date
+  reason    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("menu_closures")
+}
+
+/// Yemekhane ayarları: tek satır (id = 1)
+model MenuSettings {
+  id                Int       @id @default(1)
+  studentPriceKurus Int       @map("student_price_kurus")
+  staffPriceKurus   Int       @map("staff_price_kurus")
+  lunchHours        String    @default("11:30–14:00") @map("lunch_hours")
+  dinnerHours       String    @default("16:30–19:00") @map("dinner_hours")
+  /// "Bugün öğlen" bildiriminin en son gönderildiği gün (günde bir kez)
+  lastNotifiedOn    DateTime? @map("last_notified_on") @db.Date
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("menu_settings")
+}

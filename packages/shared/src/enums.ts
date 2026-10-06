@@ -23,7 +23,7 @@ export const ApprovalStatus = {
 } as const;
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus];
 
-/** Yorum, puan ve şikayetin bağlanabildiği kayıt türleri. */
+/** Yorum, puan ve şikayetin bağlanabildiği kayıt türleri. MEAL: yemekhane yemeği (Dish). */
 export const TargetType = {
   MEAL: 'MEAL',
   EVENT: 'EVENT',
@@ -31,6 +31,8 @@ export const TargetType = {
   DORM: 'DORM',
   LISTING: 'LISTING',
   CAMPAIGN: 'CAMPAIGN',
+  /** İşletme (kampanya sahibi); puan ve yorumlar işletmeye bağlanır */
+  BUSINESS: 'BUSINESS',
   TOUR: 'TOUR',
   COMMENT: 'COMMENT',
 } as const;

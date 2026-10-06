@@ -24,9 +24,9 @@ export function MyCommentsSection() {
           variant="small"
           muted
           accessibilityRole="header"
-          style={[styles.flex, { textTransform: 'uppercase', letterSpacing: 0.8 }]}
+          style={[styles.flex, { letterSpacing: 0.8 }]}
         >
-          {`${t('comments.mineTitle')} · ${mine.data.total}`}
+          {`${t('comments.mineTitle').toLocaleUpperCase('tr-TR')} · ${mine.data.total}`}
         </AppText>
         <Button
           variant="text"

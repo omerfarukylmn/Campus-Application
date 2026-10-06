@@ -42,6 +42,8 @@ enum TargetType {
   CAMPAIGN
   TOUR
   COMMENT
+  /// İşletme (kampanya veren); puan ve yorumlar işletmeye bağlanır
+  BUSINESS
 }
 
 model User {
@@ -88,6 +90,9 @@ model User {
   commentHelpfulVotes CommentHelpfulVote[]
   // reports
   reports             Report[]
+  // campaigns
+  ownedBusinesses     BusinessOwner[]
+  createdCampaigns    Campaign[]
 
   @@index([createdAt])
   @@map("users")

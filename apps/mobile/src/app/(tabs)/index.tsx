@@ -1,32 +1,25 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { Bell, ChevronRight, Search } from 'lucide-react-native';
+import { Bell, Search } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import {
-  AppText,
-  Appear,
-  Badge,
-  Button,
-  Card,
-  IconButton,
-  LargeTitleScreen,
-  SearchBar,
-} from '@/components/ui';
+import { AppText, Appear, Button, IconButton, LargeTitleScreen, SearchBar } from '@/components/ui';
 import { usePullToRefresh } from '@/core/api/use-pull-to-refresh';
 import { useAuth } from '@/core/auth/use-auth';
 import { announcementsKeys } from '@/features/announcements/api';
 import { LatestAnnouncements } from '@/features/announcements/latest-announcements';
+import { campaignsKeys } from '@/features/campaigns/api';
+import { HomeCampaignsStrip } from '@/features/campaigns/home-strip';
 import { eventsKeys } from '@/features/events/api';
 import { UpcomingEventsStrip } from '@/features/events/upcoming-strip';
 import { useNextEvent } from '@/features/events/use-next-event';
-import { deals } from '@/features/home/mocks';
 import { WelcomeCard } from '@/features/home/welcome-card';
 import { LinkGrid } from '@/features/links/link-grid';
 import { linksKeys } from '@/features/links/use-links';
+import { menuKeys } from '@/features/menu/api';
+import { useTodayMenu } from '@/features/menu/use-today-menu';
 import { notificationsKeys, useUnreadCount } from '@/features/notifications/api';
-import { useTheme } from '@/theme';
 
 /** Bölüm: başlık + isteğe bağlı "Tümü" bağlantısı */
 function Section({
@@ -55,22 +48,27 @@ function Section({
 /**
  * Anasayfa — Sahibi: Üye 1 · ÖRNEK EKRAN (Figma Make → React Native aktarımı)
  * Kaynak tasarım: design/make/src/kampus/Home.tsx. Ekran yalnızca @/components/ui bileşenleri ve tema tokenlarıyla kurulur.
- * Duyurular, etkinlikler, linkler ve bildirim sayısı API'den; menü ve kampanya kartları o modüller
- * bitene kadar features/home/mocks.ts'ten gelir.
+ * Bütün bloklar API'den: menü (menu), etkinlikler, linkler, kampanyalar (campaigns), duyurular
+ * ve bildirim sayısı.
  */
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { user, isSignedIn } = useAuth();
-  const { spacing, colors } = useTheme();
   const queryClient = useQueryClient();
   const unread = useUnreadCount(isSignedIn);
   const nextEvent = useNextEvent(isSignedIn);
+  const todayMenu = useTodayMenu();
   const refresh = usePullToRefresh(() =>
     Promise.all(
-      [linksKeys.all, announcementsKeys.all, eventsKeys.all, notificationsKeys.all].map(
-        (queryKey) => queryClient.invalidateQueries({ queryKey }),
-      ),
+      [
+        linksKeys.all,
+        announcementsKeys.all,
+        eventsKeys.all,
+        notificationsKeys.all,
+        menuKeys.all,
+        campaignsKeys.all,
+      ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
     ),
   );
 
@@ -99,6 +97,7 @@ export default function HomeScreen() {
         <WelcomeCard
           name={user?.fullName}
           nextEvent={nextEvent}
+          todayMenu={todayMenu}
           onMenuPress={() => router.push('/menu')}
           onEventPress={() =>
             nextEvent
@@ -129,41 +128,7 @@ export default function HomeScreen() {
 
       <Appear index={4}>
         <Section title={t('common.home.campaigns')} onSeeAll={() => router.push('/campaigns')}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={{ marginHorizontal: -spacing.lg }}
-            contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.md }}
-          >
-            {deals.map((d) => (
-              <Card
-                key={d.id}
-                style={styles.deal}
-                onPress={() => router.push('/campaigns')}
-                accessibilityLabel={`${d.brand}, ${d.badge}`}
-              >
-                <View style={styles.dealHead}>
-                  <AppText variant="label" numberOfLines={1} style={styles.flex}>
-                    {d.brand}
-                  </AppText>
-                  <Badge label={d.badge} tone="tertiary" />
-                </View>
-                <AppText
-                  muted
-                  numberOfLines={2}
-                  style={[styles.dealText, { marginTop: spacing.sm }]}
-                >
-                  {d.offer}
-                </AppText>
-                <View style={[styles.dealHead, { marginTop: spacing.md }]}>
-                  <AppText variant="caption" muted numberOfLines={1} style={styles.flex}>
-                    {d.where}
-                  </AppText>
-                  <ChevronRight size={16} color={colors.primary} />
-                </View>
-              </Card>
-            ))}
-          </ScrollView>
+          <HomeCampaignsStrip />
         </Section>
       </Appear>
 
@@ -188,14 +153,10 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
   sectionHead: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 8,
   },
-  deal: { width: 264 },
-  dealHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  dealText: { minHeight: 44 },
 });

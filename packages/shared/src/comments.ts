@@ -15,13 +15,16 @@ export const COMMENT_RULES = {
   PREVIEW_LIMIT: 2,
 } as const;
 
-/** Yorum yapılabilen kayıt türleri (her biri kendi modülünde bir hedef sağlayıcısı kaydeder) */
+/**
+ * Yorum yapılabilen kayıt türleri (her biri kendi modülünde bir hedef sağlayıcısı kaydeder).
+ * MEAL: yemekhane yemeği (menu modülü, Dish) · BUSINESS: kampanya veren işletme (campaigns modülü).
+ */
 export const COMMENT_TARGETS = [
   'MEAL',
   'EVENT',
   'PLACE',
   'DORM',
-  'CAMPAIGN',
+  'BUSINESS',
   'TOUR',
 ] as const satisfies readonly TargetType[];
 export type CommentTargetType = (typeof COMMENT_TARGETS)[number];
@@ -41,7 +44,7 @@ export const COMMENT_TAGS: Record<CommentTargetType, readonly string[]> = {
   EVENT: ['ORGANIZATION', 'CONTENT', 'SPEAKERS', 'VENUE', 'ATMOSPHERE'],
   PLACE: ['CLEAN', 'QUIET', 'STAFF', 'PRICE', 'ACCESSIBLE'],
   DORM: ['CLEAN', 'TRANSPORT', 'FOOD', 'INTERNET', 'SECURITY', 'QUIET'],
-  CAMPAIGN: ['PRICE', 'STAFF', 'QUALITY'],
+  BUSINESS: ['PRICE', 'STAFF', 'QUALITY'],
   TOUR: ['GUIDE', 'ROUTE', 'INFORMATIVE'],
 };
 

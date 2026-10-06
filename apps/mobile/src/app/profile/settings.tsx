@@ -156,9 +156,9 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
         variant="small"
         muted
         accessibilityRole="header"
-        style={{ textTransform: 'uppercase', letterSpacing: 0.8, paddingHorizontal: spacing.xs }}
+        style={{ letterSpacing: 0.8, paddingHorizontal: spacing.xs }}
       >
-        {title}
+        {title.toLocaleUpperCase('tr-TR')}
       </AppText>
       {children}
     </View>

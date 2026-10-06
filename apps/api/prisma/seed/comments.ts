@@ -83,6 +83,61 @@ const SAMPLES: SampleTarget[] = [
     comments: [{ author: 'mert.kaya', body: 'Hangi gruplar sahne alacak, belli mi?', hoursAgo: 8 }],
   },
   {
+    type: 'MEAL',
+    title: 'Fırın tavuk',
+    comments: [
+      {
+        author: 'ayse.yilmaz',
+        rating: 5,
+        body: 'Tavuk yumuşacıktı, porsiyon da yeterliydi.',
+        tags: ['TASTE', 'PORTION'],
+        hoursAgo: 5 * 24,
+        helpful: ['zeynep.demir'],
+      },
+      {
+        author: 'mert.kaya',
+        rating: 4,
+        body: 'Lezzetli ama biraz tuzluydu.',
+        tags: ['TASTE'],
+        hoursAgo: 5 * 24 + 1,
+      },
+    ],
+  },
+  {
+    type: 'MEAL',
+    title: 'Etli kuru fasulye',
+    comments: [
+      {
+        author: 'zeynep.demir',
+        rating: 5,
+        body: 'Pilavla birlikte gayet doyurucu, 45,00 TL’ye değer.',
+        tags: ['PORTION', 'PRICE'],
+        hoursAgo: 7 * 24,
+      },
+    ],
+  },
+  {
+    type: 'BUSINESS',
+    title: 'Kahve Durağı',
+    comments: [
+      {
+        author: 'mert.kaya',
+        rating: 5,
+        body: 'Ders çalışmak için kampüs dışındaki en sakin yer, indirim de güzel.',
+        tags: ['PRICE', 'STAFF'],
+        hoursAgo: 30,
+        helpful: ['ayse.yilmaz'],
+      },
+      {
+        author: 'zeynep.demir',
+        rating: 4,
+        body: 'Kahveleri güzel ama akşamları çok kalabalık oluyor.',
+        tags: ['QUALITY'],
+        hoursAgo: 72,
+      },
+    ],
+  },
+  {
     type: 'EVENT',
     title: 'Hazar Gölü Doğa Yürüyüşü',
     comments: [
@@ -98,6 +153,12 @@ const SAMPLES: SampleTarget[] = [
 async function targetIdOf(prisma: PrismaClient, type: TargetType, title: string) {
   if (type === 'EVENT') {
     return (await prisma.event.findFirst({ where: { title }, select: { id: true } }))?.id;
+  }
+  if (type === 'MEAL') {
+    return (await prisma.dish.findFirst({ where: { name: title }, select: { id: true } }))?.id;
+  }
+  if (type === 'BUSINESS') {
+    return (await prisma.business.findFirst({ where: { name: title }, select: { id: true } }))?.id;
   }
   return undefined;
 }

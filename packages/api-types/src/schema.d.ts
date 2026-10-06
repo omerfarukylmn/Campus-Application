@@ -1231,6 +1231,389 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/menu/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Haftalık menü (pazartesi–pazar), fiyatlar ve yemek puanları */
+        get: operations["MenuController_week"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/dishes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yemek: kalori, en son ve sıradaki çıkış günü */
+        get: operations["MenuController_dish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Düzenlenecek hafta */
+        get: operations["MenuAdminController_week"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/days/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Günün menüsünü kaydet (veya kapalı işaretle) */
+        put: operations["MenuAdminController_saveDay"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/copy-week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bir haftanın menüsünü başka haftaya kopyala */
+        post: operations["MenuAdminController_copyWeek"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** CSV ile menü yükle (tarih;öğün;yemek1;yemek2;…) */
+        post: operations["MenuAdminController_importCsv"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/dishes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yemek kataloğu */
+        get: operations["MenuAdminController_dishes"];
+        put?: never;
+        /** Yemek ekle */
+        post: operations["MenuAdminController_createDish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/dishes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Yemeği katalogdan kaldır (gelecek menüde yoksa) */
+        delete: operations["MenuAdminController_removeDish"];
+        options?: never;
+        head?: never;
+        /** Yemeği düzenle */
+        patch: operations["MenuAdminController_updateDish"];
+        trace?: never;
+    };
+    "/api/v1/admin/menu/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fiyatlar ve öğün saatleri */
+        get: operations["MenuAdminController_settings"];
+        /** Fiyatları ve öğün saatlerini güncelle */
+        put: operations["MenuAdminController_updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/businesses/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmelerim (sahibi olduğum) */
+        get: operations["BusinessesController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/businesses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletme bilgileri */
+        get: operations["BusinessesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** İşletme bilgilerini güncelle (sahibi) */
+        patch: operations["BusinessesController_update"];
+        trace?: never;
+    };
+    "/api/v1/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Geçerli kampanyalar (işletme türü süzgeci) */
+        get: operations["CampaignsController_list"];
+        put?: never;
+        /** Kampanya oluştur (submit: true ise onaya gönderir) */
+        post: operations["CampaignsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmemin bütün kampanyaları (taslak, onayda, reddedilen dahil) */
+        get: operations["CampaignsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kampanya detayı (indirim kodu yalnızca giriş yapana) */
+        get: operations["CampaignsController_findOne"];
+        put?: never;
+        post?: never;
+        /** Kampanyayı sil (yayında veya onayda değilse) */
+        delete: operations["CampaignsController_remove"];
+        options?: never;
+        head?: never;
+        /** Taslak veya reddedilen kampanyayı düzenle */
+        patch: operations["CampaignsController_update"];
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onaya gönder */
+        post: operations["CampaignsController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yayındaki kampanyayı hemen bitir */
+        post: operations["CampaignsController_end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmeler */
+        get: operations["BusinessesAdminController_list"];
+        put?: never;
+        /** İşletme ekle */
+        post: operations["BusinessesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** İşletmeyi sil (yayında kampanyası yoksa) */
+        delete: operations["BusinessesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** İşletmeyi düzenle (pasife alınca kampanyaları görünmez) */
+        patch: operations["BusinessesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{id}/owners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sahipleri ata (BUSINESS rolü verilir/geri alınır) */
+        put: operations["BusinessesAdminController_setOwners"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kampanyalar (status=PENDING: onay kuyruğu, en eski önce) */
+        get: operations["CampaignsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (sahiplere ve öğrencilere bildirim gider) */
+        post: operations["CampaignsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerekçeyle reddet */
+        post: operations["CampaignsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2073,7 +2456,7 @@ export interface components {
             reviewedAt: string | null;
         };
         /** @enum {string} */
-        CommentTargetType: "MEAL" | "EVENT" | "PLACE" | "DORM" | "CAMPAIGN" | "TOUR";
+        CommentTargetType: "MEAL" | "EVENT" | "PLACE" | "DORM" | "BUSINESS" | "TOUR";
         CommentAuthorDto: {
             /** Format: uuid */
             id: string;
@@ -2321,6 +2704,428 @@ export interface components {
         DismissReportsDto: {
             /** @description Moderatörün notu */
             note?: string;
+        };
+        /**
+         * @description OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi
+         * @enum {string}
+         */
+        MenuDayStatus: "OPEN" | "CLOSED" | "NOT_PUBLISHED";
+        /** @enum {string} */
+        MealType: "LUNCH" | "DINNER";
+        /** @enum {string} */
+        DishCategory: "SOUP" | "MAIN" | "SIDE" | "SALAD" | "DESSERT" | "DRINK";
+        MenuDishDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Etli kuru fasulye */
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            /** @example 410 */
+            calories: number | null;
+            isVegetarian: boolean;
+            /**
+             * @description Puan yoksa boş
+             * @example 4.6
+             */
+            average: number | null;
+            /** @example 64 */
+            ratingCount: number;
+        };
+        MenuMealDto: {
+            type: components["schemas"]["MealType"];
+            /** @example 11:30–14:00 */
+            hours: string;
+            /**
+             * @description Bilinen kalorilerin toplamı
+             * @example 980
+             */
+            totalCalories: number;
+            items: components["schemas"]["MenuDishDto"][];
+        };
+        MenuDayDto: {
+            /** @example 2026-11-23 */
+            date: string;
+            /**
+             * @description 1 pazartesi … 7 pazar
+             * @example 1
+             */
+            weekday: number;
+            isToday: boolean;
+            /** @description OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi */
+            status: components["schemas"]["MenuDayStatus"];
+            /** @example Cumhuriyet Bayramı */
+            closedReason: string | null;
+            meals: components["schemas"]["MenuMealDto"][];
+        };
+        MenuWeekDto: {
+            /**
+             * @description Pazartesi
+             * @example 2026-11-23
+             */
+            weekStart: string;
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @description Pazartesiden pazara 7 gün */
+            days: components["schemas"]["MenuDayDto"][];
+        };
+        ServedOnDto: {
+            /** @example 2026-11-23 */
+            date: string;
+            type: components["schemas"]["MealType"];
+        };
+        DishDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories: number | null;
+            isVegetarian: boolean;
+            /** @description Bugün veya daha önce */
+            lastServed: components["schemas"]["ServedOnDto"] | null;
+            /** @description Bugünden sonra ilk */
+            nextServed: components["schemas"]["ServedOnDto"] | null;
+        };
+        SaveMenuDayDto: {
+            /** @description Doluysa o gün yemekhane kapalı (öğünler silinir) */
+            closedReason?: string | null;
+            /** @description Öğle yemekleri (sırayla); boşsa öğle yok */
+            lunch: string[];
+            /** @description Akşam yemekleri (sırayla); boşsa akşam yok */
+            dinner: string[];
+        };
+        CopyWeekDto: {
+            /**
+             * @description Kopyalanacak haftanın herhangi bir günü
+             * @example 2026-11-16
+             */
+            from: string;
+            /**
+             * @description Hedef haftanın herhangi bir günü
+             * @example 2026-11-23
+             */
+            to: string;
+        };
+        ImportResultDto: {
+            /** @example 20 */
+            meals: number;
+            /** @example 10 */
+            days: number;
+            /** @description Katalogda olmadığı için yeni eklenen yemekler */
+            createdDishes: string[];
+        };
+        ImportMenuDto: {
+            /**
+             * @description Her satır: tarih;öğün;yemek1;yemek2;… (tarih 2026-11-23 veya 23.11.2026, öğün Öğle/Akşam)
+             * @example 2026-11-23;Öğle;Mercimek çorbası;Etli kuru fasulye;Pirinç pilavı;Ayran
+             */
+            csv: string;
+        };
+        DishAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories: number | null;
+            isVegetarian: boolean;
+            /** @description Kaç öğünde çıktı */
+            servedCount: number;
+            average: number | null;
+            ratingCount: number;
+        };
+        CreateDishDto: {
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories?: number | null;
+            /** @default false */
+            isVegetarian: boolean;
+        };
+        UpdateDishDto: {
+            name?: string;
+            category?: components["schemas"]["DishCategory"];
+            calories?: number | null;
+            /** @default false */
+            isVegetarian: boolean;
+        };
+        MenuSettingsDto: {
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @example 11:30–14:00 */
+            lunchHours: string;
+            /** @example 16:30–19:00 */
+            dinnerHours: string;
+        };
+        UpdateMenuSettingsDto: {
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @example 11:30–14:00 */
+            lunchHours: string;
+            /** @example 16:30–19:00 */
+            dinnerHours: string;
+        };
+        /** @enum {string} */
+        BusinessCategory: "FOOD" | "STATIONERY" | "SPORTS" | "ENTERTAINMENT" | "SERVICES" | "OTHER";
+        BusinessDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+            description: string;
+            /** @example 38.6748 */
+            lat: number | null;
+            /** @example 39.2225 */
+            lng: number | null;
+            /** @example 0424 000 00 00 */
+            phone: string | null;
+            /** @example 09:00–23:00 */
+            openingHours: string | null;
+            /** @description Giriş yapan kullanıcı bu işletmeyi yönetebilir mi */
+            canManage: boolean;
+        };
+        UpdateBusinessInfoDto: {
+            description?: string;
+            address?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        BusinessSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+        };
+        CampaignSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+        };
+        ManagedCampaignDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+            status: components["schemas"]["ApprovalStatus"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+        };
+        CampaignDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            description: string;
+            /**
+             * @example [
+             *       "Geçerli öğrenci kimliği göstermek zorunludur."
+             *     ]
+             */
+            conditions: string[];
+            /**
+             * @description Yalnızca giriş yapana döner; boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code: string | null;
+            /** @description Kod var ama misafir olduğu için gizlendi */
+            codeHidden: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** @description Süresi doldu (veya işletme erken bitirdi) */
+            ended: boolean;
+            /** @description Onaylı ama henüz başlamadı */
+            upcoming: boolean;
+            /** @description Giriş yapan bu kampanyayı yönetebilir mi */
+            canManage: boolean;
+            /** @description Yalnızca yöneticiye döner */
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            business: components["schemas"]["BusinessDto"];
+        };
+        CreateCampaignDto: {
+            /** Format: uuid */
+            businessId: string;
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            description?: string;
+            conditions?: string[];
+            /**
+             * @description Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /**
+             * @description true: kaydedip hemen onaya gönder
+             * @default false
+             */
+            submit: boolean;
+        };
+        UpdateCampaignDto: {
+            title?: string;
+            /** @example %20 */
+            discountLabel?: string;
+            description?: string;
+            conditions?: string[];
+            /**
+             * @description Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        BusinessOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        BusinessAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+            description: string;
+            /** @example 38.6748 */
+            lat: number | null;
+            /** @example 39.2225 */
+            lng: number | null;
+            /** @example 0424 000 00 00 */
+            phone: string | null;
+            /** @example 09:00–23:00 */
+            openingHours: string | null;
+            /** @description Giriş yapan kullanıcı bu işletmeyi yönetebilir mi */
+            canManage: boolean;
+            isActive: boolean;
+            owners: components["schemas"]["BusinessOwnerDto"][];
+            /** @description Bütün kampanyaları (silinenler hariç) */
+            campaignCount: number;
+        };
+        CreateBusinessDto: {
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            address: string;
+            /** @default true */
+            isActive: boolean;
+            description?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        UpdateBusinessDto: {
+            name?: string;
+            category?: components["schemas"]["BusinessCategory"];
+            address?: string;
+            /** @default true */
+            isActive: boolean;
+            description?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        SetBusinessOwnersDto: {
+            userIds: string[];
+        };
+        CampaignCreatorDto: {
+            fullName: string;
+            email: string;
+        };
+        CampaignAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+            status: components["schemas"]["ApprovalStatus"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            description: string;
+            conditions: string[];
+            code: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            createdBy: components["schemas"]["CampaignCreatorDto"] | null;
+        };
+        CampaignReasonDto: {
+            reason: string;
         };
     };
     responses: never;
@@ -4592,6 +5397,778 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuController_week: {
+        parameters: {
+            query?: {
+                /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuController_dish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_week: {
+        parameters: {
+            query?: {
+                /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_saveDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveMenuDayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuDayDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_copyWeek: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyWeekDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_importCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportMenuDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_dishes: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Adında ara */
+                search?: string;
+                category?: components["schemas"]["DishCategory"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_createDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDishDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_removeDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MenuAdminController_updateDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDishDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMenuSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"][];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessInfoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["BusinessCategory"];
+                /** @description Yalnızca bu işletmenin kampanyaları */
+                businessId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCampaignDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_managed: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                businessId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedCampaignDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CampaignsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBusinessDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BusinessesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_setOwners: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetBusinessOwnersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ApprovalStatus"];
+                businessId?: string;
+                /** @description Başlık veya işletme adında ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"];
                     };
                 };
             };

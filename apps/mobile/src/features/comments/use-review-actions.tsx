@@ -22,10 +22,11 @@ export function useReviewActions(target: CommentTargetRef) {
   const { isSignedIn } = useAuth();
   const helpful = useHelpful(target);
   const remove = useDeleteComment(target);
-  const [writing, setWriting] = useState<{ visible: boolean; existing: Comment | null }>({
-    visible: false,
-    existing: null,
-  });
+  const [writing, setWriting] = useState<{
+    visible: boolean;
+    existing: Comment | null;
+    rating?: number;
+  }>({ visible: false, existing: null });
   const [reporting, setReporting] = useState<{ visible: boolean; id: string | null }>({
     visible: false,
     id: null,
@@ -37,8 +38,9 @@ export function useReviewActions(target: CommentTargetRef) {
     else router.push('/login');
   };
 
-  const openWrite = (existing?: Comment | null) =>
-    signedIn(() => setWriting({ visible: true, existing: existing ?? null }))();
+  /** existing verilirse düzenleme; rating yeni yorumda önceden seçili yıldız */
+  const openWrite = (existing?: Comment | null, rating?: number) =>
+    signedIn(() => setWriting({ visible: true, existing: existing ?? null, rating }))();
 
   const actionsFor = (comment: Comment): ReviewItemActions => ({
     onHelpful: signedIn(() =>
@@ -57,6 +59,7 @@ export function useReviewActions(target: CommentTargetRef) {
       <WriteReviewSheet
         visible={writing.visible}
         existing={writing.existing}
+        initialRating={writing.rating}
         target={target}
         onClose={() => setWriting((w) => ({ ...w, visible: false }))}
       />

@@ -22,19 +22,22 @@ export function WriteReviewSheet({
   onClose,
   target,
   existing,
+  initialRating,
 }: {
   visible: boolean;
   onClose: () => void;
   target: CommentTargetRef;
   /** Verilirse düzenleme: alanlar dolu gelir */
   existing?: Comment | null;
+  /** Önceden seçili yıldız (ör. "Bu yemeği puanla" kartından); düzenlemede de geçerli */
+  initialRating?: number;
 }) {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
   const snackbar = useSnackbar();
   const save = useSaveComment(target);
   const ratingOptional = RATING_OPTIONAL_TARGETS.includes(target.type);
-  const [rating, setRating] = useState(existing?.rating ?? 0);
+  const [rating, setRating] = useState(initialRating ?? existing?.rating ?? 0);
   const [tags, setTags] = useState<string[]>(existing?.tags ?? []);
   const [body, setBody] = useState(existing?.body ?? '');
   const [errors, setErrors] = useState<Errors>({});
@@ -44,7 +47,7 @@ export function WriteReviewSheet({
     // Her açılışta form yazılı yorumdan (ya da boş) yeniden başlar
     setPrevVisible(visible);
     if (visible) {
-      setRating(existing?.rating ?? 0);
+      setRating(initialRating ?? existing?.rating ?? 0);
       setTags(existing?.tags ?? []);
       setBody(existing?.body ?? '');
       setErrors({});

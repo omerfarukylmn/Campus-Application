@@ -107,7 +107,7 @@ export default function NotificationsScreen() {
               { paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.sm },
             ]}
           >
-            {section.title}
+            {section.title.toLocaleUpperCase('tr-TR')}
           </AppText>
         )}
         renderItem={({ item }) => (
@@ -158,5 +158,5 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
-  sectionTitle: { textTransform: 'uppercase', letterSpacing: 0.8 },
+  sectionTitle: { letterSpacing: 0.8 },
 });

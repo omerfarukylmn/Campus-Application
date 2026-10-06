@@ -1,6 +1,8 @@
 import { Alert, Badge, Card, Input, Segmented, Space, Table, Tabs, Tag, Typography } from 'antd';
 import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
+import { usePendingCampaignCount } from '../campaigns/api';
+import { CampaignsTable } from '../campaigns/campaigns-table';
 import {
   type ApprovalStatus,
   type EventAdmin,
@@ -17,16 +19,18 @@ type StatusFilter = ApprovalStatus | 'ALL';
 /**
  * Onay kuyruğu — Sahibi: Üye 3
  * Topluluk yöneticilerinin onaya gönderdiği etkinlikler (en eski önce). Satıra tıkla → ayrıntı,
- * Onayla veya gerekçeyle Reddet. Kampanyalar sekmesi campaigns modülüyle (5. adım) dolacak.
+ * Onayla veya gerekçeyle Reddet. Kampanyalar sekmesi campaigns modülünden (Üye 5) gelir.
  */
 export default function ApprovalsPage() {
   const pendingCount = usePendingEventCount();
+  const pendingCampaigns = usePendingCampaignCount();
   return (
     <Card>
       <Typography.Title level={3} style={{ marginTop: 0 }}>
         Onay kuyruğu
       </Typography.Title>
       <Tabs
+        destroyOnHidden
         items={[
           {
             key: 'events',
@@ -38,7 +42,16 @@ export default function ApprovalsPage() {
             ),
             children: <EventsQueue />,
           },
-          { key: 'campaigns', label: 'Kampanyalar', disabled: true },
+          {
+            key: 'campaigns',
+            label: (
+              <Space>
+                Kampanyalar
+                <Badge count={pendingCampaigns.data ?? 0} />
+              </Space>
+            ),
+            children: <CampaignsTable defaultStatus="PENDING" />,
+          },
         ]}
       />
     </Card>

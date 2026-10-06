@@ -22,9 +22,9 @@ export function ManagedCommunities() {
         variant="small"
         muted
         accessibilityRole="header"
-        style={{ textTransform: 'uppercase', letterSpacing: 0.8, paddingHorizontal: spacing.xs }}
+        style={{ letterSpacing: 0.8, paddingHorizontal: spacing.xs }}
       >
-        {t('communities.managed')}
+        {t('communities.managed').toLocaleUpperCase('tr-TR')}
       </AppText>
       <ListGroup>
         {managed.data.map((community) => (

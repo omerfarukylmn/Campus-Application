@@ -4740,6 +4740,1577 @@
           "admin/reports"
         ]
       }
+    },
+    "/api/v1/menu/week": {
+      "get": {
+        "operationId": "MenuController_week",
+        "parameters": [
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "description": "Haftanın herhangi bir günü (İstanbul); boşsa bu hafta",
+            "schema": {
+              "example": "2026-11-23",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuWeekDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Haftalık menü (pazartesi–pazar), fiyatlar ve yemek puanları",
+        "tags": [
+          "menu"
+        ]
+      }
+    },
+    "/api/v1/menu/dishes/{id}": {
+      "get": {
+        "operationId": "MenuController_dish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DishDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yemek: kalori, en son ve sıradaki çıkış günü",
+        "tags": [
+          "menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/week": {
+      "get": {
+        "operationId": "MenuAdminController_week",
+        "parameters": [
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "description": "Haftanın herhangi bir günü (İstanbul); boşsa bu hafta",
+            "schema": {
+              "example": "2026-11-23",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuWeekDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Düzenlenecek hafta",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/days/{date}": {
+      "put": {
+        "operationId": "MenuAdminController_saveDay",
+        "parameters": [
+          {
+            "name": "date",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "2026-11-23",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveMenuDayDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuDayDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Günün menüsünü kaydet (veya kapalı işaretle)",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/copy-week": {
+      "post": {
+        "operationId": "MenuAdminController_copyWeek",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyWeekDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuWeekDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bir haftanın menüsünü başka haftaya kopyala",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/import": {
+      "post": {
+        "operationId": "MenuAdminController_importCsv",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportMenuDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ImportResultDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "CSV ile menü yükle (tarih;öğün;yemek1;yemek2;…)",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/dishes": {
+      "get": {
+        "operationId": "MenuAdminController_dishes",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Adında ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DishCategory"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DishAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yemek kataloğu",
+        "tags": [
+          "admin/menu"
+        ]
+      },
+      "post": {
+        "operationId": "MenuAdminController_createDish",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DishAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yemek ekle",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/dishes/{id}": {
+      "patch": {
+        "operationId": "MenuAdminController_updateDish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DishAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yemeği düzenle",
+        "tags": [
+          "admin/menu"
+        ]
+      },
+      "delete": {
+        "operationId": "MenuAdminController_removeDish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yemeği katalogdan kaldır (gelecek menüde yoksa)",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/admin/menu/settings": {
+      "get": {
+        "operationId": "MenuAdminController_settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuSettingsDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Fiyatlar ve öğün saatleri",
+        "tags": [
+          "admin/menu"
+        ]
+      },
+      "put": {
+        "operationId": "MenuAdminController_updateSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMenuSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MenuSettingsDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Fiyatları ve öğün saatlerini güncelle",
+        "tags": [
+          "admin/menu"
+        ]
+      }
+    },
+    "/api/v1/businesses/managed": {
+      "get": {
+        "operationId": "BusinessesController_managed",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BusinessDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletmelerim (sahibi olduğum)",
+        "tags": [
+          "businesses"
+        ]
+      }
+    },
+    "/api/v1/businesses/{id}": {
+      "get": {
+        "operationId": "BusinessesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BusinessDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "İşletme bilgileri",
+        "tags": [
+          "businesses"
+        ]
+      },
+      "patch": {
+        "operationId": "BusinessesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBusinessInfoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BusinessDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletme bilgilerini güncelle (sahibi)",
+        "tags": [
+          "businesses"
+        ]
+      }
+    },
+    "/api/v1/campaigns": {
+      "get": {
+        "operationId": "CampaignsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/BusinessCategory"
+            }
+          },
+          {
+            "name": "businessId",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca bu işletmenin kampanyaları",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CampaignSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Geçerli kampanyalar (işletme türü süzgeci)",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "post": {
+        "operationId": "CampaignsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCampaignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kampanya oluştur (submit: true ise onaya gönderir)",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/managed": {
+      "get": {
+        "operationId": "CampaignsController_managed",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "businessId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ManagedCampaignDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletmemin bütün kampanyaları (taslak, onayda, reddedilen dahil)",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}": {
+      "get": {
+        "operationId": "CampaignsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Kampanya detayı (indirim kodu yalnızca giriş yapana)",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "patch": {
+        "operationId": "CampaignsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCampaignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Taslak veya reddedilen kampanyayı düzenle",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "delete": {
+        "operationId": "CampaignsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kampanyayı sil (yayında veya onayda değilse)",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/submit": {
+      "post": {
+        "operationId": "CampaignsController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onaya gönder",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{id}/end": {
+      "post": {
+        "operationId": "CampaignsController_end",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yayındaki kampanyayı hemen bitir",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/admin/businesses": {
+      "get": {
+        "operationId": "BusinessesAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya adreste ara",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BusinessAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletmeler",
+        "tags": [
+          "admin/businesses"
+        ]
+      },
+      "post": {
+        "operationId": "BusinessesAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBusinessDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BusinessAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletme ekle",
+        "tags": [
+          "admin/businesses"
+        ]
+      }
+    },
+    "/api/v1/admin/businesses/{id}": {
+      "patch": {
+        "operationId": "BusinessesAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBusinessDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BusinessAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletmeyi düzenle (pasife alınca kampanyaları görünmez)",
+        "tags": [
+          "admin/businesses"
+        ]
+      },
+      "delete": {
+        "operationId": "BusinessesAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İşletmeyi sil (yayında kampanyası yoksa)",
+        "tags": [
+          "admin/businesses"
+        ]
+      }
+    },
+    "/api/v1/admin/businesses/{id}/owners": {
+      "put": {
+        "operationId": "BusinessesAdminController_setOwners",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBusinessOwnersDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BusinessAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sahipleri ata (BUSINESS rolü verilir/geri alınır)",
+        "tags": [
+          "admin/businesses"
+        ]
+      }
+    },
+    "/api/v1/admin/campaigns": {
+      "get": {
+        "operationId": "CampaignsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ApprovalStatus"
+            }
+          },
+          {
+            "name": "businessId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Başlık veya işletme adında ara",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CampaignAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kampanyalar (status=PENDING: onay kuyruğu, en eski önce)",
+        "tags": [
+          "admin/campaigns"
+        ]
+      }
+    },
+    "/api/v1/admin/campaigns/{id}/approve": {
+      "post": {
+        "operationId": "CampaignsAdminController_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onayla (sahiplere ve öğrencilere bildirim gider)",
+        "tags": [
+          "admin/campaigns"
+        ]
+      }
+    },
+    "/api/v1/admin/campaigns/{id}/reject": {
+      "post": {
+        "operationId": "CampaignsAdminController_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignReasonDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CampaignAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gerekçeyle reddet",
+        "tags": [
+          "admin/campaigns"
+        ]
+      }
     }
   },
   "info": {
@@ -7335,7 +8906,7 @@
           "EVENT",
           "PLACE",
           "DORM",
-          "CAMPAIGN",
+          "BUSINESS",
           "TOUR"
         ]
       },
@@ -8159,6 +9730,1327 @@
             "description": "Moderatörün notu"
           }
         }
+      },
+      "MenuDayStatus": {
+        "type": "string",
+        "enum": [
+          "OPEN",
+          "CLOSED",
+          "NOT_PUBLISHED"
+        ],
+        "description": "OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi"
+      },
+      "MealType": {
+        "type": "string",
+        "enum": [
+          "LUNCH",
+          "DINNER"
+        ]
+      },
+      "DishCategory": {
+        "type": "string",
+        "enum": [
+          "SOUP",
+          "MAIN",
+          "SIDE",
+          "SALAD",
+          "DESSERT",
+          "DRINK"
+        ]
+      },
+      "MenuDishDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Etli kuru fasulye"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DishCategory"
+              }
+            ]
+          },
+          "calories": {
+            "type": "number",
+            "nullable": true,
+            "example": 410
+          },
+          "isVegetarian": {
+            "type": "boolean"
+          },
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "example": 4.6,
+            "description": "Puan yoksa boş"
+          },
+          "ratingCount": {
+            "type": "number",
+            "example": 64
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "calories",
+          "isVegetarian",
+          "average",
+          "ratingCount"
+        ]
+      },
+      "MenuMealDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MealType"
+              }
+            ]
+          },
+          "hours": {
+            "type": "string",
+            "example": "11:30–14:00"
+          },
+          "totalCalories": {
+            "type": "number",
+            "example": 980,
+            "description": "Bilinen kalorilerin toplamı"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuDishDto"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "hours",
+          "totalCalories",
+          "items"
+        ]
+      },
+      "MenuDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-11-23"
+          },
+          "weekday": {
+            "type": "number",
+            "description": "1 pazartesi … 7 pazar",
+            "example": 1
+          },
+          "isToday": {
+            "type": "boolean"
+          },
+          "status": {
+            "description": "OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MenuDayStatus"
+              }
+            ]
+          },
+          "closedReason": {
+            "type": "string",
+            "nullable": true,
+            "example": "Cumhuriyet Bayramı"
+          },
+          "meals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuMealDto"
+            }
+          }
+        },
+        "required": [
+          "date",
+          "weekday",
+          "isToday",
+          "status",
+          "closedReason",
+          "meals"
+        ]
+      },
+      "MenuWeekDto": {
+        "type": "object",
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "example": "2026-11-23",
+            "description": "Pazartesi"
+          },
+          "studentPriceKurus": {
+            "type": "number",
+            "example": 4500
+          },
+          "staffPriceKurus": {
+            "type": "number",
+            "example": 9000
+          },
+          "days": {
+            "description": "Pazartesiden pazara 7 gün",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuDayDto"
+            }
+          }
+        },
+        "required": [
+          "weekStart",
+          "studentPriceKurus",
+          "staffPriceKurus",
+          "days"
+        ]
+      },
+      "ServedOnDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-11-23"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MealType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "type"
+        ]
+      },
+      "DishDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DishCategory"
+              }
+            ]
+          },
+          "calories": {
+            "type": "number",
+            "nullable": true
+          },
+          "isVegetarian": {
+            "type": "boolean"
+          },
+          "lastServed": {
+            "nullable": true,
+            "description": "Bugün veya daha önce",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ServedOnDto"
+              }
+            ]
+          },
+          "nextServed": {
+            "nullable": true,
+            "description": "Bugünden sonra ilk",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ServedOnDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "calories",
+          "isVegetarian",
+          "lastServed",
+          "nextServed"
+        ]
+      },
+      "SaveMenuDayDto": {
+        "type": "object",
+        "properties": {
+          "closedReason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "description": "Doluysa o gün yemekhane kapalı (öğünler silinir)"
+          },
+          "lunch": {
+            "description": "Öğle yemekleri (sırayla); boşsa öğle yok",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dinner": {
+            "description": "Akşam yemekleri (sırayla); boşsa akşam yok",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "lunch",
+          "dinner"
+        ]
+      },
+      "CopyWeekDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "example": "2026-11-16",
+            "description": "Kopyalanacak haftanın herhangi bir günü"
+          },
+          "to": {
+            "type": "string",
+            "example": "2026-11-23",
+            "description": "Hedef haftanın herhangi bir günü"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "ImportResultDto": {
+        "type": "object",
+        "properties": {
+          "meals": {
+            "type": "number",
+            "example": 20
+          },
+          "days": {
+            "type": "number",
+            "example": 10
+          },
+          "createdDishes": {
+            "description": "Katalogda olmadığı için yeni eklenen yemekler",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "meals",
+          "days",
+          "createdDishes"
+        ]
+      },
+      "ImportMenuDto": {
+        "type": "object",
+        "properties": {
+          "csv": {
+            "type": "string",
+            "description": "Her satır: tarih;öğün;yemek1;yemek2;… (tarih 2026-11-23 veya 23.11.2026, öğün Öğle/Akşam)",
+            "example": "2026-11-23;Öğle;Mercimek çorbası;Etli kuru fasulye;Pirinç pilavı;Ayran"
+          }
+        },
+        "required": [
+          "csv"
+        ]
+      },
+      "DishAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DishCategory"
+              }
+            ]
+          },
+          "calories": {
+            "type": "number",
+            "nullable": true
+          },
+          "isVegetarian": {
+            "type": "boolean"
+          },
+          "servedCount": {
+            "type": "number",
+            "description": "Kaç öğünde çıktı"
+          },
+          "average": {
+            "type": "number",
+            "nullable": true
+          },
+          "ratingCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "calories",
+          "isVegetarian",
+          "servedCount",
+          "average",
+          "ratingCount"
+        ]
+      },
+      "CreateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DishCategory"
+              }
+            ]
+          },
+          "calories": {
+            "type": "number",
+            "nullable": true,
+            "maximum": 3000
+          },
+          "isVegetarian": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "name",
+          "category"
+        ]
+      },
+      "UpdateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DishCategory"
+              }
+            ]
+          },
+          "calories": {
+            "type": "number",
+            "nullable": true,
+            "maximum": 3000
+          },
+          "isVegetarian": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "MenuSettingsDto": {
+        "type": "object",
+        "properties": {
+          "studentPriceKurus": {
+            "type": "number",
+            "example": 4500
+          },
+          "staffPriceKurus": {
+            "type": "number",
+            "example": 9000
+          },
+          "lunchHours": {
+            "type": "string",
+            "example": "11:30–14:00"
+          },
+          "dinnerHours": {
+            "type": "string",
+            "example": "16:30–19:00"
+          }
+        },
+        "required": [
+          "studentPriceKurus",
+          "staffPriceKurus",
+          "lunchHours",
+          "dinnerHours"
+        ]
+      },
+      "UpdateMenuSettingsDto": {
+        "type": "object",
+        "properties": {
+          "studentPriceKurus": {
+            "type": "number",
+            "example": 4500
+          },
+          "staffPriceKurus": {
+            "type": "number",
+            "example": 9000
+          },
+          "lunchHours": {
+            "type": "string",
+            "example": "11:30–14:00"
+          },
+          "dinnerHours": {
+            "type": "string",
+            "example": "16:30–19:00"
+          }
+        },
+        "required": [
+          "studentPriceKurus",
+          "staffPriceKurus",
+          "lunchHours",
+          "dinnerHours"
+        ]
+      },
+      "BusinessCategory": {
+        "type": "string",
+        "enum": [
+          "FOOD",
+          "STATIONERY",
+          "SPORTS",
+          "ENTERTAINMENT",
+          "SERVICES",
+          "OTHER"
+        ]
+      },
+      "BusinessDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Kahve Durağı"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCategory"
+              }
+            ]
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "example": "Çarşı, Elazığ"
+          },
+          "description": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "nullable": true,
+            "example": 38.6748
+          },
+          "lng": {
+            "type": "number",
+            "nullable": true,
+            "example": 39.2225
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0424 000 00 00"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "09:00–23:00"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı bu işletmeyi yönetebilir mi"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "logoUrl",
+          "address",
+          "description",
+          "lat",
+          "lng",
+          "phone",
+          "openingHours",
+          "canManage"
+        ]
+      },
+      "UpdateBusinessInfoDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "lat": {
+            "type": "number",
+            "nullable": true
+          },
+          "lng": {
+            "type": "number",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0424 000 00 00"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "09:00–23:00"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "BusinessSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Kahve Durağı"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCategory"
+              }
+            ]
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "example": "Çarşı, Elazığ"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "logoUrl",
+          "address"
+        ]
+      },
+      "CampaignSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Tüm sıcak içeceklerde"
+          },
+          "discountLabel": {
+            "type": "string",
+            "example": "%20"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endingSoon": {
+            "type": "boolean",
+            "description": "Bitişine 3 günden az kaldı"
+          },
+          "business": {
+            "$ref": "#/components/schemas/BusinessSummaryDto"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "discountLabel",
+          "coverUrl",
+          "startsAt",
+          "endsAt",
+          "endingSoon",
+          "business"
+        ]
+      },
+      "ManagedCampaignDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Tüm sıcak içeceklerde"
+          },
+          "discountLabel": {
+            "type": "string",
+            "example": "%20"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endingSoon": {
+            "type": "boolean",
+            "description": "Bitişine 3 günden az kaldı"
+          },
+          "business": {
+            "$ref": "#/components/schemas/BusinessSummaryDto"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "discountLabel",
+          "coverUrl",
+          "startsAt",
+          "endsAt",
+          "endingSoon",
+          "business",
+          "status",
+          "rejectReason",
+          "submittedAt"
+        ]
+      },
+      "CampaignDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Tüm sıcak içeceklerde"
+          },
+          "discountLabel": {
+            "type": "string",
+            "example": "%20"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endingSoon": {
+            "type": "boolean",
+            "description": "Bitişine 3 günden az kaldı"
+          },
+          "description": {
+            "type": "string"
+          },
+          "conditions": {
+            "example": [
+              "Geçerli öğrenci kimliği göstermek zorunludur."
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "code": {
+            "type": "string",
+            "nullable": true,
+            "example": "FIRAT20",
+            "description": "Yalnızca giriş yapana döner; boşsa öğrenci kimliği yeterli"
+          },
+          "codeHidden": {
+            "type": "boolean",
+            "description": "Kod var ama misafir olduğu için gizlendi"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "ended": {
+            "type": "boolean",
+            "description": "Süresi doldu (veya işletme erken bitirdi)"
+          },
+          "upcoming": {
+            "type": "boolean",
+            "description": "Onaylı ama henüz başlamadı"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan bu kampanyayı yönetebilir mi"
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Yalnızca yöneticiye döner"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "business": {
+            "$ref": "#/components/schemas/BusinessDto"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "discountLabel",
+          "coverUrl",
+          "startsAt",
+          "endsAt",
+          "endingSoon",
+          "description",
+          "conditions",
+          "code",
+          "codeHidden",
+          "status",
+          "ended",
+          "upcoming",
+          "canManage",
+          "rejectReason",
+          "submittedAt",
+          "business"
+        ]
+      },
+      "CreateCampaignDto": {
+        "type": "object",
+        "properties": {
+          "businessId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          },
+          "discountLabel": {
+            "type": "string",
+            "maxLength": 12,
+            "example": "%20"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "conditions": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "code": {
+            "type": "string",
+            "nullable": true,
+            "example": "FIRAT20",
+            "description": "Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "submit": {
+            "type": "boolean",
+            "default": false,
+            "description": "true: kaydedip hemen onaya gönder"
+          }
+        },
+        "required": [
+          "businessId",
+          "title",
+          "discountLabel",
+          "startsAt",
+          "endsAt"
+        ]
+      },
+      "UpdateCampaignDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          },
+          "discountLabel": {
+            "type": "string",
+            "maxLength": 12,
+            "example": "%20"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "conditions": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "code": {
+            "type": "string",
+            "nullable": true,
+            "example": "FIRAT20",
+            "description": "Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "BusinessOwnerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "BusinessAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Kahve Durağı"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCategory"
+              }
+            ]
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "example": "Çarşı, Elazığ"
+          },
+          "description": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "nullable": true,
+            "example": 38.6748
+          },
+          "lng": {
+            "type": "number",
+            "nullable": true,
+            "example": 39.2225
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0424 000 00 00"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "09:00–23:00"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı bu işletmeyi yönetebilir mi"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "owners": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessOwnerDto"
+            }
+          },
+          "campaignCount": {
+            "type": "number",
+            "description": "Bütün kampanyaları (silinenler hariç)"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "logoUrl",
+          "address",
+          "description",
+          "lat",
+          "lng",
+          "phone",
+          "openingHours",
+          "canManage",
+          "isActive",
+          "owners",
+          "campaignCount"
+        ]
+      },
+      "CreateBusinessDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCategory"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "lat": {
+            "type": "number",
+            "nullable": true
+          },
+          "lng": {
+            "type": "number",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0424 000 00 00"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "09:00–23:00"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "address"
+        ]
+      },
+      "UpdateBusinessDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCategory"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "lat": {
+            "type": "number",
+            "nullable": true
+          },
+          "lng": {
+            "type": "number",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0424 000 00 00"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "09:00–23:00"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "SetBusinessOwnersDto": {
+        "type": "object",
+        "properties": {
+          "userIds": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "userIds"
+        ]
+      },
+      "CampaignCreatorDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fullName",
+          "email"
+        ]
+      },
+      "CampaignAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Tüm sıcak içeceklerde"
+          },
+          "discountLabel": {
+            "type": "string",
+            "example": "%20"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endingSoon": {
+            "type": "boolean",
+            "description": "Bitişine 3 günden az kaldı"
+          },
+          "business": {
+            "$ref": "#/components/schemas/BusinessSummaryDto"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "description": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "createdBy": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CampaignCreatorDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "discountLabel",
+          "coverUrl",
+          "startsAt",
+          "endsAt",
+          "endingSoon",
+          "business",
+          "status",
+          "rejectReason",
+          "submittedAt",
+          "description",
+          "conditions",
+          "code",
+          "reviewedAt",
+          "createdBy"
+        ]
+      },
+      "CampaignReasonDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
+        ]
       }
     }
   }

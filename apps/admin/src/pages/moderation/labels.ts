@@ -45,7 +45,7 @@ export const COMMENT_TARGET_LABELS: Record<CommentTargetType, string> = {
   EVENT: 'Etkinlik',
   PLACE: 'Mekân',
   DORM: 'Yurt',
-  CAMPAIGN: 'Kampanya',
+  BUSINESS: 'İşletme',
   TOUR: 'Tur',
 };
 

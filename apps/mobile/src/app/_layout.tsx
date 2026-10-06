@@ -86,6 +86,11 @@ export default function RootLayout() {
                 <Stack.Screen name="communities/index" options={noHeader} />
                 <Stack.Screen name="communities/[id]" options={noHeader} />
                 <Stack.Screen name="comments/[targetType]/[targetId]" options={noHeader} />
+                <Stack.Screen name="menu/index" options={noHeader} />
+                <Stack.Screen name="menu/dishes/[id]" options={noHeader} />
+                <Stack.Screen name="campaigns/index" options={noHeader} />
+                <Stack.Screen name="campaigns/[id]" options={noHeader} />
+                <Stack.Screen name="businesses/[id]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
@@ -97,6 +102,10 @@ export default function RootLayout() {
                 <Stack.Screen name="communities/edit/[id]" options={noHeader} />
                 <Stack.Screen name="communities/manage/[id]" options={noHeader} />
                 <Stack.Screen name="comments/mine" options={noHeader} />
+                <Stack.Screen name="campaigns/new" options={noHeader} />
+                <Stack.Screen name="campaigns/edit/[id]" options={noHeader} />
+                <Stack.Screen name="businesses/manage/[id]" options={noHeader} />
+                <Stack.Screen name="businesses/edit/[id]" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

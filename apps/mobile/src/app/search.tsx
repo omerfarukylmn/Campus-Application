@@ -196,7 +196,7 @@ function GroupTitle({ children, right }: { children: string; right?: ReactNode }
       ]}
     >
       <AppText variant="small" muted accessibilityRole="header" style={styles.upper}>
-        {children}
+        {children.toLocaleUpperCase('tr-TR')}
       </AppText>
       {right}
     </View>
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     minHeight: 44,
   },
-  upper: { textTransform: 'uppercase', letterSpacing: 0.8 },
+  upper: { letterSpacing: 0.8 },
   seeAll: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   recentRow: { flexDirection: 'row', alignItems: 'center' },
   recentText: { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center' },

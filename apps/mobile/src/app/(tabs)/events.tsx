@@ -252,13 +252,8 @@ function EventList({
 
 function SectionLabel({ text }: { text: string }) {
   return (
-    <AppText
-      variant="small"
-      muted
-      accessibilityRole="header"
-      style={{ textTransform: 'uppercase', letterSpacing: 0.8 }}
-    >
-      {text}
+    <AppText variant="small" muted accessibilityRole="header" style={{ letterSpacing: 0.8 }}>
+      {text.toLocaleUpperCase('tr-TR')}
     </AppText>
   );
 }
