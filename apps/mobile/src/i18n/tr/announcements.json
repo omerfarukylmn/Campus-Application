@@ -1,3 +1,28 @@
 {
-  "title": "Duyurular"
+  "title": "Duyurular",
+  "detailTitle": "Duyuru",
+  "all": "Tümü",
+  "pinned": "Sabitlendi",
+  "categories": {
+    "ACADEMIC": "Akademik",
+    "CAMPUS": "Kampüs",
+    "DINING": "Yemekhane",
+    "CAREER": "Kariyer",
+    "TRANSPORT": "Ulaşım"
+  },
+  "emptyTitle": "Duyuru yok",
+  "emptyText": "Bu kategoride yayınlanmış bir duyuru bulunmuyor.",
+  "emptyAction": "Tüm duyurular",
+  "goneTitle": "Duyuru kaldırıldı",
+  "goneText": "Bu duyuru yayından kaldırılmış veya süresi dolmuş.",
+  "goneAction": "Duyurulara dön",
+  "keyDates": "Önemli tarihler",
+  "attachments": "Ekler",
+  "openAttachment": "{{name}} dosyasını aç",
+  "share": "Paylaş",
+  "shareText": "{{title}} — {{unit}}",
+  "search": "Duyurularda ara",
+  "homeError": "Duyurular yüklenemedi",
+  "homeRetry": "Tekrar denemek için dokun",
+  "homeEmpty": "Henüz duyuru yok"
 }

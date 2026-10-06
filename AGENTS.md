@@ -126,6 +126,11 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 - Yorum ve puan yalnızca comments modülüyle, `targetType + targetId` üzerinden; kendi yorum tablonu açma.
 - Fotoğraflar media modülünün presign uç noktasıyla yüklenir; dosya API'den geçmez.
 - Onay, silme ve rol değişikliği `AuditService.log({ action: '<modul>.<islem>', ... })` ile kaydedilir.
+- Bildirim göndermek: modülün `imports`'una `NotificationsModule` ekle, sonra
+  `notifications.notify([userId], { type: NotificationType.EVENT, title, body, route: '/events/<id>' })`.
+  Kullanıcı o türü Ayarlar'dan kapattıysa gitmez; kutuya yazılır ve telefona push gider. Kendi bildirim tablonu açma.
+- Aramaya katılmak: `SearchModule`'ü içe aktar, `<modul>-search.provider.ts` yaz (örnek: `links-search.provider.ts`,
+  `announcements-search.provider.ts`). Aranan kayıtlarda `searchText = foldSearchText(başlık + ...)` sakla (Türkçe harf duyarsız).
 - Yeni ortam değişkeni gerekiyorsa değişiklik talebine yaz (src/config/env.ts + .env.example birlikte değişir).
 
 ## 9. Veritabanı (Prisma)

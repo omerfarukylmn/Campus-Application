@@ -27,3 +27,57 @@ export function formatDateTimeTr(iso: string): string {
     minute: '2-digit',
   }).format(new Date(iso));
 }
+
+/** ISO 8601 (UTC) tarihini İstanbul saatiyle yalnızca gün olarak gösterir: "22 Kas 2026" */
+export function formatDateTr(iso: string): string {
+  return new Intl.DateTimeFormat('tr-TR', {
+    timeZone: 'Europe/Istanbul',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso));
+}
+
+const istanbulDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Istanbul',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** İstanbul takvimine göre iki an arasındaki gün farkı (bugün 0, dün 1) */
+function calendarDaysBetween(earlier: Date, later: Date): number {
+  const toUtcMidnight = (date: Date) => Date.parse(`${istanbulDay.format(date)}T00:00:00Z`);
+  return Math.round((toUtcMidnight(later) - toUtcMidnight(earlier)) / 86_400_000);
+}
+
+/**
+ * Bildirim ve duyuru listeleri için göreli zaman (İstanbul saatiyle):
+ *   "Şimdi", "5 dk önce", "3 saat önce", "Dün", "20 Kas", "20 Kas 2025"
+ * short: true → "5 dk", "3 sa" (dar satırlar için)
+ */
+export function formatRelativeTr(
+  iso: string,
+  options: { now?: Date; short?: boolean } = {},
+): string {
+  const now = options.now ?? new Date();
+  const date = new Date(iso);
+  const minutes = Math.floor((now.getTime() - date.getTime()) / 60_000);
+
+  if (minutes < 1) return 'Şimdi';
+  if (minutes < 60) return options.short ? `${minutes} dk` : `${minutes} dk önce`;
+  const days = calendarDaysBetween(date, now);
+  if (minutes < 24 * 60 && days === 0) {
+    const hours = Math.floor(minutes / 60);
+    return options.short ? `${hours} sa` : `${hours} saat önce`;
+  }
+  if (days === 1) return 'Dün';
+
+  const sameYear = istanbulDay.format(date).slice(0, 4) === istanbulDay.format(now).slice(0, 4);
+  return new Intl.DateTimeFormat('tr-TR', {
+    timeZone: 'Europe/Istanbul',
+    day: 'numeric',
+    month: 'short',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  }).format(date);
+}

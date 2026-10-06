@@ -4,3 +4,44 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+enum AnnouncementCategory {
+  ACADEMIC
+  CAMPUS
+  DINING
+  CAREER
+  TRANSPORT
+}
+
+/// Üniversitenin resmi duyuruları. Admin panelinden yayımlanır; yayımlanınca isteğe bağlı bildirim gider.
+model Announcement {
+  id          String               @id @default(uuid()) @db.Uuid
+  title       String
+  /// Düz metin; paragraflar boş satırla ayrılır
+  body        String
+  category    AnnouncementCategory
+  /// Yayımlayan birim (Öğrenci İşleri, SKS Daire Başkanlığı ...)
+  unit        String
+  isPinned    Boolean              @default(false) @map("is_pinned")
+  /// Boşsa taslak, gelecekteyse zamanlanmış; geldiğinde kendiliğinden yayına girer
+  publishedAt DateTime?            @map("published_at")
+  /// Bu andan sonra listede görünmez
+  expiresAt   DateTime?            @map("expires_at")
+  /// "Önemli tarihler" kutusu: [{ label, value }]
+  keyDates    Json                 @default("[]") @map("key_dates")
+  /// Ekler: [{ name, url }]
+  attachments Json                 @default("[]")
+  /// Yayına girdiğinde herkese bildirim gönderilsin mi
+  notify      Boolean              @default(false)
+  /// Bildirimin gönderildiği an (iki kez gönderilmesin diye)
+  notifiedAt  DateTime?            @map("notified_at")
+  /// Türkçe duyarsız arama için başlık + birim + metin (packages/shared → foldSearchText)
+  searchText  String               @map("search_text")
+  createdAt   DateTime             @default(now()) @map("created_at")
+  updatedAt   DateTime             @updatedAt @map("updated_at")
+  deletedAt   DateTime?            @map("deleted_at")
+
+  @@index([deletedAt, publishedAt])
+  @@index([notify, notifiedAt])
+  @@map("announcements")
+}

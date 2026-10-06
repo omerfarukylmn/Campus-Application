@@ -262,6 +262,770 @@
         ]
       }
     },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "SearchController_search",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minLength": 2,
+              "maxLength": 60,
+              "example": "final",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SearchType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SearchResultDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Etkinlik, mekan, duyuru, ilan, yurt ... hepsinde arama (Türkçe harf duyarsız)",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/v1/announcements": {
+      "get": {
+        "operationId": "AnnouncementsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AnnouncementCategory"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnnouncementSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yayındaki duyurular: önce sabitlenenler, sonra en yeniler",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/announcements/{id}": {
+      "get": {
+        "operationId": "AnnouncementsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Duyuru detayı",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/admin/announcements": {
+      "get": {
+        "operationId": "AnnouncementsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AnnouncementCategory"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Başlık, birim veya metinde ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AnnouncementStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnnouncementAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tüm duyurular (taslak ve zamanlanmışlar dahil)",
+        "tags": [
+          "admin/announcements"
+        ]
+      },
+      "post": {
+        "operationId": "AnnouncementsAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAnnouncementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Duyuru ekle",
+        "tags": [
+          "admin/announcements"
+        ]
+      }
+    },
+    "/api/v1/admin/announcements/{id}": {
+      "patch": {
+        "operationId": "AnnouncementsAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAnnouncementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Duyuruyu güncelle",
+        "tags": [
+          "admin/announcements"
+        ]
+      },
+      "delete": {
+        "operationId": "AnnouncementsAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Duyuruyu yayından kaldır",
+        "tags": [
+          "admin/announcements"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "NotificationsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NotificationDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bildirimlerim (yeniden eskiye, sayfalı)",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/unread-count": {
+      "get": {
+        "operationId": "NotificationsController_unreadCount",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/UnreadCountDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Okunmamış bildirim sayısı (anasayfadaki zil)",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "operationId": "NotificationsController_markAllRead",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tümünü okundu işaretle",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "post": {
+        "operationId": "NotificationsController_markRead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bildirimi okundu işaretle",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/settings": {
+      "get": {
+        "operationId": "NotificationsController_settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NotificationSettingsDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bildirim tercihlerim",
+        "tags": [
+          "notifications"
+        ]
+      },
+      "put": {
+        "operationId": "NotificationsController_updateSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NotificationSettingsDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bildirim tercihlerini kaydet (kapatılan türler)",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/devices": {
+      "post": {
+        "operationId": "NotificationsController_registerDevice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Telefonu push bildirimleri için kaydet",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/devices/{token}": {
+      "delete": {
+        "operationId": "NotificationsController_unregisterDevice",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Telefonun kaydını sil (çıkış yaparken)",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/admin/notifications/stats": {
+      "get": {
+        "operationId": "NotificationsAdminController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NotificationStatsDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Push alabilen telefon ve son 7 gün bildirim sayısı",
+        "tags": [
+          "admin/notifications"
+        ]
+      }
+    },
+    "/api/v1/admin/notifications/broadcast": {
+      "post": {
+        "operationId": "NotificationsAdminController_broadcast",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BroadcastDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BroadcastResultDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bütün kullanıcılara sistem bildirimi gönder",
+        "tags": [
+          "admin/notifications"
+        ]
+      }
+    },
     "/api/v1/auth/register": {
       "post": {
         "operationId": "AuthController_register",
@@ -1585,6 +2349,727 @@
             "default": true
           }
         }
+      },
+      "SearchType": {
+        "type": "string",
+        "enum": [
+          "EVENT",
+          "COMMUNITY",
+          "PLACE",
+          "ANNOUNCEMENT",
+          "LISTING",
+          "DORM",
+          "CAMPAIGN",
+          "TOUR",
+          "LINK"
+        ]
+      },
+      "SearchHitDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "subtitle": {
+            "type": "string",
+            "example": "Öğrenci İşleri · 21 Kas 2026"
+          },
+          "route": {
+            "type": "string",
+            "nullable": true,
+            "example": "/announcements/6f1c2c1e-…"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "route",
+          "url",
+          "imageUrl"
+        ]
+      },
+      "SearchGroupDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SearchType"
+              }
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 12,
+            "description": "Bu türde toplam eşleşme"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchHitDto"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "total",
+          "items"
+        ]
+      },
+      "SearchResultDto": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "example": "final"
+          },
+          "groups": {
+            "description": "Yalnızca sonucu olan gruplar",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchGroupDto"
+            }
+          }
+        },
+        "required": [
+          "query",
+          "groups"
+        ]
+      },
+      "AnnouncementCategory": {
+        "type": "string",
+        "enum": [
+          "ACADEMIC",
+          "CAMPUS",
+          "DINING",
+          "CAREER",
+          "TRANSPORT"
+        ]
+      },
+      "AnnouncementSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "excerpt": {
+            "type": "string",
+            "example": "Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak."
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri"
+          },
+          "isPinned": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "excerpt",
+          "category",
+          "unit",
+          "isPinned",
+          "publishedAt"
+        ]
+      },
+      "KeyDateDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Final sınavları"
+          },
+          "value": {
+            "type": "string",
+            "example": "5–16 Oca 2027"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      },
+      "AttachmentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Final_Programi_Guz_2026.pdf"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://www.firat.edu.tr/files/final-programi.pdf"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "AnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "excerpt": {
+            "type": "string",
+            "example": "Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak."
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri"
+          },
+          "isPinned": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "description": "Düz metin; paragraflar boş satırla ayrılır"
+          },
+          "keyDates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateDto"
+            }
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDto"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "excerpt",
+          "category",
+          "unit",
+          "isPinned",
+          "publishedAt",
+          "body",
+          "keyDates",
+          "attachments",
+          "expiresAt"
+        ]
+      },
+      "AnnouncementStatus": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "SCHEDULED",
+          "PUBLISHED",
+          "EXPIRED"
+        ]
+      },
+      "AnnouncementAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "excerpt": {
+            "type": "string",
+            "example": "Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak."
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri"
+          },
+          "isPinned": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "description": "Düz metin; paragraflar boş satırla ayrılır"
+          },
+          "keyDates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateDto"
+            }
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDto"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementStatus"
+              }
+            ]
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Yayına girince herkese bildirim gönderilir"
+          },
+          "notifiedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "excerpt",
+          "category",
+          "unit",
+          "isPinned",
+          "publishedAt",
+          "body",
+          "keyDates",
+          "attachments",
+          "expiresAt",
+          "status",
+          "notify",
+          "notifiedAt",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "KeyDateInput": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Final sınavları",
+            "maxLength": 40
+          },
+          "value": {
+            "type": "string",
+            "example": "5–16 Oca 2027",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      },
+      "AttachmentInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Final_Programi.pdf",
+            "maxLength": 80
+          },
+          "url": {
+            "type": "string",
+            "example": "https://www.firat.edu.tr/files/final-programi.pdf"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "CreateAnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 140
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10000,
+            "description": "Paragrafları boş satırla ayırın"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "isPinned": {
+            "type": "boolean",
+            "default": false
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "keyDates": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateInput"
+            }
+          },
+          "attachments": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            }
+          },
+          "notify": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayına girince herkese bildirim gönder"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "category",
+          "unit"
+        ]
+      },
+      "UpdateAnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 140
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10000,
+            "description": "Paragrafları boş satırla ayırın"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "isPinned": {
+            "type": "boolean",
+            "default": false
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "keyDates": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateInput"
+            }
+          },
+          "attachments": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            }
+          },
+          "notify": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayına girince herkese bildirim gönder"
+          }
+        }
+      },
+      "NotificationType": {
+        "type": "string",
+        "enum": [
+          "ANNOUNCEMENT",
+          "EVENT",
+          "COMMUNITY",
+          "LISTING",
+          "MENU",
+          "CAMPAIGN",
+          "COMMENT",
+          "SYSTEM"
+        ]
+      },
+      "NotificationDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationType"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "body": {
+            "type": "string",
+            "example": "Öğrenci İşleri · Final sınavları 5–16 Ocak tarihleri arasında."
+          },
+          "route": {
+            "type": "string",
+            "nullable": true,
+            "description": "Dokununca açılacak uygulama içi yol",
+            "example": "/announcements/6f1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11"
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "body",
+          "route",
+          "readAt",
+          "createdAt"
+        ]
+      },
+      "UnreadCountDto": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number",
+            "example": 3
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "ConfigurableNotificationType": {
+        "type": "string",
+        "enum": [
+          "ANNOUNCEMENT",
+          "EVENT",
+          "COMMUNITY",
+          "LISTING",
+          "MENU",
+          "CAMPAIGN",
+          "COMMENT"
+        ]
+      },
+      "NotificationSettingsDto": {
+        "type": "object",
+        "properties": {
+          "disabledTypes": {
+            "type": "array",
+            "example": [
+              "CAMPAIGN"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ConfigurableNotificationType"
+            }
+          }
+        },
+        "required": [
+          "disabledTypes"
+        ]
+      },
+      "RegisterDeviceDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "ios",
+              "android"
+            ]
+          }
+        },
+        "required": [
+          "token",
+          "platform"
+        ]
+      },
+      "NotificationStatsDto": {
+        "type": "object",
+        "properties": {
+          "devices": {
+            "type": "number",
+            "example": 860,
+            "description": "Push alabilen telefon sayısı"
+          },
+          "usersWithDevices": {
+            "type": "number",
+            "example": 812,
+            "description": "En az bir telefonu kayıtlı kullanıcı"
+          },
+          "sentLast7Days": {
+            "type": "number",
+            "example": 15400,
+            "description": "Son 7 günde oluşturulan bildirim"
+          }
+        },
+        "required": [
+          "devices",
+          "usersWithDevices",
+          "sentLast7Days"
+        ]
+      },
+      "BroadcastResultDto": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "number",
+            "example": 1240,
+            "description": "Bildirimin gittiği kullanıcı sayısı"
+          }
+        },
+        "required": [
+          "recipients"
+        ]
+      },
+      "BroadcastDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Kampüs uygulaması güncellendi",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "body": {
+            "type": "string",
+            "example": "Yeni sürümde yemekhane menüsü ve harita eklendi.",
+            "maxLength": 240
+          },
+          "route": {
+            "type": "string",
+            "example": "/announcements",
+            "description": "Dokununca açılacak ekran"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
       },
       "CodeSentDto": {
         "type": "object",

@@ -66,13 +66,17 @@ model User {
   /// Hesap silindiğinde dolar; kişisel bilgiler aynı anda temizlenir (profile)
   deletedAt         DateTime? @map("deleted_at")
 
-  roles         UserRole[]
-  auditLogs     AuditLog[]
+  roles               UserRole[]
+  auditLogs           AuditLog[]
   // auth
-  refreshTokens RefreshToken[]
-  emailCodes    EmailCode[]
+  refreshTokens       RefreshToken[]
+  emailCodes          EmailCode[]
   // profile
-  profile       Profile?
+  profile             Profile?
+  // notifications
+  notifications       Notification[]
+  deviceTokens        DeviceToken[]
+  notificationSetting NotificationSetting?
 
   @@index([createdAt])
   @@map("users")

@@ -30,13 +30,13 @@ import {
 import { useAuth } from '@/core/auth/use-auth';
 import { type ThemePreference, usePreferences } from '@/core/preferences';
 import { signOut } from '@/features/auth/api';
+import { NotificationSettingsGroup } from '@/features/notifications/notification-settings';
 import { useDeleteAccount, useMyProfile } from '@/features/profile/api';
 import { useTheme } from '@/theme';
 
 /**
  * Ayarlar — Sahibi: Üye 2
- * Misafir yalnızca temayı görür. Bildirim tercihleri notifications modülü hazır olunca "Bildirimler"
- * grubu olarak eklenecek.
+ * Misafir yalnızca temayı ve KVKK metnini görür. Bildirim tercihleri notifications modülünden gelir.
  */
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -68,6 +68,10 @@ export default function SettingsScreen() {
 
         {isSignedIn ? (
           <>
+            <Group title={t('notifications.settings.group')}>
+              <NotificationSettingsGroup />
+            </Group>
+
             <Group title={t('profile.settingsScreen.privacy')}>
               <ListGroup>
                 <ListRow

@@ -2,7 +2,7 @@
  * Anasayfa örnek verisi — Sahibi: Üye 1
  * Diğer modüllerin API'si hazır olunca her blok o modülün hook'uyla değişir ve bu dosyadan silinir:
  * menü → features/menu (Üye 5) · etkinlikler → features/events (Üye 3)
- * kampanyalar → features/campaigns (Üye 5) · duyurular → features/announcements (Üye 1)
+ * kampanyalar → features/campaigns (Üye 5). Duyurular ve bildirim sayısı artık gerçek veriden gelir.
  */
 const img = (id: string, w: number, h: number) =>
   `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format`;
@@ -66,26 +66,3 @@ export const deals = [
     where: 'Harput Mah.',
   },
 ];
-
-export const announcements = [
-  {
-    id: 'a1',
-    kind: 'academic' as const,
-    title: 'Final sınav programı yayımlandı',
-    meta: 'Öğrenci İşleri · 2 saat önce',
-  },
-  {
-    id: 'a2',
-    kind: 'deadline' as const,
-    title: 'Kayıt yenileme son gün 27 Kasım',
-    meta: 'Rektörlük · Dün',
-  },
-  {
-    id: 'a3',
-    kind: 'transport' as const,
-    title: 'Kampüs ringi sefer saatleri değişti',
-    meta: 'Ulaşım · 20 Kas 2026',
-  },
-];
-
-export const unreadNotifications = 3;

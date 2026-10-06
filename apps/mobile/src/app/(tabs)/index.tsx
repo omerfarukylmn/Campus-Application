@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { Bell, Bus, ChevronRight, FileText, Megaphone, Search } from 'lucide-react-native';
+import { Bell, ChevronRight, Search } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,23 +13,18 @@ import {
   IconButton,
   ImageCard,
   LargeTitleScreen,
-  ListGroup,
-  ListRow,
   SearchBar,
-  type Tone,
 } from '@/components/ui';
+import { usePullToRefresh } from '@/core/api/use-pull-to-refresh';
 import { useAuth } from '@/core/auth/use-auth';
-import { announcements, deals, unreadNotifications, upcomingEvents } from '@/features/home/mocks';
+import { announcementsKeys } from '@/features/announcements/api';
+import { LatestAnnouncements } from '@/features/announcements/latest-announcements';
+import { deals, upcomingEvents } from '@/features/home/mocks';
 import { WelcomeCard } from '@/features/home/welcome-card';
 import { LinkGrid } from '@/features/links/link-grid';
 import { linksKeys } from '@/features/links/use-links';
+import { notificationsKeys, useUnreadCount } from '@/features/notifications/api';
 import { useTheme } from '@/theme';
-
-const ANNOUNCEMENT_STYLE = {
-  academic: { icon: Megaphone, tone: 'primary' as Tone },
-  deadline: { icon: FileText, tone: 'warning' as Tone },
-  transport: { icon: Bus, tone: 'success' as Tone },
-};
 
 /** Bölüm: başlık + isteğe bağlı "Tümü" bağlantısı */
 function Section({
@@ -58,19 +53,29 @@ function Section({
 /**
  * Anasayfa — Sahibi: Üye 1 · ÖRNEK EKRAN (Figma Make → React Native aktarımı)
  * Kaynak tasarım: design/make/src/kampus/Home.tsx. Ekran yalnızca @/components/ui bileşenleri ve tema tokenlarıyla kurulur.
- * Diğer modüllerin kartları (menü, etkinlik, kampanya) şimdilik features/home/mocks.ts'ten gelir.
+ * Duyurular, linkler ve bildirim sayısı API'den; menü, etkinlik ve kampanya kartları o modüller
+ * bitene kadar features/home/mocks.ts'ten gelir.
  */
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isSignedIn } = useAuth();
   const { spacing, colors } = useTheme();
   const queryClient = useQueryClient();
+  const unread = useUnreadCount(isSignedIn);
+  const refresh = usePullToRefresh(() =>
+    Promise.all(
+      [linksKeys.all, announcementsKeys.all, notificationsKeys.all].map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey }),
+      ),
+    ),
+  );
 
   return (
     <LargeTitleScreen
       title={t('common.appName')}
-      onRefresh={() => void queryClient.invalidateQueries({ queryKey: linksKeys.all })}
+      refreshing={refresh.refreshing}
+      onRefresh={refresh.onRefresh}
       right={
         <>
           <IconButton
@@ -81,8 +86,8 @@ export default function HomeScreen() {
           <IconButton
             icon={Bell}
             label={t('notifications.title')}
-            count={unreadNotifications}
-            onPress={() => router.push('/notifications')}
+            count={unread.data}
+            onPress={() => router.push(isSignedIn ? '/notifications' : '/login')}
           />
         </>
       }
@@ -176,20 +181,9 @@ export default function HomeScreen() {
       <Appear index={5}>
         <Section
           title={t('common.home.announcements')}
-          onSeeAll={() => router.push('/notifications')}
+          onSeeAll={() => router.push('/announcements')}
         >
-          <ListGroup>
-            {announcements.map((a) => (
-              <ListRow
-                key={a.id}
-                icon={ANNOUNCEMENT_STYLE[a.kind].icon}
-                tone={ANNOUNCEMENT_STYLE[a.kind].tone}
-                title={a.title}
-                subtitle={a.meta}
-                onPress={() => router.push('/notifications')}
-              />
-            ))}
-          </ListGroup>
+          <LatestAnnouncements />
         </Section>
       </Appear>
 

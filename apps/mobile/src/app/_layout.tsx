@@ -19,14 +19,16 @@ import { queryClient } from '@/core/api/query-client';
 import { useAuthStore } from '@/core/auth/auth-store';
 import { useStoresHydrated } from '@/core/hydration';
 import { usePreferences } from '@/core/preferences';
+import { usePushNotifications } from '@/features/notifications/push';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 /**
  * Kök yerleşim — Sahibi: Üye 4
- * Sağlayıcılar (hareket/jest, güvenli alan, TanStack Query, kısa bildirim, çeviri), Inter yazı tipi ve
- * oturuma göre hangi ekranların açık olduğu (Stack.Protected) burada kurulur:
+ * Sağlayıcılar (hareket/jest, güvenli alan, TanStack Query, kısa bildirim, çeviri), Inter yazı tipi,
+ * telefon bildirimleri (usePushNotifications) ve oturuma göre hangi ekranların açık olduğu
+ * (Stack.Protected) burada kurulur:
  *   ilk açılış → tanıtım · giriş yok → (auth) · giriş var veya misafir → uygulama
  * Yeni ekranlar src/app altına dosya olarak eklendiğinde otomatik tanınır; bu dosyayı değiştirmeniz gerekmez.
  */
@@ -39,6 +41,7 @@ export default function RootLayout() {
 
   const signedIn = useAuthStore((state) => state.user !== null);
   const { seenOnboarding, guest, theme } = usePreferences();
+  usePushNotifications(signedIn);
 
   useEffect(() => {
     // Ayarlar → Tema: telefonun açık/koyu ayarını uygulama içinde geçersiz kılar (web'de yok)
@@ -76,10 +79,14 @@ export default function RootLayout() {
               <Stack.Protected guard={seenOnboarding && (signedIn || guest)}>
                 <Stack.Screen name="(tabs)" options={noHeader} />
                 <Stack.Screen name="profile/settings" options={noHeader} />
+                <Stack.Screen name="search" options={noHeader} />
+                <Stack.Screen name="announcements/index" options={noHeader} />
+                <Stack.Screen name="announcements/[id]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
                 <Stack.Screen name="profile/change-password" options={noHeader} />
+                <Stack.Screen name="notifications" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

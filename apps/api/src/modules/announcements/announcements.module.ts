@@ -1,11 +1,19 @@
 import { Module } from '@nestjs/common';
+import { NotificationsModule } from '../notifications/notifications.module.js';
+import { SearchModule } from '../search/search.module.js';
+import { AnnouncementsAdminController } from './announcements-admin.controller.js';
+import { AnnouncementsSearchProvider } from './announcements-search.provider.js';
+import { AnnouncementsController } from './announcements.controller.js';
+import { AnnouncementsService } from './announcements.service.js';
 
 /**
  * announcements modülü — Sahibi: Üye 1
- * Duyurular
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Duyurular: panelden yayımlama, zamanlama, sabitleme; yayına girince bildirim; aramaya katılır.
  */
-@Module({})
+@Module({
+  imports: [NotificationsModule, SearchModule],
+  controllers: [AnnouncementsController, AnnouncementsAdminController],
+  providers: [AnnouncementsService, AnnouncementsSearchProvider],
+  exports: [AnnouncementsService],
+})
 export class AnnouncementsModule {}

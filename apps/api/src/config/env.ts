@@ -13,6 +13,8 @@ export interface Env {
   /** smtp://kullanici:sifre@sunucu:587 — boşsa e-postalar gönderilmez, terminale yazılır (yalnızca geliştirme) */
   SMTP_URL?: string;
   MAIL_FROM: string;
+  /** Expo push erişim anahtarı (expo.dev → Access tokens). Boşsa push yine gider; üretimde önerilir */
+  EXPO_ACCESS_TOKEN?: string;
 }
 
 export function validateEnv(raw: Record<string, unknown>): Env {
@@ -58,5 +60,6 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     JWT_REFRESH_TTL_DAYS: refreshDays,
     SMTP_URL: smtpUrl,
     MAIL_FROM: read('MAIL_FROM') ?? 'Kampüs <no-reply@kampus.local>',
+    EXPO_ACCESS_TOKEN: read('EXPO_ACCESS_TOKEN'),
   };
 }

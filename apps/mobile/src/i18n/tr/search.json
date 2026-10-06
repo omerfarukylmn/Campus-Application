@@ -1,3 +1,27 @@
 {
-  "title": "Arama"
+  "title": "Arama",
+  "placeholder": "Etkinlik, mekan, duyuru, ilan ara",
+  "recent": "Son aramalar",
+  "noRecent": "Son araman yok.",
+  "removeRecent": "{{query}} aramasını sil",
+  "suggestions": "Öneriler",
+  "suggestionList": ["Final programı", "Yemekhane", "Kütüphane", "Ev arkadaşı", "Kampanya"],
+  "all": "Tümü",
+  "seeAll": "Tümü",
+  "types": {
+    "EVENT": "Etkinlikler",
+    "COMMUNITY": "Topluluklar",
+    "PLACE": "Mekanlar",
+    "ANNOUNCEMENT": "Duyurular",
+    "LISTING": "İlanlar",
+    "DORM": "Yurtlar",
+    "CAMPAIGN": "Kampanyalar",
+    "TOUR": "Turlar",
+    "LINK": "Önemli linkler"
+  },
+  "tooShort": "Aramak için en az 2 harf yaz.",
+  "noResultsTitle": "\"{{query}}\" için sonuç yok",
+  "noResultsText": "Yazımı kontrol et ya da daha genel bir kelimeyle tekrar dene.",
+  "clearSearch": "Aramayı temizle",
+  "moreResults": "{{count}} sonuç daha"
 }

@@ -74,6 +74,247 @@ export interface paths {
         patch: operations["LinksAdminController_update"];
         trace?: never;
     };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlik, mekan, duyuru, ilan, yurt ... hepsinde arama (Türkçe harf duyarsız) */
+        get: operations["SearchController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki duyurular: önce sabitlenenler, sonra en yeniler */
+        get: operations["AnnouncementsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Duyuru detayı */
+        get: operations["AnnouncementsController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm duyurular (taslak ve zamanlanmışlar dahil) */
+        get: operations["AnnouncementsAdminController_list"];
+        put?: never;
+        /** Duyuru ekle */
+        post: operations["AnnouncementsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Duyuruyu yayından kaldır */
+        delete: operations["AnnouncementsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Duyuruyu güncelle */
+        patch: operations["AnnouncementsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bildirimlerim (yeniden eskiye, sayfalı) */
+        get: operations["NotificationsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Okunmamış bildirim sayısı (anasayfadaki zil) */
+        get: operations["NotificationsController_unreadCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tümünü okundu işaretle */
+        post: operations["NotificationsController_markAllRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bildirimi okundu işaretle */
+        post: operations["NotificationsController_markRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bildirim tercihlerim */
+        get: operations["NotificationsController_settings"];
+        /** Bildirim tercihlerini kaydet (kapatılan türler) */
+        put: operations["NotificationsController_updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Telefonu push bildirimleri için kaydet */
+        post: operations["NotificationsController_registerDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Telefonun kaydını sil (çıkış yaparken) */
+        delete: operations["NotificationsController_unregisterDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Push alabilen telefon ve son 7 gün bildirim sayısı */
+        get: operations["NotificationsAdminController_stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/broadcast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bütün kullanıcılara sistem bildirimi gönder */
+        post: operations["NotificationsAdminController_broadcast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -477,6 +718,249 @@ export interface components {
             /** @default true */
             isActive: boolean;
         };
+        /** @enum {string} */
+        SearchType: "EVENT" | "COMMUNITY" | "PLACE" | "ANNOUNCEMENT" | "LISTING" | "DORM" | "CAMPAIGN" | "TOUR" | "LINK";
+        SearchHitDto: {
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Öğrenci İşleri · 21 Kas 2026 */
+            subtitle: string;
+            /** @example /announcements/6f1c2c1e-… */
+            route: string | null;
+            /** @example null */
+            url: string | null;
+            imageUrl: string | null;
+        };
+        SearchGroupDto: {
+            type: components["schemas"]["SearchType"];
+            /**
+             * @description Bu türde toplam eşleşme
+             * @example 12
+             */
+            total: number;
+            items: components["schemas"]["SearchHitDto"][];
+        };
+        SearchResultDto: {
+            /** @example final */
+            query: string;
+            /** @description Yalnızca sonucu olan gruplar */
+            groups: components["schemas"]["SearchGroupDto"][];
+        };
+        /** @enum {string} */
+        AnnouncementCategory: "ACADEMIC" | "CAMPUS" | "DINING" | "CAREER" | "TRANSPORT";
+        AnnouncementSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+        };
+        KeyDateDto: {
+            /** @example Final sınavları */
+            label: string;
+            /** @example 5–16 Oca 2027 */
+            value: string;
+        };
+        AttachmentDto: {
+            /** @example Final_Programi_Guz_2026.pdf */
+            name: string;
+            /** @example https://www.firat.edu.tr/files/final-programi.pdf */
+            url: string;
+        };
+        AnnouncementDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            body: string;
+            keyDates: components["schemas"]["KeyDateDto"][];
+            attachments: components["schemas"]["AttachmentDto"][];
+            /** Format: date-time */
+            expiresAt: string | null;
+        };
+        /** @enum {string} */
+        AnnouncementStatus: "DRAFT" | "SCHEDULED" | "PUBLISHED" | "EXPIRED";
+        AnnouncementAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            body: string;
+            keyDates: components["schemas"]["KeyDateDto"][];
+            attachments: components["schemas"]["AttachmentDto"][];
+            /** Format: date-time */
+            expiresAt: string | null;
+            status: components["schemas"]["AnnouncementStatus"];
+            /** @description Yayına girince herkese bildirim gönderilir */
+            notify: boolean;
+            /** Format: date-time */
+            notifiedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        KeyDateInput: {
+            /** @example Final sınavları */
+            label: string;
+            /** @example 5–16 Oca 2027 */
+            value: string;
+        };
+        AttachmentInput: {
+            /** @example Final_Programi.pdf */
+            name: string;
+            /** @example https://www.firat.edu.tr/files/final-programi.pdf */
+            url: string;
+        };
+        CreateAnnouncementDto: {
+            title: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            /** @default false */
+            isPinned: boolean;
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince herkese bildirim gönder
+             * @default false
+             */
+            notify: boolean;
+        };
+        UpdateAnnouncementDto: {
+            title?: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body?: string;
+            category?: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit?: string;
+            /** @default false */
+            isPinned: boolean;
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince herkese bildirim gönder
+             * @default false
+             */
+            notify: boolean;
+        };
+        /** @enum {string} */
+        NotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "SYSTEM";
+        NotificationDto: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["NotificationType"];
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Öğrenci İşleri · Final sınavları 5–16 Ocak tarihleri arasında. */
+            body: string;
+            /**
+             * @description Dokununca açılacak uygulama içi yol
+             * @example /announcements/6f1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11
+             */
+            route: string | null;
+            /** Format: date-time */
+            readAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UnreadCountDto: {
+            /** @example 3 */
+            count: number;
+        };
+        /** @enum {string} */
+        ConfigurableNotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT";
+        NotificationSettingsDto: {
+            /**
+             * @example [
+             *       "CAMPAIGN"
+             *     ]
+             */
+            disabledTypes: components["schemas"]["ConfigurableNotificationType"][];
+        };
+        RegisterDeviceDto: {
+            /** @example ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx] */
+            token: string;
+            /** @enum {string} */
+            platform: "ios" | "android";
+        };
+        NotificationStatsDto: {
+            /**
+             * @description Push alabilen telefon sayısı
+             * @example 860
+             */
+            devices: number;
+            /**
+             * @description En az bir telefonu kayıtlı kullanıcı
+             * @example 812
+             */
+            usersWithDevices: number;
+            /**
+             * @description Son 7 günde oluşturulan bildirim
+             * @example 15400
+             */
+            sentLast7Days: number;
+        };
+        BroadcastResultDto: {
+            /**
+             * @description Bildirimin gittiği kullanıcı sayısı
+             * @example 1240
+             */
+            recipients: number;
+        };
+        BroadcastDto: {
+            /** @example Kampüs uygulaması güncellendi */
+            title: string;
+            /** @example Yeni sürümde yemekhane menüsü ve harita eklendi. */
+            body: string;
+            /**
+             * @description Dokununca açılacak ekran
+             * @example /announcements
+             */
+            route?: string;
+        };
         CodeSentDto: {
             /** @example ayse.yilmaz@firat.edu.tr */
             email: string;
@@ -830,6 +1314,399 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["LinkDto"];
+                    };
+                };
+            };
+        };
+    };
+    SearchController_search: {
+        parameters: {
+            query: {
+                q: string;
+                type?: components["schemas"]["SearchType"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SearchResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["AnnouncementCategory"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["AnnouncementCategory"];
+                /** @description Başlık, birim veya metinde ara */
+                search?: string;
+                status?: components["schemas"]["AnnouncementStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAnnouncementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AnnouncementsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAnnouncementDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_unreadCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UnreadCountDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_registerDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDeviceDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_unregisterDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsAdminController_stats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationStatsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsAdminController_broadcast: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BroadcastDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BroadcastResultDto"];
                     };
                 };
             };

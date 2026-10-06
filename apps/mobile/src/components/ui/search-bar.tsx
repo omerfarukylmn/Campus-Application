@@ -63,7 +63,7 @@ export function SearchBar({
         onSubmitEditing={onSubmitEditing}
         returnKeyType="search"
         accessibilityLabel={placeholder}
-        style={[styles.flex, typography.body, { color: colors.text, paddingVertical: 12 }]}
+        style={[styles.input, typography.body, { color: colors.text, paddingVertical: 12 }]}
       />
       {value ? (
         <Pressable
@@ -82,4 +82,6 @@ export function SearchBar({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   flex: { flex: 1 },
+  // minWidth 0: dar alanda simge değil yazı kutusu küçülsün
+  input: { flex: 1, minWidth: 0 },
 });

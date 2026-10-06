@@ -6,6 +6,7 @@ import { ApiClientError } from '@/core/api/errors';
 import { queryClient } from '@/core/api/query-client';
 import { useAuthStore } from '@/core/auth/auth-store';
 import { usePreferences } from '@/core/preferences';
+import { unregisterPushDevice } from '@/features/notifications/push';
 
 /**
  * Giriş, kayıt ve şifre işlemleri — Sahibi: Üye 2
@@ -82,8 +83,12 @@ export function useChangePassword() {
   });
 }
 
-/** Çıkış: sunucudaki oturumu kapatmaya çalışır (internet yoksa da çıkış yapılır), önbelleği temizler */
+/**
+ * Çıkış: bu telefonun bildirim kaydını siler, sunucudaki oturumu kapatmaya çalışır
+ * (internet yoksa da çıkış yapılır), önbelleği temizler
+ */
 export async function signOut(): Promise<void> {
+  await unregisterPushDevice();
   const { refreshToken } = useAuthStore.getState();
   if (refreshToken) {
     await api.post('/auth/logout', { refreshToken }).catch(() => undefined);

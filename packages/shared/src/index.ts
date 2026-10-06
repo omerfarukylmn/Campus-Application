@@ -3,3 +3,4 @@ export * from './auth.js';
 export * from './enums.js';
 export * from './format.js';
 export * from './modules.js';
+export * from './search.js';
