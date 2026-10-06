@@ -16,6 +16,8 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
   label?: string;
   /** Hata mesajı; verilince çerçeve danger olur, kutu sallanır, yazı aşağı kayarak gelir */
   error?: string;
+  /** Mesaj göstermeden kırmızı çerçeve (hata mesajı formun üstündeki Banner'daysa) */
+  invalid?: boolean;
   /** Hata yokken altta gösterilen yardımcı yazı */
   helper?: string;
   leading?: LucideIcon;
@@ -33,6 +35,7 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
 export function TextField({
   label,
   error,
+  invalid = false,
   helper,
   leading: Leading,
   trailing,
@@ -46,15 +49,19 @@ export function TextField({
   const [focused, setFocused] = useState(false);
   const ring = useSharedValue(0);
   const shake = useSharedValue(0);
-  const prev = useRef({ error, shakeKey });
+  const failed = !!error || invalid;
+  const prev = useRef({ failed, error, shakeKey });
 
   useEffect(() => {
-    ring.set(withTiming(error ? 2 : focused ? 1 : 0, { duration: motion.duration.fast }));
-  }, [error, focused, ring, motion.duration.fast]);
+    ring.set(withTiming(failed ? 2 : focused ? 1 : 0, { duration: motion.duration.fast }));
+  }, [failed, focused, ring, motion.duration.fast]);
 
   useEffect(() => {
-    const changed = error !== prev.current.error || shakeKey !== prev.current.shakeKey;
-    if (error && changed) {
+    const changed =
+      failed !== prev.current.failed ||
+      error !== prev.current.error ||
+      shakeKey !== prev.current.shakeKey;
+    if (failed && changed) {
       const d = { duration: 60 };
       shake.set(
         withSequence(
@@ -66,8 +73,8 @@ export function TextField({
         ),
       );
     }
-    prev.current = { error, shakeKey };
-  }, [error, shakeKey, shake]);
+    prev.current = { failed, error, shakeKey };
+  }, [failed, error, shakeKey, shake]);
 
   const boxStyle = useAnimatedStyle(() => ({
     borderColor: interpolateColor(

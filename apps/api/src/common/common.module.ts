@@ -7,6 +7,8 @@ import { AuditService } from './audit/audit.service.js';
 import { AppException } from './errors/app.exception.js';
 import { AllExceptionsFilter } from './filters/all-exceptions.filter.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { UserLifecycleService } from './lifecycle/user-lifecycle.service.js';
+import { MailService } from './mail/mail.service.js';
 import { RolesGuard } from './guards/roles.guard.js';
 import { ResponseInterceptor } from './interceptors/response.interceptor.js';
 
@@ -18,7 +20,7 @@ function toValidationDetails(errors: ValidationError[]): unknown[] {
 }
 
 /**
- * Tüm uygulamaya uygulanan altyapı: doğrulama, JWT + rol kontrolü, yanıt zarfı, hata biçimi, audit log.
+ * Tüm uygulamaya uygulanan altyapı: doğrulama, JWT + rol kontrolü, yanıt zarfı, hata biçimi, audit log, e-posta.
  * Sahibi: Üye 2. Modüller bu dosyayı değiştirmez; buradaki parçaları kullanır.
  */
 @Global()
@@ -34,6 +36,8 @@ function toValidationDetails(errors: ValidationError[]): unknown[] {
   ],
   providers: [
     AuditService,
+    MailService,
+    UserLifecycleService,
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
@@ -54,6 +58,6 @@ function toValidationDetails(errors: ValidationError[]): unknown[] {
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
   ],
-  exports: [AuditService, JwtModule],
+  exports: [AuditService, MailService, UserLifecycleService, JwtModule],
 })
 export class CommonModule {}

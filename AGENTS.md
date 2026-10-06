@@ -149,7 +149,7 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
   - Eylem: Button, ActionButton, IconButton, LikeButton, Fab, PressableScale
   - Form: TextField, SearchBar, Select, Chip, FilterChips, Tabs, Segmented, Switch, Checkbox, RadioMark
   - Gösterim: Badge, StatusBadge, Avatar, Rating, CountUp, CountText, Photo, ImageCard
-  - Durum ve pencere: Skeleton, EmptyState, ErrorState, Sheet, useSnackbar
+  - Durum ve pencere: Skeleton, EmptyState, ErrorState, Banner, Sheet, Dialog, useSnackbar
 - Eksik bileşeni kendi feature klasöründe geçici yaz ve Üye 1'e değişiklik talebi aç.
 - Simgeler yalnızca `lucide-react-native`'den (`<Heart size={20} color={colors.text} />`); @expo/vector-icons kullanma.
 - Animasyon yalnızca Reanimated 4 ile ve `useTheme().motion` tokenlarıyla (süre, eğri, yay). Paylaşılan değer `.get()` ile
@@ -158,6 +158,8 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
   ekranın üstünde yüzer. LargeTitleScreen bunu kendisi yapar.
 - Her veri ekranında yükleniyor (Skeleton), boş (EmptyState), hata (ErrorState + tekrar dene) durumu ve çekip yenileme bulunur.
 - Rol kontrolü `useAuth().hasRole(...)` ile yalnızca arayüzü gizler; asıl kontrol backend'dedir.
+  Misafir (`useAuth().isGuest`) giriş isteyen bir işleme basarsa `router.push('/login')` ile giriş ekranına gönderilir.
+  Oturum açılınca/kapanınca yönlendirme kök yerleşimdeki `Stack.Protected` ile kendiliğinden olur; ekranlar yönlendirme yazmaz.
 - Erişilebilirlik: dokunma alanı en az 44, anlamlı `accessibilityLabel`.
 - `ios/` ve `android/` klasörleri üretilir; elle oluşturma veya düzenleme.
 

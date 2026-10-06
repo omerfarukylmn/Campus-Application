@@ -1,15 +1,73 @@
-import { useTranslation } from 'react-i18next';
-import { EmptyState, Screen } from '@/components/ui';
+import { RefreshControl, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import { ErrorState, Skeleton, useTabBarSpace } from '@/components/ui';
+import { useAuth } from '@/core/auth/use-auth';
+import { useMyProfile } from '@/features/profile/api';
+import { GuestProfile } from '@/features/profile/guest-profile';
+import { ProfileHeader } from '@/features/profile/profile-header';
+import { useTheme } from '@/theme';
 
-/** Profil ve ayarlar — Sahibi: Üye 2 */
+/**
+ * Profil sekmesi — Sahibi: Üye 2
+ * Giriş yapılmadıysa misafir ekranı. Katıldığım etkinlikler, ilanlarım ve yorumlarım bölümleri
+ * ilgili modüller (events, listings, comments) hazır olunca başlığın altına eklenecek.
+ */
 export default function ProfileScreen() {
-  const { t } = useTranslation();
+  const { isSignedIn } = useAuth();
+  return isSignedIn ? <SignedInProfile /> : <GuestProfile />;
+}
+
+function SignedInProfile() {
+  const { colors, spacing } = useTheme();
+  const bottom = useTabBarSpace();
+  const profile = useMyProfile();
+  const scrollY = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((e) => {
+    scrollY.set(e.contentOffset.y);
+  });
+
+  if (profile.isPending) {
+    return (
+      <View style={[styles.flex, { backgroundColor: colors.background }]}>
+        <Skeleton height={190} radius={0} />
+        <View style={{ padding: spacing.lg, gap: spacing.md, marginTop: -42 }}>
+          <Skeleton width={90} height={90} radius={45} />
+          <Skeleton width="60%" height={24} />
+          <Skeleton width="45%" height={16} />
+        </View>
+      </View>
+    );
+  }
+
+  if (profile.isError) {
+    return (
+      <View style={[styles.flex, styles.center, { backgroundColor: colors.background }]}>
+        <ErrorState message={profile.error.message} onRetry={() => profile.refetch()} />
+      </View>
+    );
+  }
+
   return (
-    <Screen>
-      <EmptyState
-        title={t('profile.title')}
-        description={t('common.comingSoon', { owner: 'Üye 2' })}
-      />
-    </Screen>
+    <Animated.ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={{ paddingBottom: bottom }}
+      onScroll={onScroll}
+      scrollEventThrottle={16}
+      refreshControl={
+        <RefreshControl
+          refreshing={profile.isRefetching}
+          onRefresh={() => profile.refetch()}
+          tintColor={colors.primary}
+          colors={[colors.primary]}
+        />
+      }
+    >
+      <ProfileHeader profile={profile.data} scrollY={scrollY} />
+    </Animated.ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  center: { justifyContent: 'center' },
+});

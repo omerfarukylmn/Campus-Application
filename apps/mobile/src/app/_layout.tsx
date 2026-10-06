@@ -11,25 +11,40 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet } from 'react-native';
+import { Appearance, Platform, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SnackbarProvider } from '@/components/ui';
 import { queryClient } from '@/core/api/query-client';
+import { useAuthStore } from '@/core/auth/auth-store';
+import { useStoresHydrated } from '@/core/hydration';
+import { usePreferences } from '@/core/preferences';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 /**
  * Kök yerleşim — Sahibi: Üye 4
- * Sağlayıcılar (hareket/jest, güvenli alan, TanStack Query, kısa bildirim, çeviri) ve Inter yazı tipi burada kurulur.
+ * Sağlayıcılar (hareket/jest, güvenli alan, TanStack Query, kısa bildirim, çeviri), Inter yazı tipi ve
+ * oturuma göre hangi ekranların açık olduğu (Stack.Protected) burada kurulur:
+ *   ilk açılış → tanıtım · giriş yok → (auth) · giriş var veya misafir → uygulama
  * Yeni ekranlar src/app altına dosya olarak eklendiğinde otomatik tanınır; bu dosyayı değiştirmeniz gerekmez.
  */
 export default function RootLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [fontsLoaded, fontError] = useFonts({ Inter_400Regular, Inter_600SemiBold, Inter_700Bold });
-  const ready = fontsLoaded || !!fontError;
+  const hydrated = useStoresHydrated();
+  const ready = (fontsLoaded || !!fontError) && hydrated;
+
+  const signedIn = useAuthStore((state) => state.user !== null);
+  const { seenOnboarding, guest, theme } = usePreferences();
+
+  useEffect(() => {
+    // Ayarlar → Tema: telefonun açık/koyu ayarını uygulama içinde geçersiz kılar (web'de yok)
+    if (Platform.OS !== 'web')
+      Appearance.setColorScheme(theme === 'system' ? 'unspecified' : theme);
+  }, [theme]);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);
@@ -52,7 +67,20 @@ export default function RootLayout() {
                 contentStyle: { backgroundColor: colors.background },
               }}
             >
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Protected guard={!seenOnboarding}>
+                <Stack.Screen name="onboarding" options={noHeader} />
+              </Stack.Protected>
+              <Stack.Protected guard={seenOnboarding && !signedIn}>
+                <Stack.Screen name="(auth)" options={noHeader} />
+              </Stack.Protected>
+              <Stack.Protected guard={seenOnboarding && (signedIn || guest)}>
+                <Stack.Screen name="(tabs)" options={noHeader} />
+                <Stack.Screen name="profile/settings" options={noHeader} />
+              </Stack.Protected>
+              <Stack.Protected guard={signedIn}>
+                <Stack.Screen name="profile/edit" options={noHeader} />
+                <Stack.Screen name="profile/change-password" options={noHeader} />
+              </Stack.Protected>
             </Stack>
           </SnackbarProvider>
         </QueryClientProvider>
@@ -60,6 +88,9 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+/** Bu ekranlar kendi üst barını (TopBar) çizer */
+const noHeader = { headerShown: false } as const;
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },

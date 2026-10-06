@@ -8,6 +8,11 @@ export interface Env {
   DATABASE_URL: string;
   JWT_ACCESS_SECRET: string;
   JWT_ACCESS_TTL: string;
+  /** Yenileme anahtarının ömrü (gün) */
+  JWT_REFRESH_TTL_DAYS: number;
+  /** smtp://kullanici:sifre@sunucu:587 — boşsa e-postalar gönderilmez, terminale yazılır (yalnızca geliştirme) */
+  SMTP_URL?: string;
+  MAIL_FROM: string;
 }
 
 export function validateEnv(raw: Record<string, unknown>): Env {
@@ -30,6 +35,16 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     errors.push('NODE_ENV development, test veya production olmalı');
   }
 
+  const refreshDays = Number(read('JWT_REFRESH_TTL_DAYS') ?? 30);
+  if (!Number.isInteger(refreshDays) || refreshDays < 1 || refreshDays > 365) {
+    errors.push('JWT_REFRESH_TTL_DAYS 1 ile 365 arasında bir tam sayı olmalı');
+  }
+
+  const smtpUrl = read('SMTP_URL');
+  if (nodeEnv === 'production' && !smtpUrl) {
+    errors.push('SMTP_URL üretimde zorunlu (doğrulama kodları e-postayla gider)');
+  }
+
   if (errors.length > 0) {
     throw new Error(`Ortam değişkenleri hatalı:\n- ${errors.join('\n- ')}`);
   }
@@ -40,5 +55,8 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     DATABASE_URL: databaseUrl as string,
     JWT_ACCESS_SECRET: jwtSecret as string,
     JWT_ACCESS_TTL: read('JWT_ACCESS_TTL') ?? '15m',
+    JWT_REFRESH_TTL_DAYS: refreshDays,
+    SMTP_URL: smtpUrl,
+    MAIL_FROM: read('MAIL_FROM') ?? 'Kampüs <no-reply@kampus.local>',
   };
 }

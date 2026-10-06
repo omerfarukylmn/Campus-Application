@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { isUniversityEmail, isValidPassword, normalizeEmail, passwordStrength } from './auth.js';
+
+describe('isUniversityEmail', () => {
+  it('yalnızca @firat.edu.tr adreslerini kabul eder', () => {
+    expect(isUniversityEmail('ayse.yilmaz@firat.edu.tr')).toBe(true);
+    expect(isUniversityEmail('220260007@firat.edu.tr')).toBe(true);
+    expect(isUniversityEmail('  Ayse.Yilmaz@FIRAT.edu.tr ')).toBe(true);
+    expect(isUniversityEmail('ayse@gmail.com')).toBe(false);
+    expect(isUniversityEmail('ayse@ogr.firat.edu.tr.evil.com')).toBe(false);
+    expect(isUniversityEmail('ayse@sahte-firat.edu.tr')).toBe(false);
+    expect(isUniversityEmail('@firat.edu.tr')).toBe(false);
+    expect(isUniversityEmail('ay se@firat.edu.tr')).toBe(false);
+  });
+
+  it('e-postayı küçük harfe çevirip boşlukları atar', () => {
+    expect(normalizeEmail(' Ayse@Firat.EDU.tr ')).toBe('ayse@firat.edu.tr');
+  });
+});
+
+describe('şifre kuralları', () => {
+  it('en az 8 karakter, bir harf ve bir rakam ister', () => {
+    expect(isValidPassword('kampus12')).toBe(true);
+    expect(isValidPassword('kampüs12')).toBe(true);
+    expect(isValidPassword('kampus')).toBe(false);
+    expect(isValidPassword('12345678')).toBe(false);
+    expect(isValidPassword('abcdefgh')).toBe(false);
+  });
+
+  it('güç puanı uzunluk, büyük/küçük harf ve sembolle artar', () => {
+    expect(passwordStrength('kısa1')).toBe(0);
+    expect(passwordStrength('kampus12')).toBe(1);
+    expect(passwordStrength('Kampus12')).toBe(2);
+    expect(passwordStrength('Kampus2026!uzun')).toBe(4);
+  });
+});

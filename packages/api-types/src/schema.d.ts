@@ -74,6 +74,350 @@ export interface paths {
         patch: operations["LinksAdminController_update"];
         trace?: never;
     };
+    "/api/v1/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kayıt ol (@firat.edu.tr); e-postaya doğrulama kodu gider */
+        post: operations["AuthController_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-postadaki kodu doğrula ve oturum aç */
+        post: operations["AuthController_verifyEmail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Doğrulama kodunu yeniden gönder (60 saniyede bir) */
+        post: operations["AuthController_resendVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-posta ve şifreyle giriş */
+        post: operations["AuthController_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yenileme anahtarıyla yeni erişim anahtarı al */
+        post: operations["AuthController_refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bu cihazdaki oturumu kapat */
+        post: operations["AuthController_logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Şifre sıfırlama kodu gönder */
+        post: operations["AuthController_forgotPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/verify-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sıfırlama kodunu doğrula; yeni şifre için anahtar al */
+        post: operations["AuthController_verifyResetCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yeni şifreyi kaydet; tüm cihazlardan çıkış yapılır */
+        post: operations["AuthController_resetPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Şifreyi değiştir (giriş yapmış kullanıcı); diğer cihazlardan çıkılır */
+        post: operations["AuthController_changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcılar (arama, rol ve durum filtresi) */
+        get: operations["UsersAdminController_findAll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcı ayrıntısı */
+        get: operations["UsersAdminController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rolleri değiştir */
+        put: operations["UsersAdminController_setRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hesabı askıya al (gerekçe zorunlu) */
+        post: operations["UsersAdminController_suspend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/unsuspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Askıyı kaldır */
+        post: operations["UsersAdminController_unsuspend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşlem kayıtları (onay, silme, rol değişikliği ...) */
+        get: operations["AuditLogsAdminController_findAll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bölüm listesi (kayıt ve profil formu) */
+        get: operations["ProfileController_departmentList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kendi profilim */
+        get: operations["ProfileController_me"];
+        put?: never;
+        post?: never;
+        /** Hesabımı sil (geri alınamaz) */
+        delete: operations["ProfileController_deleteAccount"];
+        options?: never;
+        head?: never;
+        /** Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları) */
+        patch: operations["ProfileController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm bölümler (pasifler dahil) */
+        get: operations["DepartmentsAdminController_findAll"];
+        put?: never;
+        /** Bölüm ekle */
+        post: operations["DepartmentsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/departments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Bölüm sil (öğrencisi yoksa) */
+        delete: operations["DepartmentsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Bölüm güncelle / pasife al */
+        patch: operations["DepartmentsAdminController_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -132,6 +476,215 @@ export interface components {
             sortOrder?: number;
             /** @default true */
             isActive: boolean;
+        };
+        CodeSentDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** Format: date-time */
+            resendAvailableAt: string;
+        };
+        RegisterDto: {
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /**
+             * @description Yalnızca @firat.edu.tr
+             * @example ayse.yilmaz@firat.edu.tr
+             */
+            email: string;
+            /**
+             * @description En az 8 karakter, bir harf ve bir rakam
+             * @example kampus2026
+             */
+            password: string;
+            /**
+             * Format: uuid
+             * @description GET /profile/departments listesinden
+             */
+            departmentId?: string;
+            /**
+             * @example YEAR_3
+             * @enum {string}
+             */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD";
+            /** @description KVKK aydınlatma metni onayı; true olmalı */
+            kvkkAccepted: boolean;
+        };
+        /** @enum {string} */
+        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN";
+        SessionUserDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+        };
+        SessionDto: {
+            /** @description 15 dakika geçerli; Authorization: Bearer <accessToken> */
+            accessToken: string;
+            /** @description 30 gün geçerli; her kullanımda yenisi verilir */
+            refreshToken: string;
+            user: components["schemas"]["SessionUserDto"];
+        };
+        VerifyCodeDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /**
+             * @description 6 haneli kod
+             * @example 481903
+             */
+            code: string;
+        };
+        EmailDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+        };
+        LoginDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example kampus2026 */
+            password: string;
+        };
+        TokensDto: {
+            /** @description 15 dakika geçerli; Authorization: Bearer <accessToken> */
+            accessToken: string;
+            /** @description 30 gün geçerli; her kullanımda yenisi verilir */
+            refreshToken: string;
+        };
+        RefreshTokenDto: {
+            refreshToken: string;
+        };
+        ResetTokenDto: {
+            /** @description 10 dakika geçerli, tek kullanımlık */
+            resetToken: string;
+        };
+        ResetPasswordDto: {
+            /** @description POST /auth/password/verify-code yanıtındaki resetToken */
+            resetToken: string;
+            /** @example yeniSifre2026 */
+            newPassword: string;
+        };
+        ChangePasswordDto: {
+            currentPassword: string;
+            /** @example yeniSifre2026 */
+            newPassword: string;
+        };
+        UserAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+            isEmailVerified: boolean;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName?: string | null;
+            /** @example YEAR_3 */
+            classYear?: string | null;
+            /** Format: date-time */
+            suspendedAt?: string | null;
+            suspendReason?: string | null;
+            /** Format: date-time */
+            lastLoginAt?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SetRolesDto: {
+            /**
+             * @example [
+             *       "STUDENT"
+             *     ]
+             */
+            roles: components["schemas"]["Role"][];
+        };
+        SuspendUserDto: {
+            /** @example Topluluk kurallarını tekrar tekrar ihlal */
+            reason: string;
+        };
+        AuditActorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        AuditLogDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example roles.update */
+            action: string;
+            /** @example USER */
+            targetType: string;
+            targetId: string;
+            meta?: Record<string, never> | null;
+            actor?: components["schemas"]["AuditActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        DepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
+            /** @example Mühendislik Fakültesi */
+            faculty: string;
+            /** @example 0 */
+            sortOrder: number;
+            isActive: boolean;
+        };
+        ProfileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+            department?: components["schemas"]["DepartmentDto"] | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            avatarUrl?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            memberSince: string;
+            /** Format: date-time */
+            passwordChangedAt?: string | null;
+        };
+        UpdateProfileDto: {
+            /** @example Ayşe Yılmaz */
+            fullName?: string;
+            /**
+             * Format: uuid
+             * @description null: bölümü kaldır
+             */
+            departmentId?: string | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests?: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+        };
+        DeleteAccountDto: {
+            /** @description "Anladım, hesabımı silmek istiyorum" onayı; true olmalı */
+            confirm: boolean;
+        };
+        CreateDepartmentDto: {
+            /** @example Yazılım Mühendisliği */
+            name: string;
+            /** @example Teknoloji Fakültesi */
+            faculty: string;
+            /** @example 0 */
+            sortOrder?: number;
+            isActive?: boolean;
+        };
+        UpdateDepartmentDto: {
+            /** @example Yazılım Mühendisliği */
+            name?: string;
+            /** @example Teknoloji Fakültesi */
+            faculty?: string;
+            /** @example 0 */
+            sortOrder?: number;
+            isActive?: boolean;
         };
     };
     responses: never;
@@ -277,6 +830,605 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["LinkDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_verifyEmail: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SessionDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_resendVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_login: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SessionDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_refresh: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TokensDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_forgotPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_verifyResetCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ResetTokenDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_resetPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_changePassword: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TokensDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya e-postada arar */
+                search?: string;
+                role?: components["schemas"]["Role"];
+                status?: "active" | "suspended" | "unverified";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_setRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRolesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_suspend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuspendUserDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_unsuspend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuditLogsAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Önekle arar: "events." hepsini getirir */
+                action?: string;
+                targetType?: string;
+                targetId?: string;
+                actorId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuditLogDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_departmentList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"][];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProfileDto"];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProfileController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProfileDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDepartmentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DepartmentsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDepartmentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"];
                     };
                 };
             };

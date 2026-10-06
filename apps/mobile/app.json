@@ -24,7 +24,17 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "expo-secure-store", "expo-image"],
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-image",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Haritada nerede olduğunu göstermek ve sana yol tarifi vermek için konumunu kullanırız. Konumun sunucuya kaydedilmez."
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
     }

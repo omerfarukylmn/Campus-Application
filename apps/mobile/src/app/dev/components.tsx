@@ -22,12 +22,14 @@ import {
   Appear,
   Avatar,
   Badge,
+  Banner,
   Button,
   Card,
   Checkbox,
   Chip,
   CountText,
   CountUp,
+  Dialog,
   EmptyState,
   ErrorState,
   Fab,
@@ -110,6 +112,7 @@ export default function ComponentShowcase() {
   const [tries, setTries] = useState(0);
   const [query, setQuery] = useState('');
   const [sheet, setSheet] = useState(false);
+  const [dialog, setDialog] = useState(false);
   const [extended, setExtended] = useState(true);
   const [replay, setReplay] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -435,8 +438,11 @@ export default function ComponentShowcase() {
         </Section>
 
         <Section title="Pencereler">
+          <Banner message="E-posta veya şifre hatalı. 2 deneme hakkın kaldı." />
+          <Banner tone="warning" message="Etkinlik onay bekliyor." />
           <Row>
             <Button label="Alt sayfa aç" onPress={() => setSheet(true)} />
+            <Button label="Onay penceresi" variant="outline" onPress={() => setDialog(true)} />
             <Button
               label="Kısa bildirim"
               variant="tonal"
@@ -447,6 +453,29 @@ export default function ComponentShowcase() {
           </Row>
         </Section>
       </ScrollView>
+
+      <Dialog
+        visible={dialog}
+        onClose={() => setDialog(false)}
+        icon={Trash2}
+        tone="danger"
+        title="İlan kaldırılsın mı?"
+        description="İlan yayından kalkar ve mesajlar silinir. Bu işlem geri alınamaz."
+        actions={
+          <>
+            <Button fullWidth variant="tonal" label="Vazgeç" onPress={() => setDialog(false)} />
+            <Button
+              fullWidth
+              variant="danger"
+              label="Kaldır"
+              onPress={() => {
+                setDialog(false);
+                snackbar.show('İlan kaldırıldı.');
+              }}
+            />
+          </>
+        }
+      />
 
       <Sheet
         visible={sheet}

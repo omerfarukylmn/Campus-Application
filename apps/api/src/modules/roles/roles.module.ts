@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
+import { RolesService } from './roles.service.js';
 
 /**
  * roles modülü — Sahibi: Üye 2
- * Rol yardımcıları ve topluluk yöneticisi ataması
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Rol atama yardımcıları. Admin ekranı users modülünde; topluluk yöneticisi ataması communities modülünden
+ * RolesService.grant/revoke ile yapılır.
  */
-@Module({})
+@Module({
+  providers: [RolesService],
+  exports: [RolesService],
+})
 export class RolesModule {}

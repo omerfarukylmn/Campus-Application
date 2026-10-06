@@ -1,8 +1,9 @@
 import { LogoutOutlined } from '@ant-design/icons';
-import { Button, Layout, Menu, Spin, Typography } from 'antd';
+import { Button, Layout, Menu, Space, Spin, Typography } from 'antd';
 import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { clearToken } from '../core/auth';
+import { api } from '../core/api-client';
+import { clearToken, getRefreshToken, getUser } from '../core/auth';
 import { NAV_ITEMS } from './navigation';
 
 /** Panel iskeleti: sol menü + içerik alanı. Sahibi: Üye 1 */
@@ -10,7 +11,11 @@ export function AdminLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
+  const user = getUser();
+
   const signOut = () => {
+    const refreshToken = getRefreshToken();
+    if (refreshToken) void api.post('/auth/logout', { refreshToken }).catch(() => undefined);
     clearToken();
     navigate('/login');
   };
@@ -37,9 +42,12 @@ export function AdminLayout() {
             alignItems: 'center',
           }}
         >
-          <Button icon={<LogoutOutlined />} onClick={signOut}>
-            Çıkış
-          </Button>
+          <Space>
+            {user ? <Typography.Text type="secondary">{user.fullName}</Typography.Text> : null}
+            <Button icon={<LogoutOutlined />} onClick={signOut}>
+              Çıkış
+            </Button>
+          </Space>
         </Layout.Header>
         <Layout.Content style={{ padding: 24 }}>
           <Suspense fallback={<Spin />}>

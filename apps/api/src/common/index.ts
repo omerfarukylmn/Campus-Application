@@ -5,6 +5,8 @@ export * from './decorators/current-user.decorator.js';
 export * from './decorators/public.decorator.js';
 export * from './decorators/roles.decorator.js';
 export * from './errors/app.exception.js';
+export * from './lifecycle/user-lifecycle.service.js';
+export * from './mail/mail.service.js';
 export * from './pagination/paginated.js';
 export * from './pagination/pagination-query.dto.js';
 export * from './swagger/api-response.decorators.js';

@@ -1,11 +1,16 @@
 import { Module } from '@nestjs/common';
+import { AuthModule } from '../auth/auth.module.js';
+import { RolesModule } from '../roles/roles.module.js';
+import { AuditLogsAdminController, UsersAdminController } from './users-admin.controller.js';
+import { UsersService } from './users.service.js';
 
 /**
  * users modülü — Sahibi: Üye 2
- * Kullanıcı yönetimi ve rol atama (admin)
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Panelden kullanıcı yönetimi (arama, rol atama, askıya alma) ve işlem kayıtları.
  */
-@Module({})
+@Module({
+  imports: [AuthModule, RolesModule],
+  controllers: [UsersAdminController, AuditLogsAdminController],
+  providers: [UsersService],
+})
 export class UsersModule {}

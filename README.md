@@ -32,14 +32,14 @@ ChatGPT veya Gemini kullanıyorsanız dosyanın içeriğini proje/Gem talimatlar
 
 - Node.js 22 (`nvm use`)
 - pnpm 10: `corepack enable`
-- Docker Desktop (PostgreSQL, Redis, MinIO için)
+- Docker Desktop (PostgreSQL, Redis ve e-posta yakalayıcı Mailpit için)
 - Telefonda deneme için Expo Go uygulaması
 
 ## Kurulum
 
 ```bash
 pnpm install                     # bağımlılıklar + ortak paket derlemesi + Prisma istemcisi
-docker compose up -d             # PostgreSQL (PostGIS), Redis, MinIO
+docker compose up -d             # PostgreSQL (PostGIS), Redis, Mailpit
 cp apps/api/.env.example apps/api/.env
 cp apps/mobile/.env.example apps/mobile/.env
 cp apps/admin/.env.example apps/admin/.env
@@ -58,13 +58,19 @@ pnpm dev:admin     # http://localhost:5173
 pnpm dev:mobile    # QR kodu Expo Go ile okutun
 ```
 
-Auth modülü hazır olana kadar giriş için geliştirme token'ı kullanın:
+Örnek veriyle (`pnpm --filter api db:seed`) şu yerel hesaplar gelir; hepsinin şifresi `kampus2026`:
 
-```bash
-pnpm --filter api dev-token ADMIN
-```
+| E-posta                    | Rol                 |
+| -------------------------- | ------------------- |
+| `admin@firat.edu.tr`       | Yönetici (panel)    |
+| `moderator@firat.edu.tr`   | Moderatör (panel)   |
+| `kulup@firat.edu.tr`       | Topluluk yöneticisi |
+| `isletme@firat.edu.tr`     | İşletme             |
+| `ayse.yilmaz@firat.edu.tr` | Öğrenci             |
 
-Çıkan token'ı Swagger'daki **Authorize** butonuna veya admin panelinin giriş ekranına yapıştırın.
+Kayıt ve şifre sıfırlama kodları gerçek e-postaya gitmez; `docker compose` ile gelen Mailpit'e düşer:
+http://localhost:8025. Swagger'da denemek için `POST /auth/login` yanıtındaki `accessToken`'ı **Authorize**
+butonuna yapıştırın (hızlı test token'ı: `pnpm --filter api dev-token ADMIN`).
 
 ## Depo ayarları (bir kez, depo sahibi)
 
@@ -108,6 +114,9 @@ GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'
 
 ## Sorun giderme
 
+- **`role "kampus" does not exist` veya `P1010`:** API, Docker'daki değil bilgisayarda kurulu başka bir PostgreSQL'e
+  bağlanıyordur. Docker'daki veritabanı 5433 portundadır; `apps/api/.env` içindeki `DATABASE_URL` `localhost:5433`
+  olmalı. Ardından `docker compose up -d` ve `pnpm --filter api db:migrate`.
 - **Telefon API'ye ulaşamıyor:** `apps/mobile/.env` içinde `localhost` yerine bilgisayarınızın yerel IP adresini yazın.
   Android emülatörü için `http://10.0.2.2:3000/api/v1`.
 - **`prisma generate` hata veriyor:** `pnpm install`'ı internet bağlantısı olan bir ağda tekrar çalıştırın; Prisma ilk kurulumda
