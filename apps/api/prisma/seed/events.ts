@@ -155,9 +155,17 @@ const SAMPLES: SampleEvent[] = [
   },
 ];
 
-/** "19:00" → o günün İstanbul saati; "now+3" → şu andan 3 saat sonra */
-function at(day: number, time: string, now: Date): Date {
-  if (time.startsWith('now+')) return new Date(now.getTime() + Number(time.slice(4)) * 3600_000);
+/**
+ * "19:00" → o günün İstanbul saati; "now+3" → şu andan 3 saat sonra. Başlangıç saati gece
+ * yarısını geçecekse bugün içinde kalsın diye kalan sürenin ortasına çekilir ("Bugün" süzgeci).
+ */
+function at(day: number, time: string, now: Date, start = false): Date {
+  if (time.startsWith('now+')) {
+    const later = now.getTime() + Number(time.slice(4)) * 3600_000;
+    if (!start) return new Date(later);
+    const dayEnd = istanbulDayStart(now).getTime() + DAY;
+    return new Date(Math.min(later, now.getTime() + (dayEnd - now.getTime()) / 2));
+  }
   const [h, m] = time.split(':').map(Number);
   return new Date(
     istanbulDayStart(now).getTime() + day * DAY + ((h ?? 0) * 60 + (m ?? 0)) * 60_000,
@@ -192,7 +200,7 @@ export async function seedEvents(prisma: PrismaClient): Promise<void> {
         title: sample.title,
         description: sample.description,
         category: sample.category,
-        startsAt: at(sample.day, sample.hours[0], now),
+        startsAt: at(sample.day, sample.hours[0], now, true),
         endsAt: at(sample.day, sample.hours[1], now),
         location: sample.location,
         capacity: sample.capacity ?? null,

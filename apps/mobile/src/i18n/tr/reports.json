@@ -1,3 +1,28 @@
 {
-  "title": "Şikayet et"
+  "title": "Şikayet et",
+  "intro": {
+    "COMMENT": "Bu yorumu neden bildiriyorsun? Bildirimin moderatörlere anonim olarak iletilir.",
+    "LISTING": "Bu ilanı neden bildiriyorsun? Bildirimin moderatörlere anonim olarak iletilir."
+  },
+  "reasons": {
+    "INSULT": "Hakaret veya taciz",
+    "SPAM": "Spam veya reklam",
+    "MISINFORMATION": "Yanlış bilgi",
+    "PERSONAL_INFO": "Kişisel bilgi paylaşımı",
+    "OTHER": "Diğer"
+  },
+  "note": "Açıklama",
+  "noteOptional": "Açıklama (isteğe bağlı)",
+  "notePlaceholder": "Kısaca açıkla…",
+  "cancel": "Vazgeç",
+  "send": "Gönder",
+  "done": "Tamam",
+  "errors": {
+    "reason": "Lütfen bir neden seç.",
+    "note": "\"Diğer\" seçtiğinde kısaca açıkla (en az {{min}} karakter)."
+  },
+  "sentTitle": "Bildirimin alındı",
+  "sentText": "Moderatörlerimiz 24 saat içinde inceleyecek. Teşekkürler!",
+  "alreadyTitle": "Zaten bildirmiştin",
+  "alreadyText": "Bu içerik için şikayetin moderatörlerin incelemesini bekliyor."
 }

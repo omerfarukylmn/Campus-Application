@@ -990,6 +990,247 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bir kaydın yorumları (targetType + targetId) */
+        get: operations["CommentsController_list"];
+        put?: never;
+        /** Yorum yaz (kayıt başına bir yorum) */
+        post: operations["CommentsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ortalama puan, yıldız dağılımı ve giriş yapanın kendi yorumu */
+        get: operations["CommentsController_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yorumlarım (kaldırılanlar gerekçesiyle) */
+        get: operations["CommentsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Kendi yorumunu sil */
+        delete: operations["CommentsController_remove"];
+        options?: never;
+        head?: never;
+        /** Kendi yorumunu düzenle */
+        patch: operations["CommentsController_update"];
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/helpful": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** "Faydalı" de */
+        post: operations["CommentsController_helpful"];
+        /** "Faydalı" oyunu geri al */
+        delete: operations["CommentsController_unhelpful"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bütün yorumlar (en yeni önce; durum, tür ve metin süzgeci) */
+        get: operations["CommentsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments/{id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yorumu kaldır (gerekçe yazara bildirilir) */
+        post: operations["CommentsAdminController_hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kaldırılan yorumu yeniden yayına al */
+        post: operations["CommentsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bir yorumu veya ilanı şikayet et (kişi başına içerik başına bir kez) */
+        post: operations["ReportsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Şikayet edilen içerikler (içerik başına bir satır; varsayılan: açık) */
+        get: operations["ReportsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İçerik ve ona gelen bütün şikayetler */
+        get: operations["ReportsAdminController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İçeriği kaldır (gerekçe yazara gider; şikayet edenlere bildirim) */
+        post: operations["ReportsAdminController_hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sorun yok: açık şikayetleri kapat */
+        post: operations["ReportsAdminController_dismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kaldırılan içeriği yeniden yayına al */
+        post: operations["ReportsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1830,6 +2071,256 @@ export interface components {
             submittedAt: string | null;
             /** Format: date-time */
             reviewedAt: string | null;
+        };
+        /** @enum {string} */
+        CommentTargetType: "MEAL" | "EVENT" | "PLACE" | "DORM" | "CAMPAIGN" | "TOUR";
+        CommentAuthorDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Zeynep Kara */
+            fullName: string;
+            avatarUrl: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName: string | null;
+        };
+        CommentDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            rating: number | null;
+            /** @example Amfi 2 çabuk doluyor, erken gelmenizi öneririm. */
+            body: string;
+            /**
+             * @example [
+             *       "CONTENT",
+             *       "SPEAKERS"
+             *     ]
+             */
+            tags: string[];
+            /** @example 12 */
+            helpfulCount: number;
+            /** @description İzleyen "faydalı" dedi mi */
+            helpful: boolean;
+            /** @description İzleyenin kendi yorumu mu */
+            mine: boolean;
+            edited: boolean;
+            /** @description Moderatör kaldırdı (yalnızca yazar görür) */
+            hidden: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+        };
+        /** @enum {string} */
+        CommentSort: "new" | "helpful" | "high" | "low";
+        CommentSummaryDto: {
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            /**
+             * @description Puan yoksa boş
+             * @example 4.4
+             */
+            average: number | null;
+            /**
+             * @description Puan veren yorum sayısı
+             * @example 92
+             */
+            ratingCount: number;
+            /**
+             * @description Yayındaki bütün yorumlar
+             * @example 96
+             */
+            commentCount: number;
+            /**
+             * @description 5, 4, 3, 2, 1 yıldız sırasıyla yorum sayıları
+             * @example [
+             *       58,
+             *       24,
+             *       10,
+             *       5,
+             *       3
+             *     ]
+             */
+            distribution: number[];
+            /** @description Giriş yapanın bu kayda yorumu */
+            myComment: components["schemas"]["CommentDto"] | null;
+        };
+        CommentTargetDto: {
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            /** @example /events/3f1c… */
+            route: string;
+        };
+        MyCommentDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            rating: number | null;
+            /** @example Amfi 2 çabuk doluyor, erken gelmenizi öneririm. */
+            body: string;
+            /**
+             * @example [
+             *       "CONTENT",
+             *       "SPEAKERS"
+             *     ]
+             */
+            tags: string[];
+            /** @example 12 */
+            helpfulCount: number;
+            /** @description İzleyen "faydalı" dedi mi */
+            helpful: boolean;
+            /** @description İzleyenin kendi yorumu mu */
+            mine: boolean;
+            edited: boolean;
+            /** @description Moderatör kaldırdı (yalnızca yazar görür) */
+            hidden: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+            /** @description Kayıt yayından kalktıysa boş */
+            target: components["schemas"]["CommentTargetDto"] | null;
+            hiddenReason: string | null;
+        };
+        CreateCommentDto: {
+            /** @description Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik) */
+            rating?: number | null;
+            /** @description Puan verilmediyse zorunlu */
+            body?: string;
+            /** @description packages/shared → COMMENT_TAGS[targetType] içinden */
+            tags?: string[];
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+        };
+        UpdateCommentDto: {
+            /** @description Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik) */
+            rating?: number | null;
+            /** @description Puan verilmediyse zorunlu */
+            body?: string;
+            /** @description packages/shared → COMMENT_TAGS[targetType] içinden */
+            tags?: string[];
+        };
+        HelpfulDto: {
+            helpful: boolean;
+            /** @example 13 */
+            helpfulCount: number;
+        };
+        CommentAdminAuthorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        CommentAdminDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            target: components["schemas"]["CommentTargetDto"] | null;
+            rating: number | null;
+            body: string;
+            tags: string[];
+            helpfulCount: number;
+            author: components["schemas"]["CommentAdminAuthorDto"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            editedAt: string | null;
+            /** Format: date-time */
+            hiddenAt: string | null;
+            hiddenReason: string | null;
+            /** @description Şikayet eşiğiyle kendiliğinden gizlendi */
+            autoHidden: boolean;
+            /** @description İnceleme bekleyen şikayet sayısı */
+            openReportCount: number;
+        };
+        HideTargetDto: {
+            reason: string;
+        };
+        ReportReceiptDto: {
+            /** @description Bu içeriği daha önce şikayet etmiştin; yeni kayıt açılmadı */
+            alreadyReported: boolean;
+        };
+        /** @enum {string} */
+        ReportTargetType: "COMMENT" | "LISTING";
+        /** @enum {string} */
+        ReportReason: "INSULT" | "SPAM" | "MISINFORMATION" | "PERSONAL_INFO" | "OTHER";
+        CreateReportDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            reason: components["schemas"]["ReportReason"];
+            /** @description "Diğer" seçildiyse en az 10 karakter */
+            note?: string;
+        };
+        /** @enum {string} */
+        ReportStatus: "OPEN" | "ACTIONED" | "DISMISSED";
+        ReasonCountDto: {
+            reason: components["schemas"]["ReportReason"];
+            count: number;
+        };
+        /** @enum {string} */
+        ReportTargetState: "VISIBLE" | "HIDDEN" | "DELETED";
+        ReportPreviewDto: {
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            body: string;
+            rating: number | null;
+            /** Format: uuid */
+            authorId: string | null;
+            authorName: string | null;
+            /** @example /events/3f1c… */
+            route: string | null;
+            state: components["schemas"]["ReportTargetState"];
+            /** @description Şikayet eşiğini geçip kendiliğinden gizlendi */
+            autoHidden: boolean;
+            hiddenReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ReportGroupDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            status: components["schemas"]["ReportStatus"];
+            /** @description Bu durumdaki şikayet sayısı */
+            reportCount: number;
+            reasons: components["schemas"]["ReasonCountDto"][];
+            /** Format: date-time */
+            firstReportedAt: string;
+            /** Format: date-time */
+            lastReportedAt: string;
+            preview: components["schemas"]["ReportPreviewDto"] | null;
+        };
+        ReportItemDto: {
+            /** Format: uuid */
+            id: string;
+            reason: components["schemas"]["ReportReason"];
+            note: string | null;
+            status: components["schemas"]["ReportStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            resolution: string | null;
+        };
+        ReportDetailDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            preview: components["schemas"]["ReportPreviewDto"] | null;
+            /** @description İnceleme bekleyen şikayet sayısı */
+            openCount: number;
+            reports: components["schemas"]["ReportItemDto"][];
+        };
+        DismissReportsDto: {
+            /** @description Moderatörün notu */
+            note?: string;
         };
     };
     responses: never;
@@ -3660,6 +4151,447 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["EventAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_list: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                targetType: components["schemas"]["CommentTargetType"];
+                targetId: string;
+                /** @description new: en yeni · helpful: en faydalı · high/low: puana göre */
+                order?: components["schemas"]["CommentSort"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_summary: {
+        parameters: {
+            query: {
+                targetType: components["schemas"]["CommentTargetType"];
+                targetId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentSummaryDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyCommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommentsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_helpful: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpfulDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_unhelpful: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpfulDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                targetType?: components["schemas"]["CommentTargetType"];
+                /** @description Yalnızca bu kaydın yorumları */
+                targetId?: string;
+                /** @description Boşsa hepsi */
+                status?: "visible" | "hidden";
+                /** @description Yorum metninde, yazar adında veya e-postasında ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideTargetDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportReceiptDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ReportStatus"];
+                targetType?: components["schemas"]["ReportTargetType"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportGroupDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideTargetDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissReportsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
                     };
                 };
             };

@@ -85,6 +85,7 @@ export default function RootLayout() {
                 <Stack.Screen name="events/[id]" options={noHeader} />
                 <Stack.Screen name="communities/index" options={noHeader} />
                 <Stack.Screen name="communities/[id]" options={noHeader} />
+                <Stack.Screen name="comments/[targetType]/[targetId]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
@@ -95,6 +96,7 @@ export default function RootLayout() {
                 <Stack.Screen name="events/attendees/[id]" options={noHeader} />
                 <Stack.Screen name="communities/edit/[id]" options={noHeader} />
                 <Stack.Screen name="communities/manage/[id]" options={noHeader} />
+                <Stack.Screen name="comments/mine" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

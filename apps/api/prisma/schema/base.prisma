@@ -83,6 +83,11 @@ model User {
   // events
   createdEvents       Event[]
   eventAttendances    EventAttendee[]
+  // comments
+  comments            Comment[]
+  commentHelpfulVotes CommentHelpfulVote[]
+  // reports
+  reports             Report[]
 
   @@index([createdAt])
   @@map("users")

@@ -4,3 +4,43 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → REPORT_REASONS ile birebir aynıdır
+enum ReportReason {
+  INSULT
+  SPAM
+  MISINFORMATION
+  PERSONAL_INFO
+  OTHER
+}
+
+/// OPEN: inceleme bekliyor · ACTIONED: içerik kaldırıldı · DISMISSED: kurala aykırı bulunmadı
+enum ReportStatus {
+  OPEN
+  ACTIONED
+  DISMISSED
+}
+
+/// Bir kullanıcının bir içeriği (yorum, ilan) şikayet etmesi. Şikayet eden moderatöre gösterilmez.
+model Report {
+  id           String       @id @default(uuid()) @db.Uuid
+  targetType   TargetType   @map("target_type")
+  targetId     String       @map("target_id") @db.Uuid
+  reporterId   String?      @map("reporter_id") @db.Uuid
+  reason       ReportReason
+  note         String?
+  status       ReportStatus @default(OPEN)
+  resolvedAt   DateTime?    @map("resolved_at")
+  resolvedById String?      @map("resolved_by_id") @db.Uuid
+  /// Moderatörün kararı ve gerekçesi
+  resolution   String?
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  reporter User? @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+
+  @@unique([targetType, targetId, reporterId])
+  @@index([status, createdAt])
+  @@index([targetType, targetId, status])
+  @@map("reports")
+}

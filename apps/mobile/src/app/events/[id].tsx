@@ -33,6 +33,7 @@ import {
 } from '@/components/ui';
 import { ApiClientError } from '@/core/api/errors';
 import { useAuth } from '@/core/auth/use-auth';
+import { ReviewSection } from '@/features/comments/review-section';
 import { useToggleFollow } from '@/features/communities/api';
 import { type EventDetail, useAttendance, useEvent } from '@/features/events/api';
 import { EVENT_CATEGORY_ICON } from '@/features/events/category';
@@ -50,7 +51,7 @@ const COVER_HEIGHT = 260;
 /**
  * Etkinlik detayı — Sahibi: Üye 3 · Tasarım: design/make/src/kampus/Events.tsx → EventDetail
  * Altta sabit çubuk: Takvime ekle + Katıl / Katılıyorsun. Topluluk yöneticisi ayrıca durum,
- * düzenle, katılımcılar ve iptal bölümünü görür. Yorumlar comments modülüyle eklenecek.
+ * düzenle, katılımcılar ve iptal bölümünü görür. Yayındaki etkinliğin altında yorumlar (comments).
  */
 export default function EventDetailScreen() {
   const { t } = useTranslation();
@@ -251,6 +252,12 @@ function Detail({ event }: { event: EventDetail }) {
               {event.description}
             </AppText>
           </Appear>
+
+          {event.status === 'APPROVED' ? (
+            <Appear index={3}>
+              <ReviewSection target={{ type: 'EVENT', id: event.id }} title={event.title} />
+            </Appear>
+          ) : null}
         </View>
       </ScrollView>
 

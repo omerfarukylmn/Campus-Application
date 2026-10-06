@@ -17,6 +17,8 @@ import { seedMenu } from './menu.js';
 import { seedCampaigns } from './campaigns.js';
 import { seedDorms } from './dorms.js';
 import { seedListings } from './listings.js';
+import { seedComments } from './comments.js';
+import { seedReports } from './reports.js';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error('DATABASE_URL tanımlı değil (apps/api/.env)');
@@ -34,6 +36,9 @@ const seeds = [
   seedCampaigns,
   seedDorms,
   seedListings,
+  // Yorumlar diğer modüllerin kayıtlarına bağlandığı için en sonda
+  seedComments,
+  seedReports,
 ];
 
 try {

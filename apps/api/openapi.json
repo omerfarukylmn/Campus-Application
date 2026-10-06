@@ -3734,6 +3734,1012 @@
           "admin/events"
         ]
       }
+    },
+    "/api/v1/comments": {
+      "get": {
+        "operationId": "CommentsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CommentTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "new: en yeni · helpful: en faydalı · high/low: puana göre",
+            "schema": {
+              "$ref": "#/components/schemas/CommentSort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommentDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Bir kaydın yorumları (targetType + targetId)",
+        "tags": [
+          "comments"
+        ]
+      },
+      "post": {
+        "operationId": "CommentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommentDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yorum yaz (kayıt başına bir yorum)",
+        "tags": [
+          "comments"
+        ]
+      }
+    },
+    "/api/v1/comments/summary": {
+      "get": {
+        "operationId": "CommentsController_summary",
+        "parameters": [
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CommentTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommentSummaryDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Ortalama puan, yıldız dağılımı ve giriş yapanın kendi yorumu",
+        "tags": [
+          "comments"
+        ]
+      }
+    },
+    "/api/v1/comments/mine": {
+      "get": {
+        "operationId": "CommentsController_mine",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MyCommentDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yorumlarım (kaldırılanlar gerekçesiyle)",
+        "tags": [
+          "comments"
+        ]
+      }
+    },
+    "/api/v1/comments/{id}": {
+      "patch": {
+        "operationId": "CommentsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommentDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kendi yorumunu düzenle",
+        "tags": [
+          "comments"
+        ]
+      },
+      "delete": {
+        "operationId": "CommentsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kendi yorumunu sil",
+        "tags": [
+          "comments"
+        ]
+      }
+    },
+    "/api/v1/comments/{id}/helpful": {
+      "post": {
+        "operationId": "CommentsController_helpful",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/HelpfulDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "\"Faydalı\" de",
+        "tags": [
+          "comments"
+        ]
+      },
+      "delete": {
+        "operationId": "CommentsController_unhelpful",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/HelpfulDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "\"Faydalı\" oyunu geri al",
+        "tags": [
+          "comments"
+        ]
+      }
+    },
+    "/api/v1/admin/comments": {
+      "get": {
+        "operationId": "CommentsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CommentTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca bu kaydın yorumları",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Boşsa hepsi",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "visible",
+                "hidden"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Yorum metninde, yazar adında veya e-postasında ara",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommentAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bütün yorumlar (en yeni önce; durum, tür ve metin süzgeci)",
+        "tags": [
+          "admin/comments"
+        ]
+      }
+    },
+    "/api/v1/admin/comments/{id}/hide": {
+      "post": {
+        "operationId": "CommentsAdminController_hide",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideTargetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommentAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yorumu kaldır (gerekçe yazara bildirilir)",
+        "tags": [
+          "admin/comments"
+        ]
+      }
+    },
+    "/api/v1/admin/comments/{id}/restore": {
+      "post": {
+        "operationId": "CommentsAdminController_restore",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommentAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kaldırılan yorumu yeniden yayına al",
+        "tags": [
+          "admin/comments"
+        ]
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "operationId": "ReportsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportReceiptDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bir yorumu veya ilanı şikayet et (kişi başına içerik başına bir kez)",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports": {
+      "get": {
+        "operationId": "ReportsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ReportStatus"
+            }
+          },
+          {
+            "name": "targetType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ReportTargetType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ReportGroupDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Şikayet edilen içerikler (içerik başına bir satır; varsayılan: açık)",
+        "tags": [
+          "admin/reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{targetType}/{targetId}": {
+      "get": {
+        "operationId": "ReportsAdminController_detail",
+        "parameters": [
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/ReportTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportDetailDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İçerik ve ona gelen bütün şikayetler",
+        "tags": [
+          "admin/reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{targetType}/{targetId}/hide": {
+      "post": {
+        "operationId": "ReportsAdminController_hide",
+        "parameters": [
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/ReportTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideTargetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportDetailDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İçeriği kaldır (gerekçe yazara gider; şikayet edenlere bildirim)",
+        "tags": [
+          "admin/reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{targetType}/{targetId}/dismiss": {
+      "post": {
+        "operationId": "ReportsAdminController_dismiss",
+        "parameters": [
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/ReportTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DismissReportsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportDetailDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sorun yok: açık şikayetleri kapat",
+        "tags": [
+          "admin/reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{targetType}/{targetId}/restore": {
+      "post": {
+        "operationId": "ReportsAdminController_restore",
+        "parameters": [
+          {
+            "name": "targetType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/ReportTargetType"
+            }
+          },
+          {
+            "name": "targetId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportDetailDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kaldırılan içeriği yeniden yayına al",
+        "tags": [
+          "admin/reports"
+        ]
+      }
     }
   },
   "info": {
@@ -6321,6 +7327,838 @@
           "submittedAt",
           "reviewedAt"
         ]
+      },
+      "CommentTargetType": {
+        "type": "string",
+        "enum": [
+          "MEAL",
+          "EVENT",
+          "PLACE",
+          "DORM",
+          "CAMPAIGN",
+          "TOUR"
+        ]
+      },
+      "CommentAuthorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Zeynep Kara"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Bilgisayar Mühendisliği"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "avatarUrl",
+          "departmentName"
+        ]
+      },
+      "CommentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "body": {
+            "type": "string",
+            "example": "Amfi 2 çabuk doluyor, erken gelmenizi öneririm."
+          },
+          "tags": {
+            "example": [
+              "CONTENT",
+              "SPEAKERS"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "helpfulCount": {
+            "type": "number",
+            "example": 12
+          },
+          "helpful": {
+            "type": "boolean",
+            "description": "İzleyen \"faydalı\" dedi mi"
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "İzleyenin kendi yorumu mu"
+          },
+          "edited": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Moderatör kaldırdı (yalnızca yazar görür)"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentAuthorDto"
+          }
+        },
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "rating",
+          "body",
+          "tags",
+          "helpfulCount",
+          "helpful",
+          "mine",
+          "edited",
+          "hidden",
+          "createdAt",
+          "author"
+        ]
+      },
+      "CommentSort": {
+        "type": "string",
+        "enum": [
+          "new",
+          "helpful",
+          "high",
+          "low"
+        ]
+      },
+      "CommentSummaryDto": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "example": 4.4,
+            "description": "Puan yoksa boş"
+          },
+          "ratingCount": {
+            "type": "number",
+            "description": "Puan veren yorum sayısı",
+            "example": 92
+          },
+          "commentCount": {
+            "type": "number",
+            "description": "Yayındaki bütün yorumlar",
+            "example": 96
+          },
+          "distribution": {
+            "description": "5, 4, 3, 2, 1 yıldız sırasıyla yorum sayıları",
+            "example": [
+              58,
+              24,
+              10,
+              5,
+              3
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "myComment": {
+            "nullable": true,
+            "description": "Giriş yapanın bu kayda yorumu",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "average",
+          "ratingCount",
+          "commentCount",
+          "distribution",
+          "myComment"
+        ]
+      },
+      "CommentTargetDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "route": {
+            "type": "string",
+            "example": "/events/3f1c…"
+          }
+        },
+        "required": [
+          "title",
+          "route"
+        ]
+      },
+      "MyCommentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "body": {
+            "type": "string",
+            "example": "Amfi 2 çabuk doluyor, erken gelmenizi öneririm."
+          },
+          "tags": {
+            "example": [
+              "CONTENT",
+              "SPEAKERS"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "helpfulCount": {
+            "type": "number",
+            "example": 12
+          },
+          "helpful": {
+            "type": "boolean",
+            "description": "İzleyen \"faydalı\" dedi mi"
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "İzleyenin kendi yorumu mu"
+          },
+          "edited": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Moderatör kaldırdı (yalnızca yazar görür)"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentAuthorDto"
+          },
+          "target": {
+            "nullable": true,
+            "description": "Kayıt yayından kalktıysa boş",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetDto"
+              }
+            ]
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "rating",
+          "body",
+          "tags",
+          "helpfulCount",
+          "helpful",
+          "mine",
+          "edited",
+          "hidden",
+          "createdAt",
+          "author",
+          "target",
+          "hiddenReason"
+        ]
+      },
+      "CreateCommentDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik)"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Puan verilmediyse zorunlu"
+          },
+          "tags": {
+            "maxItems": 6,
+            "description": "packages/shared → COMMENT_TAGS[targetType] içinden",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId"
+        ]
+      },
+      "UpdateCommentDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik)"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Puan verilmediyse zorunlu"
+          },
+          "tags": {
+            "maxItems": 6,
+            "description": "packages/shared → COMMENT_TAGS[targetType] içinden",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HelpfulDto": {
+        "type": "object",
+        "properties": {
+          "helpful": {
+            "type": "boolean"
+          },
+          "helpfulCount": {
+            "type": "number",
+            "example": 13
+          }
+        },
+        "required": [
+          "helpful",
+          "helpfulCount"
+        ]
+      },
+      "CommentAdminAuthorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "CommentAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentTargetDto"
+              }
+            ]
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "body": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "helpfulCount": {
+            "type": "number"
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentAdminAuthorDto"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hiddenAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "autoHidden": {
+            "type": "boolean",
+            "description": "Şikayet eşiğiyle kendiliğinden gizlendi"
+          },
+          "openReportCount": {
+            "type": "number",
+            "description": "İnceleme bekleyen şikayet sayısı"
+          }
+        },
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "target",
+          "rating",
+          "body",
+          "tags",
+          "helpfulCount",
+          "author",
+          "createdAt",
+          "editedAt",
+          "hiddenAt",
+          "hiddenReason",
+          "autoHidden",
+          "openReportCount"
+        ]
+      },
+      "HideTargetDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "ReportReceiptDto": {
+        "type": "object",
+        "properties": {
+          "alreadyReported": {
+            "type": "boolean",
+            "description": "Bu içeriği daha önce şikayet etmiştin; yeni kayıt açılmadı"
+          }
+        },
+        "required": [
+          "alreadyReported"
+        ]
+      },
+      "ReportTargetType": {
+        "type": "string",
+        "enum": [
+          "COMMENT",
+          "LISTING"
+        ]
+      },
+      "ReportReason": {
+        "type": "string",
+        "enum": [
+          "INSULT",
+          "SPAM",
+          "MISINFORMATION",
+          "PERSONAL_INFO",
+          "OTHER"
+        ]
+      },
+      "CreateReportDto": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportReason"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "\"Diğer\" seçildiyse en az 10 karakter"
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "reason"
+        ]
+      },
+      "ReportStatus": {
+        "type": "string",
+        "enum": [
+          "OPEN",
+          "ACTIONED",
+          "DISMISSED"
+        ]
+      },
+      "ReasonCountDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportReason"
+              }
+            ]
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reason",
+          "count"
+        ]
+      },
+      "ReportTargetState": {
+        "type": "string",
+        "enum": [
+          "VISIBLE",
+          "HIDDEN",
+          "DELETED"
+        ]
+      },
+      "ReportPreviewDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "body": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "authorId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "authorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "route": {
+            "type": "string",
+            "nullable": true,
+            "example": "/events/3f1c…"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportTargetState"
+              }
+            ]
+          },
+          "autoHidden": {
+            "type": "boolean",
+            "description": "Şikayet eşiğini geçip kendiliğinden gizlendi"
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "rating",
+          "authorId",
+          "authorName",
+          "route",
+          "state",
+          "autoHidden",
+          "hiddenReason",
+          "createdAt"
+        ]
+      },
+      "ReportGroupDto": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportStatus"
+              }
+            ]
+          },
+          "reportCount": {
+            "type": "number",
+            "description": "Bu durumdaki şikayet sayısı"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReasonCountDto"
+            }
+          },
+          "firstReportedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastReportedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "preview": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportPreviewDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "status",
+          "reportCount",
+          "reasons",
+          "firstReportedAt",
+          "lastReportedAt",
+          "preview"
+        ]
+      },
+      "ReportItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportReason"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportStatus"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "resolution": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "note",
+          "status",
+          "createdAt",
+          "resolvedAt",
+          "resolution"
+        ]
+      },
+      "ReportDetailDto": {
+        "type": "object",
+        "properties": {
+          "targetType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportTargetType"
+              }
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "preview": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportPreviewDto"
+              }
+            ]
+          },
+          "openCount": {
+            "type": "number",
+            "description": "İnceleme bekleyen şikayet sayısı"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportItemDto"
+            }
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "preview",
+          "openCount",
+          "reports"
+        ]
+      },
+      "DismissReportsDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Moderatörün notu"
+          }
+        }
       }
     }
   }
