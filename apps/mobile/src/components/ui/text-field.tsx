@@ -99,6 +99,7 @@ export function TextField({
             paddingRight: trailing ? spacing.xs : spacing.lg,
             gap: spacing.sm,
           },
+          input.multiline && styles.boxMultiline,
           boxStyle,
         ]}
       >
@@ -118,7 +119,12 @@ export function TextField({
             setFocused(false);
             onBlur?.(e);
           }}
-          style={[styles.input, typography.body, { color: colors.text }]}
+          style={[
+            styles.input,
+            typography.body,
+            { color: colors.text },
+            input.multiline && styles.multiline,
+          ]}
         />
         {trailing}
       </Animated.View>
@@ -141,4 +147,7 @@ const styles = StyleSheet.create({
   root: { alignSelf: 'stretch' },
   box: { flexDirection: 'row', alignItems: 'center', borderWidth: 2 },
   input: { flex: 1, paddingVertical: 12 },
+  // Çok satırlı kutu (multiline): en az 5 satır yüksekliğinde, yazı üstten başlar
+  boxMultiline: { alignItems: 'flex-start' },
+  multiline: { minHeight: 120, textAlignVertical: 'top' },
 });

@@ -2184,6 +2184,1556 @@
           "admin/departments"
         ]
       }
+    },
+    "/api/v1/communities": {
+      "get": {
+        "operationId": "CommunitiesController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya açıklamada ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CommunityCategory"
+            }
+          },
+          {
+            "name": "following",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca takip ettiklerim (giriş gerekir)",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommunitySummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Topluluklar (en çok takip edilen önce)",
+        "tags": [
+          "communities"
+        ]
+      }
+    },
+    "/api/v1/communities/managed": {
+      "get": {
+        "operationId": "CommunitiesController_managed",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommunitySummaryDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yönettiğim topluluklar",
+        "tags": [
+          "communities"
+        ]
+      }
+    },
+    "/api/v1/communities/{id}": {
+      "get": {
+        "operationId": "CommunitiesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommunityDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Topluluk profili",
+        "tags": [
+          "communities"
+        ]
+      },
+      "patch": {
+        "operationId": "CommunitiesController_updateInfo",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommunityInfoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommunityDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluk bilgilerini düzenle (yönetici)",
+        "tags": [
+          "communities"
+        ]
+      }
+    },
+    "/api/v1/communities/{id}/follow": {
+      "post": {
+        "operationId": "CommunitiesController_follow",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FollowDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Takip et",
+        "tags": [
+          "communities"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunitiesController_unfollow",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FollowDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Takibi bırak",
+        "tags": [
+          "communities"
+        ]
+      }
+    },
+    "/api/v1/admin/communities": {
+      "get": {
+        "operationId": "CommunitiesAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommunityAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tüm topluluklar (pasifler dahil)",
+        "tags": [
+          "admin/communities"
+        ]
+      },
+      "post": {
+        "operationId": "CommunitiesAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommunityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommunityAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluk ekle",
+        "tags": [
+          "admin/communities"
+        ]
+      }
+    },
+    "/api/v1/admin/communities/{id}": {
+      "patch": {
+        "operationId": "CommunitiesAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommunityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommunityAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluğu güncelle",
+        "tags": [
+          "admin/communities"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunitiesAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluğu kaldır",
+        "tags": [
+          "admin/communities"
+        ]
+      }
+    },
+    "/api/v1/admin/communities/{id}/managers": {
+      "put": {
+        "operationId": "CommunitiesAdminController_setManagers",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetCommunityManagersDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommunityAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluk yöneticilerini belirle (COMMUNITY_MANAGER rolü otomatik)",
+        "tags": [
+          "admin/communities"
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "operationId": "EventsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/EventCategory"
+            }
+          },
+          {
+            "name": "range",
+            "required": false,
+            "in": "query",
+            "description": "İstanbul saatine göre tarih aralığı",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "today",
+                "week",
+                "weekend",
+                "month"
+              ]
+            }
+          },
+          {
+            "name": "communityId",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca bu topluluğun etkinlikleri",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "upcoming",
+              "type": "string",
+              "enum": [
+                "upcoming",
+                "past"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yayındaki etkinlikler (kategori, tarih aralığı, topluluk süzgeci)",
+        "tags": [
+          "events"
+        ]
+      },
+      "post": {
+        "operationId": "EventsManageController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Etkinlik oluştur (taslak; submit: true ile onaya gönder)",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/joined": {
+      "get": {
+        "operationId": "EventsController_joined",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "upcoming",
+              "type": "string",
+              "enum": [
+                "upcoming",
+                "past"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Katıldığım etkinlikler",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/managed": {
+      "get": {
+        "operationId": "EventsController_managed",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "communityId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ManagedEventDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Topluluğumun bütün etkinlikleri (taslak, onayda, reddedilen dahil)",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}": {
+      "get": {
+        "operationId": "EventsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Etkinlik detayı",
+        "tags": [
+          "events"
+        ]
+      },
+      "patch": {
+        "operationId": "EventsManageController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Taslak veya reddedilen etkinliği düzenle",
+        "tags": [
+          "events"
+        ]
+      },
+      "delete": {
+        "operationId": "EventsManageController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yayında olmayan etkinliği sil",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}/attend": {
+      "post": {
+        "operationId": "EventsController_attend",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttendanceDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Etkinliğe katıl",
+        "tags": [
+          "events"
+        ]
+      },
+      "delete": {
+        "operationId": "EventsController_leave",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttendanceDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Katılımı geri al",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}/submit": {
+      "post": {
+        "operationId": "EventsManageController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onaya gönder",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}/cancel": {
+      "post": {
+        "operationId": "EventsManageController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yayındaki etkinliği iptal et (katılanlara bildirim gider)",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}/attendees": {
+      "get": {
+        "operationId": "EventsManageController_attendees",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya bölümde ara",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AttendeeDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Katılımcı listesi",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/events/{id}/attendees/{userId}/check-in": {
+      "put": {
+        "operationId": "EventsManageController_checkIn",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttendeeDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yoklama: geldi / gelmedi",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/admin/events": {
+      "get": {
+        "operationId": "EventsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ApprovalStatus"
+            }
+          },
+          {
+            "name": "communityId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Etkinlikler (status=PENDING: onay kuyruğu)",
+        "tags": [
+          "admin/events"
+        ]
+      }
+    },
+    "/api/v1/admin/events/{id}/approve": {
+      "post": {
+        "operationId": "EventsAdminController_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onayla (yayına alır, takipçilere bildirim gider)",
+        "tags": [
+          "admin/events"
+        ]
+      }
+    },
+    "/api/v1/admin/events/{id}/reject": {
+      "post": {
+        "operationId": "EventsAdminController_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gerekçeyle reddet",
+        "tags": [
+          "admin/events"
+        ]
+      }
     }
   },
   "info": {
@@ -3702,6 +5252,1075 @@
             "type": "boolean"
           }
         }
+      },
+      "CommunityCategory": {
+        "type": "string",
+        "enum": [
+          "TECHNOLOGY",
+          "ARTS",
+          "SPORTS",
+          "NATURE",
+          "CULTURE",
+          "ACADEMIC",
+          "SOCIAL",
+          "GAMES"
+        ]
+      },
+      "CommunitySummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "IEEE Fırat"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommunityCategory"
+              }
+            ]
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "followerCount": {
+            "type": "number",
+            "example": 640
+          },
+          "following": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı takip ediyor mu"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin)"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "logoUrl",
+          "followerCount",
+          "following",
+          "canManage"
+        ]
+      },
+      "CommunityDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "IEEE Fırat"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommunityCategory"
+              }
+            ]
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "followerCount": {
+            "type": "number",
+            "example": 640
+          },
+          "following": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı takip ediyor mu"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin)"
+          },
+          "description": {
+            "type": "string"
+          },
+          "foundedYear": {
+            "type": "number",
+            "nullable": true,
+            "example": 2009
+          },
+          "instagram": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieeefirat"
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieee@firat.edu.tr"
+          },
+          "upcomingEventCount": {
+            "type": "number",
+            "example": 2
+          },
+          "pastEventCount": {
+            "type": "number",
+            "example": 18
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "logoUrl",
+          "followerCount",
+          "following",
+          "canManage",
+          "description",
+          "foundedYear",
+          "instagram",
+          "contactEmail",
+          "upcomingEventCount",
+          "pastEventCount"
+        ]
+      },
+      "UpdateCommunityInfoDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "instagram": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieeefirat"
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieee@firat.edu.tr"
+          }
+        }
+      },
+      "FollowDto": {
+        "type": "object",
+        "properties": {
+          "following": {
+            "type": "boolean"
+          },
+          "followerCount": {
+            "type": "number",
+            "example": 641
+          }
+        },
+        "required": [
+          "following",
+          "followerCount"
+        ]
+      },
+      "CommunityManagerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "CommunityAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommunityCategory"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "foundedYear": {
+            "type": "number",
+            "nullable": true
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "instagram": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "followerCount": {
+            "type": "number"
+          },
+          "eventCount": {
+            "type": "number"
+          },
+          "managers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityManagerDto"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "description",
+          "foundedYear",
+          "logoUrl",
+          "instagram",
+          "contactEmail",
+          "isActive",
+          "followerCount",
+          "eventCount",
+          "managers",
+          "createdAt"
+        ]
+      },
+      "CreateCommunityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "IEEE Fırat",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommunityCategory"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "instagram": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieeefirat"
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieee@firat.edu.tr"
+          },
+          "foundedYear": {
+            "type": "number",
+            "nullable": true,
+            "example": 2009
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "description"
+        ]
+      },
+      "UpdateCommunityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "IEEE Fırat",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommunityCategory"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "instagram": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieeefirat"
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true,
+            "example": "ieee@firat.edu.tr"
+          },
+          "foundedYear": {
+            "type": "number",
+            "nullable": true,
+            "example": 2009
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "SetCommunityManagersDto": {
+        "type": "object",
+        "properties": {
+          "userIds": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "userIds"
+        ]
+      },
+      "EventCategory": {
+        "type": "string",
+        "enum": [
+          "CONCERT",
+          "TALK",
+          "SPORTS",
+          "TRIP",
+          "WORKSHOP",
+          "THEATER",
+          "SOCIAL",
+          "OTHER"
+        ]
+      },
+      "ApprovalStatus": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ]
+      },
+      "EventCommunityDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "IEEE Fırat"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logoUrl"
+        ]
+      },
+      "EventSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "description": "Boşsa kontenjan yok",
+            "example": 250
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boşsa ücretsiz"
+          },
+          "attendeeCount": {
+            "type": "number",
+            "example": 186
+          },
+          "attending": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı katılıyor mu"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "community": {
+            "$ref": "#/components/schemas/EventCommunityDto"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "location",
+          "coverUrl",
+          "capacity",
+          "priceKurus",
+          "attendeeCount",
+          "attending",
+          "status",
+          "cancelledAt",
+          "community"
+        ]
+      },
+      "ManagedEventDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "description": "Boşsa kontenjan yok",
+            "example": 250
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boşsa ücretsiz"
+          },
+          "attendeeCount": {
+            "type": "number",
+            "example": 186
+          },
+          "attending": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı katılıyor mu"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "community": {
+            "$ref": "#/components/schemas/EventCommunityDto"
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "location",
+          "coverUrl",
+          "capacity",
+          "priceKurus",
+          "attendeeCount",
+          "attending",
+          "status",
+          "cancelledAt",
+          "community",
+          "rejectReason",
+          "submittedAt"
+        ]
+      },
+      "EventDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "description": "Boşsa kontenjan yok",
+            "example": 250
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boşsa ücretsiz"
+          },
+          "attendeeCount": {
+            "type": "number",
+            "example": 186
+          },
+          "attending": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı katılıyor mu"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "description": {
+            "type": "string"
+          },
+          "community": {
+            "$ref": "#/components/schemas/CommunitySummaryDto"
+          },
+          "cancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı bu etkinliği yönetebilir mi"
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Yalnızca yöneticiye döner"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "location",
+          "coverUrl",
+          "capacity",
+          "priceKurus",
+          "attendeeCount",
+          "attending",
+          "status",
+          "cancelledAt",
+          "description",
+          "community",
+          "cancelReason",
+          "canManage",
+          "rejectReason",
+          "submittedAt",
+          "reviewedAt"
+        ]
+      },
+      "AttendanceDto": {
+        "type": "object",
+        "properties": {
+          "attending": {
+            "type": "boolean"
+          },
+          "attendeeCount": {
+            "type": "number",
+            "example": 187
+          }
+        },
+        "required": [
+          "attending",
+          "attendeeCount"
+        ]
+      },
+      "CreateEventDto": {
+        "type": "object",
+        "properties": {
+          "communityId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Etkinliği açan topluluk"
+          },
+          "title": {
+            "type": "string",
+            "example": "Arduino Atölyesi",
+            "minLength": 5,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 3000
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boş veya 0 ücretsiz"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "submit": {
+            "type": "boolean",
+            "description": "true: kaydedip onaya gönder; boş: taslak"
+          }
+        },
+        "required": [
+          "communityId",
+          "title",
+          "description",
+          "category",
+          "startsAt",
+          "endsAt",
+          "location"
+        ]
+      },
+      "UpdateEventDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Arduino Atölyesi",
+            "minLength": 5,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 3000
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boş veya 0 ücretsiz"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "submit": {
+            "type": "boolean",
+            "description": "true: kaydedip onaya gönder; boş: taslak"
+          }
+        }
+      },
+      "ReasonDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 500,
+            "example": "Salon rezervasyon belgesi eksik."
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "AttendeeDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Zeynep Kara"
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Bilgisayar Mühendisliği"
+          },
+          "classYear": {
+            "type": "string",
+            "nullable": true,
+            "example": "YEAR_2"
+          },
+          "checkedIn": {
+            "type": "boolean",
+            "description": "Yoklamada geldi olarak işaretlendi"
+          },
+          "joinedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "userId",
+          "fullName",
+          "departmentName",
+          "classYear",
+          "checkedIn",
+          "joinedAt"
+        ]
+      },
+      "CheckInDto": {
+        "type": "object",
+        "properties": {
+          "checkedIn": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "checkedIn"
+        ]
+      },
+      "EventCreatorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "EventAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yapay Zekâ ve Kariyer Söyleşisi"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mühendislik Fak. Amfi 2"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "description": "Boşsa kontenjan yok",
+            "example": 250
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş; boşsa ücretsiz"
+          },
+          "attendeeCount": {
+            "type": "number",
+            "example": 186
+          },
+          "attending": {
+            "type": "boolean",
+            "description": "Giriş yapan kullanıcı katılıyor mu"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalStatus"
+              }
+            ]
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "community": {
+            "$ref": "#/components/schemas/EventCommunityDto"
+          },
+          "description": {
+            "type": "string"
+          },
+          "createdBy": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCreatorDto"
+              }
+            ]
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "location",
+          "coverUrl",
+          "capacity",
+          "priceKurus",
+          "attendeeCount",
+          "attending",
+          "status",
+          "cancelledAt",
+          "community",
+          "description",
+          "createdBy",
+          "rejectReason",
+          "cancelReason",
+          "submittedAt",
+          "reviewedAt"
+        ]
       }
     }
   }

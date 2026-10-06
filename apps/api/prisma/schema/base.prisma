@@ -77,6 +77,12 @@ model User {
   notifications       Notification[]
   deviceTokens        DeviceToken[]
   notificationSetting NotificationSetting?
+  // communities
+  managedCommunities  CommunityManager[]
+  followedCommunities CommunityFollower[]
+  // events
+  createdEvents       Event[]
+  eventAttendances    EventAttendee[]
 
   @@index([createdAt])
   @@map("users")

@@ -18,7 +18,13 @@
     "seeAll": "Tümü",
     "todayMenu": "{{meal}} · {{price}}",
     "lunch": "Öğle",
-    "dinner": "Akşam"
+    "dinner": "Akşam",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "noEvent": "Yaklaşan etkinlik yok",
+    "noEventCaption": "Etkinliklere göz at",
+    "noUpcoming": "Yaklaşan etkinlik yok",
+    "upcomingError": "Etkinlikler yüklenemedi"
   },
   "comingSoon": "Bu ekranı {{owner}} geliştirecek.",
   "retry": "Tekrar dene",
@@ -38,5 +44,6 @@
     "PENDING": "Onay bekliyor",
     "APPROVED": "Onaylandı",
     "REJECTED": "Reddedildi"
-  }
+  },
+  "loadMore": "Daha fazla göster"
 }

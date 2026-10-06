@@ -11,7 +11,6 @@ import {
   Button,
   Card,
   IconButton,
-  ImageCard,
   LargeTitleScreen,
   SearchBar,
 } from '@/components/ui';
@@ -19,7 +18,10 @@ import { usePullToRefresh } from '@/core/api/use-pull-to-refresh';
 import { useAuth } from '@/core/auth/use-auth';
 import { announcementsKeys } from '@/features/announcements/api';
 import { LatestAnnouncements } from '@/features/announcements/latest-announcements';
-import { deals, upcomingEvents } from '@/features/home/mocks';
+import { eventsKeys } from '@/features/events/api';
+import { UpcomingEventsStrip } from '@/features/events/upcoming-strip';
+import { useNextEvent } from '@/features/events/use-next-event';
+import { deals } from '@/features/home/mocks';
 import { WelcomeCard } from '@/features/home/welcome-card';
 import { LinkGrid } from '@/features/links/link-grid';
 import { linksKeys } from '@/features/links/use-links';
@@ -53,7 +55,7 @@ function Section({
 /**
  * Anasayfa — Sahibi: Üye 1 · ÖRNEK EKRAN (Figma Make → React Native aktarımı)
  * Kaynak tasarım: design/make/src/kampus/Home.tsx. Ekran yalnızca @/components/ui bileşenleri ve tema tokenlarıyla kurulur.
- * Duyurular, linkler ve bildirim sayısı API'den; menü, etkinlik ve kampanya kartları o modüller
+ * Duyurular, etkinlikler, linkler ve bildirim sayısı API'den; menü ve kampanya kartları o modüller
  * bitene kadar features/home/mocks.ts'ten gelir.
  */
 export default function HomeScreen() {
@@ -63,10 +65,11 @@ export default function HomeScreen() {
   const { spacing, colors } = useTheme();
   const queryClient = useQueryClient();
   const unread = useUnreadCount(isSignedIn);
+  const nextEvent = useNextEvent(isSignedIn);
   const refresh = usePullToRefresh(() =>
     Promise.all(
-      [linksKeys.all, announcementsKeys.all, notificationsKeys.all].map((queryKey) =>
-        queryClient.invalidateQueries({ queryKey }),
+      [linksKeys.all, announcementsKeys.all, eventsKeys.all, notificationsKeys.all].map(
+        (queryKey) => queryClient.invalidateQueries({ queryKey }),
       ),
     ),
   );
@@ -95,8 +98,13 @@ export default function HomeScreen() {
       <Appear index={0}>
         <WelcomeCard
           name={user?.fullName}
+          nextEvent={nextEvent}
           onMenuPress={() => router.push('/menu')}
-          onEventPress={() => router.push('/events')}
+          onEventPress={() =>
+            nextEvent
+              ? router.push({ pathname: '/events/[id]', params: { id: nextEvent.id } })
+              : router.push('/events')
+          }
         />
       </Appear>
 
@@ -109,26 +117,7 @@ export default function HomeScreen() {
 
       <Appear index={2}>
         <Section title={t('common.home.upcomingEvents')} onSeeAll={() => router.push('/events')}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            snapToInterval={272 + spacing.md}
-            decelerationRate="fast"
-            style={{ marginHorizontal: -spacing.lg }}
-            contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.md }}
-          >
-            {upcomingEvents.map((e) => (
-              <ImageCard
-                key={e.id}
-                width={272}
-                uri={e.image}
-                badge={{ label: e.tag }}
-                title={e.title}
-                lines={[`${e.date} · ${e.place}`]}
-                onPress={() => router.push('/events')}
-              />
-            ))}
-          </ScrollView>
+          <UpcomingEventsStrip />
         </Section>
       </Appear>
 

@@ -82,11 +82,19 @@ export default function RootLayout() {
                 <Stack.Screen name="search" options={noHeader} />
                 <Stack.Screen name="announcements/index" options={noHeader} />
                 <Stack.Screen name="announcements/[id]" options={noHeader} />
+                <Stack.Screen name="events/[id]" options={noHeader} />
+                <Stack.Screen name="communities/index" options={noHeader} />
+                <Stack.Screen name="communities/[id]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
                 <Stack.Screen name="profile/change-password" options={noHeader} />
                 <Stack.Screen name="notifications" options={noHeader} />
+                <Stack.Screen name="events/new" options={noHeader} />
+                <Stack.Screen name="events/edit/[id]" options={noHeader} />
+                <Stack.Screen name="events/attendees/[id]" options={noHeader} />
+                <Stack.Screen name="communities/edit/[id]" options={noHeader} />
+                <Stack.Screen name="communities/manage/[id]" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

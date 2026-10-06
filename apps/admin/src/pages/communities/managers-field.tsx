@@ -1,0 +1,77 @@
+import { App, Button, Select, Space, Typography } from 'antd';
+import { useState } from 'react';
+import { errorMessage } from '../../core/api-client';
+import { type CommunityAdmin, useSetManagers, useUserSearch } from './api';
+
+interface Option {
+  value: string;
+  label: string;
+}
+
+/**
+ * Topluluk yöneticileri: ad veya e-postayla ara, ekle/çıkar, kaydet.
+ * Kaydedince yeni yöneticilere "Topluluk yöneticisi" rolü kendiliğinden verilir.
+ */
+export function ManagersField({ community }: { community: CommunityAdmin }) {
+  const { message } = App.useApp();
+  const [search, setSearch] = useState('');
+  const [selected, setSelected] = useState<Option[]>(
+    community.managers.map((m) => ({ value: m.id, label: `${m.fullName} (${m.email})` })),
+  );
+  const users = useUserSearch(search);
+  const save = useSetManagers();
+  const original = community.managers
+    .map((m) => m.id)
+    .sort()
+    .join();
+  const changed =
+    selected
+      .map((o) => o.value)
+      .sort()
+      .join() !== original;
+
+  const options: Option[] = [
+    ...selected,
+    ...(users.data ?? [])
+      .filter((u) => !selected.some((o) => o.value === u.id))
+      .map((u) => ({ value: u.id, label: `${u.fullName} (${u.email})` })),
+  ];
+
+  return (
+    <Space orientation="vertical" style={{ width: '100%' }}>
+      <Typography.Text type="secondary">
+        Yöneticiler uygulamadan etkinlik açar, katılımcıları görür. Rol değişikliği en geç 15
+        dakikada geçerli olur.
+      </Typography.Text>
+      <Select
+        mode="multiple"
+        labelInValue
+        showSearch
+        filterOption={false}
+        value={selected}
+        options={options}
+        placeholder="Ad veya e-postayla ara (en az 2 harf)"
+        notFoundContent={search.length >= 2 ? 'Kullanıcı bulunamadı' : null}
+        loading={users.isFetching}
+        onSearch={setSearch}
+        onChange={(value) => setSelected(value as Option[])}
+        style={{ width: '100%' }}
+        maxCount={10}
+      />
+      <Button
+        disabled={!changed}
+        loading={save.isPending}
+        onClick={async () => {
+          try {
+            await save.mutateAsync({ id: community.id, userIds: selected.map((o) => o.value) });
+            message.success('Yöneticiler kaydedildi');
+          } catch (e) {
+            message.error(errorMessage(e));
+          }
+        }}
+      >
+        Yöneticileri kaydet
+      </Button>
+    </Space>
+  );
+}

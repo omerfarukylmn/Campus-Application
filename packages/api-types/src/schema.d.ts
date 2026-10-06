@@ -659,6 +659,337 @@ export interface paths {
         patch: operations["DepartmentsAdminController_update"];
         trace?: never;
     };
+    "/api/v1/communities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluklar (en çok takip edilen önce) */
+        get: operations["CommunitiesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communities/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yönettiğim topluluklar */
+        get: operations["CommunitiesController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluk profili */
+        get: operations["CommunitiesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Topluluk bilgilerini düzenle (yönetici) */
+        patch: operations["CommunitiesController_updateInfo"];
+        trace?: never;
+    };
+    "/api/v1/communities/{id}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takip et */
+        post: operations["CommunitiesController_follow"];
+        /** Takibi bırak */
+        delete: operations["CommunitiesController_unfollow"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/communities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm topluluklar (pasifler dahil) */
+        get: operations["CommunitiesAdminController_list"];
+        put?: never;
+        /** Topluluk ekle */
+        post: operations["CommunitiesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/communities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Topluluğu kaldır */
+        delete: operations["CommunitiesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Topluluğu güncelle */
+        patch: operations["CommunitiesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/communities/{id}/managers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Topluluk yöneticilerini belirle (COMMUNITY_MANAGER rolü otomatik) */
+        put: operations["CommunitiesAdminController_setManagers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki etkinlikler (kategori, tarih aralığı, topluluk süzgeci) */
+        get: operations["EventsController_list"];
+        put?: never;
+        /** Etkinlik oluştur (taslak; submit: true ile onaya gönder) */
+        post: operations["EventsManageController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/joined": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Katıldığım etkinlikler */
+        get: operations["EventsController_joined"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluğumun bütün etkinlikleri (taslak, onayda, reddedilen dahil) */
+        get: operations["EventsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlik detayı */
+        get: operations["EventsController_findOne"];
+        put?: never;
+        post?: never;
+        /** Yayında olmayan etkinliği sil */
+        delete: operations["EventsManageController_remove"];
+        options?: never;
+        head?: never;
+        /** Taslak veya reddedilen etkinliği düzenle */
+        patch: operations["EventsManageController_update"];
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Etkinliğe katıl */
+        post: operations["EventsController_attend"];
+        /** Katılımı geri al */
+        delete: operations["EventsController_leave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onaya gönder */
+        post: operations["EventsManageController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yayındaki etkinliği iptal et (katılanlara bildirim gider) */
+        post: operations["EventsManageController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attendees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Katılımcı listesi */
+        get: operations["EventsManageController_attendees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attendees/{userId}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yoklama: geldi / gelmedi */
+        put: operations["EventsManageController_checkIn"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlikler (status=PENDING: onay kuyruğu) */
+        get: operations["EventsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (yayına alır, takipçilere bildirim gider) */
+        post: operations["EventsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerekçeyle reddet */
+        post: operations["EventsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1169,6 +1500,336 @@ export interface components {
             /** @example 0 */
             sortOrder?: number;
             isActive?: boolean;
+        };
+        /** @enum {string} */
+        CommunityCategory: "TECHNOLOGY" | "ARTS" | "SPORTS" | "NATURE" | "CULTURE" | "ACADEMIC" | "SOCIAL" | "GAMES";
+        CommunitySummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            logoUrl: string | null;
+            /** @example 640 */
+            followerCount: number;
+            /** @description Giriş yapan kullanıcı takip ediyor mu */
+            following: boolean;
+            /** @description Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin) */
+            canManage: boolean;
+        };
+        CommunityDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            logoUrl: string | null;
+            /** @example 640 */
+            followerCount: number;
+            /** @description Giriş yapan kullanıcı takip ediyor mu */
+            following: boolean;
+            /** @description Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin) */
+            canManage: boolean;
+            description: string;
+            /** @example 2009 */
+            foundedYear: number | null;
+            /** @example ieeefirat */
+            instagram: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail: string | null;
+            /** @example 2 */
+            upcomingEventCount: number;
+            /** @example 18 */
+            pastEventCount: number;
+        };
+        UpdateCommunityInfoDto: {
+            description?: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+        };
+        FollowDto: {
+            following: boolean;
+            /** @example 641 */
+            followerCount: number;
+        };
+        CommunityManagerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        CommunityAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            description: string;
+            foundedYear: number | null;
+            logoUrl: string | null;
+            instagram: string | null;
+            contactEmail: string | null;
+            isActive: boolean;
+            followerCount: number;
+            eventCount: number;
+            managers: components["schemas"]["CommunityManagerDto"][];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateCommunityDto: {
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            description: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+            /** @example 2009 */
+            foundedYear?: number | null;
+            logoUrl?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdateCommunityDto: {
+            /** @example IEEE Fırat */
+            name?: string;
+            category?: components["schemas"]["CommunityCategory"];
+            description?: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+            /** @example 2009 */
+            foundedYear?: number | null;
+            logoUrl?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        SetCommunityManagersDto: {
+            userIds: string[];
+        };
+        /** @enum {string} */
+        EventCategory: "CONCERT" | "TALK" | "SPORTS" | "TRIP" | "WORKSHOP" | "THEATER" | "SOCIAL" | "OTHER";
+        /** @enum {string} */
+        ApprovalStatus: "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
+        EventCommunityDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            logoUrl: string | null;
+        };
+        EventSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+        };
+        ManagedEventDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+        };
+        EventDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            description: string;
+            community: components["schemas"]["CommunitySummaryDto"];
+            cancelReason: string | null;
+            /** @description Giriş yapan kullanıcı bu etkinliği yönetebilir mi */
+            canManage: boolean;
+            /** @description Yalnızca yöneticiye döner */
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+        };
+        AttendanceDto: {
+            attending: boolean;
+            /** @example 187 */
+            attendeeCount: number;
+        };
+        CreateEventDto: {
+            /**
+             * Format: uuid
+             * @description Etkinliği açan topluluk
+             */
+            communityId: string;
+            /** @example Arduino Atölyesi */
+            title: string;
+            description: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            capacity?: number | null;
+            /** @description Kuruş; boş veya 0 ücretsiz */
+            priceKurus?: number | null;
+            coverUrl?: string | null;
+            /** @description true: kaydedip onaya gönder; boş: taslak */
+            submit?: boolean;
+        };
+        UpdateEventDto: {
+            /** @example Arduino Atölyesi */
+            title?: string;
+            description?: string;
+            category?: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location?: string;
+            capacity?: number | null;
+            /** @description Kuruş; boş veya 0 ücretsiz */
+            priceKurus?: number | null;
+            coverUrl?: string | null;
+            /** @description true: kaydedip onaya gönder; boş: taslak */
+            submit?: boolean;
+        };
+        ReasonDto: {
+            /** @example Salon rezervasyon belgesi eksik. */
+            reason: string;
+        };
+        AttendeeDto: {
+            /** Format: uuid */
+            userId: string;
+            /** @example Zeynep Kara */
+            fullName: string;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName: string | null;
+            /** @example YEAR_2 */
+            classYear: string | null;
+            /** @description Yoklamada geldi olarak işaretlendi */
+            checkedIn: boolean;
+            /** Format: date-time */
+            joinedAt: string;
+        };
+        CheckInDto: {
+            checkedIn: boolean;
+        };
+        EventCreatorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        EventAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+            description: string;
+            createdBy: components["schemas"]["EventCreatorDto"] | null;
+            rejectReason: string | null;
+            cancelReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
         };
     };
     responses: never;
@@ -2306,6 +2967,699 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["DepartmentDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya açıklamada ara */
+                search?: string;
+                category?: components["schemas"]["CommunityCategory"];
+                /** @description Yalnızca takip ettiklerim (giriş gerekir) */
+                following?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunitySummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunitySummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_updateInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommunityInfoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_follow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FollowDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_unfollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FollowDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommunityDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommunitiesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommunityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_setManagers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCommunityManagersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["EventCategory"];
+                /** @description İstanbul saatine göre tarih aralığı */
+                range?: "today" | "week" | "weekend" | "month";
+                /** @description Yalnızca bu topluluğun etkinlikleri */
+                communityId?: string;
+                scope?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEventDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_joined: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                scope?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_managed: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                communityId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedEventDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EventsManageController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEventDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_attend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendanceDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_leave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendanceDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_attendees: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya bölümde ara */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendeeDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_checkIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckInDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendeeDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ApprovalStatus"];
+                communityId?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"];
                     };
                 };
             };

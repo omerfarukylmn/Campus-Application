@@ -1,47 +1,15 @@
 /**
  * Anasayfa örnek verisi — Sahibi: Üye 1
  * Diğer modüllerin API'si hazır olunca her blok o modülün hook'uyla değişir ve bu dosyadan silinir:
- * menü → features/menu (Üye 5) · etkinlikler → features/events (Üye 3)
- * kampanyalar → features/campaigns (Üye 5). Duyurular ve bildirim sayısı artık gerçek veriden gelir.
+ * menü → features/menu (Üye 5) · kampanyalar → features/campaigns (Üye 5).
+ * Duyurular, etkinlikler ve bildirim sayısı artık gerçek veriden gelir.
  */
-const img = (id: string, w: number, h: number) =>
-  `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format`;
-
 export const todayMenu = {
   meal: 'lunch' as const,
   hours: '11:30–14:00',
   priceKurus: 4500,
   dish: 'Kuru fasulye',
 };
-
-export const nextEvent = { when: 'Bugün 19:00', place: 'Kongre Merkezi', title: 'Bahar Şenliği' };
-
-export const upcomingEvents = [
-  {
-    id: 'e1',
-    title: 'Bahar Şenliği Konseri',
-    date: '22 Kas 2026, 19:00',
-    place: 'Kongre ve Kültür Merkezi',
-    tag: 'Konser',
-    image: img('photo-1501281668745-f7f57925c3b4', 560, 440),
-  },
-  {
-    id: 'e2',
-    title: 'Yapay Zekâ Söyleşisi',
-    date: '25 Kas 2026, 14:00',
-    place: 'Mühendislik Fak. Amfi 2',
-    tag: 'Söyleşi',
-    image: img('photo-1540575467063-178a50c2df87', 560, 440),
-  },
-  {
-    id: 'e3',
-    title: 'Hazar Gölü Doğa Yürüyüşü',
-    date: '29 Kas 2026, 08:30',
-    place: 'Rektörlük önü buluşma',
-    tag: 'Gezi',
-    image: img('photo-1551632811-561732d1e306', 560, 440),
-  },
-];
 
 export const deals = [
   {

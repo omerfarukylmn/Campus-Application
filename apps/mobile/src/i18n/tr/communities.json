@@ -1,3 +1,54 @@
 {
-  "title": "Topluluklar"
+  "title": "Topluluklar",
+  "profileTitle": "Topluluk",
+  "search": "Topluluk ara",
+  "all": "Tümü",
+  "followingFilter": "Takip ettiklerim",
+  "categories": {
+    "TECHNOLOGY": "Teknoloji",
+    "ARTS": "Sanat",
+    "SPORTS": "Spor",
+    "NATURE": "Doğa",
+    "CULTURE": "Kültür",
+    "ACADEMIC": "Akademik",
+    "SOCIAL": "Sosyal",
+    "GAMES": "Zekâ oyunları"
+  },
+  "followers": "{{count}} takipçi",
+  "since": "Kuruluş {{year}}",
+  "followingBadge": "Takiptesin",
+  "managingBadge": "Yönetiyorsun",
+  "follow": "Takip et",
+  "following": "Takip ediliyor",
+  "followedToast": "Takip ediyorsun; yeni etkinliklerde bildirim alacaksın.",
+  "share": "Paylaş",
+  "shareText": "{{name}} · Kampüs uygulamasında",
+  "upcoming": "Yaklaşan · {{count}}",
+  "past": "Geçmiş · {{count}}",
+  "noUpcomingTitle": "Yaklaşan etkinlik yok",
+  "noUpcomingText": "Takip et; topluluk yeni bir etkinlik duyurduğunda sana bildirelim.",
+  "noPast": "Geçmiş etkinlik yok.",
+  "emptyTitle": "\"{{query}}\" için sonuç yok",
+  "emptyText": "Aradığın topluluk henüz Kampüs'te değil.",
+  "emptyFollowingTitle": "Henüz bir topluluğu takip etmiyorsun",
+  "emptyFollowingText": "Takip ettiğin toplulukların yeni etkinliklerinden haberin olur.",
+  "manage": {
+    "events": "Etkinliklerimiz",
+    "newEvent": "Etkinlik oluştur",
+    "edit": "Topluluğu düzenle",
+    "editTitle": "Topluluk bilgileri",
+    "description": "Açıklama",
+    "instagram": "Instagram",
+    "instagramHint": "@ olmadan kullanıcı adı",
+    "email": "İletişim e-postası",
+    "save": "Kaydet",
+    "saved": "Topluluk bilgileri kaydedildi.",
+    "nameNote": "Ad ve kategori değişikliği için SKS'ye başvurun.",
+    "errors": {
+      "description": "Açıklama en az 20 karakter olmalı.",
+      "instagram": "Geçerli bir kullanıcı adı yaz (@ olmadan).",
+      "email": "Geçerli bir e-posta yaz."
+    }
+  },
+  "managed": "Yönettiğim topluluklar"
 }

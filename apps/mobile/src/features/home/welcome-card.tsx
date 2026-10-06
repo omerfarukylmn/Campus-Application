@@ -5,7 +5,9 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, PressableScale } from '@/components/ui';
 import { useTheme } from '@/theme';
-import { nextEvent, todayMenu } from './mocks';
+import type { EventSummary } from '@/features/events/api';
+import { formatEventShort } from '@/features/events/format';
+import { todayMenu } from './mocks';
 
 /** "Pazartesi, 23 Kasım" biçiminde bugünün tarihi */
 const todayLabel = () => {
@@ -57,12 +59,14 @@ function SummaryTile({ icon: Icon, corner, caption, title, onPress }: TileProps)
 
 export interface WelcomeCardProps {
   name?: string;
+  /** Sıradaki etkinlik: katıldığı ilk etkinlik, yoksa ilk yaklaşan etkinlik */
+  nextEvent?: EventSummary | null;
   onMenuPress: () => void;
   onEventPress: () => void;
 }
 
 /** Anasayfa karşılama alanı: primaryContainer zemin, 28 köşe, display selam + iki özet kutusu */
-export function WelcomeCard({ name, onMenuPress, onEventPress }: WelcomeCardProps) {
+export function WelcomeCard({ name, nextEvent, onMenuPress, onEventPress }: WelcomeCardProps) {
   const { t } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const fg = { color: colors.onPrimaryContainer };
@@ -97,9 +101,16 @@ export function WelcomeCard({ name, onMenuPress, onEventPress }: WelcomeCardProp
         />
         <SummaryTile
           icon={CalendarClock}
-          corner={nextEvent.when}
-          caption={nextEvent.place}
-          title={nextEvent.title}
+          corner={
+            nextEvent
+              ? formatEventShort(nextEvent.startsAt, {
+                  today: t('common.home.today'),
+                  tomorrow: t('common.home.tomorrow'),
+                })
+              : ''
+          }
+          caption={nextEvent ? nextEvent.location : t('common.home.noEventCaption')}
+          title={nextEvent ? nextEvent.title : t('common.home.noEvent')}
           onPress={onEventPress}
         />
       </View>
