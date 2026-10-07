@@ -138,6 +138,53 @@ const SAMPLES: SampleTarget[] = [
     ],
   },
   {
+    type: 'PLACE',
+    title: 'Merkez Yemekhane',
+    comments: [
+      {
+        author: 'mert.kaya',
+        rating: 4,
+        body: 'Öğle saatinde 10 dk sıra var ama yemekler sıcak ve doyurucu.',
+        tags: ['STAFF', 'PRICE'],
+        hoursAgo: 6,
+        helpful: ['zeynep.demir'],
+      },
+      {
+        author: 'zeynep.demir',
+        rating: 5,
+        body: '45,00 TL’ye dört kap yemek, kampüste en mantıklısı.',
+        tags: ['PRICE', 'CLEAN'],
+        hoursAgo: 50,
+      },
+    ],
+  },
+  {
+    type: 'PLACE',
+    title: 'Merkez Kütüphane',
+    comments: [
+      {
+        author: 'zeynep.demir',
+        rating: 4,
+        body: 'Salon B çok sessiz; sınav haftası erken gelmek lazım, yer kalmıyor.',
+        tags: ['QUIET'],
+        hoursAgo: 20,
+      },
+    ],
+  },
+  {
+    type: 'TOUR',
+    title: 'İlk gün turu',
+    comments: [
+      {
+        author: 'mert.kaya',
+        rating: 5,
+        body: 'İlk hafta kaybolmamak için birebir; ring durağını bu turla öğrendim.',
+        tags: ['ROUTE', 'INFORMATIVE'],
+        hoursAgo: 40,
+      },
+    ],
+  },
+  {
     type: 'EVENT',
     title: 'Hazar Gölü Doğa Yürüyüşü',
     comments: [
@@ -159,6 +206,12 @@ async function targetIdOf(prisma: PrismaClient, type: TargetType, title: string)
   }
   if (type === 'BUSINESS') {
     return (await prisma.business.findFirst({ where: { name: title }, select: { id: true } }))?.id;
+  }
+  if (type === 'PLACE') {
+    return (await prisma.place.findFirst({ where: { name: title }, select: { id: true } }))?.id;
+  }
+  if (type === 'TOUR') {
+    return (await prisma.tour.findFirst({ where: { title }, select: { id: true } }))?.id;
   }
   return undefined;
 }

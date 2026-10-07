@@ -4741,6 +4741,599 @@
         ]
       }
     },
+    "/api/v1/places": {
+      "get": {
+        "operationId": "PlacesController_list",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PlaceCategory"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Adında veya tarifinde ara (Türkçe harf duyarsız)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PlaceSummaryDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Haritadaki aktif noktalar (tür ve ad süzgeci)",
+        "tags": [
+          "places"
+        ]
+      }
+    },
+    "/api/v1/places/{id}": {
+      "get": {
+        "operationId": "PlacesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PlaceDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mekan ayrıntısı (saatler, telefon, fotoğraflar, geçen turlar)",
+        "tags": [
+          "places"
+        ]
+      }
+    },
+    "/api/v1/admin/places": {
+      "get": {
+        "operationId": "PlacesAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya tarifte ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PlaceCategory"
+            }
+          },
+          {
+            "name": "active",
+            "required": false,
+            "in": "query",
+            "description": "true: yalnızca aktifler, false: yalnızca pasifler",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PlaceAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Harita noktaları (pasifler dahil)",
+        "tags": [
+          "admin/places"
+        ]
+      },
+      "post": {
+        "operationId": "PlacesAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlaceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PlaceAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Nokta ekle",
+        "tags": [
+          "admin/places"
+        ]
+      }
+    },
+    "/api/v1/admin/places/{id}": {
+      "patch": {
+        "operationId": "PlacesAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePlaceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PlaceAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Noktayı düzenle (konum, saatler, pasife alma)",
+        "tags": [
+          "admin/places"
+        ]
+      },
+      "delete": {
+        "operationId": "PlacesAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Noktayı sil (bir turun durağı değilse)",
+        "tags": [
+          "admin/places"
+        ]
+      }
+    },
+    "/api/v1/tours": {
+      "get": {
+        "operationId": "ToursController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TourSummaryDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yayındaki turlar (önerilenler önce)",
+        "tags": [
+          "tours"
+        ]
+      }
+    },
+    "/api/v1/tours/{id}": {
+      "get": {
+        "operationId": "ToursController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TourDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Tur ve sıralı durakları (yayında değilse yalnızca admin)",
+        "tags": [
+          "tours"
+        ]
+      }
+    },
+    "/api/v1/admin/tours": {
+      "get": {
+        "operationId": "ToursAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Başlıkta ara",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TourAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Turlar (taslaklar dahil, duraklarıyla)",
+        "tags": [
+          "admin/tours"
+        ]
+      },
+      "post": {
+        "operationId": "ToursAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTourDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TourAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tur ekle",
+        "tags": [
+          "admin/tours"
+        ]
+      }
+    },
+    "/api/v1/admin/tours/{id}": {
+      "patch": {
+        "operationId": "ToursAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTourDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TourAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Turu düzenle (stops verilirse duraklar baştan yazılır)",
+        "tags": [
+          "admin/tours"
+        ]
+      },
+      "delete": {
+        "operationId": "ToursAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Turu sil",
+        "tags": [
+          "admin/tours"
+        ]
+      }
+    },
     "/api/v1/menu/week": {
       "get": {
         "operationId": "MenuController_week",
@@ -9728,6 +10321,678 @@
             "type": "string",
             "maxLength": 300,
             "description": "Moderatörün notu"
+          }
+        }
+      },
+      "PlaceCategory": {
+        "type": "string",
+        "enum": [
+          "FACULTY",
+          "LIBRARY",
+          "FOOD",
+          "TRANSIT",
+          "ATM",
+          "HEALTH",
+          "SPORTS",
+          "DORM",
+          "OTHER"
+        ]
+      },
+      "PlaceSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Merkez Yemekhane"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCategory"
+              }
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6772
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1981
+          },
+          "locationHint": {
+            "type": "string",
+            "nullable": true,
+            "example": "Rektörlüğün arkası"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "lat",
+          "lng",
+          "locationHint"
+        ]
+      },
+      "PlaceTourDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "İlk gün turu"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "PlaceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Merkez Yemekhane"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCategory"
+              }
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6772
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1981
+          },
+          "locationHint": {
+            "type": "string",
+            "nullable": true,
+            "example": "Rektörlüğün arkası"
+          },
+          "description": {
+            "type": "string"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "example": "11:30–14:00, 16:30–19:00 · Hafta içi"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 237 00 00"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tours": {
+            "description": "Bu mekandan geçen yayındaki turlar",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceTourDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "lat",
+          "lng",
+          "locationHint",
+          "description",
+          "openingHours",
+          "phone",
+          "photos",
+          "tours"
+        ]
+      },
+      "PlaceAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCategory"
+              }
+            ]
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "locationHint": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string"
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "tourCount": {
+            "type": "number",
+            "description": "Kaç turda durak"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "lat",
+          "lng",
+          "locationHint",
+          "description",
+          "openingHours",
+          "phone",
+          "photos",
+          "isActive",
+          "tourCount",
+          "updatedAt"
+        ]
+      },
+      "CreatePlaceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCategory"
+              }
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6772
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1981
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "locationHint": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 80
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 237 00 00"
+          },
+          "photos": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "lat",
+          "lng"
+        ]
+      },
+      "UpdatePlaceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCategory"
+              }
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6772
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1981
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "locationHint": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120
+          },
+          "openingHours": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 80
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 237 00 00"
+          },
+          "photos": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "TourSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "İlk gün turu"
+          },
+          "summary": {
+            "type": "string",
+            "example": "Yeni gelenler için olmazsa olmazlar"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isFeatured": {
+            "type": "boolean",
+            "description": "\"Önerilen\" rozeti"
+          },
+          "stopCount": {
+            "type": "number",
+            "example": 6
+          },
+          "distanceMeters": {
+            "type": "number",
+            "description": "Duraklar arası kuş uçuşu toplam (metre)",
+            "example": 2100
+          },
+          "durationMinutes": {
+            "type": "number",
+            "description": "Girilen süre; yoksa yürüme + durak başına birkaç dakika",
+            "example": 35
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "coverUrl",
+          "isFeatured",
+          "stopCount",
+          "distanceMeters",
+          "durationMinutes"
+        ]
+      },
+      "TourStopDto": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "number",
+            "example": 1
+          },
+          "note": {
+            "type": "string",
+            "example": "Öğrenci İşleri zemin katta, sağ koridorda."
+          },
+          "place": {
+            "$ref": "#/components/schemas/PlaceSummaryDto"
+          }
+        },
+        "required": [
+          "position",
+          "note",
+          "place"
+        ]
+      },
+      "TourDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "İlk gün turu"
+          },
+          "summary": {
+            "type": "string",
+            "example": "Yeni gelenler için olmazsa olmazlar"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isFeatured": {
+            "type": "boolean",
+            "description": "\"Önerilen\" rozeti"
+          },
+          "stopCount": {
+            "type": "number",
+            "example": 6
+          },
+          "distanceMeters": {
+            "type": "number",
+            "description": "Duraklar arası kuş uçuşu toplam (metre)",
+            "example": 2100
+          },
+          "durationMinutes": {
+            "type": "number",
+            "description": "Girilen süre; yoksa yürüme + durak başına birkaç dakika",
+            "example": 35
+          },
+          "description": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourStopDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "coverUrl",
+          "isFeatured",
+          "stopCount",
+          "distanceMeters",
+          "durationMinutes",
+          "description",
+          "stops"
+        ]
+      },
+      "TourAdminStopDto": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          },
+          "place": {
+            "$ref": "#/components/schemas/PlaceSummaryDto"
+          },
+          "placeActive": {
+            "type": "boolean",
+            "description": "Mekan pasife alındıysa uygulamada bu durak atlanır"
+          }
+        },
+        "required": [
+          "position",
+          "note",
+          "place",
+          "placeActive"
+        ]
+      },
+      "TourAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "durationMinutes": {
+            "type": "number",
+            "nullable": true,
+            "description": "Elle girilen süre"
+          },
+          "effectiveMinutes": {
+            "type": "number",
+            "description": "Uygulamada görünen süre (girilen ya da hesaplanan)"
+          },
+          "distanceMeters": {
+            "type": "number"
+          },
+          "isFeatured": {
+            "type": "boolean"
+          },
+          "isPublished": {
+            "type": "boolean"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourAdminStopDto"
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "description",
+          "coverUrl",
+          "durationMinutes",
+          "effectiveMinutes",
+          "distanceMeters",
+          "isFeatured",
+          "isPublished",
+          "sortOrder",
+          "stops",
+          "updatedAt"
+        ]
+      },
+      "TourStopInputDto": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Harita noktası"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "placeId"
+        ]
+      },
+      "CreateTourDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "durationMinutes": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 5,
+            "maximum": 600,
+            "description": "Boşsa hesaplanır"
+          },
+          "isFeatured": {
+            "type": "boolean",
+            "default": false
+          },
+          "isPublished": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayımlamak için en az 2 aktif durak"
+          },
+          "sortOrder": {
+            "type": "number",
+            "default": 0
+          },
+          "stops": {
+            "maxItems": 15,
+            "description": "Sırayla duraklar; verilirse eskilerin yerine geçer",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourStopInputDto"
+            }
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "UpdateTourDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "durationMinutes": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 5,
+            "maximum": 600,
+            "description": "Boşsa hesaplanır"
+          },
+          "isFeatured": {
+            "type": "boolean",
+            "default": false
+          },
+          "isPublished": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayımlamak için en az 2 aktif durak"
+          },
+          "sortOrder": {
+            "type": "number",
+            "default": 0
+          },
+          "stops": {
+            "maxItems": 15,
+            "description": "Sırayla duraklar; verilirse eskilerin yerine geçer",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourStopInputDto"
+            }
           }
         }
       },

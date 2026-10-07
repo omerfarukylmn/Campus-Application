@@ -28,7 +28,7 @@ export class CampaignsSearchProvider implements SearchProvider, OnModuleInit {
       items: items.map((campaign) => ({
         id: campaign.id,
         title: `${campaign.business.name} · ${campaign.discountLabel}`,
-        subtitle: `${campaign.title} · ${formatDateTr(campaign.endsAt.toISOString())}'e kadar`,
+        subtitle: `${campaign.title} · Son gün ${formatDateTr(campaign.endsAt.toISOString())}`,
         route: `/campaigns/${campaign.id}`,
         url: null,
         imageUrl: campaign.coverUrl ?? campaign.business.logoUrl,

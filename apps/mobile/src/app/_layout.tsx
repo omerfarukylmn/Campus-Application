@@ -91,6 +91,9 @@ export default function RootLayout() {
                 <Stack.Screen name="campaigns/index" options={noHeader} />
                 <Stack.Screen name="campaigns/[id]" options={noHeader} />
                 <Stack.Screen name="businesses/[id]" options={noHeader} />
+                <Stack.Screen name="places/[id]" options={noHeader} />
+                <Stack.Screen name="tours/index" options={noHeader} />
+                <Stack.Screen name="tours/[id]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />

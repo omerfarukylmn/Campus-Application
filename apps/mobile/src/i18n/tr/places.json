@@ -1,3 +1,54 @@
 {
-  "title": "Harita"
+  "title": "Harita",
+  "search": "Mekan, fakülte, durak ara",
+  "all": "Tümü",
+  "categories": {
+    "FACULTY": "Fakülteler",
+    "LIBRARY": "Kütüphane",
+    "FOOD": "Yemek",
+    "TRANSIT": "Ulaşım",
+    "ATM": "ATM",
+    "HEALTH": "Sağlık",
+    "SPORTS": "Spor",
+    "DORM": "Yurtlar",
+    "OTHER": "Diğer"
+  },
+  "category": {
+    "FACULTY": "Fakülte",
+    "LIBRARY": "Kütüphane",
+    "FOOD": "Yemek",
+    "TRANSIT": "Ulaşım",
+    "ATM": "ATM",
+    "HEALTH": "Sağlık",
+    "SPORTS": "Spor",
+    "DORM": "Yurt",
+    "OTHER": "Diğer"
+  },
+  "noResults": "“{{query}}” bulunamadı",
+  "noResultsText": "Başka bir ad dene ya da katman süzgecini “Tümü” yap.",
+  "walk": "{{distance}} · yürüyerek {{minutes}} dk",
+  "directions": "Yol tarifi al",
+  "details": "Ayrıntılar",
+  "showOnMap": "Haritada göster",
+  "myLocation": "Konumum",
+  "tours": "Kampüs turları",
+  "close": "Kapat",
+  "loadError": "Harita noktaları yüklenemedi",
+  "location": {
+    "deniedTitle": "Konum izni verilmedi",
+    "deniedText": "Yakınındaki mekanları ve yol tarifini gösterebilmemiz için konumuna erişmemiz gerekiyor.",
+    "notNow": "Şimdi değil",
+    "allow": "İzin ver",
+    "openSettings": "Ayarları aç"
+  },
+  "detail": {
+    "title": "Mekan",
+    "hours": "Çalışma saatleri",
+    "phone": "Telefon",
+    "where": "Nerede",
+    "about": "Hakkında",
+    "photos": "Fotoğraflar",
+    "tours": "Bu noktadan geçen turlar",
+    "notFound": "Bu nokta haritadan kaldırılmış."
+  }
 }

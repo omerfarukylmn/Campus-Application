@@ -6,4 +6,5 @@ export * from './enums.js';
 export * from './format.js';
 export * from './menu.js';
 export * from './modules.js';
+export * from './places.js';
 export * from './search.js';

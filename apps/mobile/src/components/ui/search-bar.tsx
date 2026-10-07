@@ -11,9 +11,14 @@ export interface SearchBarProps extends Pick<TextInputProps, 'autoFocus' | 'onSu
   value?: string;
   onChangeText?: (v: string) => void;
   onPress?: () => void;
+  /** Haritanın üstünde: surface zemin ve yüzen gölge */
+  floating?: boolean;
 }
 
-/** Arama çubuğu: 48 px, surfaceMuted, 12 köşe. Anasayfada buton, arama ekranında gerçek kutu. */
+/**
+ * Arama çubuğu: 48 px, surfaceMuted, 12 köşe. Anasayfada buton, arama ekranında gerçek kutu.
+ * floating: haritanın üstünde surface zemin + shadow.float.
+ */
 export function SearchBar({
   placeholder,
   value,
@@ -21,15 +26,17 @@ export function SearchBar({
   onPress,
   autoFocus,
   onSubmitEditing,
+  floating,
 }: SearchBarProps) {
   const { t } = useTranslation();
-  const { colors, spacing, radius, typography, controlHeight, motion } = useTheme();
+  const { colors, spacing, radius, typography, controlHeight, motion, shadow } = useTheme();
   const box = {
     minHeight: controlHeight,
     borderRadius: radius.md,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: floating ? colors.surface : colors.surfaceMuted,
     paddingHorizontal: spacing.lg,
     gap: spacing.md,
+    ...(floating ? { boxShadow: shadow.float } : {}),
   };
 
   if (!onChangeText) {

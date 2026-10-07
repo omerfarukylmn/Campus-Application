@@ -1231,6 +1231,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Haritadaki aktif noktalar (tür ve ad süzgeci) */
+        get: operations["PlacesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mekan ayrıntısı (saatler, telefon, fotoğraflar, geçen turlar) */
+        get: operations["PlacesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Harita noktaları (pasifler dahil) */
+        get: operations["PlacesAdminController_list"];
+        put?: never;
+        /** Nokta ekle */
+        post: operations["PlacesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Noktayı sil (bir turun durağı değilse) */
+        delete: operations["PlacesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Noktayı düzenle (konum, saatler, pasife alma) */
+        patch: operations["PlacesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/tours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki turlar (önerilenler önce) */
+        get: operations["ToursController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tours/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tur ve sıralı durakları (yayında değilse yalnızca admin) */
+        get: operations["ToursController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/tours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Turlar (taslaklar dahil, duraklarıyla) */
+        get: operations["ToursAdminController_list"];
+        put?: never;
+        /** Tur ekle */
+        post: operations["ToursAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/tours/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Turu sil */
+        delete: operations["ToursAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Turu düzenle (stops verilirse duraklar baştan yazılır) */
+        patch: operations["ToursAdminController_update"];
+        trace?: never;
+    };
     "/api/v1/menu/week": {
         parameters: {
             query?: never;
@@ -2704,6 +2844,223 @@ export interface components {
         DismissReportsDto: {
             /** @description Moderatörün notu */
             note?: string;
+        };
+        /** @enum {string} */
+        PlaceCategory: "FACULTY" | "LIBRARY" | "FOOD" | "TRANSIT" | "ATM" | "HEALTH" | "SPORTS" | "DORM" | "OTHER";
+        PlaceSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Merkez Yemekhane */
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            /** @example Rektörlüğün arkası */
+            locationHint: string | null;
+        };
+        PlaceTourDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+        };
+        PlaceDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Merkez Yemekhane */
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            /** @example Rektörlüğün arkası */
+            locationHint: string | null;
+            description: string;
+            /** @example 11:30–14:00, 16:30–19:00 · Hafta içi */
+            openingHours: string | null;
+            /** @example (0424) 237 00 00 */
+            phone: string | null;
+            photos: string[];
+            /** @description Bu mekandan geçen yayındaki turlar */
+            tours: components["schemas"]["PlaceTourDto"][];
+        };
+        PlaceAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            lat: number;
+            lng: number;
+            locationHint: string | null;
+            description: string;
+            openingHours: string | null;
+            phone: string | null;
+            photos: string[];
+            isActive: boolean;
+            /** @description Kaç turda durak */
+            tourCount: number;
+            updatedAt: string;
+        };
+        CreatePlaceDto: {
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            description?: string;
+            locationHint?: string | null;
+            openingHours?: string | null;
+            /** @example (0424) 237 00 00 */
+            phone?: string | null;
+            photos?: string[];
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdatePlaceDto: {
+            name?: string;
+            category?: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat?: number;
+            /** @example 39.1981 */
+            lng?: number;
+            description?: string;
+            locationHint?: string | null;
+            openingHours?: string | null;
+            /** @example (0424) 237 00 00 */
+            phone?: string | null;
+            photos?: string[];
+            /** @default true */
+            isActive: boolean;
+        };
+        TourSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+            /** @example Yeni gelenler için olmazsa olmazlar */
+            summary: string;
+            coverUrl: string | null;
+            /** @description "Önerilen" rozeti */
+            isFeatured: boolean;
+            /** @example 6 */
+            stopCount: number;
+            /**
+             * @description Duraklar arası kuş uçuşu toplam (metre)
+             * @example 2100
+             */
+            distanceMeters: number;
+            /**
+             * @description Girilen süre; yoksa yürüme + durak başına birkaç dakika
+             * @example 35
+             */
+            durationMinutes: number;
+        };
+        TourStopDto: {
+            /** @example 1 */
+            position: number;
+            /** @example Öğrenci İşleri zemin katta, sağ koridorda. */
+            note: string;
+            place: components["schemas"]["PlaceSummaryDto"];
+        };
+        TourDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+            /** @example Yeni gelenler için olmazsa olmazlar */
+            summary: string;
+            coverUrl: string | null;
+            /** @description "Önerilen" rozeti */
+            isFeatured: boolean;
+            /** @example 6 */
+            stopCount: number;
+            /**
+             * @description Duraklar arası kuş uçuşu toplam (metre)
+             * @example 2100
+             */
+            distanceMeters: number;
+            /**
+             * @description Girilen süre; yoksa yürüme + durak başına birkaç dakika
+             * @example 35
+             */
+            durationMinutes: number;
+            description: string;
+            stops: components["schemas"]["TourStopDto"][];
+        };
+        TourAdminStopDto: {
+            position: number;
+            note: string;
+            place: components["schemas"]["PlaceSummaryDto"];
+            /** @description Mekan pasife alındıysa uygulamada bu durak atlanır */
+            placeActive: boolean;
+        };
+        TourAdminDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            summary: string;
+            description: string;
+            coverUrl: string | null;
+            /** @description Elle girilen süre */
+            durationMinutes: number | null;
+            /** @description Uygulamada görünen süre (girilen ya da hesaplanan) */
+            effectiveMinutes: number;
+            distanceMeters: number;
+            isFeatured: boolean;
+            isPublished: boolean;
+            sortOrder: number;
+            stops: components["schemas"]["TourAdminStopDto"][];
+            updatedAt: string;
+        };
+        TourStopInputDto: {
+            /**
+             * Format: uuid
+             * @description Harita noktası
+             */
+            placeId: string;
+            note?: string;
+        };
+        CreateTourDto: {
+            title: string;
+            summary?: string;
+            description?: string;
+            coverUrl?: string | null;
+            /** @description Boşsa hesaplanır */
+            durationMinutes?: number | null;
+            /** @default false */
+            isFeatured: boolean;
+            /**
+             * @description Yayımlamak için en az 2 aktif durak
+             * @default false
+             */
+            isPublished: boolean;
+            /** @default 0 */
+            sortOrder: number;
+            /** @description Sırayla duraklar; verilirse eskilerin yerine geçer */
+            stops?: components["schemas"]["TourStopInputDto"][];
+        };
+        UpdateTourDto: {
+            title?: string;
+            summary?: string;
+            description?: string;
+            coverUrl?: string | null;
+            /** @description Boşsa hesaplanır */
+            durationMinutes?: number | null;
+            /** @default false */
+            isFeatured: boolean;
+            /**
+             * @description Yayımlamak için en az 2 aktif durak
+             * @default false
+             */
+            isPublished: boolean;
+            /** @default 0 */
+            sortOrder: number;
+            /** @description Sırayla duraklar; verilirse eskilerin yerine geçer */
+            stops?: components["schemas"]["TourStopInputDto"][];
         };
         /**
          * @description OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi
@@ -5397,6 +5754,301 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesController_list: {
+        parameters: {
+            query?: {
+                category?: components["schemas"]["PlaceCategory"];
+                /** @description Adında veya tarifinde ara (Türkçe harf duyarsız) */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceSummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    PlacesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya tarifte ara */
+                search?: string;
+                category?: components["schemas"]["PlaceCategory"];
+                /** @description true: yalnızca aktifler, false: yalnızca pasifler */
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePlaceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlacesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourSummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    ToursController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Başlıkta ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTourDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ToursAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTourDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"];
                     };
                 };
             };
