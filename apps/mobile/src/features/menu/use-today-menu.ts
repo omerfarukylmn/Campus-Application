@@ -1,6 +1,7 @@
 import { formatPriceKurus } from '@kampus/shared';
 import { useState } from 'react';
 import { type MenuMeal, useMenuWeek } from './api';
+import { useStaffPrice } from './use-staff-price';
 import { endMinutes, istanbulMinutesNow } from './format';
 
 export interface TodayMenu {
@@ -17,6 +18,7 @@ export interface TodayMenu {
  */
 export function useTodayMenu(): TodayMenu {
   const week = useMenuWeek();
+  const staff = useStaffPrice();
   // Ekran açıldığı an; her çizimde saat okunmasın (React Compiler saflık kuralı)
   const [minutes] = useState(() => istanbulMinutesNow());
   if (!week.data) return { state: 'loading' };
@@ -30,6 +32,6 @@ export function useTodayMenu(): TodayMenu {
     state: 'meal',
     meal,
     dish: main?.name,
-    price: formatPriceKurus(week.data.studentPriceKurus),
+    price: formatPriceKurus(staff ? week.data.staffPriceKurus : week.data.studentPriceKurus),
   };
 }

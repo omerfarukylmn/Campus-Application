@@ -39,7 +39,7 @@ export interface CampusMapProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Kampüsün tamamını gösteren ilk görünüm (yaklaşık 2 km) */
-export const CAMPUS_DELTA = 0.018;
+/** Kampüsün tamamını gösteren ilk görünüm (yaklaşık 2,5 km; hastane ve yurtlar dahil) */
+export const CAMPUS_DELTA = 0.024;
 /** Bir noktaya odaklanınca (yaklaşık 500 m) */
 export const FOCUS_DELTA = 0.005;

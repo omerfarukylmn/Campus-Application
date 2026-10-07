@@ -24,6 +24,8 @@ enum Role {
   BUSINESS
   MODERATOR
   ADMIN
+  /// Üniversite personeli (akademik/idari); yemekhanede personel fiyatı, profilde rozet
+  STAFF
 }
 
 enum ApprovalStatus {

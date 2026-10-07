@@ -54,3 +54,31 @@ export function useDeleteAnnouncement() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: adminAnnouncementsKeys.all }),
   });
 }
+
+// ------------------------------------------------------------------ okunan web siteleri
+
+export type AnnouncementFeed = Schemas['AnnouncementFeedAdminDto'];
+const feedsKey = [...adminAnnouncementsKeys.all, 'feeds'] as const;
+
+/** Duyuruları okunan siteler: ana site + öğrencilerin açtığı bölüm siteleri */
+export function useAnnouncementFeeds() {
+  return useQuery({
+    queryKey: feedsKey,
+    queryFn: async () =>
+      (await api.get<ApiResponse<AnnouncementFeed[]>>('/admin/announcement-feeds')).data.data,
+  });
+}
+
+/** "Şimdi oku" */
+export function useSyncAnnouncementFeed() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (key: string) =>
+      (
+        await api.post<ApiResponse<AnnouncementFeed>>(
+          `/admin/announcement-feeds/${encodeURIComponent(key)}/sync`,
+        )
+      ).data.data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: feedsKey }),
+  });
+}

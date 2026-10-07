@@ -11,6 +11,8 @@ export const Role = {
   BUSINESS: 'BUSINESS',
   MODERATOR: 'MODERATOR',
   ADMIN: 'ADMIN',
+  /** Üniversite personeli (akademik/idari): yemekhanede personel fiyatı, profilde rozet */
+  STAFF: 'STAFF',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
 

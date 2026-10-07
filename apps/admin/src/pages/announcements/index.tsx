@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Drawer,
+  Flex,
   Form,
   Input,
   Popconfirm,
@@ -18,6 +19,7 @@ import {
 } from 'antd';
 import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
+import { FeedsCard } from './feeds-card';
 import {
   type Announcement,
   type AnnouncementCategory,
@@ -91,135 +93,140 @@ export default function AnnouncementsPage() {
   };
 
   return (
-    <Card>
-      <Space style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }}>
-        <Typography.Title level={3} style={{ margin: 0 }}>
-          Duyurular
-        </Typography.Title>
-        <Button type="primary" icon={<PlusOutlined />} onClick={() => open('new')}>
-          Yeni duyuru
-        </Button>
-      </Space>
+    <Flex vertical gap={16}>
+      <Card>
+        <Space style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }}>
+          <Typography.Title level={3} style={{ margin: 0 }}>
+            Duyurular
+          </Typography.Title>
+          <Button type="primary" icon={<PlusOutlined />} onClick={() => open('new')}>
+            Yeni duyuru
+          </Button>
+        </Space>
 
-      <Space wrap style={{ marginBottom: 16 }}>
-        <Input.Search
-          allowClear
-          placeholder="Başlık, birim veya metinde ara"
-          style={{ width: 300 }}
-          onSearch={(search) => setFilters((f) => ({ ...f, page: 1, search: search || undefined }))}
+        <Space wrap style={{ marginBottom: 16 }}>
+          <Input.Search
+            allowClear
+            placeholder="Başlık, birim veya metinde ara"
+            style={{ width: 300 }}
+            onSearch={(search) =>
+              setFilters((f) => ({ ...f, page: 1, search: search || undefined }))
+            }
+          />
+          <Select<AnnouncementCategory>
+            allowClear
+            placeholder="Kategori"
+            style={{ width: 160 }}
+            options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
+              value: value as AnnouncementCategory,
+              label,
+            }))}
+            onChange={(category) => setFilters((f) => ({ ...f, page: 1, category }))}
+          />
+          <Select<AnnouncementStatus>
+            allowClear
+            placeholder="Durum"
+            style={{ width: 160 }}
+            options={Object.entries(STATUS_LABELS).map(([value, label]) => ({
+              value: value as AnnouncementStatus,
+              label,
+            }))}
+            onChange={(status) => setFilters((f) => ({ ...f, page: 1, status }))}
+          />
+        </Space>
+
+        {error ? (
+          <Alert type="error" showIcon title={errorMessage(error)} style={{ marginBottom: 16 }} />
+        ) : null}
+
+        <Table<Announcement>
+          rowKey="id"
+          loading={isFetching}
+          dataSource={data?.data ?? []}
+          onRow={(record) => ({ onClick: () => open(record), style: { cursor: 'pointer' } })}
+          pagination={{
+            current: filters.page,
+            pageSize: PAGE_SIZE,
+            total: data?.meta.total ?? 0,
+            showSizeChanger: false,
+            onChange: (page) => setFilters((f) => ({ ...f, page })),
+          }}
+          columns={[
+            {
+              title: 'Başlık',
+              dataIndex: 'title',
+              render: (title: string, record) => (
+                <Space>
+                  {record.isPinned ? (
+                    <Tooltip title="Sabitlendi">
+                      <PushpinFilled style={{ color: token.colorPrimary }} />
+                    </Tooltip>
+                  ) : null}
+                  <span>{title}</span>
+                </Space>
+              ),
+            },
+            {
+              title: 'Kategori',
+              dataIndex: 'category',
+              width: 120,
+              render: (category: AnnouncementCategory) => (
+                <Tag color={CATEGORY_COLORS[category]}>{CATEGORY_LABELS[category]}</Tag>
+              ),
+            },
+            { title: 'Birim', dataIndex: 'unit', width: 200, ellipsis: true },
+            {
+              title: 'Durum',
+              dataIndex: 'status',
+              width: 150,
+              render: (status: AnnouncementStatus, record) => (
+                <Space size={4}>
+                  <Tag color={STATUS_COLORS[status]}>{STATUS_LABELS[status]}</Tag>
+                  {record.notifiedAt ? (
+                    <Tooltip title={`Bildirim gönderildi: ${formatDate(record.notifiedAt)}`}>
+                      <BellOutlined />
+                    </Tooltip>
+                  ) : null}
+                </Space>
+              ),
+            },
+            { title: 'Yayın', dataIndex: 'publishedAt', width: 170, render: formatDate },
+          ]}
         />
-        <Select<AnnouncementCategory>
-          allowClear
-          placeholder="Kategori"
-          style={{ width: 160 }}
-          options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
-            value: value as AnnouncementCategory,
-            label,
-          }))}
-          onChange={(category) => setFilters((f) => ({ ...f, page: 1, category }))}
-        />
-        <Select<AnnouncementStatus>
-          allowClear
-          placeholder="Durum"
-          style={{ width: 160 }}
-          options={Object.entries(STATUS_LABELS).map(([value, label]) => ({
-            value: value as AnnouncementStatus,
-            label,
-          }))}
-          onChange={(status) => setFilters((f) => ({ ...f, page: 1, status }))}
-        />
-      </Space>
 
-      {error ? (
-        <Alert type="error" showIcon title={errorMessage(error)} style={{ marginBottom: 16 }} />
-      ) : null}
-
-      <Table<Announcement>
-        rowKey="id"
-        loading={isFetching}
-        dataSource={data?.data ?? []}
-        onRow={(record) => ({ onClick: () => open(record), style: { cursor: 'pointer' } })}
-        pagination={{
-          current: filters.page,
-          pageSize: PAGE_SIZE,
-          total: data?.meta.total ?? 0,
-          showSizeChanger: false,
-          onChange: (page) => setFilters((f) => ({ ...f, page })),
-        }}
-        columns={[
-          {
-            title: 'Başlık',
-            dataIndex: 'title',
-            render: (title: string, record) => (
-              <Space>
-                {record.isPinned ? (
-                  <Tooltip title="Sabitlendi">
-                    <PushpinFilled style={{ color: token.colorPrimary }} />
-                  </Tooltip>
-                ) : null}
-                <span>{title}</span>
-              </Space>
-            ),
-          },
-          {
-            title: 'Kategori',
-            dataIndex: 'category',
-            width: 120,
-            render: (category: AnnouncementCategory) => (
-              <Tag color={CATEGORY_COLORS[category]}>{CATEGORY_LABELS[category]}</Tag>
-            ),
-          },
-          { title: 'Birim', dataIndex: 'unit', width: 200, ellipsis: true },
-          {
-            title: 'Durum',
-            dataIndex: 'status',
-            width: 150,
-            render: (status: AnnouncementStatus, record) => (
-              <Space size={4}>
-                <Tag color={STATUS_COLORS[status]}>{STATUS_LABELS[status]}</Tag>
-                {record.notifiedAt ? (
-                  <Tooltip title={`Bildirim gönderildi: ${formatDate(record.notifiedAt)}`}>
-                    <BellOutlined />
-                  </Tooltip>
-                ) : null}
-              </Space>
-            ),
-          },
-          { title: 'Yayın', dataIndex: 'publishedAt', width: 170, render: formatDate },
-        ]}
-      />
-
-      <Drawer
-        title={current ? 'Duyuruyu düzenle' : 'Yeni duyuru'}
-        open={editing !== null}
-        onClose={() => setEditing(null)}
-        size="large"
-        destroyOnHidden
-        extra={
-          <Space>
-            {current ? (
-              <Popconfirm
-                title="Duyuru yayından kaldırılsın mı?"
-                description="Uygulamada görünmez; gönderilmiş bildirimler geri alınamaz."
-                okText="Kaldır"
-                cancelText="Vazgeç"
-                onConfirm={() => onDelete(current.id)}
-              >
-                <Button danger loading={remove.isPending}>
-                  Kaldır
-                </Button>
-              </Popconfirm>
-            ) : null}
-            <Button type="primary" loading={save.isPending} onClick={() => form.submit()}>
-              Kaydet
-            </Button>
-          </Space>
-        }
-      >
-        <Form form={form} layout="vertical" onFinish={onSubmit}>
-          <AnnouncementForm announcement={current} />
-        </Form>
-      </Drawer>
-    </Card>
+        <Drawer
+          title={current ? 'Duyuruyu düzenle' : 'Yeni duyuru'}
+          open={editing !== null}
+          onClose={() => setEditing(null)}
+          size="large"
+          destroyOnHidden
+          extra={
+            <Space>
+              {current ? (
+                <Popconfirm
+                  title="Duyuru yayından kaldırılsın mı?"
+                  description="Uygulamada görünmez; gönderilmiş bildirimler geri alınamaz."
+                  okText="Kaldır"
+                  cancelText="Vazgeç"
+                  onConfirm={() => onDelete(current.id)}
+                >
+                  <Button danger loading={remove.isPending}>
+                    Kaldır
+                  </Button>
+                </Popconfirm>
+              ) : null}
+              <Button type="primary" loading={save.isPending} onClick={() => form.submit()}>
+                Kaydet
+              </Button>
+            </Space>
+          }
+        >
+          <Form form={form} layout="vertical" onFinish={onSubmit}>
+            <AnnouncementForm announcement={current} />
+          </Form>
+        </Drawer>
+      </Card>
+      <FeedsCard />
+    </Flex>
   );
 }

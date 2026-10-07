@@ -42,7 +42,8 @@
     "COMMUNITY_MANAGER": "Topluluk yöneticisi",
     "BUSINESS": "İşletme",
     "MODERATOR": "Moderatör",
-    "ADMIN": "Yönetici"
+    "ADMIN": "Yönetici",
+    "STAFF": "Personel"
   },
   "guest": {
     "title": "Giriş yap veya kayıt ol",

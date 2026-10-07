@@ -160,12 +160,12 @@ const SAMPLES: SampleTarget[] = [
   },
   {
     type: 'PLACE',
-    title: 'Merkez Kütüphane',
+    title: 'Merkez Kütüphanesi',
     comments: [
       {
         author: 'zeynep.demir',
         rating: 4,
-        body: 'Salon B çok sessiz; sınav haftası erken gelmek lazım, yer kalmıyor.',
+        body: 'Gece de açık olması çok iyi; sınav haftası erken gelmek lazım, yer kalmıyor.',
         tags: ['QUIET'],
         hoursAgo: 20,
       },
@@ -178,7 +178,7 @@ const SAMPLES: SampleTarget[] = [
       {
         author: 'mert.kaya',
         rating: 5,
-        body: 'İlk hafta kaybolmamak için birebir; ring durağını bu turla öğrendim.',
+        body: 'İlk hafta kaybolmamak için birebir; durağı ve öğrenci işlerini bu turla öğrendim.',
         tags: ['ROUTE', 'INFORMATIVE'],
         hoursAgo: 40,
       },

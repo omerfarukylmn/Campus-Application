@@ -4,88 +4,116 @@ import { hashPassword } from '../../src/modules/auth/password.js';
 
 /**
  * users örnek verisi — Sahibi: Üye 2. Tekrar çalıştırılabilir (var olan kayıtlar güncellenir).
- * Bölüm listesi başlangıç içindir; doğru ve güncel liste admin panelinden (Kullanıcılar → Bölümler) düzenlenir.
+ * Bölümler ve web siteleri Fırat Üniversitesi fakülte sitelerindeki "Bölümler" menüsünden alındı
+ * (Ekim 2026). Bölüm duyuruları bu sitelerin /announcements-all sayfasından okunur (announcements).
+ * Listede olmayan eski bölümler silinmez, pasife alınır. Güncel liste panelden (Kullanıcılar → Bölümler) düzenlenir.
+ * Teknoloji Fakültesi'nde Mühendislik Fakültesi'yle aynı adlı bölümler "(Teknoloji F.)" ekiyle ayrılır.
  */
-const DEPARTMENTS: Record<string, string[]> = {
+const site = (subdomain: string) => `https://${subdomain}.firat.edu.tr`;
+const DEPARTMENTS: Record<string, [name: string, websiteUrl: string][]> = {
   'Mühendislik Fakültesi': [
-    'Bilgisayar Mühendisliği',
-    'Elektrik-Elektronik Mühendisliği',
-    'Makine Mühendisliği',
-    'İnşaat Mühendisliği',
-    'Kimya Mühendisliği',
-    'Metalurji ve Malzeme Mühendisliği',
-    'Jeoloji Mühendisliği',
-    'Çevre Mühendisliği',
-    'Biyomühendislik',
+    ['Bilgisayar Mühendisliği', site('bilgisayarmf')],
+    ['Biyomühendislik', site('bmmf')],
+    ['Çevre Mühendisliği', site('cevremf')],
+    ['Elektrik-Elektronik Mühendisliği', site('eemmf')],
+    ['İnşaat Mühendisliği', site('insaatmf')],
+    ['Jeoloji Mühendisliği', site('jeolojimf')],
+    ['Kimya Mühendisliği', site('kimyamf')],
+    ['Makine Mühendisliği', site('makinamf')],
+    ['Mekatronik Mühendisliği', site('mekatronikmf')],
+    ['Metalurji ve Malzeme Mühendisliği', site('mmmf')],
+    ['Yapay Zeka ve Veri Mühendisliği', site('yzvm')],
+    ['Yazılım Mühendisliği', site('yazmf')],
   ],
   'Teknoloji Fakültesi': [
-    'Yazılım Mühendisliği',
-    'Adli Bilişim Mühendisliği',
-    'Mekatronik Mühendisliği',
-    'Otomotiv Mühendisliği',
-    'Enerji Sistemleri Mühendisliği',
+    ['Adli Bilişim Mühendisliği', site('abmtf')],
+    ['Elektrik-Elektronik Mühendisliği (Teknoloji F.)', site('eemtf')],
+    ['Enerji Sistemleri Mühendisliği', site('entf')],
+    ['İnşaat Mühendisliği (Teknoloji F.)', site('insaattf')],
+    ['Makine Mühendisliği (Teknoloji F.)', site('makinatf')],
+    ['Mekatronik Mühendisliği (Teknoloji F.)', site('mekatroniktf')],
+    ['Metalurji ve Malzeme Mühendisliği (Teknoloji F.)', site('mmtf')],
+    ['Otomotiv Mühendisliği', site('otomotivmf')],
+    ['Yazılım Mühendisliği (Teknoloji F.)', site('yazilimtf')],
+    ['Yazılım Mühendisliği (UOLP)', site('yazilimmuholp')],
   ],
   'Fen Fakültesi': [
-    'Matematik',
-    'Fizik',
-    'Kimya',
-    'Biyoloji',
-    'İstatistik',
-    'Moleküler Biyoloji ve Genetik',
-  ],
-  'İnsani ve Sosyal Bilimler Fakültesi': [
-    'Türk Dili ve Edebiyatı',
-    'Tarih',
-    'Coğrafya',
-    'Psikoloji',
-    'Sosyoloji',
-    'Felsefe',
-    'Arkeoloji',
-    'İngiliz Dili ve Edebiyatı',
-    'Alman Dili ve Edebiyatı',
+    ['Biyoloji', site('biyoloji')],
+    ['Fizik', site('fizik')],
+    ['İstatistik', site('istatistik')],
+    ['Kimya', site('kimya')],
+    ['Matematik', site('matematik')],
+    ['Moleküler Biyoloji ve Genetik', site('biyoloji')],
   ],
   'İktisadi ve İdari Bilimler Fakültesi': [
-    'İktisat',
-    'İşletme',
-    'Kamu Yönetimi',
-    'Uluslararası İlişkiler',
-    'Çalışma Ekonomisi ve Endüstri İlişkileri',
-    'Ekonometri',
+    ['Çalışma Ekonomisi ve Endüstri İlişkileri', site('ceeib')],
+    ['İktisat', site('iktisat')],
+    ['İşletme', site('isletme')],
+    ['Maliye', site('maliye')],
+    ['Sağlık Yönetimi', site('sagyon')],
+    ['Siyaset Bilimi ve Kamu Yönetimi', site('sbkyb')],
+    ['Sosyal Hizmet', site('shb')],
+    ['Yönetim Bilişim Sistemleri', site('yonbil')],
+  ],
+  'İnsan ve Toplum Bilimleri Fakültesi': [
+    ['Arkeoloji', site('arkeoloji.isb')],
+    ['Batı Dilleri ve Edebiyatları', site('bdeb')],
+    ['Coğrafya', site('cb')],
+    ['Çağdaş Türk Lehçeleri ve Edebiyatları', site('ctleb')],
+    ['Mütercim ve Tercümanlık', site('imt')],
+    ['Sanat Tarihi', site('sanattarihi')],
+    ['Sosyoloji', site('sosyoloji')],
+    ['Tarih', site('tarih')],
+    ['Türk Dili ve Edebiyatı', site('turkdiliedb')],
   ],
   'Eğitim Fakültesi': [
-    'Sınıf Öğretmenliği',
-    'İlköğretim Matematik Öğretmenliği',
-    'Fen Bilgisi Öğretmenliği',
-    'Okul Öncesi Öğretmenliği',
-    'Rehberlik ve Psikolojik Danışmanlık',
-    'İngilizce Öğretmenliği',
-    'Türkçe Öğretmenliği',
-    'Sosyal Bilgiler Öğretmenliği',
+    ['Bilgisayar ve Öğretim Teknolojileri Eğitimi', site('bote')],
+    ['Fen Bilgisi Öğretmenliği', site('fbeabd')],
+    ['Güzel Sanatlar Eğitimi (Resim-İş Öğretmenliği)', site('gseb')],
+    ['İlköğretim Matematik Öğretmenliği', site('imo')],
+    ['İngilizce Öğretmenliği', site('ydebegitimf')],
+    ['Okul Öncesi Öğretmenliği', site('ooe')],
+    ['Rehberlik ve Psikolojik Danışmanlık', site('pdrabd')],
+    ['Sınıf Öğretmenliği', site('soabd')],
+    ['Sosyal Bilgiler Öğretmenliği', site('sbeabd')],
+    ['Türkçe Öğretmenliği', site('teabdegitimf')],
   ],
   'Sağlık Bilimleri Fakültesi': [
-    'Hemşirelik',
-    'Beslenme ve Diyetetik',
-    'Fizyoterapi ve Rehabilitasyon',
+    ['Beslenme ve Diyetetik', site('bd')],
+    ['Ebelik', site('ebe')],
+    ['Fizyoterapi ve Rehabilitasyon', site('ftr')],
+    ['Hemşirelik', site('hemsirelik')],
   ],
   'İletişim Fakültesi': [
-    'Gazetecilik',
-    'Halkla İlişkiler ve Tanıtım',
-    'Radyo, Televizyon ve Sinema',
+    ['Gazetecilik', site('gazetecilik')],
+    ['Görsel İletişim Tasarımı', site('gorseliletisim')],
+    ['Halkla İlişkiler ve Tanıtım', site('hitb')],
+    ['Radyo, Televizyon ve Sinema', site('radyotv')],
   ],
-  'Mimarlık Fakültesi': ['Mimarlık', 'Şehir ve Bölge Planlama'],
+  'Mimarlık Fakültesi': [
+    ['Endüstri Ürünleri Tasarımı', site('endustrimimarlik')],
+    ['İç Mimarlık', site('icmimarlik')],
+    ['Mimarlık', site('mimarlik')],
+    ['Şehir ve Bölge Planlama', site('planlamamimarlik')],
+  ],
   'Spor Bilimleri Fakültesi': [
-    'Antrenörlük Eğitimi',
-    'Beden Eğitimi ve Spor Öğretmenliği',
-    'Spor Yöneticiliği',
-    'Rekreasyon',
+    ['Antrenörlük Eğitimi', site('aeb')],
+    ['Beden Eğitimi ve Spor Öğretmenliği', site('beso')],
+    ['Rekreasyon', site('rek')],
+    ['Spor Yöneticiliği', site('sy')],
   ],
-  'Tıp Fakültesi': ['Tıp'],
-  'Diş Hekimliği Fakültesi': ['Diş Hekimliği'],
-  'Eczacılık Fakültesi': ['Eczacılık'],
-  'Veteriner Fakültesi': ['Veteriner Hekimliği'],
-  'İlahiyat Fakültesi': ['İlahiyat'],
-  'Su Ürünleri Fakültesi': ['Su Ürünleri Mühendisliği'],
-  'Sivil Havacılık Yüksekokulu': ['Havacılık Elektrik ve Elektroniği'],
+  'Tıp Fakültesi': [['Tıp', site('tip')]],
+  'Diş Hekimliği Fakültesi': [['Diş Hekimliği', site('disf')]],
+  'Eczacılık Fakültesi': [['Eczacılık', site('eczacilikf')]],
+  'Veteriner Fakültesi': [['Veteriner Hekimliği', site('veterinerf')]],
+  'İlahiyat Fakültesi': [['İlahiyat', site('ilahiyatf')]],
+  'Su Ürünleri Fakültesi': [['Su Ürünleri Mühendisliği', site('suuf')]],
+  'Sivil Havacılık Yüksekokulu': [
+    ['Hava Trafik Kontrolü', site('htkb')],
+    ['Havacılık Elektrik ve Elektroniği', site('heeb')],
+    ['Uçak Bakım ve Onarım', site('ubob')],
+  ],
+  'Devlet Konservatuvarı': [['Devlet Konservatuvarı', site('kyo')]],
 };
 
 /** Yerel geliştirme hesapları — hepsinin şifresi: kampus2026 (yalnızca yerelde) */
@@ -99,6 +127,13 @@ const DEV_USERS: {
   interests?: string[];
 }[] = [
   { email: 'admin@firat.edu.tr', fullName: 'Kampüs Yönetici', roles: [Role.ADMIN] },
+  {
+    // Proje yöneticisi (Üye 1): panel + öğrenci + personel ekranlarını tek hesapla denemek için
+    email: 'omerfarukyelman@firat.edu.tr',
+    fullName: 'Ömer Faruk Yelman',
+    roles: [Role.ADMIN, Role.STUDENT, Role.STAFF],
+    department: 'Bilgisayar Mühendisliği',
+  },
   {
     email: 'moderator@firat.edu.tr',
     fullName: 'Deniz Moderatör',
@@ -132,7 +167,7 @@ const DEV_USERS: {
     email: 'zeynep.demir@firat.edu.tr',
     fullName: 'Zeynep Demir',
     roles: [Role.STUDENT],
-    department: 'Psikoloji',
+    department: 'Sosyoloji',
     classYear: 'YEAR_1',
     interests: ['BOOK_CLUB', 'VOLUNTEERING', 'MUSIC'],
   },
@@ -140,16 +175,21 @@ const DEV_USERS: {
 
 export async function seedUsers(prisma: PrismaClient): Promise<void> {
   const departmentIds = new Map<string, string>();
-  for (const [faculty, names] of Object.entries(DEPARTMENTS)) {
-    for (const [sortOrder, name] of names.entries()) {
+  for (const [faculty, departments] of Object.entries(DEPARTMENTS)) {
+    for (const [sortOrder, [name, websiteUrl]] of departments.entries()) {
       const department = await prisma.department.upsert({
         where: { name },
-        create: { name, faculty, sortOrder },
-        update: { faculty, sortOrder },
+        create: { name, faculty, sortOrder, websiteUrl },
+        update: { faculty, sortOrder, websiteUrl, isActive: true },
       });
       departmentIds.set(name, department.id);
     }
   }
+  // Eski örnek listede olup gerçek listede olmayan bölümler (ör. Psikoloji) seçim listesinden kalkar
+  await prisma.department.updateMany({
+    where: { name: { notIn: [...departmentIds.keys()] } },
+    data: { isActive: false },
+  });
 
   const passwordHash = await hashPassword(DEV_PASSWORD);
   for (const dev of DEV_USERS) {

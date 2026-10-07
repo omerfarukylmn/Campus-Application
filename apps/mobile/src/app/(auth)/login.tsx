@@ -1,4 +1,4 @@
-import { isUniversityEmail } from '@kampus/shared';
+import { isUniversityEmail, toLoginEmail } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,14 +29,16 @@ export default function LoginScreen() {
   const canSubmit = email.trim().length > 0 && password.length > 0;
 
   const submit = () => {
-    if (!isUniversityEmail(email)) {
+    // Yalnızca kullanıcı adı yazıldıysa (omerfarukyelman) sonuna @firat.edu.tr eklenir
+    const address = toLoginEmail(email);
+    if (!isUniversityEmail(address)) {
       setEmailError(t('auth.errors.emailDomain'));
       setTries((n) => n + 1);
       return;
     }
     setEmailError(undefined);
     login.mutate(
-      { email, password },
+      { email: address, password },
       {
         onError: (error) => {
           setTries((n) => n + 1);
@@ -44,7 +46,7 @@ export default function LoginScreen() {
             router.push({
               pathname: '/verify',
               params: {
-                email: email.trim().toLowerCase(),
+                email: address,
                 purpose: 'verify',
                 resendAt: errorDetail<string>(error, 'resendAvailableAt') ?? '',
               },
@@ -71,8 +73,9 @@ export default function LoginScreen() {
         <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
           {failed ? <Banner message={login.error.message} /> : null}
           <TextField
-            label={t('auth.email')}
+            label={t('auth.login.emailLabel')}
             placeholder={t('auth.emailPlaceholder')}
+            helper={emailError ? undefined : t('auth.login.emailHelper')}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"

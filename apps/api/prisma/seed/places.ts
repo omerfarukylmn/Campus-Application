@@ -2,25 +2,16 @@ import { foldSearchText } from '@kampus/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
 import type { PlaceCategory } from '../../src/generated/prisma/enums.js';
 
-interface SamplePlace {
+interface CampusPlace {
   name: string;
   category: PlaceCategory;
-  /** Kampüs merkezine göre kuzey (+) / güney (−) metre */
-  north: number;
-  /** Kampüs merkezine göre doğu (+) / batı (−) metre */
-  east: number;
+  lat: number;
+  lng: number;
   locationHint?: string;
   openingHours?: string;
   phone?: string;
   description?: string;
 }
-
-/** Kampüs merkezi (yaklaşık). Noktalar örnek veridir; gerçek konumlar panelden düzeltilir. */
-const CENTER = { lat: 38.6775, lng: 39.1975 };
-const toLatLng = (north: number, east: number) => ({
-  lat: Number((CENTER.lat + north / 111_320).toFixed(6)),
-  lng: Number((CENTER.lng + east / (111_320 * Math.cos((CENTER.lat * Math.PI) / 180))).toFixed(6)),
-});
 
 const LABELS: Record<PlaceCategory, string> = {
   FACULTY: 'Fakülte',
@@ -34,210 +25,278 @@ const LABELS: Record<PlaceCategory, string> = {
   OTHER: 'Diğer',
 };
 
-export const SAMPLE_PLACES: SamplePlace[] = [
+const WEEKDAYS_9_5 = '08:00–17:00 · Hafta içi';
+
+/**
+ * Kampüs noktaları — konum, çalışma saati ve telefonlar Google Haritalar'daki kayıtlardan alındı
+ * (Ekim 2026). Google'da olmayan bilgi (bina içi tarif, açıklama) uydurulmadı; panelden eklenir.
+ * Fakülte adları üniversitenin bugünkü resmi adlarıdır (Google'da eski adlar görünebilir:
+ * "İnsani ve Sosyal Bilimler" → İnsan ve Toplum Bilimleri, "Fen-Edebiyat" → Fen Fakültesi).
+ * Duraklar: Elazığ Ulaşım (Elazığ Kart) verisi otomatik okumaya kapalı; Google'da kampüs içinde
+ * kayıtlı tek durak var. Diğer duraklar panelden (Google'dan kopyalanan konumla) eklenir.
+ */
+export const CAMPUS_PLACES: CampusPlace[] = [
+  // ------------------------------------------------------------- idari
   {
-    name: 'Rektörlük Binası',
+    name: 'Rektörlük',
     category: 'OTHER',
-    north: 40,
-    east: -60,
-    locationHint: 'Ana giriş kapısının karşısı',
-    openingHours: '08:00–17:00 · Hafta içi',
+    lat: 38.6777569,
+    lng: 39.2019556,
+    openingHours: WEEKDAYS_9_5,
     phone: '(0424) 237 00 00',
-    description:
-      'Öğrenci İşleri zemin katta, sağ koridorda. Belge işleri için önce e-Devlet’e bakın.',
   },
+  {
+    name: 'Öğrenci İşleri Daire Başkanlığı',
+    category: 'OTHER',
+    lat: 38.6737348,
+    lng: 39.1884772,
+    openingHours: '08:00–12:00, 13:00–17:00 · Hafta içi',
+  },
+  // ------------------------------------------------------------- fakülteler
   {
     name: 'Mühendislik Fakültesi',
     category: 'FACULTY',
-    north: 330,
-    east: -420,
-    locationHint: 'Amfi 1 ve 2 giriş katında',
-    openingHours: '08:00–22:00 · Hafta içi',
+    lat: 38.6742996,
+    lng: 39.1888782,
+    locationHint: 'Dekanlık binası',
+    openingHours: WEEKDAYS_9_5,
   },
+  { name: 'Bilgisayar Mühendisliği Bölümü', category: 'FACULTY', lat: 38.6727986, lng: 39.1890337 },
+  {
+    name: 'Elektrik-Elektronik Mühendisliği Bölümü',
+    category: 'FACULTY',
+    lat: 38.6747649,
+    lng: 39.1866925,
+  },
+  { name: 'Mekatronik Mühendisliği Bölümü', category: 'FACULTY', lat: 38.6726096, lng: 39.1888808 },
+  { name: 'Yazılım Mühendisliği Bölümü', category: 'FACULTY', lat: 38.6749863, lng: 39.1928281 },
   {
     name: 'Teknoloji Fakültesi',
     category: 'FACULTY',
-    north: 420,
-    east: 140,
-    locationHint: 'B Blok laboratuvarlar',
-    openingHours: '08:00–22:00 · Hafta içi',
+    lat: 38.6812759,
+    lng: 39.1960829,
+    openingHours: '07:00–23:00 · Pazartesi–Cumartesi',
   },
+  { name: 'Fen Fakültesi', category: 'FACULTY', lat: 38.681067, lng: 39.202835 },
   {
-    name: 'Fen Fakültesi',
+    name: 'İnsan ve Toplum Bilimleri Fakültesi',
     category: 'FACULTY',
-    north: 520,
-    east: 360,
-    openingHours: '08:00–20:00 · Hafta içi',
-  },
-  {
-    name: 'Tıp Fakültesi',
-    category: 'FACULTY',
-    north: -120,
-    east: 620,
-    openingHours: '08:00–18:00 · Hafta içi',
+    lat: 38.6810278,
+    lng: 39.2033225,
+    phone: '(0424) 218 78 15',
   },
   {
     name: 'İktisadi ve İdari Bilimler Fakültesi',
     category: 'FACULTY',
-    north: 230,
-    east: -760,
-    openingHours: '08:00–20:00 · Hafta içi',
+    lat: 38.6845931,
+    lng: 39.1942496,
+    phone: '(0424) 607 41 51',
+  },
+  { name: 'Eğitim Fakültesi', category: 'FACULTY', lat: 38.6806196, lng: 39.1946681 },
+  { name: 'Mimarlık Fakültesi', category: 'FACULTY', lat: 38.673893, lng: 39.1920733 },
+  { name: 'Spor Bilimleri Fakültesi', category: 'FACULTY', lat: 38.6823731, lng: 39.1939437 },
+  { name: 'Sağlık Bilimleri Fakültesi', category: 'FACULTY', lat: 38.6837294, lng: 39.1941529 },
+  { name: 'Su Ürünleri Fakültesi', category: 'FACULTY', lat: 38.6842232, lng: 39.1939863 },
+  { name: 'Tıp Fakültesi', category: 'FACULTY', lat: 38.6790358, lng: 39.2046975 },
+  {
+    name: 'Diş Hekimliği Fakültesi',
+    category: 'FACULTY',
+    lat: 38.6798349,
+    lng: 39.2044486,
+    phone: '(0424) 237 89 85',
   },
   {
-    name: 'Merkez Kütüphane',
+    name: 'Eczacılık Fakültesi',
+    category: 'FACULTY',
+    lat: 38.677929,
+    lng: 39.1885568,
+    openingHours: WEEKDAYS_9_5,
+  },
+  {
+    name: 'Veteriner Fakültesi',
+    category: 'FACULTY',
+    lat: 38.6790546,
+    lng: 39.2007919,
+    phone: '(0424) 212 85 25',
+  },
+  { name: 'İlahiyat Fakültesi', category: 'FACULTY', lat: 38.6792922, lng: 39.188852 },
+  { name: 'Devlet Konservatuvarı', category: 'FACULTY', lat: 38.6806276, lng: 39.2000147 },
+  {
+    name: 'İletişim Fakültesi',
+    category: 'FACULTY',
+    lat: 38.624641,
+    lng: 39.0986574,
+    locationHint: 'Ana kampüsün dışında, şehrin batısında',
+  },
+  // ------------------------------------------------------------- kütüphane, yemek
+  {
+    name: 'Merkez Kütüphanesi',
     category: 'LIBRARY',
-    north: 150,
-    east: 60,
-    locationHint: 'Salon B ikinci katta',
-    openingHours: '08:00–23:00 · Sınav döneminde 7/24',
-    phone: '(0424) 237 00 00 · Dahili 1080',
-    description:
-      'Çalışma salonuna öğrenci kimliğiyle girilir. Grup çalışma odaları için rezervasyon gerekir.',
+    lat: 38.6801178,
+    lng: 39.1960397,
+    openingHours: '7/24 açık',
   },
   {
     name: 'Merkez Yemekhane',
     category: 'FOOD',
-    north: -40,
-    east: 120,
-    locationHint: 'Kütüphanenin güneyi',
-    openingHours: '11:30–14:00, 16:30–19:00 · Hafta içi',
-    phone: '(0424) 237 00 00 · Dahili 4410',
-    description: 'Öğle ve akşam yemeği. Bakiyeni OBS üzerinden yükleyebilirsin.',
+    lat: 38.6793283,
+    lng: 39.1965592,
+    openingHours: 'Öğle 11:00–13:00 (Pzt 13:30’a kadar) · Akşam 15:00–16:30 · Hafta içi',
+    description: 'Google Haritalar’da “University House” adıyla kayıtlı.',
   },
   {
-    name: 'Teknoloji Fak. Kafeterya',
+    name: '30. Yıl Cafe',
     category: 'FOOD',
-    north: 380,
-    east: 220,
-    openingHours: '08:00–18:00',
+    lat: 38.681688,
+    lng: 39.1964151,
+    openingHours: '08:00–22:30 · Hafta içi',
   },
   {
-    name: 'Kampüs Kafe',
+    name: 'Sosyal Tesis',
     category: 'FOOD',
-    north: -260,
-    east: -360,
-    openingHours: '08:00–22:00',
-    description: 'Tost, çay ve kahve. Akşamları ders çalışan çok olur.',
+    lat: 38.6795982,
+    lng: 39.2011157,
+    locationHint: 'Veteriner Fakültesi yanı',
+    openingHours: '07:30–22:00 · Her gün',
   },
+  // ------------------------------------------------------------- ulaşım
+  { name: 'Otobüs Durağı', category: 'TRANSIT', lat: 38.675893, lng: 39.1927189 },
+  // ------------------------------------------------------------- ATM
   {
-    name: 'Ring Durağı — Rektörlük',
-    category: 'TRANSIT',
-    north: -30,
-    east: -140,
-    openingHours: 'Ring: 07:30–23:00, 15 dakikada bir',
-  },
-  {
-    name: 'Ring Durağı — Tıp Fakültesi',
-    category: 'TRANSIT',
-    north: -200,
-    east: 560,
-  },
-  {
-    name: 'Otobüs Durağı — Ana Kapı',
-    category: 'TRANSIT',
-    north: -420,
-    east: -80,
-    description: 'Şehir merkezine giden belediye otobüsleri.',
-  },
-  {
-    name: 'Ziraat Bankası ATM',
+    name: 'Ziraat Bankası ATM (Hastane)',
     category: 'ATM',
-    north: -120,
-    east: -10,
-    locationHint: 'Yemekhane girişinin solu',
+    lat: 38.6801606,
+    lng: 39.2063888,
   },
   {
-    name: 'Halkbank ATM',
+    name: 'Ziraat Bankası ATM (Üniversite İçi Yolu)',
     category: 'ATM',
-    north: 360,
-    east: 60,
-    locationHint: 'Teknoloji Fak. önü',
+    lat: 38.67456,
+    lng: 39.18945,
+    locationHint: 'Üniversite İçi Yolu No:68',
+  },
+  { name: 'VakıfBank ATM', category: 'ATM', lat: 38.67808, lng: 39.201675 },
+  {
+    name: 'Yapı Kredi ATM',
+    category: 'ATM',
+    lat: 38.6802479,
+    lng: 39.2065687,
+    locationHint: 'Tıp Fakültesi polikliniği',
   },
   {
-    name: 'Mediko-Sosyal Merkezi',
+    name: 'İş Bankası ATM',
+    category: 'ATM',
+    lat: 38.6788672,
+    lng: 39.2011691,
+    locationHint: 'Veteriner Fakültesi',
+  },
+  // ------------------------------------------------------------- sağlık, spor
+  {
+    name: 'Fırat Üniversitesi Hastanesi',
     category: 'HEALTH',
-    north: -330,
-    east: 300,
-    openingHours: '08:30–17:00 · Hafta içi',
-    phone: '(0424) 237 00 00 · Dahili 2440',
-    description: 'Öğrencilere ücretsiz muayene. Acil durumda 112’yi arayın.',
+    lat: 38.6808449,
+    lng: 39.2054952,
+    openingHours: 'Poliklinik 09:00–12:00, 13:30–17:00 · Hafta içi',
+    phone: '(0424) 233 35 55',
   },
   {
-    name: 'Kampüs Eczanesi',
-    category: 'HEALTH',
-    north: -380,
-    east: 200,
-    openingHours: '09:00–19:00',
-  },
-  {
-    name: 'Kapalı Spor Salonu',
+    name: 'Çok Amaçlı Spor Salonu',
     category: 'SPORTS',
-    north: -520,
-    east: -520,
-    openingHours: '09:00–22:00',
-    description: 'Basketbol, voleybol ve fitness salonu. Öğrenci kartıyla ücretsiz.',
+    lat: 38.6828006,
+    lng: 39.1940862,
+    openingHours: '08:00–20:00 · Hafta içi',
   },
+  // ------------------------------------------------------------- yurtlar
   {
-    name: 'Yarı Olimpik Yüzme Havuzu',
-    category: 'SPORTS',
-    north: -600,
-    east: -300,
-    openingHours: '10:00–21:00',
-  },
-  {
-    name: 'Hazar KYK Yurdu',
+    name: 'Fırat Üniversitesi YK Öğrenci Yurdu',
     category: 'DORM',
-    north: -760,
-    east: -820,
+    lat: 38.6740262,
+    lng: 39.1842999,
   },
+  { name: 'Sare Ana KYK Kız Öğrenci Yurdu', category: 'DORM', lat: 38.6747138, lng: 39.1846785 },
   {
-    name: 'Fırat Kız Öğrenci Yurdu',
+    name: 'KYK Fırat Öğrenci Yurdu',
     category: 'DORM',
-    north: 640,
-    east: 760,
+    lat: 38.672838,
+    lng: 39.21233,
+    locationHint: 'Nail Bey Mah., Çavuldur Sk. No:6',
+    phone: '(0424) 234 07 52',
+  },
+  { name: 'Fethi Sekin KYK Kız Yurdu', category: 'DORM', lat: 38.6523986, lng: 39.1585783 },
+  // ------------------------------------------------------------- salonlar
+  {
+    name: 'Atatürk Kültür Merkezi (AKM)',
+    category: 'OTHER',
+    lat: 38.6738857,
+    lng: 39.1892665,
   },
   {
-    name: 'Kongre ve Kültür Merkezi',
+    name: 'Mustafa Temizer Konferans Salonu',
     category: 'OTHER',
-    north: -230,
-    east: 420,
-    description: 'Konserler, söyleşiler ve mezuniyet törenleri burada yapılır.',
+    lat: 38.6790965,
+    lng: 39.2002209,
   },
   {
-    name: 'Fırat Üniversitesi Müzesi',
+    name: 'Bahaeddin Ögel Konferans Salonu',
     category: 'OTHER',
-    north: 80,
-    east: -280,
-    openingHours: '10:00–16:00 · Hafta içi',
-    description: '1975’ten bugüne üniversitenin tarihi, eski fotoğraflar ve arşiv belgeleri.',
-  },
-  {
-    name: 'Botanik Bahçesi',
-    category: 'OTHER',
-    north: 620,
-    east: -200,
-    description: 'Kampüsün en sakin köşesi; yöreye özgü bitkiler ve gölet.',
+    lat: 38.6806692,
+    lng: 39.2022339,
+    openingHours: WEEKDAYS_9_5,
   },
 ];
 
-/** places örnek verisi — Sahibi: Üye 4. Tekrar çalıştırılabilir: adı olan nokta tekrar eklenmez. */
+/** İlk sürümün yaklaşık konumlu örnek noktaları: veritabanında kaldıysa kaldırılır (yumuşak silme) */
+const RETIRED_SAMPLE_NAMES = [
+  'Rektörlük Binası',
+  'Merkez Kütüphane',
+  'Teknoloji Fak. Kafeterya',
+  'Kampüs Kafe',
+  'Ring Durağı — Rektörlük',
+  'Ring Durağı — Tıp Fakültesi',
+  'Otobüs Durağı — Ana Kapı',
+  'Ziraat Bankası ATM',
+  'Halkbank ATM',
+  'Mediko-Sosyal Merkezi',
+  'Kampüs Eczanesi',
+  'Kapalı Spor Salonu',
+  'Yarı Olimpik Yüzme Havuzu',
+  'Hazar KYK Yurdu',
+  'Fırat Kız Öğrenci Yurdu',
+  'Kongre ve Kültür Merkezi',
+  'Fırat Üniversitesi Müzesi',
+  'Botanik Bahçesi',
+];
+
+/**
+ * places verisi — Sahibi: Üye 4. Tekrar çalıştırılabilir: aynı adlı nokta varsa konumu ve bilgileri
+ * güncellenir (panelde eklenen fotoğraflara ve başka noktalara dokunulmaz).
+ */
 export async function seedPlaces(prisma: PrismaClient): Promise<void> {
-  for (const sample of SAMPLE_PLACES) {
-    const exists = await prisma.place.findFirst({
-      where: { name: sample.name, deletedAt: null },
+  await prisma.place.updateMany({
+    where: { name: { in: RETIRED_SAMPLE_NAMES }, deletedAt: null },
+    data: { deletedAt: new Date(), isActive: false },
+  });
+  for (const place of CAMPUS_PLACES) {
+    const data = {
+      category: place.category,
+      lat: place.lat,
+      lng: place.lng,
+      locationHint: place.locationHint ?? null,
+      openingHours: place.openingHours ?? null,
+      phone: place.phone ?? null,
+      description: place.description ?? '',
+      searchText: foldSearchText(
+        `${place.name} ${place.locationHint ?? ''} ${LABELS[place.category]} ${place.description ?? ''}`,
+      ),
+    };
+    const existing = await prisma.place.findFirst({
+      where: { name: place.name, deletedAt: null },
       select: { id: true },
     });
-    if (exists) continue;
-    const { north, east, ...fields } = sample;
-    await prisma.place.create({
-      data: {
-        ...fields,
-        ...toLatLng(north, east),
-        description: sample.description ?? '',
-        searchText: foldSearchText(
-          `${sample.name} ${sample.locationHint ?? ''} ${LABELS[sample.category]} ${sample.description ?? ''}`,
-        ),
-      },
-    });
+    if (existing) {
+      await prisma.place.update({ where: { id: existing.id }, data });
+    } else {
+      await prisma.place.create({ data: { name: place.name, ...data } });
+    }
   }
 }

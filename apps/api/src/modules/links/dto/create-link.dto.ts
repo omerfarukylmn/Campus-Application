@@ -8,6 +8,7 @@ import {
   Length,
   MaxLength,
   Min,
+  ValidateIf,
 } from 'class-validator';
 
 export class CreateLinkDto {
@@ -19,6 +20,26 @@ export class CreateLinkDto {
   @ApiProperty({ example: 'https://obs.firat.edu.tr' })
   @IsUrl({ require_protocol: true })
   url: string;
+
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: "iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir.",
+  })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsUrl({ require_protocol: true })
+  iosUrl?: string | null;
+
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: "Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir.",
+  })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsUrl({ require_protocol: true })
+  androidUrl?: string | null;
 
   @ApiPropertyOptional({ example: 'school', maxLength: 40 })
   @IsOptional()

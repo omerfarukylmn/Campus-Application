@@ -41,7 +41,7 @@ const SAMPLES: SampleEvent[] = [
     category: 'CONCERT',
     day: 2,
     hours: ['19:00', '22:00'],
-    location: 'Kongre ve Kültür Merkezi',
+    location: 'Atatürk Kültür Merkezi (AKM)',
     capacity: 1500,
     cover: img('photo-1501281668745-f7f57925c3b4'),
     description:
@@ -80,7 +80,7 @@ const SAMPLES: SampleEvent[] = [
     category: 'SPORTS',
     day: 9,
     hours: ['10:00', '18:00'],
-    location: 'Merkez Kütüphane Salon B',
+    location: 'Merkez Kütüphanesi',
     capacity: 64,
     cover: img('photo-1529699211952-734e80c4d42b'),
     description:
@@ -103,7 +103,7 @@ const SAMPLES: SampleEvent[] = [
     category: 'THEATER',
     day: 15,
     hours: ['19:30', '21:30'],
-    location: 'Kültür Merkezi Küçük Salon',
+    location: 'Mustafa Temizer Konferans Salonu',
     capacity: 300,
     description:
       'Topluluğumuzun bu dönemki okuma tiyatrosu. Gösteri sonrası oyuncularla söyleşi yapılacaktır.',
@@ -114,7 +114,7 @@ const SAMPLES: SampleEvent[] = [
     category: 'TALK',
     day: -20,
     hours: ['10:00', '17:00'],
-    location: 'Kongre ve Kültür Merkezi',
+    location: 'Atatürk Kültür Merkezi (AKM)',
     description: 'Bölge firmalarının staj ve iş olanaklarını tanıttığı kariyer günleri.',
   },
   {

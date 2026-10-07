@@ -1,18 +1,56 @@
 import { formatRelativeTr } from '@kampus/shared';
 import { useRouter } from 'expo-router';
-import { AlertTriangle, Megaphone } from 'lucide-react-native';
+import { AlertTriangle, GraduationCap, Megaphone } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { ListGroup, ListRow, Skeleton } from '@/components/ui';
+import { useAuth } from '@/core/auth/use-auth';
 import { useTheme } from '@/theme';
-import { useLatestAnnouncements } from './api';
+import { useDepartmentFeed, useLatestAnnouncements } from './api';
 import { CATEGORY_STYLE } from './category';
+import { useWebDay } from './web-day';
 
-/** Anasayfadaki "Duyurular" bölümü: son 3 duyuru (yükleniyor, hata ve boş durumlarıyla) */
+/**
+ * Anasayfadaki "Duyurular" bölümü: öğrencinin bölüm sitesinde duyuru varsa son 3 bölüm duyurusu,
+ * yoksa (misafir, bölüm seçilmemiş, site yok) uygulamanın son 3 duyurusu.
+ */
 export function LatestAnnouncements() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { isSignedIn } = useAuth();
+  const department = useDepartmentFeed(isSignedIn);
   const latest = useLatestAnnouncements(3);
+  const webDay = useWebDay();
+  const departmentItems = department.data?.state === 'OK' ? department.data.items.slice(0, 3) : [];
+
+  if (isSignedIn && department.isPending) {
+    return (
+      <ListGroup>
+        {[0, 1, 2].map((i) => (
+          <RowSkeleton key={i} />
+        ))}
+      </ListGroup>
+    );
+  }
+  if (departmentItems.length > 0) {
+    const name = department.data?.department?.name ?? '';
+    return (
+      <ListGroup>
+        {departmentItems.map((a) => (
+          <ListRow
+            key={a.id}
+            icon={GraduationCap}
+            tone="danger"
+            title={a.title}
+            subtitle={t('announcements.homeDepartment', { name, day: webDay(a.publishedAt) })}
+            onPress={() =>
+              router.push({ pathname: '/announcements/web/[id]', params: { id: a.id } })
+            }
+          />
+        ))}
+      </ListGroup>
+    );
+  }
 
   if (latest.isPending) {
     return (

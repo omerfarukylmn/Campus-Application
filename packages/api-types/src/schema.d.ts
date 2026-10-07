@@ -161,6 +161,91 @@ export interface paths {
         patch: operations["AnnouncementsAdminController_update"];
         trace?: never;
     };
+    "/api/v1/announcement-feeds/department": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bölümüm: profildeki bölümün web sitesindeki duyurular (en yeni 50) */
+        get: operations["AnnouncementFeedsController_department"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcement-feeds/university": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Üniversite: panel duyuruları ve www.firat.edu.tr duyuruları, tarih sırasıyla */
+        get: operations["AnnouncementFeedsController_university"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcement-feeds/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Siteden okunan duyurunun ayrıntısı (metin ve ekler) */
+        get: operations["AnnouncementFeedsController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcement-feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Okunan siteler (ana site + öğrencilerin açtığı bölüm siteleri) */
+        get: operations["AnnouncementFeedsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcement-feeds/{key}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Siteyi hemen oku */
+        post: operations["AnnouncementFeedsAdminController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -1771,6 +1856,16 @@ export interface components {
             title: string;
             /** @example https://obs.firat.edu.tr */
             url: string;
+            /**
+             * @description iPhone'da açılacak adres (boşsa url)
+             * @example https://apps.apple.com/tr/app/elaz%C4%B1%C4%9F-ula%C5%9F%C4%B1m/id1128652035
+             */
+            iosUrl: string | null;
+            /**
+             * @description Android'de açılacak adres (boşsa url)
+             * @example https://play.google.com/store/apps/details?id=com.asis.elazigulasim
+             */
+            androidUrl: string | null;
             /** @example school */
             icon?: string | null;
             /** @example 0 */
@@ -1794,6 +1889,10 @@ export interface components {
             title: string;
             /** @example https://obs.firat.edu.tr */
             url: string;
+            /** @description iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir. */
+            iosUrl?: string | null;
+            /** @description Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir. */
+            androidUrl?: string | null;
             /** @example school */
             icon?: string;
             /** @example 0 */
@@ -1806,6 +1905,10 @@ export interface components {
             title?: string;
             /** @example https://obs.firat.edu.tr */
             url?: string;
+            /** @description iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir. */
+            iosUrl?: string | null;
+            /** @description Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir. */
+            androidUrl?: string | null;
             /** @example school */
             icon?: string;
             /** @example 0 */
@@ -1981,6 +2084,112 @@ export interface components {
              */
             notify: boolean;
         };
+        /**
+         * @description OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil
+         * @enum {string}
+         */
+        DepartmentFeedState: "OK" | "NO_DEPARTMENT" | "NO_WEBSITE";
+        FeedDepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
+            /** @example Mühendislik Fakültesi */
+            faculty: string;
+            /** @example https://bilgisayarmf.firat.edu.tr */
+            websiteUrl: string | null;
+        };
+        /** @enum {string} */
+        AnnouncementFeedKind: "DEPARTMENT" | "UNIVERSITY";
+        WebAnnouncementDto: {
+            /** Format: uuid */
+            id: string;
+            source: components["schemas"]["AnnouncementFeedKind"];
+            /**
+             * @description Duyurunun okunduğu site
+             * @example bilgisayarmf.firat.edu.tr
+             */
+            sourceHost: string;
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-detail/53881 */
+            url: string;
+            /** @example Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine */
+            title: string;
+            /** @example Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim… */
+            summary: string;
+            imageUrl: string | null;
+            /**
+             * Format: date-time
+             * @description Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)
+             */
+            publishedAt: string;
+        };
+        DepartmentFeedDto: {
+            /** @description OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil */
+            state: components["schemas"]["DepartmentFeedState"];
+            department: components["schemas"]["FeedDepartmentDto"] | null;
+            /**
+             * Format: date-time
+             * @description Siteden en son başarıyla okunduğu an
+             */
+            syncedAt: string | null;
+            /** @description Son okuma denemesi başarısız oldu (liste eski olabilir) */
+            failing: boolean;
+            /** @description En yeni 50 duyuru */
+            items: components["schemas"]["WebAnnouncementDto"][];
+        };
+        /** @enum {string} */
+        UniversityFeedItemKind: "APP" | "WEB";
+        UniversityFeedItemDto: {
+            kind: components["schemas"]["UniversityFeedItemKind"];
+            /** @description kind = APP ise */
+            announcement: components["schemas"]["AnnouncementSummaryDto"] | null;
+            /** @description kind = WEB ise */
+            web: components["schemas"]["WebAnnouncementDto"] | null;
+        };
+        WebAnnouncementDetailDto: {
+            /** Format: uuid */
+            id: string;
+            source: components["schemas"]["AnnouncementFeedKind"];
+            /**
+             * @description Duyurunun okunduğu site
+             * @example bilgisayarmf.firat.edu.tr
+             */
+            sourceHost: string;
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-detail/53881 */
+            url: string;
+            /** @example Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine */
+            title: string;
+            /** @example Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim… */
+            summary: string;
+            imageUrl: string | null;
+            /**
+             * Format: date-time
+             * @description Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)
+             */
+            publishedAt: string;
+            /** @description Düz metin (paragraflar boş satırla ayrılır). null: site şu an okunamadı, tamamı sitede */
+            body: string | null;
+            /** @description Ekler ve bağlantılar */
+            attachments: components["schemas"]["AttachmentDto"][];
+        };
+        AnnouncementFeedAdminDto: {
+            /** @example bilgisayarmf.firat.edu.tr */
+            key: string;
+            kind: components["schemas"]["AnnouncementFeedKind"];
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-all */
+            url: string;
+            /** @description Bu siteyi kullanan bölümler */
+            departments: string[];
+            /** @example 24 */
+            itemCount: number;
+            /** Format: date-time */
+            lastSyncedAt: string | null;
+            /** Format: date-time */
+            lastSuccessAt: string | null;
+            lastError: string | null;
+            /** Format: date-time */
+            lastRequestedAt: string | null;
+        };
         /** @enum {string} */
         NotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "SYSTEM";
         NotificationDto: {
@@ -2089,7 +2298,7 @@ export interface components {
             kvkkAccepted: boolean;
         };
         /** @enum {string} */
-        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN";
+        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN" | "STAFF";
         SessionUserDto: {
             /** Format: uuid */
             id: string;
@@ -2208,6 +2417,11 @@ export interface components {
             name: string;
             /** @example Mühendislik Fakültesi */
             faculty: string;
+            /**
+             * @description Bölüm web sitesi; bölüm duyuruları buradan okunur
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl: string | null;
             /** @example 0 */
             sortOrder: number;
             isActive: boolean;
@@ -2252,6 +2466,11 @@ export interface components {
             name: string;
             /** @example Teknoloji Fakültesi */
             faculty: string;
+            /**
+             * @description Boş (null) gönderilirse silinir
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl?: string | null;
             /** @example 0 */
             sortOrder?: number;
             isActive?: boolean;
@@ -2261,6 +2480,11 @@ export interface components {
             name?: string;
             /** @example Teknoloji Fakültesi */
             faculty?: string;
+            /**
+             * @description Boş (null) gönderilirse silinir
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl?: string | null;
             /** @example 0 */
             sortOrder?: number;
             isActive?: boolean;
@@ -3805,6 +4029,130 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_department: {
+        parameters: {
+            query?: {
+                /** @description Çekip yenileme: site 1 dakikadan eski okunduysa hemen okunur */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentFeedDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_university: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description APP: panelden yayımlananlar · WEB: firat.edu.tr · ALL (varsayılan): ikisi tarih sırasıyla */
+                source?: "ALL" | "APP" | "WEB";
+                /** @description Verilirse yalnızca o kategorideki panel duyuruları gelir */
+                category?: components["schemas"]["AnnouncementCategory"];
+                /** @description Çekip yenileme: firat.edu.tr 1 dakikadan eski okunduysa hemen okunur */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UniversityFeedItemDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["WebAnnouncementDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsAdminController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementFeedAdminDto"][];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsAdminController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementFeedAdminDto"];
                     };
                 };
             };

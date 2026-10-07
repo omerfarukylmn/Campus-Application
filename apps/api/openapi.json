@@ -651,6 +651,273 @@
         ]
       }
     },
+    "/api/v1/announcement-feeds/department": {
+      "get": {
+        "operationId": "AnnouncementFeedsController_department",
+        "parameters": [
+          {
+            "name": "refresh",
+            "required": false,
+            "in": "query",
+            "description": "Çekip yenileme: site 1 dakikadan eski okunduysa hemen okunur",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DepartmentFeedDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bölümüm: profildeki bölümün web sitesindeki duyurular (en yeni 50)",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/announcement-feeds/university": {
+      "get": {
+        "operationId": "AnnouncementFeedsController_university",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "description": "APP: panelden yayımlananlar · WEB: firat.edu.tr · ALL (varsayılan): ikisi tarih sırasıyla",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "APP",
+                "WEB"
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Verilirse yalnızca o kategorideki panel duyuruları gelir",
+            "schema": {
+              "$ref": "#/components/schemas/AnnouncementCategory"
+            }
+          },
+          {
+            "name": "refresh",
+            "required": false,
+            "in": "query",
+            "description": "Çekip yenileme: firat.edu.tr 1 dakikadan eski okunduysa hemen okunur",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/UniversityFeedItemDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Üniversite: panel duyuruları ve www.firat.edu.tr duyuruları, tarih sırasıyla",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/announcement-feeds/items/{id}": {
+      "get": {
+        "operationId": "AnnouncementFeedsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/WebAnnouncementDetailDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Siteden okunan duyurunun ayrıntısı (metin ve ekler)",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/admin/announcement-feeds": {
+      "get": {
+        "operationId": "AnnouncementFeedsAdminController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnnouncementFeedAdminDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Okunan siteler (ana site + öğrencilerin açtığı bölüm siteleri)",
+        "tags": [
+          "admin/announcements"
+        ]
+      }
+    },
+    "/api/v1/admin/announcement-feeds/{key}/sync": {
+      "post": {
+        "operationId": "AnnouncementFeedsAdminController_sync",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementFeedAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Siteyi hemen oku",
+        "tags": [
+          "admin/announcements"
+        ]
+      }
+    },
     "/api/v1/notifications": {
       "get": {
         "operationId": "NotificationsController_list",
@@ -6955,6 +7222,18 @@
             "type": "string",
             "example": "https://obs.firat.edu.tr"
           },
+          "iosUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://apps.apple.com/tr/app/elaz%C4%B1%C4%9F-ula%C5%9F%C4%B1m/id1128652035",
+            "description": "iPhone'da açılacak adres (boşsa url)"
+          },
+          "androidUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://play.google.com/store/apps/details?id=com.asis.elazigulasim",
+            "description": "Android'de açılacak adres (boşsa url)"
+          },
           "icon": {
             "type": "string",
             "example": "school",
@@ -6980,6 +7259,8 @@
           "id",
           "title",
           "url",
+          "iosUrl",
+          "androidUrl",
           "sortOrder",
           "isActive",
           "createdAt",
@@ -7021,6 +7302,16 @@
             "type": "string",
             "example": "https://obs.firat.edu.tr"
           },
+          "iosUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir."
+          },
+          "androidUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir."
+          },
           "icon": {
             "type": "string",
             "example": "school",
@@ -7053,6 +7344,16 @@
           "url": {
             "type": "string",
             "example": "https://obs.firat.edu.tr"
+          },
+          "iosUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir."
+          },
+          "androidUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir."
           },
           "icon": {
             "type": "string",
@@ -7606,6 +7907,319 @@
           }
         }
       },
+      "DepartmentFeedState": {
+        "type": "string",
+        "enum": [
+          "OK",
+          "NO_DEPARTMENT",
+          "NO_WEBSITE"
+        ],
+        "description": "OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil"
+      },
+      "FeedDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Bilgisayar Mühendisliği"
+          },
+          "faculty": {
+            "type": "string",
+            "example": "Mühendislik Fakültesi"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://bilgisayarmf.firat.edu.tr"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "faculty",
+          "websiteUrl"
+        ]
+      },
+      "AnnouncementFeedKind": {
+        "type": "string",
+        "enum": [
+          "DEPARTMENT",
+          "UNIVERSITY"
+        ]
+      },
+      "WebAnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementFeedKind"
+              }
+            ]
+          },
+          "sourceHost": {
+            "type": "string",
+            "example": "bilgisayarmf.firat.edu.tr",
+            "description": "Duyurunun okunduğu site"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://bilgisayarmf.firat.edu.tr/announcements-detail/53881"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine"
+          },
+          "summary": {
+            "type": "string",
+            "example": "Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim…"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "sourceHost",
+          "url",
+          "title",
+          "summary",
+          "imageUrl",
+          "publishedAt"
+        ]
+      },
+      "DepartmentFeedDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "description": "OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DepartmentFeedState"
+              }
+            ]
+          },
+          "department": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FeedDepartmentDto"
+              }
+            ]
+          },
+          "syncedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Siteden en son başarıyla okunduğu an"
+          },
+          "failing": {
+            "type": "boolean",
+            "description": "Son okuma denemesi başarısız oldu (liste eski olabilir)"
+          },
+          "items": {
+            "description": "En yeni 50 duyuru",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebAnnouncementDto"
+            }
+          }
+        },
+        "required": [
+          "state",
+          "department",
+          "syncedAt",
+          "failing",
+          "items"
+        ]
+      },
+      "UniversityFeedItemKind": {
+        "type": "string",
+        "enum": [
+          "APP",
+          "WEB"
+        ]
+      },
+      "UniversityFeedItemDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UniversityFeedItemKind"
+              }
+            ]
+          },
+          "announcement": {
+            "nullable": true,
+            "description": "kind = APP ise",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementSummaryDto"
+              }
+            ]
+          },
+          "web": {
+            "nullable": true,
+            "description": "kind = WEB ise",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebAnnouncementDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "announcement",
+          "web"
+        ]
+      },
+      "WebAnnouncementDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementFeedKind"
+              }
+            ]
+          },
+          "sourceHost": {
+            "type": "string",
+            "example": "bilgisayarmf.firat.edu.tr",
+            "description": "Duyurunun okunduğu site"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://bilgisayarmf.firat.edu.tr/announcements-detail/53881"
+          },
+          "title": {
+            "type": "string",
+            "example": "Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine"
+          },
+          "summary": {
+            "type": "string",
+            "example": "Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim…"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)"
+          },
+          "body": {
+            "type": "string",
+            "nullable": true,
+            "description": "Düz metin (paragraflar boş satırla ayrılır). null: site şu an okunamadı, tamamı sitede"
+          },
+          "attachments": {
+            "description": "Ekler ve bağlantılar",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "sourceHost",
+          "url",
+          "title",
+          "summary",
+          "imageUrl",
+          "publishedAt",
+          "body",
+          "attachments"
+        ]
+      },
+      "AnnouncementFeedAdminDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "bilgisayarmf.firat.edu.tr"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementFeedKind"
+              }
+            ]
+          },
+          "url": {
+            "type": "string",
+            "example": "https://bilgisayarmf.firat.edu.tr/announcements-all"
+          },
+          "departments": {
+            "description": "Bu siteyi kullanan bölümler",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "itemCount": {
+            "type": "number",
+            "example": 24
+          },
+          "lastSyncedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastSuccessAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastRequestedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "url",
+          "departments",
+          "itemCount",
+          "lastSyncedAt",
+          "lastSuccessAt",
+          "lastError",
+          "lastRequestedAt"
+        ]
+      },
       "NotificationType": {
         "type": "string",
         "enum": [
@@ -7865,7 +8479,8 @@
           "COMMUNITY_MANAGER",
           "BUSINESS",
           "MODERATOR",
-          "ADMIN"
+          "ADMIN",
+          "STAFF"
         ]
       },
       "SessionUserDto": {
@@ -8208,6 +8823,12 @@
             "type": "string",
             "example": "Mühendislik Fakültesi"
           },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://bilgisayarmf.firat.edu.tr",
+            "description": "Bölüm web sitesi; bölüm duyuruları buradan okunur"
+          },
           "sortOrder": {
             "type": "number",
             "example": 0
@@ -8220,6 +8841,7 @@
           "id",
           "name",
           "faculty",
+          "websiteUrl",
           "sortOrder",
           "isActive"
         ]
@@ -8390,6 +9012,12 @@
             "type": "string",
             "example": "Teknoloji Fakültesi"
           },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://bilgisayarmf.firat.edu.tr",
+            "description": "Boş (null) gönderilirse silinir"
+          },
           "sortOrder": {
             "type": "number",
             "example": 0
@@ -8413,6 +9041,12 @@
           "faculty": {
             "type": "string",
             "example": "Teknoloji Fakültesi"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://bilgisayarmf.firat.edu.tr",
+            "description": "Boş (null) gönderilirse silinir"
           },
           "sortOrder": {
             "type": "number",

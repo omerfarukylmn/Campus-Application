@@ -7,6 +7,7 @@ import { RolesErrorCode } from './roles.errors.js';
 /** GUEST giriş yapmamış kişidir; kullanıcıya atanmaz */
 export const ASSIGNABLE_ROLES: readonly Role[] = [
   Role.STUDENT,
+  Role.STAFF,
   Role.COMMUNITY_MANAGER,
   Role.BUSINESS,
   Role.MODERATOR,

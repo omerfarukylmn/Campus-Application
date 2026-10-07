@@ -1,5 +1,5 @@
 import type { Schemas } from '@kampus/api-types';
-import type { ApiResponse } from '@kampus/shared';
+import { type ApiResponse, toLoginEmail } from '@kampus/shared';
 import { useMutation } from '@tanstack/react-query';
 import { Alert, Button, Card, Form, Input, Typography } from 'antd';
 import { useState } from 'react';
@@ -23,19 +23,23 @@ export default function LoginPage() {
 
   const onFinish = (values: Schemas['LoginDto']) => {
     setDenied(false);
-    login.mutate(values, {
-      onSuccess: (session) => {
-        if (!canUsePanel(session.user.roles)) {
-          setDenied(true);
-          void api
-            .post('/auth/logout', { refreshToken: session.refreshToken })
-            .catch(() => undefined);
-          return;
-        }
-        setSession(session);
-        navigate('/');
+    // Yalnızca kullanıcı adı yazıldıysa sonuna @firat.edu.tr eklenir
+    login.mutate(
+      { ...values, email: toLoginEmail(values.email) },
+      {
+        onSuccess: (session) => {
+          if (!canUsePanel(session.user.roles)) {
+            setDenied(true);
+            void api
+              .post('/auth/logout', { refreshToken: session.refreshToken })
+              .catch(() => undefined);
+            return;
+          }
+          setSession(session);
+          navigate('/');
+        },
       },
-    });
+    );
   };
 
   return (
@@ -65,9 +69,12 @@ export default function LoginPage() {
         ) : null}
         <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
           <Form.Item
-            label="E-posta"
+            label="E-posta veya kullanıcı adı"
             name="email"
-            rules={[{ required: true, type: 'email', message: 'Geçerli bir e-posta yaz' }]}
+            extra="Yalnızca kullanıcı adını yazarsan sonuna @firat.edu.tr eklenir."
+            rules={[
+              { required: true, whitespace: true, message: 'E-posta veya kullanıcı adı yaz' },
+            ]}
           >
             <Input autoComplete="username" placeholder="ad.soyad@firat.edu.tr" />
           </Form.Item>

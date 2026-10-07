@@ -24,5 +24,36 @@
   "search": "Duyurularda ara",
   "homeError": "Duyurular yüklenemedi",
   "homeRetry": "Tekrar denemek için dokun",
-  "homeEmpty": "Henüz duyuru yok"
+  "homeEmpty": "Henüz duyuru yok",
+  "tabs": {
+    "department": "Bölümüm",
+    "university": "Üniversite"
+  },
+  "today": "Bugün",
+  "yesterday": "Dün",
+  "web": {
+    "department": "Bölüm",
+    "university": "firat.edu.tr",
+    "links": "Ekler ve bağlantılar",
+    "openSite": "Sitede aç",
+    "onlySummary": "Duyurunun tamamına şu an ulaşılamadı; kısa metni aşağıda. Tamamı için “Sitede aç”a dokun.",
+    "goneText": "Bu duyuru artık listede değil. Sitesinden kaldırılmış olabilir."
+  },
+  "department": {
+    "guestTitle": "Bölüm duyuruları",
+    "guestText": "Bölümünün web sitesindeki duyuruları görmek için giriş yap.",
+    "login": "Giriş yap",
+    "noDepartmentTitle": "Bölümünü seç",
+    "noDepartmentText": "Profilinde bölümünü seçersen bölümünün web sitesindeki duyurular burada görünür.",
+    "chooseDepartment": "Bölümümü seç",
+    "noWebsiteTitle": "Bölüm sitesi tanımlı değil",
+    "noWebsiteText": "{{name}} için duyuruların okunacağı site henüz eklenmedi. Üniversite sekmesine göz atabilirsin.",
+    "source": "{{host}} · {{time}} güncellendi",
+    "failing": "Bölüm sitesine şu an ulaşılamıyor; aşağıdaki liste son okunan hâli.",
+    "emptyTitle": "Bölüm sitesinde duyuru yok",
+    "emptyText": "Bölümünün sitesinde henüz duyuru yayımlanmamış.",
+    "unreachableText": "Bölümünün sitesine şu an ulaşılamıyor. Biraz sonra aşağı çekip yenileyebilirsin.",
+    "openSite": "Bölüm sitesini aç"
+  },
+  "homeDepartment": "{{name}} · {{day}}"
 }

@@ -3,7 +3,7 @@ import { useImperativeHandle, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
 import { useTheme } from '@/theme';
-import { CAMPUS_DELTA, type CampusMapProps } from './campus-map.types';
+import { CAMPUS_DELTA, type CampusMapProps, FOCUS_DELTA } from './campus-map.types';
 import { MapPin } from './map-pin';
 
 /** Süsleme: yollar ve bina blokları (Tasarım: m3.tsx → BaseMap) */
@@ -28,6 +28,8 @@ export function CampusMap({
   onSelect,
   onMapPress,
   route,
+  initialFit,
+  initialCenter,
   padding = { top: 0, bottom: 0 },
   style,
 }: CampusMapProps) {
@@ -36,16 +38,23 @@ export function CampusMap({
 
   useImperativeHandle(ref, () => ({ focus: () => undefined, fit: () => undefined }));
 
-  const all: LatLng[] = [...points, ...(route ?? [])];
-  const half = CAMPUS_DELTA / 2;
-  const lats = all.length
-    ? all.map((p) => p.lat)
-    : [CAMPUS_CENTER.lat - half, CAMPUS_CENTER.lat + half];
-  const lngs = all.length
-    ? all.map((p) => p.lng)
-    : [CAMPUS_CENTER.lng - half, CAMPUS_CENTER.lng + half];
+  // Telefondaki gibi: tur varsa duraklara sığdır, yoksa kampüs merkezi (dışarıdaki noktalar görünmez)
+  const center = initialCenter ?? CAMPUS_CENTER;
+  const half = (initialCenter ? FOCUS_DELTA : CAMPUS_DELTA) / 2;
+  const fit: LatLng[] = initialFit?.length
+    ? initialFit
+    : route?.length
+      ? route
+      : [
+          { lat: center.lat - half, lng: center.lng - half },
+          { lat: center.lat + half, lng: center.lng + half },
+        ];
+  const lats = fit.map((p) => p.lat);
+  const lngs = fit.map((p) => p.lng);
   const [minLat, maxLat] = [Math.min(...lats), Math.max(...lats)];
   const [minLng, maxLng] = [Math.min(...lngs), Math.max(...lngs)];
+  const inside = (p: LatLng) =>
+    p.lat >= minLat && p.lat <= maxLat && p.lng >= minLng && p.lng <= maxLng;
   const inner = {
     left: 40,
     top: padding.top + 40,
@@ -109,7 +118,7 @@ export function CampusMap({
         </Svg>
       ) : null}
       {size.width > 0
-        ? points.map((point) => {
+        ? points.filter(inside).map((point) => {
             const { x, y } = project(point);
             const active = point.id === selectedId;
             return (

@@ -82,6 +82,7 @@ export default function RootLayout() {
                 <Stack.Screen name="search" options={noHeader} />
                 <Stack.Screen name="announcements/index" options={noHeader} />
                 <Stack.Screen name="announcements/[id]" options={noHeader} />
+                <Stack.Screen name="announcements/web/[id]" options={noHeader} />
                 <Stack.Screen name="events/[id]" options={noHeader} />
                 <Stack.Screen name="communities/index" options={noHeader} />
                 <Stack.Screen name="communities/[id]" options={noHeader} />

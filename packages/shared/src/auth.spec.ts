@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { isUniversityEmail, isValidPassword, normalizeEmail, passwordStrength } from './auth.js';
+import {
+  isUniversityEmail,
+  isValidPassword,
+  normalizeEmail,
+  passwordStrength,
+  toLoginEmail,
+} from './auth.js';
 
 describe('isUniversityEmail', () => {
   it('yalnızca @firat.edu.tr adreslerini kabul eder', () => {
@@ -15,6 +21,12 @@ describe('isUniversityEmail', () => {
 
   it('e-postayı küçük harfe çevirip boşlukları atar', () => {
     expect(normalizeEmail(' Ayse@Firat.EDU.tr ')).toBe('ayse@firat.edu.tr');
+  });
+
+  it('girişte yalnızca kullanıcı adı yazılırsa alan adını ekler', () => {
+    expect(toLoginEmail(' OmerFarukYelman ')).toBe('omerfarukyelman@firat.edu.tr');
+    expect(toLoginEmail('ayse.yilmaz@firat.edu.tr')).toBe('ayse.yilmaz@firat.edu.tr');
+    expect(toLoginEmail('ayse@gmail.com')).toBe('ayse@gmail.com');
   });
 });
 

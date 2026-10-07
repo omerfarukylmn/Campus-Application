@@ -20,6 +20,7 @@ import { type MenuDay, useMenuWeek } from '@/features/menu/api';
 import { DayStrip } from '@/features/menu/day-strip';
 import { formatWeekRange, shiftDays } from '@/features/menu/format';
 import { MealCard, MealCardSkeleton } from '@/features/menu/meal-card';
+import { useStaffPrice } from '@/features/menu/use-staff-price';
 import { WeekList } from '@/features/menu/week-list';
 import { useTheme } from '@/theme';
 
@@ -46,7 +47,8 @@ export default function MenuScreen() {
       week.days.find((d) => d.isToday) ??
       week.days[0])
     : undefined;
-  const price = week ? formatPriceKurus(week.studentPriceKurus) : '';
+  const staff = useStaffPrice();
+  const price = week ? formatPriceKurus(staff ? week.staffPriceKurus : week.studentPriceKurus) : '';
 
   const moveWeek = (days: number) => {
     if (!week) return;
@@ -92,8 +94,8 @@ export default function MenuScreen() {
           >
             <Info size={16} color={colors.primary} />
             <AppText variant="caption" style={[styles.flex, { color: colors.onPrimaryContainer }]}>
-              {t('menu.prices', {
-                student: price,
+              {t(staff ? 'menu.pricesStaff' : 'menu.prices', {
+                student: formatPriceKurus(week.studentPriceKurus),
                 staff: formatPriceKurus(week.staffPriceKurus),
               })}
             </AppText>

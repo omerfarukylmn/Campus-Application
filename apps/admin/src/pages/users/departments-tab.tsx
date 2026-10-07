@@ -11,6 +11,7 @@ import {
   Switch,
   Table,
   Tag,
+  Typography,
 } from 'antd';
 import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
@@ -36,10 +37,11 @@ export function DepartmentsTab() {
     setEditing(department);
     form.setFieldsValue(
       department === 'new'
-        ? { name: '', faculty: '', sortOrder: 0, isActive: true }
+        ? { name: '', faculty: '', websiteUrl: null, sortOrder: 0, isActive: true }
         : {
             name: department.name,
             faculty: department.faculty,
+            websiteUrl: department.websiteUrl,
             sortOrder: department.sortOrder,
             isActive: department.isActive,
           },
@@ -48,7 +50,10 @@ export function DepartmentsTab() {
 
   const onSubmit = async (input: DepartmentInput) => {
     try {
-      await save.mutateAsync({ id: editing === 'new' ? undefined : editing?.id, input });
+      await save.mutateAsync({
+        id: editing === 'new' ? undefined : editing?.id,
+        input: { ...input, websiteUrl: input.websiteUrl?.trim() || null },
+      });
       message.success('Bölüm kaydedildi');
       setEditing(null);
     } catch (e) {
@@ -77,6 +82,18 @@ export function DepartmentsTab() {
         columns={[
           { title: 'Bölüm', dataIndex: 'name' },
           { title: 'Fakülte', dataIndex: 'faculty' },
+          {
+            title: 'Web sitesi',
+            dataIndex: 'websiteUrl',
+            render: (url: string | null) =>
+              url ? (
+                <Typography.Link href={url} target="_blank" onClick={(e) => e.stopPropagation()}>
+                  {url.replace(/^https?:\/\//, '')}
+                </Typography.Link>
+              ) : (
+                <Typography.Text type="warning">Yok — bölüm duyuruları gelmez</Typography.Text>
+              ),
+          },
           {
             title: 'Durum',
             dataIndex: 'isActive',
@@ -127,6 +144,14 @@ export function DepartmentsTab() {
           </Form.Item>
           <Form.Item label="Fakülte" name="faculty" rules={[{ required: true, min: 2, max: 100 }]}>
             <Input placeholder="Teknoloji Fakültesi" />
+          </Form.Item>
+          <Form.Item
+            label="Web sitesi"
+            name="websiteUrl"
+            extra="Bu bölümdeki öğrencilere duyurular bu sitenin “Duyurular” sayfasından gösterilir."
+            rules={[{ type: 'url', message: 'https:// ile başlayan bir adres yazın' }]}
+          >
+            <Input placeholder="https://bilgisayarmf.firat.edu.tr" />
           </Form.Item>
           <Form.Item label="Sıra" name="sortOrder">
             <InputNumber min={0} />

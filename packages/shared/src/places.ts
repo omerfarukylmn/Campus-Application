@@ -37,7 +37,7 @@ export const TOUR_RULES = {
 } as const;
 
 /** Haritanın ilk açıldığı yer: Fırat Üniversitesi merkez kampüsü (yaklaşık) */
-export const CAMPUS_CENTER = { lat: 38.6775, lng: 39.1975 } as const;
+export const CAMPUS_CENTER = { lat: 38.6786, lng: 39.1955 } as const;
 
 /** Yürüme hızı (metre/dakika) — "yürüyerek 4 dk" hesabı */
 export const WALKING_METERS_PER_MINUTE = 80;

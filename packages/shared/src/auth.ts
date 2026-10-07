@@ -26,6 +26,15 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
+/**
+ * Giriş kutusuna yazılanı e-postaya çevirir: "@" yoksa kullanıcı adıdır, sonuna @firat.edu.tr eklenir.
+ * "omerfarukyelman" → "omerfarukyelman@firat.edu.tr". Kayıtta kullanılmaz (orada tam adres istenir).
+ */
+export function toLoginEmail(input: string): string {
+  const value = normalizeEmail(input);
+  return value.includes('@') ? value : `${value}@${UNIVERSITY_EMAIL_DOMAIN}`;
+}
+
 /** ad.soyad@firat.edu.tr veya 220260007@firat.edu.tr gibi üniversite adresi mi? */
 export function isUniversityEmail(email: string): boolean {
   const value = normalizeEmail(email);

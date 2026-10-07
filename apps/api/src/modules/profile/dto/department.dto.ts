@@ -1,6 +1,16 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsInt, IsOptional, IsString, Length, Min } from 'class-validator';
+import {
+  IsBoolean,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Length,
+  MaxLength,
+  Min,
+  ValidateIf,
+} from 'class-validator';
 import type { Department } from '../../../generated/prisma/client.js';
 
 export class DepartmentDto {
@@ -12,6 +22,14 @@ export class DepartmentDto {
 
   @ApiProperty({ example: 'Mühendislik Fakültesi' })
   faculty: string;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: 'https://bilgisayarmf.firat.edu.tr',
+    description: 'Bölüm web sitesi; bölüm duyuruları buradan okunur',
+  })
+  websiteUrl: string | null;
 
   @ApiProperty({ example: 0 })
   sortOrder: number;
@@ -25,6 +43,7 @@ export function toDepartmentDto(department: Department): DepartmentDto {
     id: department.id,
     name: department.name,
     faculty: department.faculty,
+    websiteUrl: department.websiteUrl,
     sortOrder: department.sortOrder,
     isActive: department.isActive,
   };
@@ -44,6 +63,21 @@ export class CreateDepartmentDto {
   @IsString()
   @Length(2, 100)
   faculty: string;
+
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    example: 'https://bilgisayarmf.firat.edu.tr',
+    description: 'Boş (null) gönderilirse silinir',
+  })
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim().replace(/\/+$/, '') || null : value,
+  )
+  @ValidateIf((_, value) => value !== null)
+  @IsUrl({ protocols: ['https', 'http'], require_protocol: true, require_tld: false })
+  @MaxLength(200)
+  websiteUrl?: string | null;
 
   @ApiPropertyOptional({ example: 0 })
   @IsOptional()

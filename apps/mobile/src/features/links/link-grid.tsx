@@ -9,7 +9,7 @@ import {
   Mail,
   Utensils,
 } from 'lucide-react-native';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Appear, EmptyState, ErrorState, PressableScale, Skeleton } from '@/components/ui';
 import { useTheme } from '@/theme';
@@ -25,6 +25,10 @@ const ICONS: Record<string, LucideIcon> = {
   food: Utensils,
   bus: Bus,
 };
+
+/** iPhone'da iosUrl, Android'de androidUrl (ör. mağazadaki uygulama sayfası); yoksa url */
+const urlFor = (link: Link) =>
+  Platform.select({ ios: link.iosUrl, android: link.androidUrl, default: null }) ?? link.url;
 
 /** Anasayfadaki önemli linkler: 3 sütun, surfaceMuted daire içinde ikon. Yükleniyor/hata/boş halleriyle. Sahibi: Üye 1 */
 export function LinkGrid() {
@@ -56,7 +60,7 @@ export function LinkGrid() {
             <PressableScale
               accessibilityRole="link"
               accessibilityLabel={link.title}
-              onPress={() => void Linking.openURL(link.url)}
+              onPress={() => void Linking.openURL(urlFor(link))}
               scaleTo={motion.pressScale.button}
               style={[styles.link, { gap: spacing.sm, paddingTop: spacing.sm }]}
             >

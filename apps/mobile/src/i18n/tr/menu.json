@@ -8,6 +8,7 @@
   "weekdays": ["", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
   "closed": "Kapalı",
   "prices": "Öğrenci {{student}} · Personel {{staff}}",
+  "pricesStaff": "Personel fiyatın {{staff}} · Öğrenci {{student}}",
   "meals": {
     "LUNCH": "Öğle yemeği",
     "DINNER": "Akşam yemeği"
