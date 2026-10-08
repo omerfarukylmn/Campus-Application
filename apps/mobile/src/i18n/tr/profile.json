@@ -43,7 +43,8 @@
     "BUSINESS": "İşletme",
     "MODERATOR": "Moderatör",
     "ADMIN": "Yönetici",
-    "STAFF": "Personel"
+    "STAFF": "Personel",
+    "DORM_MANAGER": "Yurt yetkilisi"
   },
   "guest": {
     "title": "Giriş yap veya kayıt ol",

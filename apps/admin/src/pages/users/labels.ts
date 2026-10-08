@@ -9,6 +9,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   MODERATOR: 'Moderatör',
   ADMIN: 'Yönetici',
   STAFF: 'Personel',
+  DORM_MANAGER: 'Yurt yetkilisi',
 };
 
 export const ROLE_COLORS: Partial<Record<Role, string>> = {
@@ -17,6 +18,7 @@ export const ROLE_COLORS: Partial<Record<Role, string>> = {
   COMMUNITY_MANAGER: 'blue',
   BUSINESS: 'purple',
   STAFF: 'cyan',
+  DORM_MANAGER: 'green',
 };
 
 /** Atanabilir roller (API'deki ASSIGNABLE_ROLES ile aynı) */
@@ -25,6 +27,7 @@ export const ASSIGNABLE_ROLES: Role[] = [
   Role.STAFF,
   Role.COMMUNITY_MANAGER,
   Role.BUSINESS,
+  Role.DORM_MANAGER,
   Role.MODERATOR,
   Role.ADMIN,
 ];

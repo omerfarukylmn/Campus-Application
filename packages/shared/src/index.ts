@@ -2,6 +2,7 @@ export * from './api.js';
 export * from './auth.js';
 export * from './campaigns.js';
 export * from './comments.js';
+export * from './dorms.js';
 export * from './enums.js';
 export * from './format.js';
 export * from './menu.js';

@@ -11,6 +11,8 @@ import { announcementsKeys } from '@/features/announcements/api';
 import { LatestAnnouncements } from '@/features/announcements/latest-announcements';
 import { campaignsKeys } from '@/features/campaigns/api';
 import { HomeCampaignsStrip } from '@/features/campaigns/home-strip';
+import { dormsKeys } from '@/features/dorms/api';
+import { HomeDormsStrip } from '@/features/dorms/home-strip';
 import { eventsKeys } from '@/features/events/api';
 import { UpcomingEventsStrip } from '@/features/events/upcoming-strip';
 import { useNextEvent } from '@/features/events/use-next-event';
@@ -48,7 +50,7 @@ function Section({
 /**
  * Anasayfa — Sahibi: Üye 1 · ÖRNEK EKRAN (Figma Make → React Native aktarımı)
  * Kaynak tasarım: design/make/src/kampus/Home.tsx. Ekran yalnızca @/components/ui bileşenleri ve tema tokenlarıyla kurulur.
- * Bütün bloklar API'den: menü (menu), etkinlikler, linkler, kampanyalar (campaigns), duyurular
+ * Bütün bloklar API'den: menü (menu), etkinlikler, linkler, kampanyalar (campaigns), yurtlar, duyurular
  * ve bildirim sayısı.
  */
 export default function HomeScreen() {
@@ -68,6 +70,7 @@ export default function HomeScreen() {
         notificationsKeys.all,
         menuKeys.all,
         campaignsKeys.all,
+        dormsKeys.all,
       ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
     ),
   );
@@ -133,6 +136,12 @@ export default function HomeScreen() {
       </Appear>
 
       <Appear index={5}>
+        <Section title={t('common.home.dorms')} onSeeAll={() => router.push('/dorms')}>
+          <HomeDormsStrip />
+        </Section>
+      </Appear>
+
+      <Appear index={6}>
         <Section
           title={t('common.home.announcements')}
           onSeeAll={() => router.push('/announcements')}

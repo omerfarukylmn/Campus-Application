@@ -206,23 +206,122 @@ export const CAMPUS_PLACES: CampusPlace[] = [
     lng: 39.1940862,
     openingHours: '08:00–20:00 · Hafta içi',
   },
-  // ------------------------------------------------------------- yurtlar
+  // ------------------------------------------------------------- yurtlar (dorms seed'iyle aynı adlar)
   {
-    name: 'Fırat Üniversitesi YK Öğrenci Yurdu',
+    name: 'Ahmet Kabaklı KYK Erkek Öğrenci Yurdu',
     category: 'DORM',
-    lat: 38.6740262,
-    lng: 39.1842999,
+    lat: 38.6922451,
+    lng: 39.1711625,
+    locationHint: 'Çaydaçıra Mah., Anguzu Baba Sk. 50/1',
+    phone: '(0424) 502 01 90',
   },
-  { name: 'Sare Ana KYK Kız Öğrenci Yurdu', category: 'DORM', lat: 38.6747138, lng: 39.1846785 },
   {
-    name: 'KYK Fırat Öğrenci Yurdu',
+    name: 'Fırat KYK Erkek Öğrenci Yurdu',
     category: 'DORM',
     lat: 38.672838,
     lng: 39.21233,
     locationHint: 'Nail Bey Mah., Çavuldur Sk. No:6',
     phone: '(0424) 234 07 52',
   },
-  { name: 'Fethi Sekin KYK Kız Yurdu', category: 'DORM', lat: 38.6523986, lng: 39.1585783 },
+  {
+    name: 'Fethi Sekin KYK Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6523986,
+    lng: 39.1585783,
+    locationHint: 'Ataşehir Mah., Kibar Sk. No:24',
+  },
+  {
+    name: 'Harput KYK Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6767107,
+    lng: 39.1839681,
+    locationHint: 'Üniversite Mah., Üniversite Sk.',
+  },
+  {
+    name: 'İzzetpaşa KYK Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6778923,
+    lng: 39.1584983,
+    locationHint: 'Şahinkaya Mah.',
+  },
+  {
+    name: 'Ömer Bilginoğlu KYK Erkek Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6560859,
+    lng: 39.1562635,
+    locationHint: 'Ataşehir Mah.',
+    phone: '(0424) 247 68 91',
+  },
+  {
+    name: 'Sare Ana KYK Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6747138,
+    lng: 39.1846785,
+    locationHint: 'Üniversite Mah.',
+  },
+  {
+    name: 'Elazığ Özel Gül Yükseköğretim Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6794368,
+    lng: 39.2079261,
+    locationHint: 'Üniversite Mah., Efe Sk. No:21',
+    phone: '0530 697 29 39',
+  },
+  {
+    name: 'Elazığ Özel Çayda Çıra Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6795816,
+    lng: 39.211502,
+    locationHint: 'Üniversite Mah., Şht. Ütgm. M. Mustafa Güler Sk. No:69',
+  },
+  {
+    name: 'Özel TAN Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6713425,
+    lng: 39.1820651,
+    locationHint: 'Cumhuriyet Mah., 155. Sk. No:5',
+    phone: '(0424) 247 52 79',
+  },
+  {
+    name: 'Özel Çelikkol Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.675324,
+    lng: 39.244788,
+    locationHint: 'Kırklar Mah., Tomurcuk Sk. No:3',
+    phone: '(0424) 247 19 18',
+  },
+  {
+    name: 'Şah Cihan Sultan Yükseköğretim Kız Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6492716,
+    lng: 39.1317125,
+    locationHint: 'Hilalkent, 400. Sk. No:1',
+    phone: '(0424) 247 84 77',
+  },
+  {
+    name: 'Özel Safran Yükseköğrenim Erkek Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6857153,
+    lng: 39.2065752,
+    locationHint: 'Yeni Mah., İnci Sk. No:28',
+    phone: '0533 406 40 46',
+  },
+  {
+    name: 'Özel Marifet Elazığ Yükseköğretim Erkek Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.6604167,
+    lng: 39.1812305,
+    locationHint: 'Ataşehir Mah., Çankaya Sk. No:6/1',
+    phone: '0501 168 23 34',
+  },
+  {
+    name: 'Bilgin Erkek Öğrenci Yurdu',
+    category: 'DORM',
+    lat: 38.674482,
+    lng: 39.2259654,
+    locationHint: 'İcadiye Mah., Hürriyet Cd. No:24',
+    phone: '0530 314 40 84',
+  },
   // ------------------------------------------------------------- salonlar
   {
     name: 'Atatürk Kültür Merkezi (AKM)',
@@ -245,7 +344,10 @@ export const CAMPUS_PLACES: CampusPlace[] = [
   },
 ];
 
-/** İlk sürümün yaklaşık konumlu örnek noktaları: veritabanında kaldıysa kaldırılır (yumuşak silme) */
+/**
+ * Artık kullanılmayan adlar: ilk sürümün yaklaşık konumlu örnek noktaları ve adı değişen yurtlar.
+ * Veritabanında kaldıysa kaldırılır (yumuşak silme).
+ */
 const RETIRED_SAMPLE_NAMES = [
   'Rektörlük Binası',
   'Merkez Kütüphane',
@@ -265,6 +367,10 @@ const RETIRED_SAMPLE_NAMES = [
   'Kongre ve Kültür Merkezi',
   'Fırat Üniversitesi Müzesi',
   'Botanik Bahçesi',
+  // Yurtlar adım 7'de dorms verisiyle aynı adlara geçti; eski adlar ve belirsiz kayıt kaldırılır
+  'Fırat Üniversitesi YK Öğrenci Yurdu',
+  'KYK Fırat Öğrenci Yurdu',
+  'Fethi Sekin KYK Kız Yurdu',
 ];
 
 /**

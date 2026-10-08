@@ -7171,6 +7171,986 @@
           "admin/campaigns"
         ]
       }
+    },
+    "/api/v1/dorms": {
+      "get": {
+        "operationId": "DormsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DormType"
+            }
+          },
+          {
+            "name": "gender",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DormGender"
+            }
+          },
+          {
+            "name": "price",
+            "required": false,
+            "in": "query",
+            "description": "Aylık fiyat aralığı; fiyatı bilinmeyen yurtlar bu süzgeçte çıkmaz",
+            "schema": {
+              "$ref": "#/components/schemas/DormPriceBand"
+            }
+          },
+          {
+            "name": "saved",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca kaydettiklerim (giriş gerekir)",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "placeId",
+            "required": false,
+            "in": "query",
+            "description": "Haritadaki noktaya bağlı yurt",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya adreste ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "distance (varsayılan): kampüse yakın önce · price: ucuz önce",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "distance",
+                "price"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DormSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yurtlar (tür, cinsiyet, fiyat aralığı, kaydettiklerim; kampüse yakın önce)",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/dorms/managed": {
+      "get": {
+        "operationId": "DormsController_managed",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ManagedDormDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurtlarım (yetkilisi olduğum)",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/dorms/{id}": {
+      "get": {
+        "operationId": "DormsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yurt ayrıntısı (odalar, fiyatlar, KYK tarifesi, imkânlar)",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/dorms/{id}/save": {
+      "post": {
+        "operationId": "DormsController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormSavedDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurdu kaydet",
+        "tags": [
+          "dorms"
+        ]
+      },
+      "delete": {
+        "operationId": "DormsController_unsave",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormSavedDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kaydı kaldır",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/dorms/{id}/manage": {
+      "get": {
+        "operationId": "DormsController_manage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormManageDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Güncelleme ekranı: yurdun şu anki bilgileri ve son talebin durumu (yetkili)",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/dorms/{id}/revisions": {
+      "post": {
+        "operationId": "DormsController_submitRevision",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitDormRevisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormRevisionDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bilgi ve fiyat güncellemesini onaya gönder (yetkili; bekleyen talebin yerine geçer)",
+        "tags": [
+          "dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorms": {
+      "get": {
+        "operationId": "DormsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Ad veya adreste ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DormType"
+            }
+          },
+          {
+            "name": "active",
+            "required": false,
+            "in": "query",
+            "description": "true: aktifler, false: pasifler",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DormAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurtlar",
+        "tags": [
+          "admin/dorms"
+        ]
+      },
+      "post": {
+        "operationId": "DormsAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDormDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurt ekle",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorms/kyk-tariff": {
+      "get": {
+        "operationId": "DormsAdminController_tariff",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/KykTariffDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "KYK ücret tarifesi (girilmediyse data boş)",
+        "tags": [
+          "admin/dorms"
+        ]
+      },
+      "put": {
+        "operationId": "DormsAdminController_updateTariff",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateKykTariffDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/KykTariffDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "KYK ücret tarifesini güncelle (Tip 1–6)",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorms/{id}": {
+      "get": {
+        "operationId": "DormsAdminController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurt",
+        "tags": [
+          "admin/dorms"
+        ]
+      },
+      "patch": {
+        "operationId": "DormsAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDormDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurdu düzenle (odalar gönderilirse tamamı yenilenir)",
+        "tags": [
+          "admin/dorms"
+        ]
+      },
+      "delete": {
+        "operationId": "DormsAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yurdu sil",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorms/{id}/managers": {
+      "put": {
+        "operationId": "DormsAdminController_setManagers",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDormManagersDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yetkilileri ata (DORM_MANAGER rolü verilir/geri alınır)",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorm-revisions": {
+      "get": {
+        "operationId": "DormRevisionsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "PENDING",
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DormRevisionDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Güncelleme talepleri (status=PENDING: en eski önce)",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorm-revisions/{id}/approve": {
+      "post": {
+        "operationId": "DormRevisionsAdminController_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormRevisionDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onayla (bilgiler yurda uygulanır, yetkiliye bildirim gider)",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
+    },
+    "/api/v1/admin/dorm-revisions/{id}/reject": {
+      "post": {
+        "operationId": "DormRevisionsAdminController_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectDormRevisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DormRevisionDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reddet (gerekçe yetkiliye gider)",
+        "tags": [
+          "admin/dorms"
+        ]
+      }
     }
   },
   "info": {
@@ -8480,7 +9460,8 @@
           "BUSINESS",
           "MODERATOR",
           "ADMIN",
-          "STAFF"
+          "STAFF",
+          "DORM_MANAGER"
         ]
       },
       "SessionUserDto": {
@@ -12945,6 +13926,1361 @@
             "type": "string",
             "minLength": 10,
             "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "DormType": {
+        "type": "string",
+        "enum": [
+          "KYK",
+          "PRIVATE"
+        ]
+      },
+      "DormGender": {
+        "type": "string",
+        "enum": [
+          "FEMALE",
+          "MALE"
+        ]
+      },
+      "DormPriceDto": {
+        "type": "object",
+        "properties": {
+          "minKurus": {
+            "type": "number",
+            "example": 100000,
+            "description": "Aylık en düşük (kuruş)"
+          },
+          "maxKurus": {
+            "type": "number",
+            "example": 159000,
+            "description": "Aylık en yüksek (kuruş)"
+          }
+        },
+        "required": [
+          "minKurus",
+          "maxKurus"
+        ]
+      },
+      "DormSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Sare Ana KYK Kız Öğrenci Yurdu"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6747
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1847
+          },
+          "distanceMeters": {
+            "type": "number",
+            "example": 1100,
+            "description": "Kampüs merkezine kuş uçuşu (metre)"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "nullable": true,
+            "description": "Boşsa fiyat bilinmiyor",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormPriceDto"
+              }
+            ]
+          },
+          "priceUnofficial": {
+            "type": "boolean",
+            "description": "Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada \"kesinleşmedi\" notu)"
+          },
+          "pricesUpdatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "ratingCount": {
+            "type": "number"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan öğrenci kaydetmiş mi"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "gender",
+          "address",
+          "lat",
+          "lng",
+          "distanceMeters",
+          "coverUrl",
+          "price",
+          "priceUnofficial",
+          "pricesUpdatedAt",
+          "hasVacancy",
+          "rating",
+          "ratingCount",
+          "saved"
+        ]
+      },
+      "DormPriceBand": {
+        "type": "string",
+        "enum": [
+          "UNDER_2000",
+          "FROM_2000_TO_10000",
+          "OVER_10000"
+        ]
+      },
+      "DormRevisionStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ],
+        "description": "Son güncelleme talebinin durumu; hiç talep yoksa boş"
+      },
+      "ManagedDormDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "lastRevisionStatus": {
+            "nullable": true,
+            "description": "Son güncelleme talebinin durumu; hiç talep yoksa boş",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormRevisionStatus"
+              }
+            ]
+          },
+          "pricesUpdatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "gender",
+          "lastRevisionStatus",
+          "pricesUpdatedAt"
+        ]
+      },
+      "DormRoomDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "2 kişilik"
+          },
+          "description": {
+            "type": "string",
+            "example": "Banyolu, çalışma masalı"
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Aylık (kuruş); boşsa \"Fiyat için arayın\""
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Boş yer; boşsa bilinmiyor"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "capacity",
+          "priceKurus",
+          "isAvailable"
+        ]
+      },
+      "KykTierPriceDto": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "number",
+            "example": 1,
+            "minimum": 1,
+            "maximum": 6
+          },
+          "priceKurus": {
+            "type": "number",
+            "example": 100000
+          }
+        },
+        "required": [
+          "tier",
+          "priceKurus"
+        ]
+      },
+      "KykTariffDto": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "example": "2026-2027"
+          },
+          "source": {
+            "type": "string",
+            "example": "Basında yer alan tarife"
+          },
+          "isOfficial": {
+            "type": "boolean",
+            "description": "false: resmî olarak kesinleşmedi (uygulamada uyarı görünür)"
+          },
+          "note": {
+            "type": "string"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KykTierPriceDto"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "period",
+          "source",
+          "isOfficial",
+          "note",
+          "tiers",
+          "updatedAt"
+        ]
+      },
+      "DormDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Sare Ana KYK Kız Öğrenci Yurdu"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6747
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1847
+          },
+          "distanceMeters": {
+            "type": "number",
+            "example": 1100,
+            "description": "Kampüs merkezine kuş uçuşu (metre)"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "nullable": true,
+            "description": "Boşsa fiyat bilinmiyor",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormPriceDto"
+              }
+            ]
+          },
+          "priceUnofficial": {
+            "type": "boolean",
+            "description": "Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada \"kesinleşmedi\" notu)"
+          },
+          "pricesUpdatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "ratingCount": {
+            "type": "number"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan öğrenci kaydetmiş mi"
+          },
+          "description": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true
+          },
+          "amenities": {
+            "description": "packages/shared → DORM_AMENITIES",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kykTier": {
+            "type": "number",
+            "nullable": true,
+            "description": "KYK ücret tipi (1–6)"
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomDto"
+            }
+          },
+          "kykTariff": {
+            "nullable": true,
+            "description": "KYK yurdunda ücret tarifesi",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KykTariffDto"
+              }
+            ]
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Haritadaki nokta"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici)"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "gender",
+          "address",
+          "lat",
+          "lng",
+          "distanceMeters",
+          "coverUrl",
+          "price",
+          "priceUnofficial",
+          "pricesUpdatedAt",
+          "hasVacancy",
+          "rating",
+          "ratingCount",
+          "saved",
+          "description",
+          "phone",
+          "email",
+          "website",
+          "capacity",
+          "amenities",
+          "photos",
+          "kykTier",
+          "priceNote",
+          "priceSource",
+          "rooms",
+          "kykTariff",
+          "placeId",
+          "canManage"
+        ]
+      },
+      "DormSavedDto": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ]
+      },
+      "DormEditableSnapshotDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rooms": {
+            "description": "Talepte id boş gelir",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomDto"
+            }
+          }
+        },
+        "required": [
+          "description",
+          "phone",
+          "email",
+          "website",
+          "amenities",
+          "priceNote",
+          "hasVacancy",
+          "photos",
+          "rooms"
+        ]
+      },
+      "DormPersonDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Ayşe Yılmaz"
+          },
+          "email": {
+            "type": "string",
+            "example": "ayse.yilmaz@firat.edu.tr"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "DormRevisionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dormId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dormName": {
+            "type": "string"
+          },
+          "dormType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "dormGender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormRevisionStatus"
+              }
+            ]
+          },
+          "changes": {
+            "description": "Önerilen bilgiler",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormEditableSnapshotDto"
+              }
+            ]
+          },
+          "current": {
+            "description": "Yurdun şu anki (onaylı) bilgileri — karşılaştırma için",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormEditableSnapshotDto"
+              }
+            ]
+          },
+          "author": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormPersonDto"
+              }
+            ]
+          },
+          "rejectReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "dormId",
+          "dormName",
+          "dormType",
+          "dormGender",
+          "status",
+          "changes",
+          "current",
+          "author",
+          "rejectReason",
+          "createdAt",
+          "reviewedAt"
+        ]
+      },
+      "DormManageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "current": {
+            "description": "Uygulamada görünen (onaylı) bilgiler",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormEditableSnapshotDto"
+              }
+            ]
+          },
+          "latestRevision": {
+            "nullable": true,
+            "description": "Son talep; bekliyorsa form onun bilgileriyle açılır",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormRevisionDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "gender",
+          "current",
+          "latestRevision"
+        ]
+      },
+      "DormRoomInputDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "2 kişilik",
+            "maxLength": 60
+          },
+          "description": {
+            "type": "string",
+            "example": "Banyolu, çalışma masalı"
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Aylık (kuruş)"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "SubmitDormRevisionDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 247 52 79"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "WIFI",
+                "MEALS",
+                "SECURITY",
+                "STUDY_ROOM",
+                "LAUNDRY",
+                "PRIVATE_BATH",
+                "SHUTTLE",
+                "CAFETERIA",
+                "GYM",
+                "HEATING"
+              ]
+            }
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true,
+            "example": "10 ay sözleşme · depozito 1 aylık"
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "photos": {
+            "description": "Fotoğraf adresleri (https)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomInputDto"
+            }
+          }
+        }
+      },
+      "DormAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Sare Ana KYK Kız Öğrenci Yurdu"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6747
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1847
+          },
+          "distanceMeters": {
+            "type": "number",
+            "example": 1100,
+            "description": "Kampüs merkezine kuş uçuşu (metre)"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "nullable": true,
+            "description": "Boşsa fiyat bilinmiyor",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormPriceDto"
+              }
+            ]
+          },
+          "priceUnofficial": {
+            "type": "boolean",
+            "description": "Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada \"kesinleşmedi\" notu)"
+          },
+          "pricesUpdatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "ratingCount": {
+            "type": "number"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan öğrenci kaydetmiş mi"
+          },
+          "description": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true
+          },
+          "amenities": {
+            "description": "packages/shared → DORM_AMENITIES",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kykTier": {
+            "type": "number",
+            "nullable": true,
+            "description": "KYK ücret tipi (1–6)"
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomDto"
+            }
+          },
+          "kykTariff": {
+            "nullable": true,
+            "description": "KYK yurdunda ücret tarifesi",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KykTariffDto"
+              }
+            ]
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Haritadaki nokta"
+          },
+          "canManage": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici)"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "managers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormPersonDto"
+            }
+          },
+          "pendingRevisionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "gender",
+          "address",
+          "lat",
+          "lng",
+          "distanceMeters",
+          "coverUrl",
+          "price",
+          "priceUnofficial",
+          "pricesUpdatedAt",
+          "hasVacancy",
+          "rating",
+          "ratingCount",
+          "saved",
+          "description",
+          "phone",
+          "email",
+          "website",
+          "capacity",
+          "amenities",
+          "photos",
+          "kykTier",
+          "priceNote",
+          "priceSource",
+          "rooms",
+          "kykTariff",
+          "placeId",
+          "canManage",
+          "isActive",
+          "managers",
+          "pendingRevisionId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "KykTierInputDto": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "priceKurus": {
+            "type": "number",
+            "example": 100000,
+            "description": "Aylık (kuruş)"
+          }
+        },
+        "required": [
+          "tier",
+          "priceKurus"
+        ]
+      },
+      "UpdateKykTariffDto": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "example": "2026-2027"
+          },
+          "source": {
+            "type": "string",
+            "example": "GSB duyurusu"
+          },
+          "isOfficial": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
+          "tiers": {
+            "description": "Tip 1–6, her biri bir kez",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KykTierInputDto"
+            }
+          }
+        },
+        "required": [
+          "period",
+          "source",
+          "isOfficial",
+          "tiers"
+        ]
+      },
+      "CreateDormDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 247 52 79"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "WIFI",
+                "MEALS",
+                "SECURITY",
+                "STUDY_ROOM",
+                "LAUNDRY",
+                "PRIVATE_BATH",
+                "SHUTTLE",
+                "CAFETERIA",
+                "GYM",
+                "HEATING"
+              ]
+            }
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true,
+            "example": "10 ay sözleşme · depozito 1 aylık"
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "photos": {
+            "description": "Fotoğraf adresleri (https)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomInputDto"
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6747
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1847
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true
+          },
+          "kykTier": {
+            "type": "number",
+            "nullable": true,
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "priceSource": {
+            "type": "string",
+            "nullable": true,
+            "example": "Yurdun web sitesi"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "gender",
+          "lat",
+          "lng"
+        ]
+      },
+      "UpdateDormDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "(0424) 247 52 79"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "WIFI",
+                "MEALS",
+                "SECURITY",
+                "STUDY_ROOM",
+                "LAUNDRY",
+                "PRIVATE_BATH",
+                "SHUTTLE",
+                "CAFETERIA",
+                "GYM",
+                "HEATING"
+              ]
+            }
+          },
+          "priceNote": {
+            "type": "string",
+            "nullable": true,
+            "example": "10 ay sözleşme · depozito 1 aylık"
+          },
+          "hasVacancy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "photos": {
+            "description": "Fotoğraf adresleri (https)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DormRoomInputDto"
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormType"
+              }
+            ]
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DormGender"
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "lat": {
+            "type": "number",
+            "example": 38.6747
+          },
+          "lng": {
+            "type": "number",
+            "example": 39.1847
+          },
+          "capacity": {
+            "type": "number",
+            "nullable": true
+          },
+          "kykTier": {
+            "type": "number",
+            "nullable": true,
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "priceSource": {
+            "type": "string",
+            "nullable": true,
+            "example": "Yurdun web sitesi"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "SetDormManagersDto": {
+        "type": "object",
+        "properties": {
+          "userIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "userIds"
+        ]
+      },
+      "RejectDormRevisionDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 300
           }
         },
         "required": [

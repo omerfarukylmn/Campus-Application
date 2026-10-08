@@ -10,6 +10,7 @@ export const ASSIGNABLE_ROLES: readonly Role[] = [
   Role.STAFF,
   Role.COMMUNITY_MANAGER,
   Role.BUSINESS,
+  Role.DORM_MANAGER,
   Role.MODERATOR,
   Role.ADMIN,
 ];

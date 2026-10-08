@@ -1,6 +1,6 @@
 import { foldSearchText, PLACE_CATEGORIES } from '@kampus/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Locate, MapPinOff, Route, SearchX } from 'lucide-react-native';
+import { BedDouble, Locate, MapPinOff, Route, SearchX } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
@@ -206,6 +206,12 @@ export default function MapScreen() {
       >
         {!selected ? (
           <View style={[styles.fabs, { gap: spacing.sm }]}>
+            <IconButton
+              icon={BedDouble}
+              tone="surface"
+              label={t('dorms.title')}
+              onPress={() => router.push('/dorms')}
+            />
             <IconButton
               icon={Route}
               tone="surface"

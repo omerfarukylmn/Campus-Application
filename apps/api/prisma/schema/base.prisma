@@ -26,6 +26,8 @@ enum Role {
   ADMIN
   /// Üniversite personeli (akademik/idari); yemekhanede personel fiyatı, profilde rozet
   STAFF
+  /// Özel yurdun yetkilisi; kendi yurdunun bilgi ve fiyat güncellemesini onaya gönderir (dorms)
+  DORM_MANAGER
 }
 
 enum ApprovalStatus {
@@ -95,6 +97,10 @@ model User {
   // campaigns
   ownedBusinesses     BusinessOwner[]
   createdCampaigns    Campaign[]
+  // dorms
+  managedDorms        DormManager[]
+  dormRevisions       DormRevision[]
+  savedDorms          SavedDorm[]
 
   @@index([createdAt])
   @@map("users")

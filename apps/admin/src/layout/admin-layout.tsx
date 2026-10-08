@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../core/api-client';
 import { clearToken, getRefreshToken, getUser } from '../core/auth';
-import { NAV_ITEMS } from './navigation';
+import { visibleNavItems } from './navigation';
 
 /** Panel iskeleti: sol menü + içerik alanı. Sahibi: Üye 1 */
 export function AdminLayout() {
@@ -12,6 +12,7 @@ export function AdminLayout() {
   const { pathname } = useLocation();
 
   const user = getUser();
+  const items = visibleNavItems(user?.roles ?? []);
 
   const signOut = () => {
     const refreshToken = getRefreshToken();
@@ -29,7 +30,7 @@ export function AdminLayout() {
         <Menu
           mode="inline"
           selectedKeys={[pathname]}
-          items={NAV_ITEMS.map((item) => ({ key: item.path, icon: item.icon, label: item.label }))}
+          items={items.map((item) => ({ key: item.path, icon: item.icon, label: item.label }))}
           onClick={({ key }) => navigate(key)}
         />
       </Layout.Sider>

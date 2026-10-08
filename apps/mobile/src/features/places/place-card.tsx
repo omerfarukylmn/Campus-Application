@@ -1,8 +1,10 @@
 import type { LatLng } from '@kampus/shared';
+import { useRouter } from 'expo-router';
 import { Clock, Navigation, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 import { AppText, Button, Card, IconButton, toneColors } from '@/components/ui';
+import { useDormForPlace } from '@/features/dorms/api';
 import { useTheme } from '@/theme';
 import { type PlaceSummary, usePlace } from './api';
 import { PLACE_CATEGORY_STYLE } from './category';
@@ -11,6 +13,7 @@ import { walkFrom, walkingDirectionsUrl } from './format';
 /**
  * Haritada seçilen nokta — Tasarım: Map.tsx → PlaceSheet (özet). Sahibi: Üye 4
  * Ad, tür, yürüme mesafesi, saatler; Yol tarifi ve Ayrıntılar (yorumlar, fotoğraflar).
+ * Yurt noktasında Ayrıntılar yerine yurdun sayfası açılır (dorms).
  */
 export function PlaceCard({
   place,
@@ -25,7 +28,10 @@ export function PlaceCard({
 }) {
   const { t } = useTranslation();
   const { colors, spacing, shadow } = useTheme();
+  const router = useRouter();
   const detail = usePlace(place.id);
+  // Yurt noktası: "Ayrıntılar" yerine yurdun sayfası (fiyatlar, odalar, yorumlar)
+  const dorm = useDormForPlace(place.id, place.category === 'DORM');
   const style = PLACE_CATEGORY_STYLE[place.category];
   const tone = toneColors(colors, style.tone);
   const Icon = style.icon;
@@ -71,7 +77,17 @@ export function PlaceCard({
             onPress={() => void Linking.openURL(walkingDirectionsUrl(place))}
           />
         </View>
-        <Button variant="tonal" label={t('places.details')} onPress={onDetails} />
+        {dorm.data ? (
+          <Button
+            variant="tonal"
+            label={t('dorms.openDormPage')}
+            onPress={() => {
+              if (dorm.data) router.push({ pathname: '/dorms/[id]', params: { id: dorm.data.id } });
+            }}
+          />
+        ) : (
+          <Button variant="tonal" label={t('places.details')} onPress={onDetails} />
+        )}
       </View>
     </Card>
   );

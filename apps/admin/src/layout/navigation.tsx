@@ -15,6 +15,7 @@ import {
   TagsOutlined,
   TeamOutlined,
 } from '@ant-design/icons';
+import { Role } from '@kampus/shared';
 import { type ComponentType, type LazyExoticComponent, lazy, type ReactNode } from 'react';
 
 export interface NavItem {
@@ -23,7 +24,12 @@ export interface NavItem {
   owner: string;
   icon: ReactNode;
   page: LazyExoticComponent<ComponentType>;
+  /** Sayfayı görebilen roller; verilmezse yalnızca ADMIN (API'deki @Roles ile aynı tutulur) */
+  roles?: readonly Role[];
 }
+
+/** Moderatörün kullanabildiği sayfalar: onay kuyruğu ve moderasyon (API: ADMIN + MODERATOR) */
+const STAFF_ROLES: readonly Role[] = [Role.ADMIN, Role.MODERATOR];
 
 /**
  * Panelin bütün sayfaları — Sahibi: Üye 1
@@ -37,6 +43,7 @@ export const NAV_ITEMS: NavItem[] = [
     owner: 'Üye 1',
     icon: <DashboardOutlined />,
     page: lazy(() => import('../pages/dashboard')),
+    roles: STAFF_ROLES,
   },
   {
     path: '/approvals',
@@ -44,6 +51,7 @@ export const NAV_ITEMS: NavItem[] = [
     owner: 'Üye 3',
     icon: <CheckCircleOutlined />,
     page: lazy(() => import('../pages/approvals')),
+    roles: STAFF_ROLES,
   },
   {
     path: '/users',
@@ -121,6 +129,7 @@ export const NAV_ITEMS: NavItem[] = [
     owner: 'Üye 6',
     icon: <SafetyOutlined />,
     page: lazy(() => import('../pages/moderation')),
+    roles: STAFF_ROLES,
   },
   {
     path: '/notifications',
@@ -137,3 +146,14 @@ export const NAV_ITEMS: NavItem[] = [
     page: lazy(() => import('../pages/audit-logs')),
   },
 ];
+
+/** Kullanıcı bu sayfayı görebilir mi? ADMIN hepsini görür. */
+export function canSee(item: NavItem, roles: readonly Role[]): boolean {
+  if (roles.includes(Role.ADMIN)) return true;
+  return (item.roles ?? [Role.ADMIN]).some((role) => roles.includes(role));
+}
+
+/** Menüde gösterilecek sayfalar (moderatör yalnızca kullanabildiklerini görür) */
+export function visibleNavItems(roles: readonly Role[]): NavItem[] {
+  return NAV_ITEMS.filter((item) => canSee(item, roles));
+}

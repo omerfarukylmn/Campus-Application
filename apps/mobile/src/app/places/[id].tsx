@@ -1,5 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Clock, MapPin, Map as MapIcon, Navigation, Phone, Route } from 'lucide-react-native';
+import {
+  BedDouble,
+  Clock,
+  MapPin,
+  Map as MapIcon,
+  Navigation,
+  Phone,
+  Route,
+} from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +26,7 @@ import {
 } from '@/components/ui';
 import { ApiClientError } from '@/core/api/errors';
 import { ReviewSection } from '@/features/comments/review-section';
+import { useDormForPlace } from '@/features/dorms/api';
 import { type PlaceDetail, usePlace } from '@/features/places/api';
 import { CampusMap } from '@/features/places/campus-map';
 import { PLACE_CATEGORY_STYLE } from '@/features/places/category';
@@ -67,6 +76,7 @@ function Detail({ place }: { place: PlaceDetail }) {
   const insets = useSafeAreaInsets();
   const { colors, spacing, radius } = useTheme();
   const location = useUserLocation();
+  const dorm = useDormForPlace(place.id, place.category === 'DORM');
   const style = PLACE_CATEGORY_STYLE[place.category];
   const tone = toneColors(colors, style.tone);
   const Icon = style.icon;
@@ -133,6 +143,22 @@ function Detail({ place }: { place: PlaceDetail }) {
           />
         </View>
       </Appear>
+
+      {dorm.data ? (
+        <Appear index={1}>
+          <ListGroup>
+            <ListRow
+              icon={BedDouble}
+              title={t('dorms.openDormPage')}
+              subtitle={t('dorms.openDormPageText')}
+              onPress={() => {
+                if (dorm.data)
+                  router.push({ pathname: '/dorms/[id]', params: { id: dorm.data.id } });
+              }}
+            />
+          </ListGroup>
+        </Appear>
+      ) : null}
 
       {place.openingHours || place.locationHint || place.phone ? (
         <Appear index={1}>

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
 import { usePendingCampaignCount } from '../campaigns/api';
 import { CampaignsTable } from '../campaigns/campaigns-table';
+import { usePendingDormRevisionCount } from '../dorms/api';
+import { RevisionsTable } from '../dorms/revisions-table';
 import {
   type ApprovalStatus,
   type EventAdmin,
@@ -19,11 +21,13 @@ type StatusFilter = ApprovalStatus | 'ALL';
 /**
  * Onay kuyruğu — Sahibi: Üye 3
  * Topluluk yöneticilerinin onaya gönderdiği etkinlikler (en eski önce). Satıra tıkla → ayrıntı,
- * Onayla veya gerekçeyle Reddet. Kampanyalar sekmesi campaigns modülünden (Üye 5) gelir.
+ * Onayla veya gerekçeyle Reddet. Kampanyalar sekmesi campaigns modülünden (Üye 5), yurt
+ * güncellemeleri dorms modülünden (Üye 6) gelir.
  */
 export default function ApprovalsPage() {
   const pendingCount = usePendingEventCount();
   const pendingCampaigns = usePendingCampaignCount();
+  const pendingDorms = usePendingDormRevisionCount();
   return (
     <Card>
       <Typography.Title level={3} style={{ marginTop: 0 }}>
@@ -51,6 +55,16 @@ export default function ApprovalsPage() {
               </Space>
             ),
             children: <CampaignsTable defaultStatus="PENDING" />,
+          },
+          {
+            key: 'dorms',
+            label: (
+              <Space>
+                Yurt güncellemeleri
+                <Badge count={pendingDorms.data ?? 0} />
+              </Space>
+            ),
+            children: <RevisionsTable />,
           },
         ]}
       />

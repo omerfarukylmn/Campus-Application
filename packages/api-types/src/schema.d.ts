@@ -1839,6 +1839,232 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/dorms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlar (tür, cinsiyet, fiyat aralığı, kaydettiklerim; kampüse yakın önce) */
+        get: operations["DormsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlarım (yetkilisi olduğum) */
+        get: operations["DormsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurt ayrıntısı (odalar, fiyatlar, KYK tarifesi, imkânlar) */
+        get: operations["DormsController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yurdu kaydet */
+        post: operations["DormsController_save"];
+        /** Kaydı kaldır */
+        delete: operations["DormsController_unsave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Güncelleme ekranı: yurdun şu anki bilgileri ve son talebin durumu (yetkili) */
+        get: operations["DormsController_manage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bilgi ve fiyat güncellemesini onaya gönder (yetkili; bekleyen talebin yerine geçer) */
+        post: operations["DormsController_submitRevision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlar */
+        get: operations["DormsAdminController_list"];
+        put?: never;
+        /** Yurt ekle */
+        post: operations["DormsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/kyk-tariff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** KYK ücret tarifesi (girilmediyse data boş) */
+        get: operations["DormsAdminController_tariff"];
+        /** KYK ücret tarifesini güncelle (Tip 1–6) */
+        put: operations["DormsAdminController_updateTariff"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurt */
+        get: operations["DormsAdminController_findOne"];
+        put?: never;
+        post?: never;
+        /** Yurdu sil */
+        delete: operations["DormsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Yurdu düzenle (odalar gönderilirse tamamı yenilenir) */
+        patch: operations["DormsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/{id}/managers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yetkilileri ata (DORM_MANAGER rolü verilir/geri alınır) */
+        put: operations["DormsAdminController_setManagers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Güncelleme talepleri (status=PENDING: en eski önce) */
+        get: operations["DormRevisionsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (bilgiler yurda uygulanır, yetkiliye bildirim gider) */
+        post: operations["DormRevisionsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reddet (gerekçe yetkiliye gider) */
+        post: operations["DormRevisionsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2298,7 +2524,7 @@ export interface components {
             kvkkAccepted: boolean;
         };
         /** @enum {string} */
-        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN" | "STAFF";
+        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN" | "STAFF" | "DORM_MANAGER";
         SessionUserDto: {
             /** Format: uuid */
             id: string;
@@ -3706,6 +3932,378 @@ export interface components {
             createdBy: components["schemas"]["CampaignCreatorDto"] | null;
         };
         CampaignReasonDto: {
+            reason: string;
+        };
+        /** @enum {string} */
+        DormType: "KYK" | "PRIVATE";
+        /** @enum {string} */
+        DormGender: "FEMALE" | "MALE";
+        DormPriceDto: {
+            /**
+             * @description Aylık en düşük (kuruş)
+             * @example 100000
+             */
+            minKurus: number;
+            /**
+             * @description Aylık en yüksek (kuruş)
+             * @example 159000
+             */
+            maxKurus: number;
+        };
+        DormSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+        };
+        /** @enum {string} */
+        DormPriceBand: "UNDER_2000" | "FROM_2000_TO_10000" | "OVER_10000";
+        /**
+         * @description Son güncelleme talebinin durumu; hiç talep yoksa boş
+         * @enum {string}
+         */
+        DormRevisionStatus: "PENDING" | "APPROVED" | "REJECTED";
+        ManagedDormDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            /** @description Son güncelleme talebinin durumu; hiç talep yoksa boş */
+            lastRevisionStatus: components["schemas"]["DormRevisionStatus"] | null;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+        };
+        DormRoomDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example 2 kişilik */
+            name: string;
+            /** @example Banyolu, çalışma masalı */
+            description: string;
+            capacity: number | null;
+            /** @description Aylık (kuruş); boşsa "Fiyat için arayın" */
+            priceKurus: number | null;
+            /** @description Boş yer; boşsa bilinmiyor */
+            isAvailable: boolean | null;
+        };
+        KykTierPriceDto: {
+            /** @example 1 */
+            tier: number;
+            /** @example 100000 */
+            priceKurus: number;
+        };
+        KykTariffDto: {
+            /** @example 2026-2027 */
+            period: string;
+            /** @example Basında yer alan tarife */
+            source: string;
+            /** @description false: resmî olarak kesinleşmedi (uygulamada uyarı görünür) */
+            isOfficial: boolean;
+            note: string;
+            tiers: components["schemas"]["KykTierPriceDto"][];
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        DormDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            capacity: number | null;
+            /** @description packages/shared → DORM_AMENITIES */
+            amenities: string[];
+            photos: string[];
+            /** @description KYK ücret tipi (1–6) */
+            kykTier: number | null;
+            priceNote: string | null;
+            priceSource: string | null;
+            rooms: components["schemas"]["DormRoomDto"][];
+            /** @description KYK yurdunda ücret tarifesi */
+            kykTariff: components["schemas"]["KykTariffDto"] | null;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta
+             */
+            placeId: string | null;
+            /** @description Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici) */
+            canManage: boolean;
+        };
+        DormSavedDto: {
+            saved: boolean;
+        };
+        DormEditableSnapshotDto: {
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            amenities: string[];
+            priceNote: string | null;
+            hasVacancy: boolean | null;
+            photos: string[];
+            /** @description Talepte id boş gelir */
+            rooms: components["schemas"]["DormRoomDto"][];
+        };
+        DormPersonDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+        };
+        DormRevisionDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            dormId: string;
+            dormName: string;
+            dormType: components["schemas"]["DormType"];
+            dormGender: components["schemas"]["DormGender"];
+            status: components["schemas"]["DormRevisionStatus"];
+            /** @description Önerilen bilgiler */
+            changes: components["schemas"]["DormEditableSnapshotDto"];
+            /** @description Yurdun şu anki (onaylı) bilgileri — karşılaştırma için */
+            current: components["schemas"]["DormEditableSnapshotDto"];
+            author: components["schemas"]["DormPersonDto"] | null;
+            rejectReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            reviewedAt: string | null;
+        };
+        DormManageDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            /** @description Uygulamada görünen (onaylı) bilgiler */
+            current: components["schemas"]["DormEditableSnapshotDto"];
+            /** @description Son talep; bekliyorsa form onun bilgileriyle açılır */
+            latestRevision: components["schemas"]["DormRevisionDto"] | null;
+        };
+        DormRoomInputDto: {
+            /** @example 2 kişilik */
+            name: string;
+            /** @example Banyolu, çalışma masalı */
+            description?: string;
+            capacity?: number | null;
+            /** @description Aylık (kuruş) */
+            priceKurus?: number | null;
+            isAvailable?: boolean | null;
+        };
+        SubmitDormRevisionDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+        };
+        DormAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            capacity: number | null;
+            /** @description packages/shared → DORM_AMENITIES */
+            amenities: string[];
+            photos: string[];
+            /** @description KYK ücret tipi (1–6) */
+            kykTier: number | null;
+            priceNote: string | null;
+            priceSource: string | null;
+            rooms: components["schemas"]["DormRoomDto"][];
+            /** @description KYK yurdunda ücret tarifesi */
+            kykTariff: components["schemas"]["KykTariffDto"] | null;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta
+             */
+            placeId: string | null;
+            /** @description Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici) */
+            canManage: boolean;
+            isActive: boolean;
+            managers: components["schemas"]["DormPersonDto"][];
+            /** Format: uuid */
+            pendingRevisionId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        KykTierInputDto: {
+            /** @enum {number} */
+            tier: 1 | 2 | 3 | 4 | 5 | 6;
+            /**
+             * @description Aylık (kuruş)
+             * @example 100000
+             */
+            priceKurus: number;
+        };
+        UpdateKykTariffDto: {
+            /** @example 2026-2027 */
+            period: string;
+            /** @example GSB duyurusu */
+            source: string;
+            isOfficial: boolean;
+            note?: string;
+            /** @description Tip 1–6, her biri bir kez */
+            tiers: components["schemas"]["KykTierInputDto"][];
+        };
+        CreateDormDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address?: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            capacity?: number | null;
+            /** @enum {number|null} */
+            kykTier?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+            /** @example Yurdun web sitesi */
+            priceSource?: string | null;
+            /** Format: uuid */
+            placeId?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdateDormDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+            name?: string;
+            type?: components["schemas"]["DormType"];
+            gender?: components["schemas"]["DormGender"];
+            address?: string | null;
+            /** @example 38.6747 */
+            lat?: number;
+            /** @example 39.1847 */
+            lng?: number;
+            capacity?: number | null;
+            /** @enum {number|null} */
+            kykTier?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+            /** @example Yurdun web sitesi */
+            priceSource?: string | null;
+            /** Format: uuid */
+            placeId?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        SetDormManagersDto: {
+            userIds: string[];
+        };
+        RejectDormRevisionDto: {
             reason: string;
         };
     };
@@ -7169,6 +7767,462 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["CampaignAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                type?: components["schemas"]["DormType"];
+                gender?: components["schemas"]["DormGender"];
+                /** @description Aylık fiyat aralığı; fiyatı bilinmeyen yurtlar bu süzgeçte çıkmaz */
+                price?: components["schemas"]["DormPriceBand"];
+                /** @description Yalnızca kaydettiklerim (giriş gerekir) */
+                saved?: boolean;
+                /** @description Haritadaki noktaya bağlı yurt */
+                placeId?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+                /** @description distance (varsayılan): kampüse yakın önce · price: ucuz önce */
+                order?: "distance" | "price";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedDormDto"][];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_unsave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_manage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormManageDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_submitRevision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitDormRevisionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+                type?: components["schemas"]["DormType"];
+                /** @description true: aktifler, false: pasifler */
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDormDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_tariff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["KykTariffDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_updateTariff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateKykTariffDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["KykTariffDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DormsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDormDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_setManagers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetDormManagersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: "PENDING" | "APPROVED" | "REJECTED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectDormRevisionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
                     };
                 };
             };

@@ -13,6 +13,8 @@ export const Role = {
   ADMIN: 'ADMIN',
   /** Üniversite personeli (akademik/idari): yemekhanede personel fiyatı, profilde rozet */
   STAFF: 'STAFF',
+  /** Özel yurdun yetkilisi: kendi yurdunun bilgi ve fiyat güncellemesini onaya gönderir */
+  DORM_MANAGER: 'DORM_MANAGER',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
 
