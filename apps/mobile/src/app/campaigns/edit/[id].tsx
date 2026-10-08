@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Banner, ErrorState, FormScreen, Skeleton, useSnackbar } from '@/components/ui';
+import { AppText, Banner, ErrorState, FormScreen, Skeleton, useSnackbar } from '@/components/ui';
 import { useCampaign, useSaveCampaign, useSubmitCampaign } from '@/features/campaigns/api';
 import { CampaignForm } from '@/features/campaigns/campaign-form';
 import { useTheme } from '@/theme';
@@ -42,7 +42,7 @@ export default function EditCampaignScreen() {
   if (campaign.status !== 'DRAFT' && campaign.status !== 'REJECTED') {
     return (
       <FormScreen title={t('campaigns.form.editTitle')}>
-        <View style={{ paddingTop: spacing.lg }}>
+        <View style={{ paddingTop: spacing.lg, gap: spacing.md }}>
           <Banner
             tone={campaign.status === 'PENDING' ? 'warning' : 'success'}
             message={
@@ -51,6 +51,9 @@ export default function EditCampaignScreen() {
                 : t('campaigns.manage.status.APPROVED')
             }
           />
+          {campaign.status === 'PENDING' ? null : (
+            <AppText muted>{t('campaigns.form.locked')}</AppText>
+          )}
         </View>
       </FormScreen>
     );

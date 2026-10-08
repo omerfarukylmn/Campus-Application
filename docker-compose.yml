@@ -15,11 +15,6 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7-alpine
-    ports:
-      - '6379:6379'
-
   # Geliştirmede gönderilen e-postaları yakalar: http://localhost:8025
   mailpit:
     image: axllent/mailpit:latest
@@ -27,8 +22,8 @@ services:
       - '1025:1025'
       - '8025:8025'
 
-  # Fotoğraf deposu (S3 uyumlu) media modülüyle birlikte eklenecek.
-  # MinIO Ekim 2025'te Docker Hub'a imaj yayımlamayı bıraktı; minio/minio artık indirilemiyor.
+  # Fotoğraflar geliştirmede apps/api/uploads klasörüne yazılır (MEDIA_DRIVER=local); ayrı servis gerekmez.
+  # Sunucu kurulumu bu dosyayla değil, deploy/docker-compose.yml ile yapılır.
 
 volumes:
   postgres-data:

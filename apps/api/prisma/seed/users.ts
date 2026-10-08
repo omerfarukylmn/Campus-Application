@@ -173,7 +173,8 @@ const DEV_USERS: {
   },
 ];
 
-export async function seedUsers(prisma: PrismaClient): Promise<void> {
+/** Gerçek bölüm listesi — üretimde de yüklenir. Ad → id eşlemesini döndürür. */
+export async function seedDepartments(prisma: PrismaClient): Promise<Map<string, string>> {
   const departmentIds = new Map<string, string>();
   for (const [faculty, departments] of Object.entries(DEPARTMENTS)) {
     for (const [sortOrder, [name, websiteUrl]] of departments.entries()) {
@@ -190,7 +191,12 @@ export async function seedUsers(prisma: PrismaClient): Promise<void> {
     where: { name: { notIn: [...departmentIds.keys()] } },
     data: { isActive: false },
   });
+  return departmentIds;
+}
 
+/** Yerel geliştirme hesapları (örnek veri) — üretimde yüklenmez */
+export async function seedUsers(prisma: PrismaClient): Promise<void> {
+  const departmentIds = await seedDepartments(prisma);
   const passwordHash = await hashPassword(DEV_PASSWORD);
   for (const dev of DEV_USERS) {
     const profile = {

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Banner, ErrorState, FormScreen, Skeleton, useSnackbar } from '@/components/ui';
+import { AppText, Banner, ErrorState, FormScreen, Skeleton, useSnackbar } from '@/components/ui';
 import { useEvent, useSaveEvent } from '@/features/events/api';
 import { EventForm } from '@/features/events/event-form';
 import { useTheme } from '@/theme';
@@ -41,11 +41,12 @@ export default function EditEventScreen() {
   if (event.status !== 'DRAFT' && event.status !== 'REJECTED') {
     return (
       <FormScreen title={t('events.manage.edit')}>
-        <View style={{ paddingTop: spacing.lg }}>
+        <View style={{ paddingTop: spacing.lg, gap: spacing.md }}>
           <Banner
             tone={event.status === 'PENDING' ? 'warning' : 'success'}
             message={t(`events.status.${event.status}`, { count: event.attendeeCount })}
           />
+          {event.status === 'PENDING' ? null : <AppText muted>{t('events.manage.locked')}</AppText>}
         </View>
       </FormScreen>
     );

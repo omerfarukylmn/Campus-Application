@@ -31,6 +31,13 @@ export default function EditListingScreen() {
       </FormScreen>
     );
   }
+  if (!query.data.isMine) {
+    return (
+      <FormScreen title={t('listings.form.editTitle')}>
+        <ErrorState message={t('listings.form.notMine')} />
+      </FormScreen>
+    );
+  }
   return (
     <ListingForm
       initial={query.data}

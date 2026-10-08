@@ -8976,8 +8976,8 @@
     }
   },
   "info": {
-    "title": "Kampüs API",
-    "description": "Kampüs mobil uygulaması ve yönetim paneli için REST API",
+    "title": "Kampüs Cepte API",
+    "description": "Kampüs Cepte mobil uygulaması ve yönetim paneli için REST API",
     "version": "1.0",
     "contact": {}
   },
@@ -10187,7 +10187,7 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Kampüs uygulaması güncellendi",
+            "example": "Kampüs Cepte güncellendi",
             "minLength": 3,
             "maxLength": 80
           },

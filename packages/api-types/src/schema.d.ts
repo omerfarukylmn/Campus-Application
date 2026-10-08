@@ -2689,7 +2689,7 @@ export interface components {
             recipients: number;
         };
         BroadcastDto: {
-            /** @example Kampüs uygulaması güncellendi */
+            /** @example Kampüs Cepte güncellendi */
             title: string;
             /** @example Yeni sürümde yemekhane menüsü ve harita eklendi. */
             body: string;

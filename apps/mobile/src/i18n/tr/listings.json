@@ -80,7 +80,7 @@
     "loginToContact": "İletişim bilgilerini görmek için giriş yap",
     "report": "Şikayet et",
     "share": "Paylaş",
-    "shareText": "{{title}} — Kampüs uygulamasındaki ilan",
+    "shareText": "{{title}} — Kampüs Cepte'deki ilan",
     "mineBanner": "Bu senin ilanın.",
     "statusBanner": {
       "CLOSED": "Bu ilan kapandı; başkaları göremez.",
@@ -93,11 +93,12 @@
       "WHATSAPP": "WhatsApp'tan yaz",
       "EMAIL": "E-posta gönder"
     },
-    "whatsappText": "Merhaba, Kampüs uygulamasındaki \"{{title}}\" ilanın için yazıyorum."
+    "whatsappText": "Merhaba, Kampüs Cepte'deki \"{{title}}\" ilanın için yazıyorum."
   },
   "form": {
     "createTitle": "İlan ver",
     "editTitle": "İlanı düzenle",
+    "notMine": "Bu ilanı yalnızca sahibi düzenleyebilir.",
     "kind": "İlan türü",
     "photos": "Fotoğraflar ({{count}}/{{max}})",
     "photosHint": "İlk fotoğraf kapak olarak görünür.",

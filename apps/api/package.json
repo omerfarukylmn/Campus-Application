@@ -20,7 +20,8 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "openapi": "nest build && node dist/scripts/export-openapi.js",
-    "dev-token": "tsx src/scripts/dev-token.ts"
+    "dev-token": "tsx src/scripts/dev-token.ts",
+    "create-admin": "tsx src/scripts/create-admin.ts"
   },
   "dependencies": {
     "@kampus/shared": "workspace:*",

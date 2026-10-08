@@ -1,6 +1,6 @@
-# Kampüs Uygulaması
+# Kampüs Cepte
 
-7 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
+7 kişilik ekibin geliştirdiği Fırat Üniversitesi kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
 
 | Klasör               | İçerik                               | Teknoloji                                 |
 | -------------------- | ------------------------------------ | ----------------------------------------- |
@@ -10,6 +10,7 @@
 | `packages/shared`    | Ortak enum, tip ve biçimlendiriciler | TypeScript                                |
 | `packages/api-types` | Swagger'dan üretilen API tipleri     | openapi-typescript                        |
 | `design/make`        | Figma Make tasarım kodu (örnek)      | yalnızca okunur, uygulamaya girmez        |
+| `deploy`             | Sunucu kurulumu ve yayın rehberi     | Docker Compose, Caddy (HTTPS)             |
 
 ## Ekip
 
@@ -32,14 +33,14 @@ ChatGPT veya Gemini kullanıyorsanız dosyanın içeriğini proje/Gem talimatlar
 
 - Node.js 22 (`nvm use`)
 - pnpm 10: `corepack enable`
-- Docker Desktop (PostgreSQL, Redis ve e-posta yakalayıcı Mailpit için)
+- Docker Desktop (PostgreSQL ve e-posta yakalayıcı Mailpit için)
 - Telefonda deneme için Expo Go uygulaması
 
 ## Kurulum
 
 ```bash
 pnpm install                     # bağımlılıklar + ortak paket derlemesi + Prisma istemcisi
-docker compose up -d             # PostgreSQL (PostGIS), Redis, Mailpit
+docker compose up -d             # PostgreSQL (PostGIS), Mailpit
 cp apps/api/.env.example apps/api/.env
 cp apps/mobile/.env.example apps/mobile/.env
 cp apps/admin/.env.example apps/admin/.env
@@ -111,6 +112,12 @@ GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'
 - Örnek aktarılmış ekran: Anasayfa (`apps/mobile/src/app/(tabs)/index.tsx` + `apps/mobile/src/features/home`).
 - Bileşen vitrini: uygulamayı geliştirme modunda açın, Anasayfa'nın en altındaki **Bileşen vitrini** butonuna basın
   (rota `/dev/components`). Bütün butonlar, formlar, alt sayfa ve animasyonlar orada denenir; yayın sürümünde görünmez.
+
+## Yayın (sunucu ve mağaza)
+
+Sunucu kurulumu (API + panel, HTTPS), Brevo e-posta ayarı, Android APK ve iOS TestFlight derlemesi adım adım:
+**[deploy/README.md](deploy/README.md)**. Sunucuda `db:seed` yalnızca gerçek verileri (bölümler, linkler, harita,
+turlar, yurtlar) yükler; örnek hesaplar gelmez. İlk yönetici `create-admin` komutuyla açılır.
 
 ## Sorun giderme
 

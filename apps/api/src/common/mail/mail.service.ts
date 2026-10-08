@@ -24,7 +24,7 @@ export class MailService {
   constructor(config: ConfigService) {
     const url = config.get<string>('SMTP_URL');
     this.transporter = url ? createTransport(url) : null;
-    this.from = config.get<string>('MAIL_FROM', 'Kampüs <no-reply@kampus.local>');
+    this.from = config.get<string>('MAIL_FROM', 'Kampüs Cepte <no-reply@kampus.local>');
   }
 
   async send(message: MailMessage): Promise<void> {

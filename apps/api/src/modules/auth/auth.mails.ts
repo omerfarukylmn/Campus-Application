@@ -4,11 +4,11 @@ import type { EmailCodePurpose } from '../../generated/prisma/enums.js';
 
 const COPY: Record<EmailCodePurpose, { subject: string; intro: string }> = {
   VERIFY_EMAIL: {
-    subject: 'Kampüs doğrulama kodun',
-    intro: 'Kampüs hesabını etkinleştirmek için uygulamaya şu kodu gir:',
+    subject: 'Kampüs Cepte doğrulama kodun',
+    intro: 'Kampüs Cepte hesabını etkinleştirmek için uygulamaya şu kodu gir:',
   },
   RESET_PASSWORD: {
-    subject: 'Kampüs şifre sıfırlama kodun',
+    subject: 'Kampüs Cepte şifre sıfırlama kodun',
     intro: 'Şifreni sıfırlamak için uygulamaya şu kodu gir:',
   },
 };
@@ -27,11 +27,11 @@ export function codeMail(
   return {
     to,
     subject,
-    text: `Merhaba ${fullName},\n\n${intro}\n\n${code}\n\n${ttl}\n${ignore}\n\nKampüs`,
+    text: `Merhaba ${fullName},\n\n${intro}\n\n${code}\n\n${ttl}\n${ignore}\n\nKampüs Cepte`,
     html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#191C1D">
 <p>Merhaba ${name},</p><p>${intro}</p>
 <p style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#00677C;margin:24px 0">${code}</p>
-<p>${ttl}<br>${ignore}</p><p style="color:#40484B">Kampüs</p></div>`,
+<p>${ttl}<br>${ignore}</p><p style="color:#40484B">Kampüs Cepte</p></div>`,
   };
 }
 

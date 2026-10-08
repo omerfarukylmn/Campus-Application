@@ -46,7 +46,7 @@ export default function LoginPage() {
     <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh', padding: 16 }}>
       <Card style={{ width: '100%', maxWidth: 400 }}>
         <Typography.Title level={3} style={{ marginTop: 0 }}>
-          Kampüs Paneli
+          Kampüs Cepte Paneli
         </Typography.Title>
         <Typography.Paragraph type="secondary">
           Üniversite e-postan ve uygulamadaki şifrenle giriş yap.

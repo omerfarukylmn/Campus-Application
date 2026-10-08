@@ -44,7 +44,7 @@
   "businessCampaigns": "Geçerli kampanyaları",
   "noBusinessCampaigns": "Şu an geçerli kampanyası yok.",
   "share": "Paylaş",
-  "shareText": "{{business}}: {{title}} ({{discount}}). Kampüs uygulamasında!",
+  "shareText": "{{business}}: {{title}} ({{discount}}). Kampüs Cepte'de!",
   "managed": "İşletmelerim",
   "manage": {
     "title": "İşletmeni yönet",
@@ -86,6 +86,7 @@
   "form": {
     "newTitle": "Yeni kampanya",
     "editTitle": "Kampanyayı düzenle",
+    "locked": "Yayındaki kampanya değiştirilemez. Bir sorun varsa kampanyayı bitirip yenisini oluşturabilirsin.",
     "title": "Başlık",
     "titlePlaceholder": "Örn. Tüm sıcak içeceklerde öğrenci indirimi",
     "discount": "İndirim",

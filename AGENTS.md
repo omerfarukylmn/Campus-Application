@@ -14,7 +14,7 @@ Bu dosyayı yalnızca baş mimar (Claude oturumu) ve backend lead (Üye 2) PR il
 
 ## 1. Proje özeti
 
-Kampüs uygulaması: anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
+Kampüs Cepte (Fırat Üniversitesi kampüs uygulaması): anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
 öğrenci indirim ve kampanyaları, katmanlı kampüs haritası, yurtlar (devlet + özel, fiyatlarıyla), ilanlar (ev eşyası, ev arkadaşı,
 kayıp eşya), kampüs turları, ortak yorum ve puan sistemi, profil, bildirimler, arama.
 Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, MODERATOR, ADMIN. ADMIN her şeye erişir.
@@ -62,10 +62,10 @@ notifications, places, tours, menu, campaigns, dorms, comments, reports, listing
 | Üye 1 | Ömer Faruk Yelman    | links, announcements, search, bildirim ekranları    | Proje yöneticisi, tasarım sistemi      | mobile/src/components/ui, mobile/src/theme, mobile/src/i18n/index.ts ve tr/common.json, admin/src/layout, admin/src/core, admin/package.json                                                                           |
 | Üye 2 | Tayyar Efe İnce      | auth, users, roles, profile                         | Backend lead                           | api/src/common, api/src/app.*, api/src/prisma, api/src/config, packages/shared, prisma/schema/base.prisma, AGENTS.md, .github/ (workflows hariç), kök package.json, pnpm-lock.yaml, api/package.json, api/.env.example |
 | Üye 3 | Metin Deder          | communities, events, notifications (backend + push) | Push bildirim altyapısı                | —                                                                                                                                                                                                                      |
-| Üye 4 | Gurbet Fidan         | places, tours                                       | Mobil mimari lead, mağaza yayını (EAS) | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json, mobile/package.json, mobile/.env.example                                                                              |
+| Üye 4 | Gurbet Fidan         | places, tours                                       | Mobil mimari lead, mağaza yayını (EAS) | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json, mobile/app.config.ts, mobile/eas.json, mobile/package.json, mobile/.env.example                                       |
 | Üye 5 | Helin Mengüoğlu      | menu, campaigns                                     | —                                      | —                                                                                                                                                                                                                      |
 | Üye 6 | Maral Lizge Çalışkan | dorms, comments, reports                            | Test ve kalite lead                    | test yapılandırmaları (vitest.config*)                                                                                                                                                                                 |
-| Üye 7 | Elif Gül             | listings, media, health                             | DevOps (Docker, CI, sunucu)            | .github/workflows/ (CI), docker-compose.yml                                                                                                                                                                            |
+| Üye 7 | Elif Gül             | listings, media, health                             | DevOps (Docker, CI, sunucu)            | .github/workflows/ (CI), docker-compose.yml, deploy/, api/Dockerfile, .dockerignore                                                                                                                                    |
 
 Kodda sahipler “Sahibi: Üye N” olarak yazılır; kişi değişirse yalnızca bu tablo ve CODEOWNERS güncellenir.
 

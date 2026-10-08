@@ -1,20 +1,23 @@
 {
   "expo": {
-    "name": "Kampüs",
-    "slug": "kampus",
+    "name": "Kampüs Cepte",
+    "slug": "kampus-cepte",
     "scheme": "kampus",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.kampus.app"
+      "bundleIdentifier": "com.kampuscepte.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.kampus.app",
+      "package": "com.kampuscepte.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#00677C",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -40,6 +43,25 @@
           "photosPermission": "İlanına fotoğraf eklemek için galerinden seçtiğin fotoğrafları kullanırız. Yalnızca seçtiğin fotoğraflar yüklenir.",
           "cameraPermission": "İlanın için fotoğraf çekmek istediğinde kamerayı kullanırız.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F8F9FB",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#111415"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#00677C"
         }
       ]
     ],

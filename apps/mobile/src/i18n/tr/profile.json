@@ -73,7 +73,7 @@
     "deleteCancel": "Vazgeç",
     "deleteSubmit": "Hesabı sil",
     "deleted": "Hesabın silindi.",
-    "version": "Kampüs v{{version}}"
+    "version": "Kampüs Cepte v{{version}}"
   },
   "changePassword": {
     "title": "Şifreyi değiştir",

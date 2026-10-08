@@ -75,6 +75,7 @@
     "title": "Etkinliklerimiz",
     "new": "Etkinlik oluştur",
     "edit": "Etkinliği düzenle",
+    "locked": "Yayındaki etkinlik değiştirilemez. Bir sorun varsa etkinliği iptal edip yenisini oluşturabilirsin.",
     "attendees": "Katılımcı listesi",
     "attendeesCount": "{{count}} / {{capacity}} kişi",
     "attendeesCountNoLimit": "{{count}} kişi",

@@ -35,7 +35,7 @@ async function getPushToken(): Promise<string | null> {
   if (status !== 'granted') return null;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
-      name: 'Kampüs',
+      name: 'Kampüs Cepte',
       importance: Notifications.AndroidImportance.HIGH,
     });
   }

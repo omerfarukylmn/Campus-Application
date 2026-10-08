@@ -25,7 +25,7 @@ interface SampleAnnouncement {
 const SAMPLES: SampleAnnouncement[] = [
   {
     title: 'Bölüm duyuruları artık uygulamada',
-    unit: 'Kampüs Uygulaması',
+    unit: 'Kampüs Cepte',
     category: 'ACADEMIC',
     ago: 2 * HOUR,
     isPinned: true,
@@ -33,21 +33,21 @@ const SAMPLES: SampleAnnouncement[] = [
   },
   {
     title: 'Otobüs saatleri için Elazığ Ulaşım',
-    unit: 'Kampüs Uygulaması',
+    unit: 'Kampüs Cepte',
     category: 'TRANSPORT',
     ago: DAY,
     body: 'Anasayfadaki “Ulaşım” düğmesi Elazığ Belediyesi’nin Elazığ Ulaşım uygulamasını açar; hatları, durakları ve otobüs saatlerini oradan görebilirsin. Uygulama telefonunda yüklü değilse mağaza sayfası açılır.',
   },
   {
     title: 'Yemekhane menüsü uygulamada',
-    unit: 'Kampüs Uygulaması',
+    unit: 'Kampüs Cepte',
     category: 'DINING',
     ago: 2 * DAY,
     body: 'Günün ve haftanın menüsünü Yemekhane ekranında görebilirsin. Yemeklere puan verip yorum yazabilirsin.',
   },
   {
     title: 'Örnek taslak duyuru',
-    unit: 'Kampüs Uygulaması',
+    unit: 'Kampüs Cepte',
     category: 'CAMPUS',
     ago: null,
     body: 'Bu taslak yalnızca panelde görünür; yayın tarihi verilmediği için uygulamada listelenmez.',
@@ -77,7 +77,15 @@ export async function seedAnnouncements(prisma: PrismaClient): Promise<void> {
       where: { title: sample.title, deletedAt: null },
       select: { id: true },
     });
-    if (exists) continue;
+    const searchText = foldSearchText(`${sample.title} ${sample.unit} ${sample.body}`);
+    if (exists) {
+      // Uygulamanın adı değişince (Kampüs → Kampüs Cepte) eski kayıtların birimi de güncellensin
+      await prisma.announcement.update({
+        where: { id: exists.id },
+        data: { unit: sample.unit, searchText },
+      });
+      continue;
+    }
     await prisma.announcement.create({
       data: {
         title: sample.title,
@@ -87,7 +95,7 @@ export async function seedAnnouncements(prisma: PrismaClient): Promise<void> {
         isPinned: sample.isPinned ?? false,
         publishedAt: sample.ago === null ? null : new Date(now - sample.ago),
         keyDates: sample.keyDates ?? [],
-        searchText: foldSearchText(`${sample.title} ${sample.unit} ${sample.body}`),
+        searchText,
       },
     });
   }

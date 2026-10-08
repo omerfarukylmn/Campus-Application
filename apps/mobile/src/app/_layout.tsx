@@ -9,6 +9,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Appearance, Platform, StyleSheet } from 'react-native';
@@ -48,6 +49,11 @@ export default function RootLayout() {
     if (Platform.OS !== 'web')
       Appearance.setColorScheme(theme === 'system' ? 'unspecified' : theme);
   }, [theme]);
+
+  useEffect(() => {
+    // Ekran geçişlerinde ve klavye açılırken arkada beyaz bir an görünmesin (koyu tema)
+    SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
+  }, [colors.background]);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);

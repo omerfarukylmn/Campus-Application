@@ -24,9 +24,12 @@ export function AdminLayout() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Layout.Sider breakpoint="lg" collapsedWidth={0} width={240} theme="light">
-        <Typography.Title level={4} style={{ padding: '16px 24px', margin: 0 }}>
-          Kampüs Paneli
-        </Typography.Title>
+        <div style={{ padding: '16px 24px' }}>
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            Kampüs Cepte
+          </Typography.Title>
+          <Typography.Text type="secondary">Yönetim paneli</Typography.Text>
+        </div>
         <Menu
           mode="inline"
           selectedKeys={[pathname]}

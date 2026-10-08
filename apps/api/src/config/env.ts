@@ -21,7 +21,8 @@ export interface Env {
   MEDIA_DIR: string;
   /**
    * Fotoğraf adreslerinin başı. local: API'nin dışarıdan görünen adresi (https://api.ornek.com);
-   * boşsa isteğin geldiği adres kullanılır. s3: kovanın herkese açık adresi (zorunlu).
+   * boşsa isteğin geldiği adres kullanılır (yalnızca geliştirme; üretimde zorunlu).
+   * s3: kovanın herkese açık adresi (zorunlu).
    */
   MEDIA_PUBLIC_URL?: string;
   S3_ENDPOINT?: string;
@@ -67,6 +68,11 @@ export function validateEnv(raw: Record<string, unknown>): Env {
   if (mediaPublicUrl && !/^https?:\/\/\S+$/.test(mediaPublicUrl)) {
     errors.push('MEDIA_PUBLIC_URL http:// veya https:// ile başlamalı');
   }
+  if (nodeEnv === 'production' && !mediaPublicUrl) {
+    errors.push(
+      'MEDIA_PUBLIC_URL üretimde zorunlu (ör. https://api.ornek.com); fotoğraf adresleri isteğin başlığından üretilmez',
+    );
+  }
   if (mediaDriver === 's3') {
     for (const key of ['S3_ENDPOINT', 'S3_BUCKET', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY']) {
       if (!read(key)) errors.push(`MEDIA_DRIVER=s3 iken ${key} zorunlu`);
@@ -87,7 +93,7 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     JWT_ACCESS_TTL: read('JWT_ACCESS_TTL') ?? '15m',
     JWT_REFRESH_TTL_DAYS: refreshDays,
     SMTP_URL: smtpUrl,
-    MAIL_FROM: read('MAIL_FROM') ?? 'Kampüs <no-reply@kampus.local>',
+    MAIL_FROM: read('MAIL_FROM') ?? 'Kampüs Cepte <no-reply@kampus.local>',
     EXPO_ACCESS_TOKEN: read('EXPO_ACCESS_TOKEN'),
     MEDIA_DRIVER: mediaDriver as Env['MEDIA_DRIVER'],
     MEDIA_DIR: read('MEDIA_DIR') ?? 'uploads',

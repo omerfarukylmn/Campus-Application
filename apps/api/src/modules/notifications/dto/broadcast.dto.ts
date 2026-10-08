@@ -3,7 +3,7 @@ import { IsOptional, IsString, Length, Matches } from 'class-validator';
 
 /** Panelden herkese gönderilen sistem bildirimi */
 export class BroadcastDto {
-  @ApiProperty({ example: 'Kampüs uygulaması güncellendi', minLength: 3, maxLength: 80 })
+  @ApiProperty({ example: 'Kampüs Cepte güncellendi', minLength: 3, maxLength: 80 })
   @IsString()
   @Length(3, 80)
   title: string;
