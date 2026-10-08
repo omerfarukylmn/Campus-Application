@@ -2065,6 +2065,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki ilanlar (tür, arama, kaydettiklerim; yeni önce) */
+        get: operations["ListingsController_list"];
+        put?: never;
+        /** İlan ver (hemen yayınlanır, 30 gün yayında kalır) */
+        post: operations["ListingsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlanlarım (active: yayında · closed: kapanan, süresi dolan, kaldırılan) */
+        get: operations["ListingsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlan ayrıntısı (iletişim bilgisi yalnızca giriş yapanlara; açış görüntülenmeyi artırır) */
+        get: operations["ListingsController_findOne"];
+        put?: never;
+        post?: never;
+        /** İlanı sil (sahibi) */
+        delete: operations["ListingsController_remove"];
+        options?: never;
+        head?: never;
+        /** İlanı düzenle (sahibi) */
+        patch: operations["ListingsController_update"];
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kapat: satıldı / ev arkadaşı bulundu / sahibine ulaştı (sahibi) */
+        post: operations["ListingsController_close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/republish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kapanan ya da süresi dolan ilanı 30 gün daha yayınla (sahibi) */
+        post: operations["ListingsController_republish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İlanı kaydet */
+        post: operations["ListingsController_save"];
+        /** Kaydı kaldır */
+        delete: operations["ListingsController_unsave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/interest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İletişim butonuna basıldı: ilan sahibine (kişi başına bir kez) bildirim gider */
+        post: operations["ListingsController_interest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlanlar (tür, durum, arama; yeni önce) */
+        get: operations["ListingsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/listings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlan */
+        get: operations["ListingsAdminController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
+        post: operations["MediaController_createUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/upload/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
+        put: operations["MediaController_upload"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yerel depo: fotoğrafı göster */
+        get: operations["MediaController_file"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4305,6 +4513,236 @@ export interface components {
         };
         RejectDormRevisionDto: {
             reason: string;
+        };
+        /** @enum {string} */
+        ListingKind: "ITEM" | "ROOMMATE" | "LOST";
+        /** @enum {string} */
+        ItemCondition: "NEW" | "LIKE_NEW" | "GOOD" | "FAIR";
+        /** @enum {string} */
+        LostType: "LOST" | "FOUND";
+        /** @enum {string} */
+        RoommateGender: "FEMALE" | "MALE" | "ANY";
+        ListingSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+        };
+        /** @enum {string} */
+        ListingStatus: "ACTIVE" | "CLOSED" | "EXPIRED" | "REMOVED";
+        MyListingDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            status: components["schemas"]["ListingStatus"];
+            viewCount: number;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            hiddenReason: string | null;
+        };
+        ListingOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Elif Şahin */
+            fullName: string;
+            avatarUrl: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            department: string | null;
+            /** @description packages/shared → CLASS_YEARS */
+            classYear: string | null;
+            /** @description Yayındaki ilan sayısı */
+            activeListingCount: number;
+        };
+        /** @enum {string} */
+        ContactMethod: "PHONE" | "WHATSAPP" | "EMAIL";
+        ListingContactDto: {
+            method: components["schemas"]["ContactMethod"];
+            /** @example 05324182764 */
+            phone: string | null;
+            /** @example elif.sahin@firat.edu.tr */
+            email: string | null;
+        };
+        ListingDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            photos: string[];
+            viewCount: number;
+            status: components["schemas"]["ListingStatus"];
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            owner: components["schemas"]["ListingOwnerDto"];
+            /** @description Yalnızca giriş yapanlara; misafirde boş */
+            contact: components["schemas"]["ListingContactDto"] | null;
+            /** @description Giriş yapan kişinin kendi ilanı */
+            isMine: boolean;
+            /** @description Kaldırıldıysa gerekçe (yalnızca sahibine) */
+            hiddenReason: string | null;
+        };
+        CreateListingDto: {
+            kind: components["schemas"]["ListingKind"];
+            title: string;
+            description?: string;
+            /** @description Kuruş */
+            priceKurus?: number | null;
+            condition?: components["schemas"]["ItemCondition"] | null;
+            lostType?: components["schemas"]["LostType"] | null;
+            roommateGender?: components["schemas"]["RoommateGender"] | null;
+            location: string;
+            /** @description POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak */
+            photos?: string[];
+            contactMethod: components["schemas"]["ContactMethod"];
+            /**
+             * @description Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)
+             * @example 0532 418 27 64
+             */
+            contactPhone?: string | null;
+        };
+        UpdateListingDto: {
+            title?: string;
+            description?: string;
+            /** @description Kuruş */
+            priceKurus?: number | null;
+            condition?: components["schemas"]["ItemCondition"] | null;
+            lostType?: components["schemas"]["LostType"] | null;
+            roommateGender?: components["schemas"]["RoommateGender"] | null;
+            location?: string;
+            /** @description POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak */
+            photos?: string[];
+            contactMethod?: components["schemas"]["ContactMethod"];
+            /**
+             * @description Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)
+             * @example 0532 418 27 64
+             */
+            contactPhone?: string | null;
+        };
+        ListingSavedDto: {
+            saved: boolean;
+        };
+        ListingInterestDto: {
+            /** @description İlan sahibine bu sefer bildirim gitti mi (kişi başına bir kez) */
+            notified: boolean;
+        };
+        ListingAdminOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        ListingAdminDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            photos: string[];
+            status: components["schemas"]["ListingStatus"];
+            viewCount: number;
+            owner: components["schemas"]["ListingAdminOwnerDto"];
+            contact: components["schemas"]["ListingContactDto"];
+            /** @description Açık şikayet sayısı */
+            openReportCount: number;
+            hiddenReason: string | null;
+            /** @description Şikayet eşiğiyle kendiliğinden gizlendi (karar bekliyor) */
+            autoHidden: boolean;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        MediaUploadTargetDto: {
+            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
+            key: string;
+            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
+            uploadUrl: string;
+            /** @enum {string} */
+            method: "PUT";
+            /**
+             * @example {
+             *       "content-type": "image/jpeg"
+             *     }
+             */
+            headers: {
+                [key: string]: string;
+            };
+            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
+            fileUrl: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        /** @enum {string} */
+        MediaPurpose: "LISTING";
+        /** @enum {string} */
+        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
+        CreateMediaUploadDto: {
+            purpose: components["schemas"]["MediaPurpose"];
+            contentType: components["schemas"]["MediaContentType"];
+            /**
+             * @description Dosya boyutu (bayt), en fazla 10 MB
+             * @example 1250000
+             */
+            size: number;
         };
     };
     responses: never;
@@ -8225,6 +8663,397 @@ export interface operations {
                         data: components["schemas"]["DormRevisionDto"];
                     };
                 };
+            };
+        };
+    };
+    ListingsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                kind?: components["schemas"]["ListingKind"];
+                /** @description Başlık, açıklama veya konumda ara */
+                search?: string;
+                /** @description Yalnızca kaydettiklerim (giriş gerekir) */
+                saved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateListingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description active: yayında · closed: kapanan, süresi dolan, kaldırılan */
+                state?: "active" | "closed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ListingsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateListingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_close: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_republish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_unsave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_interest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingInterestDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                kind?: components["schemas"]["ListingKind"];
+                status?: components["schemas"]["ListingStatus"];
+                /** @description Başlık, açıklama, konum veya ilan sahibi */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_createUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMediaUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MediaUploadTargetDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose: string;
+                year: string;
+                month: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

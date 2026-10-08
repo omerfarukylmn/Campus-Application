@@ -28,7 +28,7 @@ export interface NavItem {
   roles?: readonly Role[];
 }
 
-/** Moderatörün kullanabildiği sayfalar: onay kuyruğu ve moderasyon (API: ADMIN + MODERATOR) */
+/** Moderatörün kullanabildiği sayfalar: onay kuyruğu, ilanlar ve moderasyon (API: ADMIN + MODERATOR) */
 const STAFF_ROLES: readonly Role[] = [Role.ADMIN, Role.MODERATOR];
 
 /**
@@ -122,6 +122,7 @@ export const NAV_ITEMS: NavItem[] = [
     owner: 'Üye 7',
     icon: <ShopOutlined />,
     page: lazy(() => import('../pages/listings')),
+    roles: STAFF_ROLES,
   },
   {
     path: '/moderation',

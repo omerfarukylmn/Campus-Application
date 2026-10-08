@@ -33,6 +33,14 @@
         {
           "locationWhenInUsePermission": "Haritada nerede olduğunu göstermek ve sana yol tarifi vermek için konumunu kullanırız. Konumun sunucuya kaydedilmez."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "İlanına fotoğraf eklemek için galerinden seçtiğin fotoğrafları kullanırız. Yalnızca seçtiğin fotoğraflar yüklenir.",
+          "cameraPermission": "İlanın için fotoğraf çekmek istediğinde kamerayı kullanırız.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

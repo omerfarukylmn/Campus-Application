@@ -97,6 +97,7 @@ export default function RootLayout() {
                 <Stack.Screen name="tours/[id]" options={noHeader} />
                 <Stack.Screen name="dorms/index" options={noHeader} />
                 <Stack.Screen name="dorms/[id]" options={noHeader} />
+                <Stack.Screen name="listings/[id]" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
@@ -113,6 +114,9 @@ export default function RootLayout() {
                 <Stack.Screen name="businesses/manage/[id]" options={noHeader} />
                 <Stack.Screen name="businesses/edit/[id]" options={noHeader} />
                 <Stack.Screen name="dorms/edit/[id]" options={noHeader} />
+                <Stack.Screen name="listings/new" options={noHeader} />
+                <Stack.Screen name="listings/edit/[id]" options={noHeader} />
+                <Stack.Screen name="listings/mine" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

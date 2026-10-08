@@ -5,6 +5,8 @@ import {
   formatPriceKurus,
   formatPriceShortKurus,
   formatRelativeTr,
+  kurusToTlInput,
+  parseTlToKurus,
 } from './format.js';
 
 describe('formatPriceKurus', () => {
@@ -48,5 +50,18 @@ describe('formatRelativeTr', () => {
     expect(formatRelativeTr('2026-11-21T21:30:00Z', { now })).toBe('14 saat önce');
     // İstanbul 21 Kas 23:30 → dün
     expect(formatRelativeTr('2026-11-21T20:30:00Z', { now })).toBe('Dün');
+  });
+});
+
+describe('parseTlToKurus', () => {
+  it('Türkçe yazımları kuruşa çevirir', () => {
+    expect(parseTlToKurus('1.250')).toBe(125000);
+    expect(parseTlToKurus('9000,50')).toBe(900050);
+    expect(parseTlToKurus('45 TL')).toBe(4500);
+    expect(parseTlToKurus('0')).toBeNull();
+    expect(parseTlToKurus('0', true)).toBe(0);
+    expect(parseTlToKurus('abc')).toBeNull();
+    expect(kurusToTlInput(900050)).toBe('9000,50');
+    expect(kurusToTlInput(125000)).toBe('1250');
   });
 });

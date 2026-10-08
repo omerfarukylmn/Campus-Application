@@ -15,6 +15,9 @@ coverage/
 # Prisma üretilen istemci
 apps/api/src/generated/
 
+# Yerel fotoğraf deposu (MEDIA_DRIVER=local)
+apps/api/uploads/
+
 # Expo
 .expo/
 web-build/

@@ -16,6 +16,28 @@ export function formatPriceShortKurus(kurus: number): string {
   return `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(kurus / 100)} TL`;
 }
 
+/**
+ * Formda yazılan TL tutarını kuruşa çevirir: "1.250" → 125000, "9000,50" → 900050, "45 TL" → 4500.
+ * Geçersiz, boş ya da negatifse null; allowZero false iken 0 da null (ücretsiz olamayan fiyatlar).
+ */
+export function parseTlToKurus(text: string, allowZero = false): number | null {
+  const cleaned = text
+    .replace(/\s|TL|₺/gi, '')
+    .replace(/\.(?=\d{3}(\D|$))/g, '')
+    .replace(',', '.');
+  if (!cleaned) return null;
+  const value = Number(cleaned);
+  if (!Number.isFinite(value) || value < 0 || (!allowZero && value === 0)) return null;
+  return Math.round(value * 100);
+}
+
+/** Kuruşu form kutusuna yazılacak TL'ye çevirir: 900000 → "9000", 900050 → "9000,50" */
+export function kurusToTlInput(kurus: number | null): string {
+  if (kurus === null) return '';
+  const tl = kurus / 100;
+  return Number.isInteger(tl) ? String(tl) : tl.toFixed(2).replace('.', ',');
+}
+
 /** ISO 8601 (UTC) tarihini İstanbul saatiyle "22 Kas 2026 17:00" biçiminde gösterir. */
 export function formatDateTimeTr(iso: string): string {
   return new Intl.DateTimeFormat('tr-TR', {

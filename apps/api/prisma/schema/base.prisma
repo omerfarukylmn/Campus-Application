@@ -101,6 +101,12 @@ model User {
   managedDorms        DormManager[]
   dormRevisions       DormRevision[]
   savedDorms          SavedDorm[]
+  // listings, media
+  listings            Listing[]
+  savedListings       SavedListing[]
+  listingViews        ListingView[]
+  listingInterests    ListingInterest[]
+  mediaUploads        MediaUpload[]
 
   @@index([createdAt])
   @@map("users")

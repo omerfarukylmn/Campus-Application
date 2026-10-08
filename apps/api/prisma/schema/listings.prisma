@@ -4,3 +4,129 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → LISTING_KINDS ile aynıdır
+enum ListingKind {
+  /// Ev eşyası, kitap, elektronik ...
+  ITEM
+  /// Ev arkadaşı
+  ROOMMATE
+  /// Kayıp ya da bulunan eşya
+  LOST
+}
+
+enum ItemCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum LostType {
+  LOST
+  FOUND
+}
+
+enum RoommateGender {
+  FEMALE
+  MALE
+  ANY
+}
+
+enum ContactMethod {
+  PHONE
+  WHATSAPP
+  EMAIL
+}
+
+/**
+ * Öğrencinin ilanı. Onaysız hemen yayınlanır, 30 gün yayında kalır; sahibi kapatabilir (satıldı,
+ * bulundu ...) ya da süresi dolunca yeniden yayınlar. Şikayet edilen ilanı moderatör kaldırır
+ * (hiddenAt). Durum (yayında / kapandı / süresi doldu / kaldırıldı) bu alanlardan hesaplanır.
+ */
+model Listing {
+  id               String          @id @default(uuid()) @db.Uuid
+  ownerId          String          @map("owner_id") @db.Uuid
+  kind             ListingKind
+  title            String
+  description      String          @default("")
+  /// Kuruş: eşyada fiyat (0 = ücretsiz), ev arkadaşında aylık kira payı; kayıp eşyada boş
+  priceKurus       Int?            @map("price_kurus")
+  condition        ItemCondition?
+  lostType         LostType?       @map("lost_type")
+  roommateGender   RoommateGender? @map("roommate_gender")
+  /// "Üniversite Mah.", "Merkezi Kütüphane"
+  location         String
+  /// Fotoğraf adresleri (media); ilki kapak
+  photos           String[]        @default([])
+  contactMethod    ContactMethod   @map("contact_method")
+  /// 05xxxxxxxxx; telefon ve WhatsApp tercihinde zorunlu
+  contactPhone     String?         @map("contact_phone")
+  /// Sahibi dışındaki farklı kişilerin açma sayısı
+  viewCount        Int             @default(0) @map("view_count")
+  publishedAt      DateTime        @default(now()) @map("published_at")
+  expiresAt        DateTime        @map("expires_at")
+  expiryNotifiedAt DateTime?       @map("expiry_notified_at")
+  closedAt         DateTime?       @map("closed_at")
+  hiddenAt         DateTime?       @map("hidden_at")
+  hiddenReason     String?         @map("hidden_reason")
+  /// Boşsa şikayet eşiğiyle otomatik gizlendi
+  hiddenById       String?         @map("hidden_by_id") @db.Uuid
+  /// Türkçe duyarsız arama: başlık + açıklama + konum (foldSearchText)
+  searchText       String          @map("search_text")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  deletedAt        DateTime?       @map("deleted_at")
+
+  owner     User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  saves     SavedListing[]
+  views     ListingView[]
+  interests ListingInterest[]
+
+  @@index([kind, publishedAt])
+  @@index([ownerId, publishedAt])
+  @@index([expiresAt])
+  @@map("listings")
+}
+
+/// Öğrencinin kaydettiği (kalpli) ilanlar
+model SavedListing {
+  userId    String   @map("user_id") @db.Uuid
+  listingId String   @map("listing_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listingId])
+  @@index([listingId])
+  @@map("saved_listings")
+}
+
+/// İlanı açan kişi (görüntülenme sayısı kişi başına bir kez artar)
+model ListingView {
+  listingId String   @map("listing_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, userId])
+  @@index([userId])
+  @@map("listing_views")
+}
+
+/// İletişim butonuna basan kişi; ilan sahibine bir kez "ilanınla ilgilenen var" bildirimi gider
+model ListingInterest {
+  listingId String   @map("listing_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, userId])
+  @@index([userId])
+  @@map("listing_interests")
+}

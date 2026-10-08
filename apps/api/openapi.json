@@ -8151,6 +8151,828 @@
           "admin/dorms"
         ]
       }
+    },
+    "/api/v1/listings": {
+      "get": {
+        "operationId": "ListingsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ListingKind"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Başlık, açıklama veya konumda ara",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "saved",
+            "required": false,
+            "in": "query",
+            "description": "Yalnızca kaydettiklerim (giriş gerekir)",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListingSummaryDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Yayındaki ilanlar (tür, arama, kaydettiklerim; yeni önce)",
+        "tags": [
+          "listings"
+        ]
+      },
+      "post": {
+        "operationId": "ListingsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateListingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlan ver (hemen yayınlanır, 30 gün yayında kalır)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/mine": {
+      "get": {
+        "operationId": "ListingsController_mine",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "required": false,
+            "in": "query",
+            "description": "active: yayında · closed: kapanan, süresi dolan, kaldırılan",
+            "schema": {
+              "default": "active",
+              "type": "string",
+              "enum": [
+                "active",
+                "closed"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MyListingDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlanlarım (active: yayında · closed: kapanan, süresi dolan, kaldırılan)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}": {
+      "get": {
+        "operationId": "ListingsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "İlan ayrıntısı (iletişim bilgisi yalnızca giriş yapanlara; açış görüntülenmeyi artırır)",
+        "tags": [
+          "listings"
+        ]
+      },
+      "patch": {
+        "operationId": "ListingsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateListingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlanı düzenle (sahibi)",
+        "tags": [
+          "listings"
+        ]
+      },
+      "delete": {
+        "operationId": "ListingsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlanı sil (sahibi)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}/close": {
+      "post": {
+        "operationId": "ListingsController_close",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MyListingDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kapat: satıldı / ev arkadaşı bulundu / sahibine ulaştı (sahibi)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}/republish": {
+      "post": {
+        "operationId": "ListingsController_republish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MyListingDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kapanan ya da süresi dolan ilanı 30 gün daha yayınla (sahibi)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}/save": {
+      "post": {
+        "operationId": "ListingsController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingSavedDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlanı kaydet",
+        "tags": [
+          "listings"
+        ]
+      },
+      "delete": {
+        "operationId": "ListingsController_unsave",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingSavedDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Kaydı kaldır",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}/interest": {
+      "post": {
+        "operationId": "ListingsController_interest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingInterestDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İletişim butonuna basıldı: ilan sahibine (kişi başına bir kez) bildirim gider",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/admin/listings": {
+      "get": {
+        "operationId": "ListingsAdminController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ListingKind"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ListingStatus"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Başlık, açıklama, konum veya ilan sahibi",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListingAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlanlar (tür, durum, arama; yeni önce)",
+        "tags": [
+          "admin/listings"
+        ]
+      }
+    },
+    "/api/v1/admin/listings/{id}": {
+      "get": {
+        "operationId": "ListingsAdminController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ListingAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "İlan",
+        "tags": [
+          "admin/listings"
+        ]
+      }
+    },
+    "/api/v1/media/uploads": {
+      "post": {
+        "operationId": "MediaController_createUpload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMediaUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MediaUploadTargetDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder)",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/upload/{token}": {
+      "put": {
+        "operationId": "MediaController_upload",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi)",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+      "get": {
+        "operationId": "MediaController_file",
+        "parameters": [
+          {
+            "name": "purpose",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fotoğraf (image/jpeg, image/png, image/webp)"
+          }
+        },
+        "summary": "Yerel depo: fotoğrafı göster",
+        "tags": [
+          "media"
+        ]
+      }
     }
   },
   "info": {
@@ -15285,6 +16107,862 @@
         },
         "required": [
           "reason"
+        ]
+      },
+      "ListingKind": {
+        "type": "string",
+        "enum": [
+          "ITEM",
+          "ROOMMATE",
+          "LOST"
+        ]
+      },
+      "ItemCondition": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "LIKE_NEW",
+          "GOOD",
+          "FAIR"
+        ]
+      },
+      "LostType": {
+        "type": "string",
+        "enum": [
+          "LOST",
+          "FOUND"
+        ]
+      },
+      "RoommateGender": {
+        "type": "string",
+        "enum": [
+          "FEMALE",
+          "MALE",
+          "ANY"
+        ]
+      },
+      "ListingSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Çalışma masası ve sandalye"
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "example": "Üniversite Mah."
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi kaydetmiş mi"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "priceKurus",
+          "condition",
+          "lostType",
+          "roommateGender",
+          "location",
+          "coverUrl",
+          "publishedAt",
+          "saved"
+        ]
+      },
+      "ListingStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "CLOSED",
+          "EXPIRED",
+          "REMOVED"
+        ]
+      },
+      "MyListingDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Çalışma masası ve sandalye"
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "example": "Üniversite Mah."
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi kaydetmiş mi"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingStatus"
+              }
+            ]
+          },
+          "viewCount": {
+            "type": "number"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "priceKurus",
+          "condition",
+          "lostType",
+          "roommateGender",
+          "location",
+          "coverUrl",
+          "publishedAt",
+          "saved",
+          "status",
+          "viewCount",
+          "expiresAt",
+          "closedAt",
+          "hiddenReason"
+        ]
+      },
+      "ListingOwnerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Elif Şahin"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "department": {
+            "type": "string",
+            "nullable": true,
+            "example": "Bilgisayar Mühendisliği"
+          },
+          "classYear": {
+            "type": "string",
+            "nullable": true,
+            "description": "packages/shared → CLASS_YEARS"
+          },
+          "activeListingCount": {
+            "type": "number",
+            "description": "Yayındaki ilan sayısı"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "avatarUrl",
+          "department",
+          "classYear",
+          "activeListingCount"
+        ]
+      },
+      "ContactMethod": {
+        "type": "string",
+        "enum": [
+          "PHONE",
+          "WHATSAPP",
+          "EMAIL"
+        ]
+      },
+      "ListingContactDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactMethod"
+              }
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "05324182764"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true,
+            "example": "elif.sahin@firat.edu.tr"
+          }
+        },
+        "required": [
+          "method",
+          "phone",
+          "email"
+        ]
+      },
+      "ListingDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Çalışma masası ve sandalye"
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "example": "Üniversite Mah."
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi kaydetmiş mi"
+          },
+          "description": {
+            "type": "string"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "viewCount": {
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingStatus"
+              }
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "owner": {
+            "$ref": "#/components/schemas/ListingOwnerDto"
+          },
+          "contact": {
+            "nullable": true,
+            "description": "Yalnızca giriş yapanlara; misafirde boş",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingContactDto"
+              }
+            ]
+          },
+          "isMine": {
+            "type": "boolean",
+            "description": "Giriş yapan kişinin kendi ilanı"
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kaldırıldıysa gerekçe (yalnızca sahibine)"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "priceKurus",
+          "condition",
+          "lostType",
+          "roommateGender",
+          "location",
+          "coverUrl",
+          "publishedAt",
+          "saved",
+          "description",
+          "photos",
+          "viewCount",
+          "status",
+          "expiresAt",
+          "closedAt",
+          "owner",
+          "contact",
+          "isMine",
+          "hiddenReason"
+        ]
+      },
+      "CreateListingDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "photos": {
+            "description": "POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contactMethod": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactMethod"
+              }
+            ]
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0532 418 27 64",
+            "description": "Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "location",
+          "contactMethod"
+        ]
+      },
+      "UpdateListingDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "photos": {
+            "description": "POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contactMethod": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactMethod"
+              }
+            ]
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true,
+            "example": "0532 418 27 64",
+            "description": "Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)"
+          }
+        }
+      },
+      "ListingSavedDto": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ]
+      },
+      "ListingInterestDto": {
+        "type": "object",
+        "properties": {
+          "notified": {
+            "type": "boolean",
+            "description": "İlan sahibine bu sefer bildirim gitti mi (kişi başına bir kez)"
+          }
+        },
+        "required": [
+          "notified"
+        ]
+      },
+      "ListingAdminOwnerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "email"
+        ]
+      },
+      "ListingAdminDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Çalışma masası ve sandalye"
+          },
+          "priceKurus": {
+            "type": "number",
+            "nullable": true,
+            "description": "Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı"
+          },
+          "condition": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemCondition"
+              }
+            ]
+          },
+          "lostType": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LostType"
+              }
+            ]
+          },
+          "roommateGender": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RoommateGender"
+              }
+            ]
+          },
+          "location": {
+            "type": "string",
+            "example": "Üniversite Mah."
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "saved": {
+            "type": "boolean",
+            "description": "Giriş yapan kişi kaydetmiş mi"
+          },
+          "description": {
+            "type": "string"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ListingStatus"
+              }
+            ]
+          },
+          "viewCount": {
+            "type": "number"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/ListingAdminOwnerDto"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/ListingContactDto"
+          },
+          "openReportCount": {
+            "type": "number",
+            "description": "Açık şikayet sayısı"
+          },
+          "hiddenReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "autoHidden": {
+            "type": "boolean",
+            "description": "Şikayet eşiğiyle kendiliğinden gizlendi (karar bekliyor)"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "priceKurus",
+          "condition",
+          "lostType",
+          "roommateGender",
+          "location",
+          "coverUrl",
+          "publishedAt",
+          "saved",
+          "description",
+          "photos",
+          "status",
+          "viewCount",
+          "owner",
+          "contact",
+          "openReportCount",
+          "hiddenReason",
+          "autoHidden",
+          "expiresAt",
+          "closedAt",
+          "createdAt"
+        ]
+      },
+      "MediaUploadTargetDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "description": "Dosyanın gönderileceği adres (15 dk geçerli)"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "PUT"
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "content-type": "image/jpeg"
+            }
+          },
+          "fileUrl": {
+            "type": "string",
+            "description": "Yükleme bitince fotoğrafın adresi; kayda bu yazılır"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "uploadUrl",
+          "method",
+          "headers",
+          "fileUrl",
+          "expiresAt"
+        ]
+      },
+      "MediaPurpose": {
+        "type": "string",
+        "enum": [
+          "LISTING"
+        ]
+      },
+      "MediaContentType": {
+        "type": "string",
+        "enum": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      },
+      "CreateMediaUploadDto": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaPurpose"
+              }
+            ]
+          },
+          "contentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaContentType"
+              }
+            ]
+          },
+          "size": {
+            "type": "number",
+            "example": 1250000,
+            "description": "Dosya boyutu (bayt), en fazla 10 MB"
+          }
+        },
+        "required": [
+          "purpose",
+          "contentType",
+          "size"
         ]
       }
     }

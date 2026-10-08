@@ -6,6 +6,7 @@ import { ManagedBusinesses } from '@/features/campaigns/managed-businesses';
 import { MyCommentsSection } from '@/features/comments/my-comments-section';
 import { ManagedCommunities } from '@/features/communities/managed-communities';
 import { ManagedDorms } from '@/features/dorms/managed-dorms';
+import { MyListingsSection } from '@/features/listings/my-listings-section';
 import { useMyProfile } from '@/features/profile/api';
 import { GuestProfile } from '@/features/profile/guest-profile';
 import { ProfileHeader } from '@/features/profile/profile-header';
@@ -14,7 +15,7 @@ import { useTheme } from '@/theme';
 /**
  * Profil sekmesi — Sahibi: Üye 2
  * Giriş yapılmadıysa misafir ekranı. Topluluk yöneticisine "Yönettiğim topluluklar", işletme
- * sahibine "İşletmelerim", yurt yetkilisine "Yurtlarım" görünür; yorum yazan herkese "Yorumlarım". İlanlarım bölümü listings modülüyle eklenecek.
+ * sahibine "İşletmelerim", yurt yetkilisine "Yurtlarım" görünür; herkese "İlanlarım", yorum yazana "Yorumlarım".
  */
 export default function ProfileScreen() {
   const { isSignedIn } = useAuth();
@@ -71,6 +72,7 @@ function SignedInProfile() {
         <ManagedCommunities />
         <ManagedBusinesses />
         <ManagedDorms />
+        <MyListingsSection />
         <MyCommentsSection />
       </View>
     </Animated.ScrollView>

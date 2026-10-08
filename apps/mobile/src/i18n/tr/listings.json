@@ -1,4 +1,187 @@
 {
   "title": "İlanlar",
-  "detailTitle": "İlan detayı"
+  "detailTitle": "İlan",
+  "kinds": {
+    "ITEM": "Eşya",
+    "ROOMMATE": "Ev arkadaşı",
+    "LOST": "Kayıp eşya"
+  },
+  "conditions": {
+    "NEW": "Yeni",
+    "LIKE_NEW": "Az kullanılmış",
+    "GOOD": "İyi durumda",
+    "FAIR": "Kullanılmış"
+  },
+  "lostTypes": {
+    "LOST": "Kayıp",
+    "FOUND": "Bulundu"
+  },
+  "roommateGenders": {
+    "FEMALE": "Kız",
+    "MALE": "Erkek",
+    "ANY": "Fark etmez"
+  },
+  "statuses": {
+    "ACTIVE": "Yayında",
+    "CLOSED": "Kapandı",
+    "EXPIRED": "Süresi doldu",
+    "REMOVED": "Kaldırıldı"
+  },
+  "free": "Ücretsiz",
+  "perMonth": "{{price}} / ay",
+  "secondHand": "İkinci el",
+  "search": "İlanlarda ara",
+  "searchPlaceholder": "Masa, kitap, oda …",
+  "closeSearch": "Aramayı kapat",
+  "saved": "Kaydettiklerim",
+  "mine": "İlanlarım",
+  "create": "İlan ver",
+  "save": "Kaydet",
+  "unsave": "Kaydı kaldır",
+  "count": "{{count}} ilan",
+  "empty": {
+    "ITEM": {
+      "title": "Henüz eşya ilanı yok",
+      "text": "Kullanmadığın eşyaları satarak başka bir öğrenciye yardımcı ol."
+    },
+    "ROOMMATE": {
+      "title": "Ev arkadaşı ilanı yok",
+      "text": "Evinde boş oda varsa ilk ilanı sen ver."
+    },
+    "LOST": {
+      "title": "Kayıp eşya ilanı yok",
+      "text": "Bir şey bulduysan ya da kaybettiysen buradan duyurabilirsin."
+    }
+  },
+  "emptySearchTitle": "Aramana uygun ilan yok",
+  "emptySearchText": "Başka bir kelimeyle dene.",
+  "emptySavedTitle": "Kaydettiğin ilan yok",
+  "emptySavedText": "İlandaki kalbe dokunarak sonra bakmak istediklerini buraya ekle.",
+  "showAll": "Tüm ilanlar",
+  "guest": {
+    "title": "İlan vermek için giriş yap",
+    "text": "İlanlar yalnızca @firat.edu.tr e-postasıyla doğrulanmış öğrenciler tarafından verilebilir. Böylece herkes güvenle alışveriş yapar.",
+    "login": "Giriş yap",
+    "register": "Kayıt ol",
+    "later": "Şimdi değil"
+  },
+  "detail": {
+    "notFoundTitle": "Bu ilan artık yayında değil",
+    "notFoundText": "İlan sahibi ilanı kapatmış ya da ürün satılmış olabilir.",
+    "browse": "Benzer ilanlara göz at",
+    "photo": "Fotoğraf {{index}}",
+    "views": "{{count}} görüntülenme",
+    "description": "Açıklama",
+    "location": "Konum",
+    "owner": "İlan sahibi",
+    "ownerMeta": "{{count}} ilan",
+    "verified": "Fırat e-postası doğrulanmış",
+    "contactVia": "Tercih edilen iletişim: {{value}}",
+    "loginToContact": "İletişim bilgilerini görmek için giriş yap",
+    "report": "Şikayet et",
+    "share": "Paylaş",
+    "shareText": "{{title}} — Kampüs uygulamasındaki ilan",
+    "mineBanner": "Bu senin ilanın.",
+    "statusBanner": {
+      "CLOSED": "Bu ilan kapandı; başkaları göremez.",
+      "EXPIRED": "Bu ilanın süresi doldu; İlanlarım'dan yeniden yayınlayabilirsin.",
+      "REMOVED": "Bu ilan moderatörler tarafından kaldırıldı: {{reason}}"
+    },
+    "edit": "Düzenle",
+    "contact": {
+      "PHONE": "Ara",
+      "WHATSAPP": "WhatsApp'tan yaz",
+      "EMAIL": "E-posta gönder"
+    },
+    "whatsappText": "Merhaba, Kampüs uygulamasındaki \"{{title}}\" ilanın için yazıyorum."
+  },
+  "form": {
+    "createTitle": "İlan ver",
+    "editTitle": "İlanı düzenle",
+    "kind": "İlan türü",
+    "photos": "Fotoğraflar ({{count}}/{{max}})",
+    "photosHint": "İlk fotoğraf kapak olarak görünür.",
+    "photosFull": "En fazla {{max}} fotoğraf ekleyebilirsin.",
+    "addPhoto": "Ekle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "cover": "Kapak",
+    "makeCover": "Kapak yap",
+    "pickTitle": "Fotoğraf ekle",
+    "takePhoto": "Fotoğraf çek",
+    "fromLibrary": "Galeriden seç",
+    "uploading": "Yükleniyor",
+    "uploadFailed": "Fotoğraf yüklenemedi; tekrar dene",
+    "cameraDenied": "Kamera izni verilmedi. Ayarlar'dan izin verebilirsin.",
+    "title": "Başlık",
+    "titlePlaceholder": "Örn. Kalkülüs ders kitabı",
+    "description": "Açıklama",
+    "descriptionPlaceholder": "Durumu, ölçüleri, teslim şekli …",
+    "condition": "Durumu",
+    "price": "Fiyat",
+    "pricePlaceholder": "0 yazarsan ücretsiz",
+    "rent": "Aylık kira payı",
+    "roommateGender": "Kimi arıyorsun?",
+    "lostType": "Kaybettin mi, buldun mu?",
+    "location": "Konum",
+    "locationPlaceholder": "Mahalle veya kampüs noktası",
+    "contact": "İletişim tercihi",
+    "contactHint": "Numaran yalnızca giriş yapmış öğrencilere gösterilir.",
+    "contactLabels": {
+      "PHONE": "Telefon",
+      "WHATSAPP": "WhatsApp",
+      "EMAIL": "Üniversite e-postası"
+    },
+    "phone": "Cep telefonu",
+    "phonePlaceholder": "05xx xxx xx xx",
+    "publish": "İlanı yayınla",
+    "saveChanges": "Kaydet",
+    "published": "İlanın yayında",
+    "saved": "İlan güncellendi",
+    "errors": {
+      "photos": "En az 1 fotoğraf ekle.",
+      "title": "Başlık en az {{min}} karakter olmalı.",
+      "condition": "Eşyanın durumunu seç.",
+      "price": "Geçerli bir tutar yaz.",
+      "rent": "Aylık kira payını yaz.",
+      "roommateGender": "Kimi aradığını seç.",
+      "lostType": "Birini seç.",
+      "location": "Konum yaz.",
+      "phone": "Geçerli bir cep telefonu yaz (05xx xxx xx xx).",
+      "uploading": "Fotoğraflar yüklenirken bekle."
+    }
+  },
+  "my": {
+    "title": "İlanlarım",
+    "active": "Aktif",
+    "closed": "Kapanmış",
+    "emptyActiveTitle": "Aktif ilanın yok",
+    "emptyActiveText": "Kullanmadığın eşyaları birkaç adımda ilana çıkar.",
+    "emptyClosedTitle": "Kapanmış ilan yok",
+    "emptyClosedText": "Satılan, süresi dolan veya kaldırılan ilanların burada görünür.",
+    "publishedOn": "Yayın: {{date}}",
+    "expiresOn": "Son gün: {{date}}",
+    "closedOn": "Kapandı: {{date}}",
+    "options": "Seçenekler",
+    "markClosed": {
+      "ITEM": "Satıldı olarak işaretle",
+      "ROOMMATE": "Ev arkadaşı bulundu",
+      "LOST": "Sahibine ulaştı"
+    },
+    "closeTitle": "İlanı kapat",
+    "closeText": "\"{{title}}\" ilanı kapatılacak ve listelerde görünmeyecek. İstersen sonra yeniden yayınlayabilirsin.",
+    "closeConfirm": "Kapat",
+    "closedDone": "İlan kapatıldı",
+    "republish": "Yeniden yayınla",
+    "republished": "İlan 30 gün daha yayında",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "İlan silinsin mi?",
+    "deleteText": "\"{{title}}\" kalıcı olarak silinir.",
+    "deleted": "İlan silindi",
+    "removedReason": "Kaldırılma nedeni: {{reason}}",
+    "cancel": "Vazgeç"
+  },
+  "profileSection": "İlanlarım",
+  "profileActive": "{{count}} ilan yayında",
+  "profileNone": "Henüz ilanın yok · İlan ver"
 }

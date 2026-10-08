@@ -4,6 +4,8 @@ import {
   type DormAmenity,
   formatDateTr,
   isDormAmenity,
+  kurusToTlInput,
+  parseTlToKurus,
 } from '@kampus/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Plus, Trash2 } from 'lucide-react-native';
@@ -32,7 +34,6 @@ import {
   useSubmitDormRevision,
 } from '@/features/dorms/api';
 import { DORM_AMENITY_ICON } from '@/features/dorms/amenity';
-import { kurusToInput, parseTl } from '@/features/dorms/format';
 import { useTheme } from '@/theme';
 
 const PHONE = /^[0-9 +()-]{7,30}$/;
@@ -64,7 +65,7 @@ const toDraft = (room: DormSnapshot['rooms'][number]): RoomDraft => ({
   name: room.name,
   description: room.description,
   capacity: room.capacity ? String(room.capacity) : '',
-  price: kurusToInput(room.priceKurus),
+  price: kurusToTlInput(room.priceKurus),
   available: room.isAvailable,
 });
 
@@ -145,7 +146,7 @@ function EditForm({ manage }: { manage: DormManage }) {
             ? t('dorms.edit.errors.roomCapacity')
             : undefined,
         price:
-          !kyk && room.price.trim() && parseTl(room.price) === null
+          !kyk && room.price.trim() && parseTlToKurus(room.price) === null
             ? t('dorms.edit.errors.roomPrice')
             : undefined,
       };
@@ -171,7 +172,7 @@ function EditForm({ manage }: { manage: DormManage }) {
           name: room.name.trim(),
           description: room.description.trim(),
           capacity: room.capacity.trim() ? Number(room.capacity) : null,
-          priceKurus: kyk ? null : parseTl(room.price),
+          priceKurus: kyk ? null : parseTlToKurus(room.price),
           isAvailable: room.available,
         })),
       },
