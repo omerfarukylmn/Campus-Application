@@ -56,7 +56,7 @@ pnpm --filter api db:seed        # örnek veri
 ```bash
 pnpm dev:api       # http://localhost:3000/api/v1 · Swagger: http://localhost:3000/api/docs
 pnpm dev:admin     # http://localhost:5173
-pnpm dev:mobile    # QR kodu Expo Go ile okutun
+pnpm dev:mobile    # karekodu Expo Go ile okutun (bkz. Telefonda deneme)
 ```
 
 Örnek veriyle (`pnpm --filter api db:seed`) şu yerel hesaplar gelir; hepsinin şifresi `kampus2026`:
@@ -112,6 +112,34 @@ GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'
 - Örnek aktarılmış ekran: Anasayfa (`apps/mobile/src/app/(tabs)/index.tsx` + `apps/mobile/src/features/home`).
 - Bileşen vitrini: uygulamayı geliştirme modunda açın, Anasayfa'nın en altındaki **Bileşen vitrini** butonuna basın
   (rota `/dev/components`). Bütün butonlar, formlar, alt sayfa ve animasyonlar orada denenir; yayın sürümünde görünmez.
+
+## Telefonda deneme (Expo Go)
+
+Deneyecek herkes telefonuna **Expo Go**'yu kurar (App Store / Google Play). API, panel ve uygulama tek bir
+bilgisayarda çalışır; telefonlar ona bağlanır. Herkes aynı veritabanını kullanır.
+
+**Aynı Wi-Fi'deyseniz** (ayar gerekmez, telefon API'yi kendisi bulur):
+
+```bash
+docker compose up -d
+pnpm dev:api        # 1. pencere
+pnpm dev:mobile     # 2. pencere → çıkan karekodu okutun (iPhone: Kamera, Android: Expo Go)
+```
+
+Okul Wi-Fi'si cihazların birbirini görmesini engelleyebilir; o zaman hepiniz (bilgisayar dahil) bir telefonun
+kişisel erişim noktasına bağlanın.
+
+**Farklı yerlerdeyseniz** (bilgisayar internete tünelle açılır; açık kaldığı sürece çalışır):
+
+```bash
+brew install cloudflared   # bir kez
+pnpm phone                 # API, panel ve uygulamayı açar; karekodu ve panel adresini yazar
+```
+
+Karekodun ekran görüntüsünü veya `exp://` ile başlayan adresi arkadaşlarınıza gönderin. Adresler her açılışta değişir.
+Kayıt kodları gerçek e-postaya gitmez, http://localhost:8025 adresine düşer (koda bakıp arkadaşınıza iletin ya da
+`apps/api/.env` içindeki `SMTP_URL`'e Brevo bilgisini yazın: [deploy/README.md](deploy/README.md) → 1.3).
+Expo Go'da telefon bildirimi (push) denenemez; bildirimler uygulamadaki bildirim kutusunda görünür.
 
 ## Yayın (sunucu ve mağaza)
 

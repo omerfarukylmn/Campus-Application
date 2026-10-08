@@ -1,4 +1,36 @@
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
+const API_PORT = 3000;
+
+/**
+ * Geliştirmede uygulamayı açan bilgisayarın adresi (Expo'nun QR kodundaki IP, ör. 192.168.1.20:8081).
+ * API de aynı bilgisayarda çalıştığı için aynı Wi-Fi'deki telefon ayar yapmadan ona bağlanır.
+ * Tünelle açıldıysa (…exp.direct) bu adres API'ye gitmez; o zaman EXPO_PUBLIC_API_URL verilir.
+ */
+function devMachineApiUrl(): string | null {
+  if (!__DEV__ || Platform.OS === 'web') return null;
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.exp.direct')) {
+    return null;
+  }
+  return `http://${host}:${API_PORT}/api/v1`;
+}
+
+/**
+ * API adresi:
+ * 1. EXPO_PUBLIC_API_URL (apps/mobile/.env, EAS derlemesi veya pnpm telefon betiği) — localhost değilse
+ * 2. Geliştirmede bilgisayarın ağdaki adresi (telefonda localhost çalışmaz)
+ * 3. localhost (web ve iOS simülatörü)
+ */
+function resolveApiUrl(): string {
+  const fromEnv = process.env.EXPO_PUBLIC_API_URL;
+  const pointsToLocalhost = !fromEnv || /\/\/(localhost|127\.0\.0\.1)[:/]/.test(fromEnv);
+  if (fromEnv && !pointsToLocalhost) return fromEnv;
+  return devMachineApiUrl() ?? fromEnv ?? `http://localhost:${API_PORT}/api/v1`;
+}
+
 /** Uygulama ayarları — Sahibi: Üye 4. Değerler apps/mobile/.env dosyasından (EXPO_PUBLIC_*) gelir. */
 export const config = {
-  apiUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000/api/v1',
+  apiUrl: resolveApiUrl(),
 } as const;
