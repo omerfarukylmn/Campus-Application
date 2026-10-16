@@ -1,5 +1,4 @@
 import * as Location from 'expo-location';
-import * as Notifications from 'expo-notifications';
 import { Bell, CalendarDays, type LucideIcon, MapPin, Navigation, Tag } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { AppText, Appear, Button, ListGroup, ListRow } from '@/components/ui';
 import { usePreferences } from '@/core/preferences';
+import { getNotifications } from '@/features/notifications/native';
 import { useTheme } from '@/theme';
 
 const SLIDES: { key: 'events' | 'map' | 'listings'; icon: LucideIcon }[] = [
@@ -53,7 +53,7 @@ export default function OnboardingScreen() {
   const allowAndStart = async () => {
     setAsking(true);
     try {
-      await Notifications.requestPermissionsAsync();
+      await getNotifications()?.requestPermissionsAsync();
       await Location.requestForegroundPermissionsAsync();
     } catch {
       // İzin penceresi açılamazsa da devam edilir; izinler sonra Ayarlar'dan verilebilir

@@ -34,6 +34,10 @@
   "tours": "Kampüs turları",
   "close": "Kapat",
   "loadError": "Harita noktaları yüklenemedi",
+  "mapUnavailable": {
+    "title": "Harita bu test sürümünde açılmıyor",
+    "text": "Expo Go, Android'de Google Haritalar'ı desteklemiyor. Harita test APK'sında ve mağaza sürümünde çalışır; noktaları aramadan bulabilirsin."
+  },
   "location": {
     "deniedTitle": "Konum izni verilmedi",
     "deniedText": "Yakınındaki mekanları ve yol tarifini gösterebilmemiz için konumuna erişmemiz gerekiyor.",

@@ -1,7 +1,11 @@
 import { CAMPUS_CENTER } from '@kampus/shared';
+import { MapPinOff } from 'lucide-react-native';
 import { useImperativeHandle, useRef } from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Platform, StyleSheet, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
+import { AppText } from '@/components/ui';
+import { isExpoGoAndroid } from '@/core/runtime';
 import { useTheme } from '@/theme';
 import { CAMPUS_DELTA, type CampusMapProps, FOCUS_DELTA } from './campus-map.types';
 import { MapPin } from './map-pin';
@@ -9,7 +13,8 @@ import { MapPin } from './map-pin';
 /**
  * Kampüs haritası (react-native-maps: iOS'ta Apple Haritalar, Android'de Google Haritalar).
  * Sahibi: Üye 4. Web önizlemesi için campus-map.web.tsx kullanılır.
- * Not: Android mağaza sürümü için app.json → android.config.googleMaps.apiKey gerekir (EAS).
+ * Android'de Google Haritalar anahtarı EAS'te GOOGLE_MAPS_ANDROID_API_KEY ile verilir (app.config.ts).
+ * Expo Go (Android) Google Haritalar'ı içermez; orada harita yerine kısa bir açıklama gösterilir.
  */
 export function CampusMap({
   ref,
@@ -25,7 +30,8 @@ export function CampusMap({
   initialFit,
   style,
 }: CampusMapProps) {
-  const { colors, isDark } = useTheme();
+  const { t } = useTranslation();
+  const { colors, isDark, spacing } = useTheme();
   const map = useRef<MapView>(null);
   const center = initialCenter ?? CAMPUS_CENTER;
   const edge = { top: padding.top + 24, right: 48, bottom: padding.bottom + 24, left: 48 };
@@ -51,6 +57,37 @@ export function CampusMap({
       ),
     fit,
   }));
+
+  if (isExpoGoAndroid) {
+    return (
+      <View
+        style={[
+          StyleSheet.absoluteFill,
+          styles.unavailable,
+          {
+            backgroundColor: colors.surfaceMuted,
+            gap: spacing.sm,
+            padding: spacing.xl,
+            paddingTop: padding.top + spacing.xl,
+            paddingBottom: padding.bottom + spacing.xl,
+          },
+          style,
+        ]}
+      >
+        <MapPinOff size={32} color={colors.textMuted} />
+        {isStatic ? null : (
+          <>
+            <AppText variant="label" style={styles.center}>
+              {t('places.mapUnavailable.title')}
+            </AppText>
+            <AppText variant="caption" muted style={styles.center}>
+              {t('places.mapUnavailable.text')}
+            </AppText>
+          </>
+        )}
+      </View>
+    );
+  }
 
   return (
     <MapView
@@ -111,3 +148,8 @@ export function CampusMap({
     </MapView>
   );
 }
+
+const styles = StyleSheet.create({
+  unavailable: { alignItems: 'center', justifyContent: 'center' },
+  center: { textAlign: 'center' },
+});

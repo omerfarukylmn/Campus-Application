@@ -13,11 +13,19 @@ fail() { printf '\n\033[31m✗ %s\033[0m\n' "$1" >&2; exit 1; }
 
 command -v cloudflared >/dev/null 2>&1 || fail "cloudflared kurulu değil. Bir kez çalıştırın: brew install cloudflared"
 command -v docker >/dev/null 2>&1 || fail "Docker bulunamadı. Docker Desktop'ı açın."
-for port in 3000 5173 8081; do
-  if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
-    fail "$port numaralı kapı kullanımda. Diğer pencerelerdeki pnpm dev:api / dev:admin / dev:mobile'ı kapatın (Ctrl+C)."
-  fi
-done
+port_busy() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
+# İstenen kapı doluysa (başka pencerede açık kalmış bir sunucu vb.) sıradaki boş kapıyı kullanır
+free_port() {
+  local port="$1" last=$(($1 + 20))
+  while [ "$port" -le "$last" ]; do
+    port_busy "$port" || { printf '%s' "$port"; return 0; }
+    port=$((port + 1))
+  done
+  fail "$1-$last arasında boş kapı yok. Diğer pencerelerdeki pnpm dev:* komutlarını kapatın (Ctrl+C)."
+}
+API_PORT="$(free_port 3000)"
+PANEL_PORT="$(free_port 5173)"
+METRO_PORT="$(free_port 8081)"
 
 LOGS="$(mktemp -d)"
 PIDS=()
@@ -49,23 +57,23 @@ say "1/5 Veritabanı ve e-posta yakalayıcı başlatılıyor"
 docker compose up -d
 
 say "2/5 Tüneller açılıyor"
-open_tunnel 3000
+open_tunnel "$API_PORT"
 API_URL="$TUNNEL_URL"
-open_tunnel 5173
+open_tunnel "$PANEL_PORT"
 PANEL_URL="$TUNNEL_URL"
 
 say "3/5 API başlatılıyor"
 # Fotoğraf adresleri tünel adresiyle üretilsin (telefonlar sunucuya bu adresle ulaşır)
-MEDIA_PUBLIC_URL="$API_URL" pnpm --filter api start:dev >"$LOGS/api.log" 2>&1 &
+PORT="$API_PORT" MEDIA_PUBLIC_URL="$API_URL" pnpm --filter api start:dev >"$LOGS/api.log" 2>&1 &
 PIDS+=("$!")
 for _ in $(seq 1 90); do
-  curl -fsS "http://localhost:3000/api/v1/health" >/dev/null 2>&1 && break
+  curl -fsS "http://localhost:$API_PORT/api/v1/health" >/dev/null 2>&1 && break
   sleep 1
 done
-curl -fsS "http://localhost:3000/api/v1/health" >/dev/null 2>&1 || fail "API açılmadı. Ayrıntı: $LOGS/api.log"
+curl -fsS "http://localhost:$API_PORT/api/v1/health" >/dev/null 2>&1 || fail "API açılmadı. Ayrıntı: $LOGS/api.log"
 
 say "4/5 Yönetim paneli başlatılıyor"
-VITE_API_URL="$API_URL/api/v1" pnpm --filter admin dev >"$LOGS/admin.log" 2>&1 &
+VITE_API_URL="$API_URL/api/v1" pnpm --filter admin exec vite --port "$PANEL_PORT" --strictPort >"$LOGS/admin.log" 2>&1 &
 PIDS+=("$!")
 
 say "5/5 Uygulama hazırlanıyor"
@@ -83,4 +91,4 @@ cat <<EOF
 
 EOF
 # İlk seferde @expo/ngrok kurulsun mu diye sorar: "Y" deyin
-EXPO_PUBLIC_API_URL="$API_URL/api/v1" pnpm --filter mobile exec expo start --tunnel --clear
+EXPO_PUBLIC_API_URL="$API_URL/api/v1" pnpm --filter mobile exec expo start --tunnel --clear --port "$METRO_PORT"

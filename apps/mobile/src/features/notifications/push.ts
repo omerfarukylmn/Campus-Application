@@ -1,21 +1,23 @@
 import Constants from 'expo-constants';
-import * as Notifications from 'expo-notifications';
+import type { NotificationResponse } from 'expo-notifications';
 import { type Href, useRootNavigationState, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { api } from '@/core/api/client';
 import { queryClient } from '@/core/api/query-client';
 import { notificationsKeys } from './api';
+import { getNotifications } from './native';
 
 /**
  * Telefon bildirimleri (Expo push) — Sahibi: Üye 3
  * Giriş yapılınca, izin verilmişse telefon sunucuya kaydedilir; çıkışta kaydı silinir.
  * Push adresi almak için EAS proje kimliği gerekir (app.json → extra.eas.projectId, `eas init` ekler);
  * yoksa veya izin verilmemişse sessizce geçilir, bildirimler yine uygulamadaki kutuda görünür.
+ * Expo Go (Android) push içermez; orada modül hiç yüklenmez (native.ts).
  */
-const supported = Platform.OS === 'ios' || Platform.OS === 'android';
+const Notifications = getNotifications();
 
-if (supported) {
+if (Notifications) {
   // Uygulama açıkken gelen bildirim de üstte görünsün
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -30,7 +32,7 @@ if (supported) {
 let registeredToken: string | null = null;
 
 async function getPushToken(): Promise<string | null> {
-  if (!supported) return null;
+  if (!Notifications) return null;
   const { status } = await Notifications.getPermissionsAsync();
   if (status !== 'granted') return null;
   if (Platform.OS === 'android') {
@@ -65,7 +67,7 @@ export async function unregisterPushDevice(): Promise<void> {
   await api.delete(`/notifications/devices/${encodeURIComponent(token)}`).catch(() => undefined);
 }
 
-function routeOf(response: Notifications.NotificationResponse | null): Href | null {
+function routeOf(response: NotificationResponse | null): Href | null {
   const route: unknown = response?.notification.request.content.data?.route;
   return typeof route === 'string' && route.startsWith('/') ? (route as Href) : null;
 }
@@ -83,7 +85,7 @@ export function usePushNotifications(signedIn: boolean) {
   }, [signedIn]);
 
   useEffect(() => {
-    if (!supported) return;
+    if (!Notifications) return;
     const subscription = Notifications.addNotificationReceivedListener(() => {
       void queryClient.invalidateQueries({ queryKey: notificationsKeys.all });
     });
@@ -91,8 +93,8 @@ export function usePushNotifications(signedIn: boolean) {
   }, []);
 
   useEffect(() => {
-    if (!supported || !navigationReady || !signedIn) return;
-    const open = (response: Notifications.NotificationResponse | null) => {
+    if (!Notifications || !navigationReady || !signedIn) return;
+    const open = (response: NotificationResponse | null) => {
       const route = routeOf(response);
       if (route) router.push(route);
       void queryClient.invalidateQueries({ queryKey: notificationsKeys.all });

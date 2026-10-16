@@ -1,8 +1,8 @@
-import * as Notifications from 'expo-notifications';
+import type { PermissionStatus } from 'expo-notifications';
 import { BellOff, BellRing } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Linking, Platform, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
 import { AppText, ListGroup, ListRow, Switch, useSnackbar } from '@/components/ui';
 import { useTheme } from '@/theme';
 import {
@@ -10,20 +10,27 @@ import {
   useNotificationSettings,
   useUpdateNotificationSettings,
 } from './api';
+import { getNotifications } from './native';
 import { registerPushDevice } from './push';
 import { CONFIGURABLE_TYPES, NOTIFICATION_STYLE } from './type-style';
 
-/** Telefonun bildirim izni; Ayarlar uygulamasından dönünce yeniden okunur */
+const Notifications = getNotifications();
+
+/**
+ * Telefonun bildirim izni; Ayarlar uygulamasından dönünce yeniden okunur.
+ * Push olmayan ortamda (Expo Go Android, web) durum null kalır ve izin satırı gösterilmez.
+ */
 function usePushPermission() {
-  const [status, setStatus] = useState<Notifications.PermissionStatus | null>(null);
+  const [status, setStatus] = useState<PermissionStatus | null>(null);
   const read = useCallback(() => {
+    if (!Notifications) return;
     Notifications.getPermissionsAsync()
       .then((result) => setStatus(result.status))
       .catch(() => setStatus(null));
   }, []);
 
   useEffect(() => {
-    if (Platform.OS === 'web') return;
+    if (!Notifications) return;
     read();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') read();
@@ -32,6 +39,7 @@ function usePushPermission() {
   }, [read]);
 
   const enable = async () => {
+    if (!Notifications) return;
     if (status === Notifications.PermissionStatus.UNDETERMINED) {
       const result = await Notifications.requestPermissionsAsync();
       setStatus(result.status);
@@ -55,7 +63,7 @@ export function NotificationSettingsGroup() {
   const update = useUpdateNotificationSettings();
   const permission = usePushPermission();
   const disabled = settings.data?.disabledTypes ?? [];
-  const granted = permission.status === Notifications.PermissionStatus.GRANTED;
+  const granted = permission.status === Notifications?.PermissionStatus.GRANTED;
 
   const toggle = (type: ConfigurableNotificationType, on: boolean) => {
     const disabledTypes = on ? disabled.filter((x) => x !== type) : [...disabled, type];
