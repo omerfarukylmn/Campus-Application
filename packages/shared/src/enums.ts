@@ -12,7 +12,10 @@ export const Role = {
   STUDENT: 'STUDENT',
   MODERATOR: 'MODERATOR',
   ADMIN: 'ADMIN',
-  /** Üniversite personeli (akademik/idari): yemekhanede personel fiyatı, profilde rozet */
+  /**
+   * Üniversite personeli (akademik/idari): kayıtta isimli adres personel olur. Kendi bölümünün
+   * öğrencilerine duyuru yazar; yemekhanede personel fiyatı, profilde rozet.
+   */
   STAFF: 'STAFF',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];

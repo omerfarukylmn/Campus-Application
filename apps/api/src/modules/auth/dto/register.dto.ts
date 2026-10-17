@@ -21,7 +21,11 @@ export class RegisterDto {
   @Length(AUTH_RULES.FULL_NAME_MIN_LENGTH, AUTH_RULES.FULL_NAME_MAX_LENGTH)
   fullName: string;
 
-  @ApiProperty({ example: 'ayse.yilmaz@firat.edu.tr', description: 'Yalnızca @firat.edu.tr' })
+  @ApiProperty({
+    example: '220260007@firat.edu.tr',
+    description:
+      'Yalnızca @firat.edu.tr. Numaralı adres (öğrenci no) öğrenci, isimli adres (ad.soyad) personel hesabı açar.',
+  })
   @Transform(trim)
   @IsEmail()
   @MaxLength(120)
@@ -37,7 +41,11 @@ export class RegisterDto {
   @IsUUID()
   departmentId?: string;
 
-  @ApiPropertyOptional({ enum: CLASS_YEARS, example: 'YEAR_3' })
+  @ApiPropertyOptional({
+    enum: CLASS_YEARS,
+    example: 'YEAR_3',
+    description: 'Yalnızca öğrencide; personel hesabında yok sayılır',
+  })
   @IsOptional()
   @IsIn(CLASS_YEARS)
   classYear?: ClassYear;

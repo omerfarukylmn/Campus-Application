@@ -22,7 +22,7 @@ const DUTY_COPY: Record<DutyKind, { title: (name: string) => string; how: string
 const ROLE_COPY: Partial<Record<Role, { name: string; how: string }>> = {
   STAFF: {
     name: 'Personel',
-    how: 'Yemekhane menüsünde personel fiyatını görürsün; profilinde personel rozeti çıkar.',
+    how: 'Uygulamada Profil → Bölüm duyurularım bölümünden kendi bölümünün öğrencilerine duyuru yazabilirsin (profilinde bölümün seçili olmalı). Yemekhane menüsünde personel fiyatını görürsün.',
   },
   MODERATOR: {
     name: 'Moderatör',

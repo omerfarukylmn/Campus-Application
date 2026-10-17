@@ -104,5 +104,26 @@
     },
     "draft": "Taslak",
     "publishedAt": "{{date}}"
+  },
+  "staff": {
+    "title": "Bölüm duyurularım",
+    "write": "Duyuru yaz",
+    "section": "Bölüm duyurularım",
+    "sectionHint": "{{department}} öğrencilerine duyuru yaz",
+    "sectionCount": "{{count}} duyuru · {{department}}",
+    "noDepartmentHint": "Önce profilinde bölümünü seç",
+    "emptyTitle": "Henüz duyuru yazmadın",
+    "emptyText": "Bölümünün öğrencilerine duyuru yaz; yayımlayınca “Bölümüm” sekmelerinde görünür.",
+    "audience": "Yalnızca bu bölümün öğrencileri görür",
+    "notifySwitch": "Bölüme bildirim gönder",
+    "noDepartmentTitle": "Önce bölümünü seç",
+    "noDepartmentText": "Bölüm duyurusu yazmak için profilinde bölümünü seçmelisin; duyurun o bölümün öğrencilerine gider.",
+    "chooseDepartment": "Bölümümü seç",
+    "departmentBadge": "Bölüm duyurusu",
+    "author": "Yayımlayan personel",
+    "authorOf": "Yayımlayan · {{department}}",
+    "fromStaff": "Bölümünden",
+    "fromSite": "Bölüm sitesinden",
+    "writtenBy": "Yazan: {{name}}"
   }
 }

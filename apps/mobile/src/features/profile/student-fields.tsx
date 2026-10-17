@@ -1,7 +1,7 @@
 import { CLASS_YEARS, type ClassYear } from '@kampus/shared';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Select } from '@/components/ui';
+import { AppText, Select } from '@/components/ui';
 import { useTheme } from '@/theme';
 import { useDepartments } from './api';
 
@@ -12,9 +12,12 @@ export interface StudentFieldsProps {
   onClassYearChange: (year: ClassYear) => void;
   departmentError?: string;
   classYearError?: string;
+  /** Personelde sınıf sorulmaz; bölüm tek başına tam genişlikte durur */
+  showClassYear?: boolean;
+  departmentHelper?: string;
 }
 
-/** Bölüm + sınıf seçimi yan yana (kayıt ve profil düzenleme) */
+/** Bölüm + sınıf seçimi yan yana (kayıt ve profil düzenleme); personelde yalnızca bölüm */
 export function StudentFields({
   departmentId,
   classYear,
@@ -22,6 +25,8 @@ export function StudentFields({
   onClassYearChange,
   departmentError,
   classYearError,
+  showClassYear = true,
+  departmentHelper,
 }: StudentFieldsProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
@@ -41,16 +46,23 @@ export function StudentFields({
           disabled={departments.isPending}
           error={departments.isError ? departments.error.message : departmentError}
         />
+        {departmentHelper ? (
+          <AppText variant="caption" muted style={{ marginTop: spacing.xs }}>
+            {departmentHelper}
+          </AppText>
+        ) : null}
       </View>
-      <View style={styles.year}>
-        <Select
-          label={t('profile.classYearLabel')}
-          options={yearOptions}
-          value={classYear}
-          onChange={onClassYearChange}
-          error={classYearError}
-        />
-      </View>
+      {showClassYear ? (
+        <View style={styles.year}>
+          <Select
+            label={t('profile.classYearLabel')}
+            options={yearOptions}
+            value={classYear}
+            onChange={onClassYearChange}
+            error={classYearError}
+          />
+        </View>
+      ) : null}
     </View>
   );
 }

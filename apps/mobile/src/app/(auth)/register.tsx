@@ -1,4 +1,4 @@
-import { type ClassYear, isUniversityEmail, isValidPassword } from '@kampus/shared';
+import { type ClassYear, isStudentEmail, isUniversityEmail, isValidPassword } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,11 @@ const FIELD_OF: Record<string, Field> = {
   DEPARTMENT_NOT_FOUND: 'department',
 };
 
-/** Kayıt — Sahibi: Üye 2. Başarılı olunca e-posta doğrulama ekranına geçer. */
+/**
+ * Kayıt — Sahibi: Üye 2. Başarılı olunca e-posta doğrulama ekranına geçer.
+ * Numaralı adres (220260007@) öğrenci, isimli adres (ad.soyad@) personel hesabı açar; personelde
+ * sınıf sorulmaz ve bölüm isteğe bağlıdır (seçerse bölümüne duyuru yazabilir).
+ */
 export default function RegisterScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -40,14 +44,15 @@ export default function RegisterScreen() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [banner, setBanner] = useState<string>();
   const [tries, setTries] = useState(0);
+  const staff = isUniversityEmail(email) && !isStudentEmail(email);
 
   const validate = (): Partial<Record<Field, string>> => {
     const next: Partial<Record<Field, string>> = {};
     if (fullName.trim().split(/\s+/).length < 2) next.fullName = t('auth.errors.fullName');
     if (!isUniversityEmail(email)) next.email = t('auth.errors.emailDomain');
     if (!isValidPassword(password)) next.password = t('auth.errors.passwordRule');
-    if (!departmentId) next.department = t('auth.errors.department');
-    if (!classYear) next.classYear = t('auth.errors.classYear');
+    if (!staff && !departmentId) next.department = t('auth.errors.department');
+    if (!staff && !classYear) next.classYear = t('auth.errors.classYear');
     if (!kvkk) next.kvkk = t('auth.errors.kvkk');
     return next;
   };
@@ -60,7 +65,14 @@ export default function RegisterScreen() {
     if (Object.keys(found).length > 0) return;
 
     register.mutate(
-      { fullName: fullName.trim(), email, password, departmentId, classYear, kvkkAccepted: kvkk },
+      {
+        fullName: fullName.trim(),
+        email,
+        password,
+        departmentId,
+        classYear: staff ? undefined : classYear,
+        kvkkAccepted: kvkk,
+      },
       {
         onSuccess: (sent) =>
           router.push({
@@ -110,7 +122,7 @@ export default function RegisterScreen() {
       />
       <TextField
         label={t('auth.email')}
-        placeholder={t('auth.emailPlaceholder')}
+        placeholder={t('auth.register.emailPlaceholder')}
         value={email}
         onChangeText={(v) => {
           setEmail(v);
@@ -122,6 +134,7 @@ export default function RegisterScreen() {
         autoComplete="email"
         textContentType="emailAddress"
         error={errors.email}
+        helper={staff ? t('auth.register.staffNotice') : undefined}
         shakeKey={tries}
       />
       <View style={{ gap: spacing.sm }}>
@@ -153,6 +166,8 @@ export default function RegisterScreen() {
         }}
         departmentError={errors.department}
         classYearError={errors.classYear}
+        showClassYear={!staff}
+        departmentHelper={staff ? t('auth.register.staffDepartment') : undefined}
       />
       <View>
         <Checkbox

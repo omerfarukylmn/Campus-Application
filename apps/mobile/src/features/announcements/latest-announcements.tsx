@@ -10,9 +10,17 @@ import { useDepartmentFeed, useLatestAnnouncements } from './api';
 import { CATEGORY_STYLE } from './category';
 import { useWebDay } from './web-day';
 
+/** Bölümün duyurusu: personelin uygulamadan yazdığı (app) ya da bölüm sitesindeki (web) */
+interface DepartmentRow {
+  kind: 'app' | 'web';
+  id: string;
+  title: string;
+  publishedAt: string;
+}
+
 /**
- * Anasayfadaki "Duyurular" bölümü: öğrencinin bölüm sitesinde duyuru varsa son 3 bölüm duyurusu,
- * yoksa (misafir, bölüm seçilmemiş, site yok) uygulamanın son 3 duyurusu.
+ * Anasayfadaki "Duyurular" bölümü: öğrencinin bölümünde duyuru varsa (personelin yazdığı ya da
+ * bölüm sitesindeki) son 3 bölüm duyurusu, yoksa (misafir, bölüm seçilmemiş) uygulamanın son 3 duyurusu.
  */
 export function LatestAnnouncements() {
   const { t } = useTranslation();
@@ -21,7 +29,19 @@ export function LatestAnnouncements() {
   const department = useDepartmentFeed(isSignedIn);
   const latest = useLatestAnnouncements(3);
   const webDay = useWebDay();
-  const departmentItems = department.data?.state === 'OK' ? department.data.items.slice(0, 3) : [];
+  const feed = department.data;
+  const departmentItems: DepartmentRow[] = feed
+    ? [
+        ...feed.announcements.flatMap((a) =>
+          a.publishedAt
+            ? [{ kind: 'app' as const, id: a.id, title: a.title, publishedAt: a.publishedAt }]
+            : [],
+        ),
+        ...feed.items.map((w) => ({ kind: 'web' as const, ...w })),
+      ]
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+        .slice(0, 3)
+    : [];
 
   if (isSignedIn && department.isPending) {
     return (
@@ -39,12 +59,16 @@ export function LatestAnnouncements() {
         {departmentItems.map((a) => (
           <ListRow
             key={a.id}
-            icon={GraduationCap}
-            tone="danger"
+            icon={a.kind === 'app' ? Megaphone : GraduationCap}
+            tone={a.kind === 'app' ? 'primary' : 'danger'}
             title={a.title}
             subtitle={t('announcements.homeDepartment', { name, day: webDay(a.publishedAt) })}
             onPress={() =>
-              router.push({ pathname: '/announcements/web/[id]', params: { id: a.id } })
+              router.push(
+                a.kind === 'app'
+                  ? { pathname: '/announcements/[id]', params: { id: a.id } }
+                  : { pathname: '/announcements/web/[id]', params: { id: a.id } },
+              )
             }
           />
         ))}

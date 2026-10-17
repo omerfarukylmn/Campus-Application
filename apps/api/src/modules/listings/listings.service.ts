@@ -298,6 +298,7 @@ export class ListingsService implements OnModuleInit, OnApplicationBootstrap, On
     origin: string,
     now = new Date(),
   ): Promise<ListingDto> {
+    assertMayPostKind(dto.kind, viewer);
     await this.assertBelowLimit(viewer.id, now);
     const fields = this.validate({
       kind: dto.kind,
@@ -524,4 +525,18 @@ export class ListingsService implements OnModuleInit, OnApplicationBootstrap, On
     });
     return new Set(rows.map((r) => r.listingId));
   }
+}
+
+/**
+ * Ev arkadaşı ilanı öğrenciye özeldir: personel (öğrenci rolü olmayan) veremez. Eşya ve kayıp
+ * eşya ilanını herkes verebilir. Yönetici her şeye erişir.
+ */
+function assertMayPostKind(kind: CreateListingDto['kind'], viewer: AuthUser): void {
+  if (kind !== 'ROOMMATE') return;
+  if (viewer.roles.includes(Role.STUDENT) || viewer.roles.includes(Role.ADMIN)) return;
+  throw new AppException(
+    ListingsErrorCode.LISTING_STUDENTS_ONLY,
+    'Ev arkadaşı ilanını yalnızca öğrenciler verebilir',
+    HttpStatus.FORBIDDEN,
+  );
 }

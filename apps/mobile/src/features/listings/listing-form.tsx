@@ -11,6 +11,7 @@ import {
   type LostType,
   normalizeTrMobile,
   parseTlToKurus,
+  Role,
   ROOMMATE_GENDERS,
   type RoommateGender,
 } from '@kampus/shared';
@@ -49,6 +50,7 @@ interface Errors {
  * İlan ver / düzenle formu — Sahibi: Üye 7 · Tasarım: design/make/src/kampus/Ads.tsx → AdForm
  * Tür (yalnızca yeni ilanda), fotoğraflar, başlık, açıklama, türe göre fiyat / kira payı / durum /
  * aranan kişi / kayıp-bulundu, konum ve iletişim tercihi. Kurallar sunucuyla aynıdır.
+ * Ev arkadaşı ilanı öğrenciye özeldir: personel yalnızca eşya ve kayıp eşya ilanı verir.
  */
 export function ListingForm({
   initial,
@@ -64,10 +66,15 @@ export function ListingForm({
   onSubmit: (input: CreateListingInput) => void;
 }) {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, hasRole } = useAuth();
   const { colors, spacing, radius } = useTheme();
   const editing = !!initial;
-  const [kind, setKind] = useState<ListingKind>(initial?.kind ?? initialKind);
+  const kinds: readonly ListingKind[] = hasRole(Role.STUDENT)
+    ? LISTING_KINDS
+    : LISTING_KINDS.filter((value) => value !== 'ROOMMATE');
+  const [kind, setKind] = useState<ListingKind>(
+    initial?.kind ?? (kinds.includes(initialKind) ? initialKind : 'ITEM'),
+  );
   const [photos, setPhotos] = useState<string[]>(initial?.photos ?? []);
   const [uploading, setUploading] = useState(false);
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -158,7 +165,7 @@ export function ListingForm({
           <View style={{ gap: spacing.sm }}>
             <AppText variant="label">{t('listings.form.kind')}</AppText>
             <View style={[styles.row, { gap: spacing.sm }]}>
-              {LISTING_KINDS.map((value) => {
+              {kinds.map((value) => {
                 const Icon = LISTING_KIND_ICON[value];
                 const selected = kind === value;
                 return (

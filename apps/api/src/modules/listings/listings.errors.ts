@@ -10,4 +10,6 @@ export const ListingsErrorCode = {
   /** Türe göre zorunlu alan eksik ya da fazla (fiyat, durum, kayıp/bulundu ...) */
   LISTING_INVALID: 'LISTING_INVALID',
   LISTING_OWN: 'LISTING_OWN',
+  /** Ev arkadaşı ilanı yalnızca öğrencilere açık (personel veremez) */
+  LISTING_STUDENTS_ONLY: 'LISTING_STUDENTS_ONLY',
 } as const;

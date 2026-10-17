@@ -7,8 +7,8 @@
     "ADMIN": "Yönetici"
   },
   "descriptions": {
-    "STUDENT": "Uygulamanın bütün öğrenci özellikleri",
-    "STAFF": "Yemekhanede personel fiyatı, profilde personel rozeti",
+    "STUDENT": "İlan verir, etkinliğe katılır, yorum yapar; kayıtta numaralı adres",
+    "STAFF": "Bölümüne duyuru yazar, yemekhanede personel fiyatı; kayıtta isimli adres",
     "MODERATOR": "Onay bekleyenleri ve şikayetleri yönetir",
     "ADMIN": "Her şeye erişir: duyurular, üyeler, panel"
   },

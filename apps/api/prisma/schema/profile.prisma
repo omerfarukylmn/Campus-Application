@@ -37,7 +37,9 @@ model Department {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
-  profiles Profile[]
+  profiles      Profile[]
+  /// Bu bölümün personelinin yazdığı duyurular (announcements)
+  announcements Announcement[]
 
   @@index([isActive, faculty])
   @@map("departments")

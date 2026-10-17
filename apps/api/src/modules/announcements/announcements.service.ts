@@ -7,7 +7,13 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { foldSearchText } from '@kampus/shared';
-import { AppException, AuditService, Paginated, toOrderBy } from '../../common/index.js';
+import {
+  AppException,
+  AuditService,
+  Paginated,
+  type PaginationQueryDto,
+  toOrderBy,
+} from '../../common/index.js';
 import type { Announcement, Prisma } from '../../generated/prisma/client.js';
 import { NotificationType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -16,6 +22,8 @@ import { AnnouncementsErrorCode } from './announcements.errors.js';
 import {
   type AnnouncementAdminDto,
   type AnnouncementDto,
+  announcementInclude,
+  type AnnouncementRecord,
   type AnnouncementStatus,
   type AnnouncementSummaryDto,
   excerptOf,
@@ -28,6 +36,10 @@ import type {
   AdminListAnnouncementsQueryDto,
   ListAnnouncementsQueryDto,
 } from './dto/list-announcements-query.dto.js';
+import type {
+  CreateStaffAnnouncementDto,
+  UpdateStaffAnnouncementDto,
+} from './dto/staff-announcement.dto.js';
 import type { UpdateAnnouncementDto } from './dto/update-announcement.dto.js';
 
 const SORTABLE_FIELDS = ['createdAt', 'publishedAt', 'title'] as const;
@@ -43,6 +55,16 @@ export function visibleWhere(now = new Date()): Prisma.AnnouncementWhereInput {
     publishedAt: { lte: now },
     OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
   };
+}
+
+/** Herkese açık (bölüm duyurusu olmayan) ve şu an görünen duyurular: Üniversite sekmesi, anasayfa */
+export function generalWhere(now = new Date()): Prisma.AnnouncementWhereInput {
+  return { ...visibleWhere(now), departmentId: null };
+}
+
+/** Bir bölümün şu an görünen duyuruları (Bölümüm sekmesi) */
+export function departmentWhere(departmentId: string, now = new Date()) {
+  return { ...visibleWhere(now), departmentId } satisfies Prisma.AnnouncementWhereInput;
 }
 
 function statusWhere(status: AnnouncementStatus, now: Date): Prisma.AnnouncementWhereInput {
@@ -63,9 +85,11 @@ const toDate = (value: string | null | undefined): Date | null | undefined =>
 
 /**
  * Duyurular. Sahibi: Üye 1
- * Yayın tarihi gelecekte olan duyuru o an geldiğinde kendiliğinden listede görünür; "bildirim gönder"
- * seçiliyse yayına girdiği dakika herkese bildirim gider (her sunucu dakikada bir kontrol eder,
- * aynı duyuru iki kez gönderilmez).
+ * Yönetici herkese duyuru yayımlar; personel kendi bölümünün öğrencilerine yazar (bölüm duyurusu:
+ * yalnızca o bölümün "Bölümüm" sekmesinde görünür). Yayın tarihi gelecekte olan duyuru o an
+ * geldiğinde kendiliğinden listede görünür; "bildirim gönder" seçiliyse yayına girdiği dakika
+ * bildirim gider: bölüm duyurusunda o bölümün öğrencilerine, değilse herkese (her sunucu dakikada
+ * bir kontrol eder, aynı duyuru iki kez gönderilmez).
  */
 @Injectable()
 export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDestroy {
@@ -97,7 +121,7 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
 
   async list(query: ListAnnouncementsQueryDto): Promise<Paginated<AnnouncementSummaryDto>> {
     const where: Prisma.AnnouncementWhereInput = {
-      ...visibleWhere(),
+      ...generalWhere(),
       ...(query.category ? { category: query.category } : {}),
     };
     const [items, total] = await Promise.all([
@@ -115,6 +139,7 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
   async findPublished(id: string): Promise<AnnouncementDto> {
     const announcement = await this.prisma.announcement.findFirst({
       where: { id, ...visibleWhere() },
+      include: announcementInclude,
     });
     if (!announcement) throw notFound();
     return toAnnouncementDto(announcement);
@@ -147,7 +172,13 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
     };
     const orderBy = toOrderBy(query.sort, SORTABLE_FIELDS, { createdAt: 'desc' });
     const [items, total] = await Promise.all([
-      this.prisma.announcement.findMany({ where, orderBy, skip: query.skip, take: query.limit }),
+      this.prisma.announcement.findMany({
+        where,
+        orderBy,
+        skip: query.skip,
+        take: query.limit,
+        include: announcementInclude,
+      }),
       this.prisma.announcement.count({ where }),
     ]);
     return Paginated.of(items.map(toAnnouncementAdminDto), total, query);
@@ -172,6 +203,7 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
         notify: dto.notify ?? false,
         searchText: searchTextOf(dto.title, dto.unit, dto.body),
       },
+      include: announcementInclude,
     });
     await this.audit.log({
       actorId,
@@ -187,7 +219,95 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
     dto: UpdateAnnouncementDto,
     actorId: string,
   ): Promise<AnnouncementAdminDto> {
-    const current = await this.getOrThrow(id);
+    return this.write(await this.getOrThrow(id), dto, actorId, 'announcements.update');
+  }
+
+  async remove(id: string, actorId: string): Promise<void> {
+    await this.getOrThrow(id);
+    await this.softDelete(id, actorId, 'announcements.delete');
+  }
+
+  // ---------------------------------------------------------------- personel (bölüm duyurusu)
+
+  /** Personelin yazdığı duyurular (taslaklar dahil), en yeniler önce */
+  async mine(userId: string, query: PaginationQueryDto): Promise<Paginated<AnnouncementAdminDto>> {
+    const where: Prisma.AnnouncementWhereInput = { authorId: userId, deletedAt: null };
+    const [items, total] = await Promise.all([
+      this.prisma.announcement.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: query.skip,
+        take: query.limit,
+        include: announcementInclude,
+      }),
+      this.prisma.announcement.count({ where }),
+    ]);
+    return Paginated.of(items.map(toAnnouncementAdminDto), total, query);
+  }
+
+  /**
+   * Personel bölüm duyurusu yazar: birim = profilindeki bölümün adı, duyuru o bölümün
+   * "Bölümüm" sekmesinde görünür ve bildirim yalnızca o bölümün öğrencilerine gider.
+   */
+  async createForStaff(
+    dto: CreateStaffAnnouncementDto,
+    authorId: string,
+  ): Promise<AnnouncementAdminDto> {
+    const department = await this.departmentOf(authorId);
+    const publishedAt = toDate(dto.publishedAt) ?? null;
+    const expiresAt = toDate(dto.expiresAt) ?? null;
+    assertDates(publishedAt, expiresAt);
+
+    const announcement = await this.prisma.announcement.create({
+      data: {
+        title: dto.title,
+        body: dto.body,
+        category: dto.category,
+        unit: department.name,
+        publishedAt,
+        expiresAt,
+        keyDates: toJson(dto.keyDates ?? []),
+        attachments: toJson(dto.attachments ?? []),
+        notify: dto.notify ?? false,
+        searchText: searchTextOf(dto.title, department.name, dto.body),
+        authorId,
+        departmentId: department.id,
+      },
+      include: announcementInclude,
+    });
+    await this.audit.log({
+      actorId: authorId,
+      action: 'announcements.staff.create',
+      targetType: 'ANNOUNCEMENT',
+      targetId: announcement.id,
+      meta: { departmentId: department.id },
+    });
+    return this.afterSave(announcement);
+  }
+
+  async updateForStaff(
+    id: string,
+    dto: UpdateStaffAnnouncementDto,
+    userId: string,
+  ): Promise<AnnouncementAdminDto> {
+    const current = await this.getOwned(id, userId);
+    return this.write(current, dto, userId, 'announcements.staff.update');
+  }
+
+  async removeForStaff(id: string, userId: string): Promise<void> {
+    await this.getOwned(id, userId);
+    await this.softDelete(id, userId, 'announcements.staff.delete');
+  }
+
+  // ---------------------------------------------------------------- ortak
+
+  private async write(
+    current: AnnouncementRecord,
+    dto: UpdateAnnouncementDto,
+    actorId: string,
+    action: string,
+  ): Promise<AnnouncementAdminDto> {
+    const id = current.id;
     const publishedAt = toDate(dto.publishedAt);
     const expiresAt = toDate(dto.expiresAt);
     assertDates(
@@ -213,25 +333,15 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
         notify: dto.notify,
         searchText: searchTextOf(title, unit, body),
       },
+      include: announcementInclude,
     });
-    await this.audit.log({
-      actorId,
-      action: 'announcements.update',
-      targetType: 'ANNOUNCEMENT',
-      targetId: id,
-    });
+    await this.audit.log({ actorId, action, targetType: 'ANNOUNCEMENT', targetId: id });
     return this.afterSave(announcement);
   }
 
-  async remove(id: string, actorId: string): Promise<void> {
-    await this.getOrThrow(id);
+  private async softDelete(id: string, actorId: string, action: string): Promise<void> {
     await this.prisma.announcement.update({ where: { id }, data: { deletedAt: new Date() } });
-    await this.audit.log({
-      actorId,
-      action: 'announcements.delete',
-      targetType: 'ANNOUNCEMENT',
-      targetId: id,
-    });
+    await this.audit.log({ actorId, action, targetType: 'ANNOUNCEMENT', targetId: id });
   }
 
   /**
@@ -258,18 +368,26 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
         data: { notifiedAt: now },
       });
       if (count === 0) continue;
-      await this.notifications.broadcast({
+      const input = {
         type: NotificationType.ANNOUNCEMENT,
         title: announcement.title,
         body: `${announcement.unit} · ${excerptOf(announcement.body, 100)}`,
         route: `/announcements/${announcement.id}`,
-      });
+      };
+      // Bölüm duyurusu yalnızca o bölümün öğrencilerine gider
+      await (announcement.departmentId
+        ? this.notifications.notifyDepartmentStudents(
+            announcement.departmentId,
+            input,
+            announcement.authorId,
+          )
+        : this.notifications.broadcast(input));
       sent += 1;
     }
     return sent;
   }
 
-  private async afterSave(announcement: Announcement): Promise<AnnouncementAdminDto> {
+  private async afterSave(announcement: AnnouncementRecord): Promise<AnnouncementAdminDto> {
     if (announcement.notify && !announcement.notifiedAt) {
       const sent = await this.dispatchDue();
       if (sent > 0) return toAnnouncementAdminDto(await this.getOrThrow(announcement.id));
@@ -277,12 +395,41 @@ export class AnnouncementsService implements OnApplicationBootstrap, OnModuleDes
     return toAnnouncementAdminDto(announcement);
   }
 
-  private async getOrThrow(id: string): Promise<Announcement> {
+  private async getOrThrow(id: string): Promise<AnnouncementRecord> {
     const announcement = await this.prisma.announcement.findFirst({
       where: { id, deletedAt: null },
+      include: announcementInclude,
     });
     if (!announcement) throw notFound();
     return announcement;
+  }
+
+  /** Personel yalnızca kendi yazdığı duyuruyu düzenler */
+  private async getOwned(id: string, userId: string): Promise<AnnouncementRecord> {
+    const announcement = await this.getOrThrow(id);
+    if (announcement.authorId !== userId) {
+      throw new AppException(
+        AnnouncementsErrorCode.ANNOUNCEMENT_FORBIDDEN,
+        'Yalnızca kendi yazdığın duyuruyu düzenleyebilirsin',
+        HttpStatus.FORBIDDEN,
+      );
+    }
+    return announcement;
+  }
+
+  /** Personelin profilindeki bölüm; seçilmemişse bölüm duyurusu yazılamaz */
+  private async departmentOf(userId: string): Promise<{ id: string; name: string }> {
+    const profile = await this.prisma.profile.findUnique({
+      where: { userId },
+      select: { department: { select: { id: true, name: true } } },
+    });
+    if (!profile?.department) {
+      throw new AppException(
+        AnnouncementsErrorCode.ANNOUNCEMENT_NO_DEPARTMENT,
+        'Bölüm duyurusu yazmak için önce profilinde bölümünü seç',
+      );
+    }
+    return profile.department;
   }
 }
 

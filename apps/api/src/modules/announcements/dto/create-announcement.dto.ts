@@ -94,7 +94,11 @@ export class CreateAnnouncementDto {
   @Type(() => AttachmentInput)
   attachments?: AttachmentInput[];
 
-  @ApiPropertyOptional({ default: false, description: 'Yayına girince herkese bildirim gönder' })
+  @ApiPropertyOptional({
+    default: false,
+    description:
+      'Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)',
+  })
   @IsOptional()
   @IsBoolean()
   notify?: boolean;

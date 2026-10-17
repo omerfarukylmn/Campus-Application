@@ -1,6 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import type { Announcement } from '../../../generated/prisma/client.js';
+import type { Announcement, Prisma } from '../../../generated/prisma/client.js';
 import { AnnouncementCategory } from '../../../generated/prisma/enums.js';
+
+/** Ayrıntıda yazan kişi ve hedef bölüm de okunur */
+export const announcementInclude = {
+  author: { select: { id: true, fullName: true, deletedAt: true } },
+  department: { select: { id: true, name: true } },
+} satisfies Prisma.AnnouncementInclude;
+
+export type AnnouncementRecord = Prisma.AnnouncementGetPayload<{
+  include: typeof announcementInclude;
+}>;
 
 export const ANNOUNCEMENT_CATEGORIES = Object.values(AnnouncementCategory);
 
@@ -44,6 +54,24 @@ export class AnnouncementSummaryDto {
   publishedAt: string | null;
 }
 
+/** Duyuruyu yazan personel */
+export class AnnouncementAuthorDto {
+  @ApiProperty({ format: 'uuid' })
+  id: string;
+
+  @ApiProperty({ example: 'Deniz Aydın' })
+  fullName: string;
+}
+
+/** Bölüm duyurusunun hedef bölümü */
+export class AnnouncementDepartmentDto {
+  @ApiProperty({ format: 'uuid' })
+  id: string;
+
+  @ApiProperty({ example: 'Bilgisayar Mühendisliği' })
+  name: string;
+}
+
 /** Duyuru detayı */
 export class AnnouncementDto extends AnnouncementSummaryDto {
   @ApiProperty({ description: 'Düz metin; paragraflar boş satırla ayrılır' })
@@ -57,6 +85,20 @@ export class AnnouncementDto extends AnnouncementSummaryDto {
 
   @ApiProperty({ type: String, format: 'date-time', nullable: true })
   expiresAt: string | null;
+
+  @ApiProperty({
+    type: AnnouncementAuthorDto,
+    nullable: true,
+    description: 'Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş',
+  })
+  author: AnnouncementAuthorDto | null;
+
+  @ApiProperty({
+    type: AnnouncementDepartmentDto,
+    nullable: true,
+    description: 'Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür',
+  })
+  department: AnnouncementDepartmentDto | null;
 }
 
 export const ANNOUNCEMENT_STATUSES = ['DRAFT', 'SCHEDULED', 'PUBLISHED', 'EXPIRED'] as const;
@@ -67,7 +109,10 @@ export class AnnouncementAdminDto extends AnnouncementDto {
   @ApiProperty({ enum: ANNOUNCEMENT_STATUSES, enumName: 'AnnouncementStatus' })
   status: AnnouncementStatus;
 
-  @ApiProperty({ description: 'Yayına girince herkese bildirim gönderilir' })
+  @ApiProperty({
+    description:
+      'Yayına girince bildirim gönderilir: bölüm duyurusunda o bölümün öğrencilerine, değilse herkese',
+  })
   notify: boolean;
 
   @ApiProperty({ type: String, format: 'date-time', nullable: true })
@@ -116,17 +161,21 @@ export function toAnnouncementSummaryDto(announcement: Announcement): Announceme
   };
 }
 
-export function toAnnouncementDto(announcement: Announcement): AnnouncementDto {
+export function toAnnouncementDto(announcement: AnnouncementRecord): AnnouncementDto {
+  const { author, department } = announcement;
   return {
     ...toAnnouncementSummaryDto(announcement),
     body: announcement.body,
     keyDates: asList<KeyDateDto>(announcement.keyDates),
     attachments: asList<AttachmentDto>(announcement.attachments),
     expiresAt: announcement.expiresAt?.toISOString() ?? null,
+    // Hesabını silen kişinin adı gösterilmez
+    author: author && !author.deletedAt ? { id: author.id, fullName: author.fullName } : null,
+    department: department ? { id: department.id, name: department.name } : null,
   };
 }
 
-export function toAnnouncementAdminDto(announcement: Announcement): AnnouncementAdminDto {
+export function toAnnouncementAdminDto(announcement: AnnouncementRecord): AnnouncementAdminDto {
   return {
     ...toAnnouncementDto(announcement),
     status: statusOf(announcement),

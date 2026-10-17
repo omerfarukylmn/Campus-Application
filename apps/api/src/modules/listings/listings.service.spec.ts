@@ -116,6 +116,22 @@ describe('ListingsService', () => {
     });
   });
 
+  it('ev arkadaşı ilanını personel veremez (öğrenciye özel)', async () => {
+    const { prisma, service } = setup();
+    const roommate = {
+      kind: 'ROOMMATE' as const,
+      title: 'Ev arkadaşı aranıyor',
+      location: 'Üniversite Mahallesi',
+      priceKurus: 300000,
+      roommateGender: 'ANY' as const,
+      contactMethod: 'EMAIL' as const,
+    };
+    await expect(
+      service.create(roommate, { id: 'p', roles: ['STAFF'] }, 'http://x', now),
+    ).rejects.toMatchObject({ code: ListingsErrorCode.LISTING_STUDENTS_ONLY });
+    expect(prisma.listing.count).not.toHaveBeenCalled();
+  });
+
   it('süresi dolacak ilana bir kez hatırlatma (aynı anda çalışan ikinci sunucu göndermez)', async () => {
     const { prisma, notifications, service } = setup();
     prisma.listing.findMany.mockResolvedValue([

@@ -85,6 +85,25 @@ export class NotificationsService implements OnModuleInit {
     );
   }
 
+  /**
+   * Bir bölümün öğrencilerine gönderir (personelin bölüm duyurusu). Profilinde o bölüm seçili ve
+   * öğrenci rolü olanlara gider; duyuruyu yazan kişiye gitmez.
+   */
+  notifyDepartmentStudents(
+    departmentId: string,
+    input: NotifyInput,
+    exceptUserId?: string | null,
+  ): Promise<number> {
+    return this.deliver(
+      {
+        profile: { departmentId },
+        roles: { some: { role: Role.STUDENT } },
+        ...(exceptUserId ? { id: { not: exceptUserId } } : {}),
+      },
+      input,
+    );
+  }
+
   /** Bütün etkin kullanıcılara gönderir (duyuru, sistem bildirimi). */
   broadcast(input: NotifyInput): Promise<number> {
     return this.deliver({}, input);

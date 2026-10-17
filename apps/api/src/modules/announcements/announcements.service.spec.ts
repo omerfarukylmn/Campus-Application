@@ -1,6 +1,6 @@
 import type { ConfigService } from '@nestjs/config';
 import type { AuditService } from '../../common/index.js';
-import type { Announcement } from '../../generated/prisma/client.js';
+import type { AnnouncementRecord } from './dto/announcement.dto.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
 import { AnnouncementsErrorCode } from './announcements.errors.js';
@@ -9,7 +9,7 @@ import { excerptOf, statusOf } from './dto/announcement.dto.js';
 import type { ListAnnouncementsQueryDto } from './dto/list-announcements-query.dto.js';
 
 const now = new Date('2026-11-21T09:00:00Z');
-const base: Announcement = {
+const base: AnnouncementRecord = {
   id: 'a1',
   title: 'Final sınav programı açıklandı',
   body: 'Final sınavları 5–16 Ocak tarihleri arasında yapılacak.\n\nEkteki programa bakınız.',
@@ -23,9 +23,25 @@ const base: Announcement = {
   notify: false,
   notifiedAt: null,
   searchText: '',
+  authorId: null,
+  departmentId: null,
+  author: null,
+  department: null,
   createdAt: now,
   updatedAt: now,
   deletedAt: null,
+};
+
+const computer = { id: 'd1', name: 'Bilgisayar Mühendisliği' };
+const staffAnnouncement: AnnouncementRecord = {
+  ...base,
+  id: 'a2',
+  unit: computer.name,
+  isPinned: false,
+  authorId: 'p1',
+  departmentId: computer.id,
+  author: { id: 'p1', fullName: 'Deniz Aydın', deletedAt: null },
+  department: computer,
 };
 
 const defined = (data: object) =>
@@ -41,9 +57,15 @@ function setup() {
       update: vi.fn(async ({ data }) => ({ ...base, ...defined(data) })),
       updateMany: vi.fn().mockResolvedValue({ count: 1 }),
     },
+    profile: {
+      findUnique: vi.fn().mockResolvedValue({ department: computer }),
+    },
   };
   const audit = { log: vi.fn() };
-  const notifications = { broadcast: vi.fn().mockResolvedValue(120) };
+  const notifications = {
+    broadcast: vi.fn().mockResolvedValue(120),
+    notifyDepartmentStudents: vi.fn().mockResolvedValue(40),
+  };
   const config = { get: vi.fn().mockReturnValue('test') };
   const service = new AnnouncementsService(
     prisma as unknown as PrismaService,
@@ -68,7 +90,8 @@ describe('AnnouncementsService', () => {
     const page = await service.list(query as ListAnnouncementsQueryDto);
 
     const args = prisma.announcement.findMany.mock.calls[0][0];
-    expect(args.where).toMatchObject({ deletedAt: null, category: 'ACADEMIC' });
+    // Bölüm duyuruları genel listede yok (yalnızca o bölümün "Bölümüm" sekmesinde)
+    expect(args.where).toMatchObject({ deletedAt: null, departmentId: null, category: 'ACADEMIC' });
     expect(args.where.publishedAt.lte).toBeInstanceOf(Date);
     expect(args.orderBy).toEqual([{ isPinned: 'desc' }, { publishedAt: 'desc' }]);
     expect(page.items[0]).toMatchObject({
@@ -139,6 +162,88 @@ describe('AnnouncementsService', () => {
     expect(prisma.announcement.update.mock.calls[0][0].data.searchText).toBe(
       searchTextOf(base.title, 'SKS', base.body),
     );
+  });
+});
+
+describe('AnnouncementsService — personel bölüm duyurusu', () => {
+  const input = {
+    title: 'Veri Yapıları ara sınav salonları',
+    body: 'Ara sınav salon listesi bölüm panosuna asıldı; öğrenci numarana göre salonunu kontrol et.',
+    category: 'ACADEMIC' as const,
+    notify: true,
+  };
+
+  it('birim ve hedef bölüm profilden gelir, sabitlenmez; yazan kişi kaydedilir', async () => {
+    const { prisma, service } = setup();
+    prisma.announcement.create.mockImplementation(async ({ data }) => ({
+      ...staffAnnouncement,
+      ...data,
+      notifiedAt: null,
+    }));
+    // Yayın tarihi verilmedi (taslak): bildirim sırası boş
+    prisma.announcement.findMany.mockResolvedValue([]);
+    const saved = await service.createForStaff(input, 'p1');
+
+    expect(prisma.announcement.create.mock.calls[0][0].data).toMatchObject({
+      unit: 'Bilgisayar Mühendisliği',
+      authorId: 'p1',
+      departmentId: 'd1',
+      notify: true,
+    });
+    expect(prisma.announcement.create.mock.calls[0][0].data.isPinned).toBeUndefined();
+    expect(saved).toMatchObject({
+      author: { id: 'p1', fullName: 'Deniz Aydın' },
+      department: { id: 'd1', name: 'Bilgisayar Mühendisliği' },
+    });
+  });
+
+  it('profilinde bölüm yoksa yazamaz', async () => {
+    const { prisma, service } = setup();
+    prisma.profile.findUnique.mockResolvedValue({ department: null });
+    await expect(service.createForStaff(input, 'p1')).rejects.toMatchObject({
+      code: AnnouncementsErrorCode.ANNOUNCEMENT_NO_DEPARTMENT,
+    });
+    expect(prisma.announcement.create).not.toHaveBeenCalled();
+  });
+
+  it('başkasının duyurusunu düzenleyemez ve kaldıramaz (403)', async () => {
+    const { prisma, service } = setup();
+    prisma.announcement.findFirst.mockResolvedValue(staffAnnouncement);
+    await expect(
+      service.updateForStaff('a2', { title: 'Yeni başlık' }, 'p9'),
+    ).rejects.toMatchObject({ code: AnnouncementsErrorCode.ANNOUNCEMENT_FORBIDDEN });
+    await expect(service.removeForStaff('a2', 'p9')).rejects.toMatchObject({
+      code: AnnouncementsErrorCode.ANNOUNCEMENT_FORBIDDEN,
+    });
+    expect(prisma.announcement.update).not.toHaveBeenCalled();
+
+    await service.removeForStaff('a2', 'p1');
+    expect(prisma.announcement.update).toHaveBeenCalledWith({
+      where: { id: 'a2' },
+      data: { deletedAt: expect.any(Date) },
+    });
+  });
+
+  it('bölüm duyurusunun bildirimi yalnızca o bölümün öğrencilerine gider', async () => {
+    const { prisma, notifications, service } = setup();
+    prisma.announcement.findMany.mockResolvedValue([{ ...staffAnnouncement, notify: true }]);
+
+    expect(await service.dispatchDue(now)).toBe(1);
+    expect(notifications.broadcast).not.toHaveBeenCalled();
+    expect(notifications.notifyDepartmentStudents).toHaveBeenCalledWith(
+      'd1',
+      expect.objectContaining({ type: 'ANNOUNCEMENT', route: '/announcements/a2' }),
+      'p1',
+    );
+  });
+
+  it('yazdıklarım: yalnızca kendi duyuruları, taslaklar dahil', async () => {
+    const { prisma, service } = setup();
+    await service.mine('p1', { page: 1, limit: 20, skip: 0 } as never);
+    expect(prisma.announcement.findMany.mock.calls[0][0].where).toEqual({
+      authorId: 'p1',
+      deletedAt: null,
+    });
   });
 });
 

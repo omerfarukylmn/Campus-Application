@@ -68,20 +68,35 @@ const codeOf = (promise: Promise<unknown>) =>
   );
 
 describe('AuthService.register', () => {
-  it('yeni öğrenci hesabı açar, STUDENT rolü verir ve kod gönderir', async () => {
+  it('numaralı adresle öğrenci hesabı açar, STUDENT rolü verir ve kod gönderir', async () => {
     const { prisma, codes, service } = setup();
-    const result = await service.register(registerDto);
+    const result = await service.register({
+      ...registerDto,
+      email: ' 220260007@FIRAT.edu.tr ',
+      classYear: 'YEAR_3',
+    });
 
-    expect(result.email).toBe('ayse.yilmaz@firat.edu.tr');
+    expect(result.email).toBe('220260007@firat.edu.tr');
     const data = prisma.user.create.mock.calls[0]![0].data;
     expect(data).toMatchObject({
-      email: 'ayse.yilmaz@firat.edu.tr',
+      email: '220260007@firat.edu.tr',
       roles: { create: { role: Role.STUDENT } },
-      profile: { create: { departmentId: null, classYear: null } },
+      profile: { create: { departmentId: null, classYear: 'YEAR_3' } },
     });
     expect(data.passwordHash).not.toContain('kampus2026');
     expect(codes.issue).toHaveBeenCalledWith(expect.anything(), 'VERIFY_EMAIL', {
       reuseRecent: true,
+    });
+  });
+
+  it('isimli adresle (ad.soyad@) personel hesabı açar; sınıf tutulmaz', async () => {
+    const { prisma, service } = setup();
+    const result = await service.register({ ...registerDto, classYear: 'YEAR_3' });
+
+    expect(result.email).toBe('ayse.yilmaz@firat.edu.tr');
+    expect(prisma.user.create.mock.calls[0]![0].data).toMatchObject({
+      roles: { create: { role: Role.STAFF } },
+      profile: { create: { departmentId: null, classYear: null } },
     });
   });
 

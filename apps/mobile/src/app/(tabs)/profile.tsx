@@ -2,6 +2,7 @@ import { RefreshControl, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { ErrorState, Skeleton, useTabBarSpace } from '@/components/ui';
 import { useAuth } from '@/core/auth/use-auth';
+import { MyAnnouncementsSection } from '@/features/announcements/my-announcements-section';
 import { ManagedBusinesses } from '@/features/campaigns/managed-businesses';
 import { MyCommentsSection } from '@/features/comments/my-comments-section';
 import { ManagedCommunities } from '@/features/communities/managed-communities';
@@ -16,9 +17,9 @@ import { useTheme } from '@/theme';
 
 /**
  * Profil sekmesi — Sahibi: Üye 2
- * Giriş yapılmadıysa misafir ekranı. Moderatör ve yöneticiye "Yönetim", topluluk yöneticisine
- * "Yönettiğim topluluklar", işletme sahibine "İşletmelerim", yurt yetkilisine "Yurtlarım" görünür;
- * herkese "İlanlarım", yorum yazana "Yorumlarım".
+ * Giriş yapılmadıysa misafir ekranı. Moderatör ve yöneticiye "Yönetim", personele "Bölüm
+ * duyurularım", topluluk yöneticisine "Yönettiğim topluluklar", işletme sahibine "İşletmelerim",
+ * yurt yetkilisine "Yurtlarım" görünür; herkese "İlanlarım", yorum yazana "Yorumlarım".
  */
 export default function ProfileScreen() {
   const { isSignedIn } = useAuth();
@@ -79,6 +80,7 @@ function SignedInProfile() {
       />
       <View style={{ marginTop: spacing.lg, gap: spacing.xl }}>
         <AdminSection />
+        <MyAnnouncementsSection />
         <ManagedCommunities />
         <ManagedBusinesses />
         <ManagedDorms />

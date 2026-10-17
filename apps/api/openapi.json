@@ -383,7 +383,125 @@
             }
           }
         },
-        "summary": "Yayındaki duyurular: önce sabitlenenler, sonra en yeniler",
+        "summary": "Herkese açık duyurular: önce sabitlenenler, sonra en yeniler (bölüm duyuruları hariç)",
+        "tags": [
+          "announcements"
+        ]
+      },
+      "post": {
+        "description": "Birim ve hedef bölüm profildeki bölümden gelir (seçilmemişse 400 ANNOUNCEMENT_NO_DEPARTMENT). Duyuru yalnızca o bölümün \"Bölümüm\" sekmesinde görünür; bildirim o bölümün öğrencilerine gider.",
+        "operationId": "AnnouncementsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStaffAnnouncementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Personel: bölüm duyurusu yaz",
+        "tags": [
+          "announcements"
+        ]
+      }
+    },
+    "/api/v1/announcements/mine": {
+      "get": {
+        "operationId": "AnnouncementsController_mine",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alan adı; azalan sıra için başına - koyun",
+            "schema": {
+              "example": "-createdAt",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnnouncementAdminDto"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMetaDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Personel: yazdığım bölüm duyuruları (taslaklar dahil)",
         "tags": [
           "announcements"
         ]
@@ -423,6 +541,85 @@
           }
         },
         "summary": "Duyuru detayı",
+        "tags": [
+          "announcements"
+        ]
+      },
+      "patch": {
+        "operationId": "AnnouncementsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStaffAnnouncementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AnnouncementAdminDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Personel: kendi duyurumu güncelle",
+        "tags": [
+          "announcements"
+        ]
+      },
+      "delete": {
+        "operationId": "AnnouncementsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Personel: kendi duyurumu yayından kaldır",
         "tags": [
           "announcements"
         ]
@@ -9784,74 +9981,38 @@
           "url"
         ]
       },
-      "AnnouncementDto": {
+      "AnnouncementAuthorDto": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid"
           },
-          "title": {
+          "fullName": {
             "type": "string",
-            "example": "Güz dönemi final sınav programı açıklandı"
-          },
-          "excerpt": {
-            "type": "string",
-            "example": "Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak."
-          },
-          "category": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnnouncementCategory"
-              }
-            ]
-          },
-          "unit": {
-            "type": "string",
-            "example": "Öğrenci İşleri"
-          },
-          "isPinned": {
-            "type": "boolean"
-          },
-          "publishedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "body": {
-            "type": "string",
-            "description": "Düz metin; paragraflar boş satırla ayrılır"
-          },
-          "keyDates": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KeyDateDto"
-            }
-          },
-          "attachments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AttachmentDto"
-            }
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
+            "example": "Deniz Aydın"
           }
         },
         "required": [
           "id",
-          "title",
-          "excerpt",
-          "category",
-          "unit",
-          "isPinned",
-          "publishedAt",
-          "body",
-          "keyDates",
-          "attachments",
-          "expiresAt"
+          "fullName"
+        ]
+      },
+      "AnnouncementDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Bilgisayar Mühendisliği"
+          }
+        },
+        "required": [
+          "id",
+          "name"
         ]
       },
       "AnnouncementStatus": {
@@ -9918,6 +10079,26 @@
             "format": "date-time",
             "nullable": true
           },
+          "author": {
+            "nullable": true,
+            "description": "Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementAuthorDto"
+              }
+            ]
+          },
+          "department": {
+            "nullable": true,
+            "description": "Bölüm duyurusu: yalnızca bu bölümün \"Bölümüm\" sekmesinde görünür",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementDepartmentDto"
+              }
+            ]
+          },
           "status": {
             "allOf": [
               {
@@ -9927,7 +10108,7 @@
           },
           "notify": {
             "type": "boolean",
-            "description": "Yayına girince herkese bildirim gönderilir"
+            "description": "Yayına girince bildirim gönderilir: bölüm duyurusunda o bölümün öğrencilerine, değilse herkese"
           },
           "notifiedAt": {
             "type": "string",
@@ -9955,11 +10136,105 @@
           "keyDates",
           "attachments",
           "expiresAt",
+          "author",
+          "department",
           "status",
           "notify",
           "notifiedAt",
           "createdAt",
           "updatedAt"
+        ]
+      },
+      "AnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "Güz dönemi final sınav programı açıklandı"
+          },
+          "excerpt": {
+            "type": "string",
+            "example": "Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak."
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "example": "Öğrenci İşleri"
+          },
+          "isPinned": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "description": "Düz metin; paragraflar boş satırla ayrılır"
+          },
+          "keyDates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateDto"
+            }
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDto"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "author": {
+            "nullable": true,
+            "description": "Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementAuthorDto"
+              }
+            ]
+          },
+          "department": {
+            "nullable": true,
+            "description": "Bölüm duyurusu: yalnızca bu bölümün \"Bölümüm\" sekmesinde görünür",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementDepartmentDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "excerpt",
+          "category",
+          "unit",
+          "isPinned",
+          "publishedAt",
+          "body",
+          "keyDates",
+          "attachments",
+          "expiresAt",
+          "author",
+          "department"
         ]
       },
       "KeyDateInput": {
@@ -9998,6 +10273,117 @@
           "name",
           "url"
         ]
+      },
+      "CreateStaffAnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 140
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10000,
+            "description": "Paragrafları boş satırla ayırın"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "keyDates": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateInput"
+            }
+          },
+          "attachments": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            }
+          },
+          "notify": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayına girince bölümün öğrencilerine bildirim gönder"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "category"
+        ]
+      },
+      "UpdateStaffAnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 140
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10000,
+            "description": "Paragrafları boş satırla ayırın"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementCategory"
+              }
+            ]
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "keyDates": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyDateInput"
+            }
+          },
+          "attachments": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            }
+          },
+          "notify": {
+            "type": "boolean",
+            "default": false,
+            "description": "Yayına girince bölümün öğrencilerine bildirim gönder"
+          }
+        }
       },
       "CreateAnnouncementDto": {
         "type": "object",
@@ -10058,7 +10444,7 @@
           "notify": {
             "type": "boolean",
             "default": false,
-            "description": "Yayına girince herkese bildirim gönder"
+            "description": "Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)"
           }
         },
         "required": [
@@ -10127,7 +10513,7 @@
           "notify": {
             "type": "boolean",
             "default": false,
-            "description": "Yayına girince herkese bildirim gönder"
+            "description": "Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)"
           }
         }
       },
@@ -10263,6 +10649,13 @@
             "items": {
               "$ref": "#/components/schemas/WebAnnouncementDto"
             }
+          },
+          "announcements": {
+            "description": "Bölümün personelinin uygulamadan yazdığı duyurular (en yeni 20); site tanımlı olmasa da dolar",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnnouncementSummaryDto"
+            }
           }
         },
         "required": [
@@ -10270,7 +10663,8 @@
           "department",
           "syncedAt",
           "failing",
-          "items"
+          "items",
+          "announcements"
         ]
       },
       "UniversityFeedItemKind": {
@@ -10655,8 +11049,8 @@
           },
           "email": {
             "type": "string",
-            "example": "ayse.yilmaz@firat.edu.tr",
-            "description": "Yalnızca @firat.edu.tr"
+            "example": "220260007@firat.edu.tr",
+            "description": "Yalnızca @firat.edu.tr. Numaralı adres (öğrenci no) öğrenci, isimli adres (ad.soyad) personel hesabı açar."
           },
           "password": {
             "type": "string",
@@ -10681,7 +11075,8 @@
               "MASTERS",
               "PHD"
             ],
-            "example": "YEAR_3"
+            "example": "YEAR_3",
+            "description": "Yalnızca öğrencide; personel hesabında yok sayılır"
           },
           "kvkkAccepted": {
             "type": "boolean",

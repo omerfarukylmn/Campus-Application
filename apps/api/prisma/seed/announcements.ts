@@ -100,3 +100,46 @@ export async function seedAnnouncements(prisma: PrismaClient): Promise<void> {
     });
   }
 }
+
+/** Personelin örnek bölüm duyurusu: yalnızca o bölümün "Bölümüm" sekmesinde görünür */
+const DEPARTMENT_SAMPLES: { authorEmail: string; title: string; ago: number; body: string }[] = [
+  {
+    authorEmail: 'personel@firat.edu.tr',
+    title: 'Bölüm duyurularımız artık Kampüs Cepte’de',
+    ago: 3 * HOUR,
+    body: 'Bölüm duyurularımızı bundan sonra Kampüs Cepte üzerinden de paylaşacağız. Bu duyurular yalnızca bölümümüzün öğrencilerine, Duyurular ekranındaki “Bölümüm” sekmesinde görünür; bildirim açıksa telefonuna da gelir.\n\nBölüm web sitesindeki duyurular da aynı sekmede listelenmeye devam eder.',
+  },
+];
+
+/**
+ * Örnek bölüm duyuruları (yalnızca geliştirme): yazan personel ve bölümü seedUsers'tan sonra
+ * bulunur. Tekrar çalıştırılabilir: aynı başlıklı duyuru tekrar eklenmez.
+ */
+export async function seedDepartmentAnnouncements(prisma: PrismaClient): Promise<void> {
+  const now = Date.now();
+  for (const sample of DEPARTMENT_SAMPLES) {
+    const author = await prisma.user.findUnique({
+      where: { email: sample.authorEmail },
+      select: { id: true, profile: { select: { department: true } } },
+    });
+    const department = author?.profile?.department;
+    if (!author || !department) continue;
+    const exists = await prisma.announcement.findFirst({
+      where: { title: sample.title, deletedAt: null },
+      select: { id: true },
+    });
+    if (exists) continue;
+    await prisma.announcement.create({
+      data: {
+        title: sample.title,
+        body: sample.body,
+        category: 'ACADEMIC',
+        unit: department.name,
+        publishedAt: new Date(now - sample.ago),
+        searchText: foldSearchText(`${sample.title} ${department.name} ${sample.body}`),
+        authorId: author.id,
+        departmentId: department.id,
+      },
+    });
+  }
+}

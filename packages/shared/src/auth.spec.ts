@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isStudentEmail,
   isUniversityEmail,
   isValidPassword,
   normalizeEmail,
   passwordStrength,
+  registrationRoleOf,
   toLoginEmail,
 } from './auth.js';
+
+describe('registrationRoleOf', () => {
+  it('numaralı adres öğrenci, isimli adres personel olur', () => {
+    expect(isStudentEmail('220260007@firat.edu.tr')).toBe(true);
+    expect(isStudentEmail(' 220260007@FIRAT.edu.tr ')).toBe(true);
+    expect(isStudentEmail('ayse.yilmaz@firat.edu.tr')).toBe(false);
+    expect(isStudentEmail('asengur@firat.edu.tr')).toBe(false);
+    expect(isStudentEmail('22026a007@firat.edu.tr')).toBe(false);
+    expect(registrationRoleOf('220260007@firat.edu.tr')).toBe('STUDENT');
+    expect(registrationRoleOf('ayse.yilmaz@firat.edu.tr')).toBe('STAFF');
+  });
+});
 
 describe('isUniversityEmail', () => {
   it('yalnızca @firat.edu.tr adreslerini kabul eder', () => {

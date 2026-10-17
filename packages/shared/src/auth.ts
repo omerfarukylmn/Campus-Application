@@ -2,6 +2,7 @@
  * Giriş, kayıt ve profil kuralları — Sahibi: Üye 2
  * API (DTO doğrulaması) ve mobil (form doğrulaması) aynı kuralları buradan alır; ikisi ayrı yazılmaz.
  */
+import { Role } from './enums.js';
 
 /** Yalnızca bu alan adındaki e-postalarla kayıt olunabilir. */
 export const UNIVERSITY_EMAIL_DOMAIN = 'firat.edu.tr';
@@ -43,6 +44,23 @@ export function isUniversityEmail(email: string): boolean {
   const local = value.slice(0, at);
   const domain = value.slice(at + 1);
   return domain === UNIVERSITY_EMAIL_DOMAIN && /^[a-z0-9._%+-]+$/.test(local);
+}
+
+/**
+ * Öğrenci adresi mi? Fırat'ta öğrencinin adresi öğrenci numarasıdır (220260007@firat.edu.tr);
+ * personelin adresi isimlidir (ad.soyad@firat.edu.tr, asengur@firat.edu.tr).
+ */
+export function isStudentEmail(email: string): boolean {
+  const local = normalizeEmail(email).split('@')[0] ?? '';
+  return /^\d+$/.test(local);
+}
+
+/**
+ * Kayıtta verilen rol: numaralı adres öğrenci, isimli adres personel olur. Yönetici rolleri
+ * sonradan Üyeler ekranından değiştirebilir (ör. hem öğrenci hem personel olan araştırma görevlisi).
+ */
+export function registrationRoleOf(email: string): typeof Role.STUDENT | typeof Role.STAFF {
+  return isStudentEmail(email) ? Role.STUDENT : Role.STAFF;
 }
 
 /** Şifre kuralı: en az 8 karakter, en az bir harf ve bir rakam. */

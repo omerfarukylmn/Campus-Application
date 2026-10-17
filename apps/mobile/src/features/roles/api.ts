@@ -9,7 +9,6 @@ import {
 } from '@tanstack/react-query';
 import { api } from '@/core/api/client';
 import { queryClient } from '@/core/api/query-client';
-import { announcementsKeys } from '@/features/announcements/api';
 import { campaignsKeys } from '@/features/campaigns/api';
 import { dormsKeys } from '@/features/dorms/api';
 import { eventsKeys } from '@/features/events/api';
@@ -26,9 +25,6 @@ export type DormSnapshot = Schemas['DormEditableSnapshotDto'];
 export type ReportGroup = Schemas['ReportGroupDto'];
 export type ReportDetail = Schemas['ReportDetailDto'];
 export type ReportTargetType = Schemas['ReportTargetType'];
-export type AdminAnnouncement = Schemas['AnnouncementAdminDto'];
-export type AnnouncementInput = Schemas['CreateAnnouncementDto'];
-export type AnnouncementCategory = Schemas['AnnouncementCategory'];
 export type AdminUser = Schemas['UserAdminDto'];
 
 type Page<T> = ApiListResponse<T>;
@@ -40,7 +36,6 @@ export const adminKeys = {
   pending: (kind: ApprovalKind) => [...adminKeys.all, 'pending', kind] as const,
   reports: () => [...adminKeys.all, 'reports'] as const,
   report: (type: ReportTargetType, id: string) => [...adminKeys.all, 'report', type, id] as const,
-  announcements: () => [...adminKeys.all, 'announcements'] as const,
   users: (search: string) => [...adminKeys.all, 'users', search] as const,
   user: (id: string) => [...adminKeys.all, 'user', id] as const,
 };
@@ -160,55 +155,6 @@ export function useResolveReport() {
       await api.post(`/admin/reports/${targetType}/${targetId}/${action}`, {});
     },
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: adminKeys.all }),
-  });
-}
-
-// ------------------------------------------------------------------ duyurular (yalnız ADMIN)
-
-export function useAdminAnnouncements() {
-  return useInfiniteQuery({
-    queryKey: adminKeys.announcements(),
-    initialPageParam: 1,
-    queryFn: async ({ pageParam }) =>
-      (
-        await api.get<Page<AdminAnnouncement>>('/admin/announcements', {
-          params: { page: pageParam, limit: LIMIT },
-        })
-      ).data,
-    getNextPageParam: nextPage<AdminAnnouncement>,
-    select: (data) => data.pages.flatMap((page) => page.data),
-  });
-}
-
-/** Düzenleme ekranı: listedeki kayıt önbellekten okunur */
-export function useAdminAnnouncement(id: string | undefined) {
-  const list = useAdminAnnouncements();
-  return { ...list, data: list.data?.find((a) => a.id === id) };
-}
-
-function afterAnnouncement() {
-  void queryClient.invalidateQueries({ queryKey: adminKeys.announcements() });
-  // Anasayfa, duyuru listesi ve Üniversite sekmesi aynı anahtarın altında
-  void queryClient.invalidateQueries({ queryKey: announcementsKeys.all });
-}
-
-export function useSaveAnnouncement() {
-  return useMutation({
-    mutationFn: async ({ id, input }: { id?: string; input: Partial<AnnouncementInput> }) =>
-      id
-        ? (await api.patch<ApiResponse<AdminAnnouncement>>(`/admin/announcements/${id}`, input))
-            .data.data
-        : (await api.post<ApiResponse<AdminAnnouncement>>('/admin/announcements', input)).data.data,
-    onSuccess: afterAnnouncement,
-  });
-}
-
-export function useDeleteAnnouncement() {
-  return useMutation({
-    mutationFn: async (id: string) => {
-      await api.delete(`/admin/announcements/${id}`);
-    },
-    onSuccess: afterAnnouncement,
   });
 }
 

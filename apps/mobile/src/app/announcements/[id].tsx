@@ -1,6 +1,6 @@
 import { formatDateTimeTr } from '@kampus/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { FileText, Megaphone, Paperclip, Share2 } from 'lucide-react-native';
+import { FileText, Megaphone, Paperclip, Share2, UserRound } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -82,6 +82,7 @@ function Article({
   onShare: () => void;
 }) {
   const { t } = useTranslation();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, spacing, radius } = useTheme();
   const paragraphs = a.body.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
@@ -101,6 +102,9 @@ function Article({
             tone={CATEGORY_STYLE[a.category].tone}
             icon={CATEGORY_STYLE[a.category].icon}
           />
+          {a.department ? (
+            <Badge label={t('announcements.staff.departmentBadge')} tone="tertiary" />
+          ) : null}
           {a.isPinned ? (
             <AppText variant="small" style={{ color: colors.primary }}>
               {t('announcements.pinned')}
@@ -178,7 +182,27 @@ function Article({
         </Appear>
       ) : null}
 
-      <Appear index={4} style={{ marginTop: spacing.xl }}>
+      {a.author ? (
+        <Appear index={4} style={{ marginTop: spacing.xl }}>
+          <ListGroup>
+            <ListRow
+              icon={UserRound}
+              tone="tertiary"
+              title={a.author.fullName}
+              subtitle={
+                a.department
+                  ? t('announcements.staff.authorOf', { department: a.department.name })
+                  : t('announcements.staff.author')
+              }
+              onPress={() =>
+                router.push({ pathname: '/users/[id]', params: { id: a.author?.id ?? '' } })
+              }
+            />
+          </ListGroup>
+        </Appear>
+      ) : null}
+
+      <Appear index={5} style={{ marginTop: spacing.xl }}>
         <Button
           fullWidth
           variant="tonal"

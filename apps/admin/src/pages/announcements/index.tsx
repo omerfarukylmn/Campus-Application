@@ -187,7 +187,31 @@ export default function AnnouncementsPage() {
                 <Tag color={CATEGORY_COLORS[category]}>{CATEGORY_LABELS[category]}</Tag>
               ),
             },
-            { title: 'Birim', dataIndex: 'unit', width: 200, ellipsis: true },
+            {
+              title: 'Birim',
+              dataIndex: 'unit',
+              width: 220,
+              ellipsis: true,
+              // Personelin bölüm duyurusu: yalnızca o bölümün öğrencileri görür; yazan kişi altta
+              render: (unit: string, record) =>
+                record.department ? (
+                  <Space orientation="vertical" size={0}>
+                    <Space size={4}>
+                      <span>{unit}</span>
+                      <Tooltip title="Yalnızca bu bölümün öğrencileri görür; bildirim de onlara gider">
+                        <Tag color="cyan">Bölüm</Tag>
+                      </Tooltip>
+                    </Space>
+                    {record.author ? (
+                      <span style={{ color: token.colorTextSecondary, fontSize: 12 }}>
+                        Yazan: {record.author.fullName}
+                      </span>
+                    ) : null}
+                  </Space>
+                ) : (
+                  unit
+                ),
+            },
             {
               title: 'Durum',
               dataIndex: 'status',

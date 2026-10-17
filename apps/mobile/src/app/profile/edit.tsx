@@ -1,5 +1,5 @@
 import type { ClassYear, Interest } from '@kampus/shared';
-import { AUTH_RULES } from '@kampus/shared';
+import { AUTH_RULES, Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { Camera, ImageIcon } from 'lucide-react-native';
 import { useState } from 'react';
@@ -19,6 +19,7 @@ import {
   TextField,
   useSnackbar,
 } from '@/components/ui';
+import { useAuth } from '@/core/auth/use-auth';
 import { type Profile, useMyProfile, useUpdateProfile } from '@/features/profile/api';
 import { InterestPicker } from '@/features/profile/interest-picker';
 import { useProfilePhoto } from '@/features/profile/profile-photo';
@@ -64,6 +65,8 @@ function EditForm({ profile }: { profile: Profile }) {
   const [classYear, setClassYear] = useState(profile.classYear as ClassYear | undefined);
   const [interests, setInterests] = useState(profile.interests as Interest[]);
   const [nameError, setNameError] = useState<string>();
+  // Personelde (öğrenci rolü yok) sınıf sorulmaz
+  const student = useAuth().hasRole(Role.STUDENT);
 
   const save = () => {
     const name = fullName.trim();
@@ -76,7 +79,7 @@ function EditForm({ profile }: { profile: Profile }) {
       {
         fullName: name,
         departmentId: departmentId ?? null,
-        classYear: classYear ?? null,
+        classYear: student ? (classYear ?? null) : null,
         interests,
       },
       {
@@ -144,6 +147,8 @@ function EditForm({ profile }: { profile: Profile }) {
         classYear={classYear}
         onDepartmentChange={setDepartmentId}
         onClassYearChange={setClassYear}
+        showClassYear={student}
+        departmentHelper={student ? undefined : t('auth.register.staffDepartment')}
       />
       <InterestPicker value={interests} onChange={setInterests} />
       {photos.element}

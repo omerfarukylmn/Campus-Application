@@ -46,6 +46,7 @@ const prismaMock = {
     count: vi.fn().mockResolvedValue(1),
     create: vi.fn().mockResolvedValue(announcement),
   },
+  profile: { findUnique: vi.fn() },
   link: {
     findMany: vi.fn().mockResolvedValue([
       {
@@ -128,6 +129,65 @@ describe('duyurular, arama ve bildirimler (e2e)', () => {
       .send({ title: 'Kısa', category: 'ACADEMIC' })
       .expect(400);
     expect(response.body.error.code).toBe('VALIDATION_FAILED');
+  });
+
+  it('personel bölüm duyurusu yazar; öğrenci yazamaz, personel sabitleyemez', async () => {
+    const department = {
+      id: '2c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f',
+      name: 'Bilgisayar Mühendisliği',
+    };
+    const input = {
+      title: 'Ara sınav salonları açıklandı',
+      body: 'Salon listesi bölüm panosuna asıldı.',
+      category: 'ACADEMIC',
+    };
+    await http()
+      .post('/api/v1/announcements')
+      .set('Authorization', tokenFor([Role.STUDENT]))
+      .send(input)
+      .expect(403);
+    // Birim ve sabitleme personelde yok: bilinmeyen alan reddedilir
+    await http()
+      .post('/api/v1/announcements')
+      .set('Authorization', tokenFor([Role.STAFF]))
+      .send({ ...input, isPinned: true })
+      .expect(400);
+
+    prismaMock.profile.findUnique.mockResolvedValueOnce({ department });
+    prismaMock.announcement.create.mockResolvedValueOnce({
+      ...announcement,
+      ...input,
+      isPinned: false,
+      unit: department.name,
+      authorId: notification.userId,
+      departmentId: department.id,
+      author: { id: notification.userId, fullName: 'Deniz Aydın', deletedAt: null },
+      department,
+    });
+    const response = await http()
+      .post('/api/v1/announcements')
+      .set('Authorization', tokenFor([Role.STAFF]))
+      .send(input)
+      .expect(201);
+    expect(prismaMock.announcement.create).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ unit: department.name, departmentId: department.id }),
+      }),
+    );
+    expect(response.body.data).toMatchObject({
+      unit: department.name,
+      author: { fullName: 'Deniz Aydın' },
+      department: { name: department.name },
+    });
+
+    await http()
+      .get('/api/v1/announcements/mine')
+      .set('Authorization', tokenFor([Role.STUDENT]))
+      .expect(403);
+    await http()
+      .get('/api/v1/announcements/mine')
+      .set('Authorization', tokenFor([Role.STAFF]))
+      .expect(200);
   });
 
   it('GET /search Türkçe harf duyarsız arar ve grupları döndürür', async () => {

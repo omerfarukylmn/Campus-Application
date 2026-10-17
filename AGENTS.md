@@ -18,6 +18,8 @@ Kampüs Cepte (Fırat Üniversitesi kampüs uygulaması): anasayfa ve önemli li
 öğrenci indirim ve kampanyaları, katmanlı kampüs haritası, yurtlar (devlet + özel, fiyatlarıyla), ilanlar (ev eşyası, ev arkadaşı,
 kayıp eşya), kampüs turları, ortak yorum ve puan sistemi, profil, bildirimler, arama.
 Roller (packages/shared → Role): STUDENT, STAFF, MODERATOR, ADMIN. ADMIN her şeye erişir. Misafir (giriş yapmamış) rol değildir.
+Kayıtta numaralı adres (220260007@) STUDENT, isimli adres (ad.soyad@) STAFF olur (`registrationRoleOf`). STAFF kendi bölümünün
+öğrencilerine duyuru yazar (Bölümüm sekmesi); öğrenciye özel işler (ev arkadaşı ilanı, sınıf bilgisi) personelde yoktur.
 Topluluk, işletme ve yurt yöneticiliği rol değil **görevdir**: kişi o kayda atanır (community_managers, business_owners,
 dorm_managers) ve yalnızca o kaydı yönetir. Yetki bu tablolardan okunur; mobilde görevler `useDuties()` ile gelir.
 

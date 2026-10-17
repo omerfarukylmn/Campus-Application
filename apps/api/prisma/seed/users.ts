@@ -150,6 +150,14 @@ const DEV_USERS: {
   // İşletme sahipliği görevdir: campaigns örnek verisi bu hesabı işletmeye atar
   { email: 'isletme@firat.edu.tr', fullName: 'Kahve Durağı', roles: [Role.STUDENT] },
   {
+    // Personel (akademik/idari): bölüm duyurusu yazar, yemekhanede personel fiyatını görür.
+    // Kayıtta isimli adres personel olur; örnek duyurusu announcements seed'inde
+    email: 'personel@firat.edu.tr',
+    fullName: 'Burak Aydın',
+    roles: [Role.STAFF],
+    department: 'Bilgisayar Mühendisliği',
+  },
+  {
     email: 'ayse.yilmaz@firat.edu.tr',
     fullName: 'Ayşe Yılmaz',
     roles: [Role.STUDENT],

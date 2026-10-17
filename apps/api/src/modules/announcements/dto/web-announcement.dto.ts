@@ -128,6 +128,14 @@ export class DepartmentFeedDto {
 
   @ApiProperty({ type: WebAnnouncementDto, isArray: true, description: 'En yeni 50 duyuru' })
   items: WebAnnouncementDto[];
+
+  @ApiProperty({
+    type: AnnouncementSummaryDto,
+    isArray: true,
+    description:
+      'Bölümün personelinin uygulamadan yazdığı duyurular (en yeni 20); site tanımlı olmasa da dolar',
+  })
+  announcements: AnnouncementSummaryDto[];
 }
 
 export class DepartmentFeedQueryDto {

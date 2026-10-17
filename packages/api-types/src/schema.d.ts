@@ -98,8 +98,29 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Yayındaki duyurular: önce sabitlenenler, sonra en yeniler */
+        /** Herkese açık duyurular: önce sabitlenenler, sonra en yeniler (bölüm duyuruları hariç) */
         get: operations["AnnouncementsController_list"];
+        put?: never;
+        /**
+         * Personel: bölüm duyurusu yaz
+         * @description Birim ve hedef bölüm profildeki bölümden gelir (seçilmemişse 400 ANNOUNCEMENT_NO_DEPARTMENT). Duyuru yalnızca o bölümün "Bölümüm" sekmesinde görünür; bildirim o bölümün öğrencilerine gider.
+         */
+        post: operations["AnnouncementsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Personel: yazdığım bölüm duyuruları (taslaklar dahil) */
+        get: operations["AnnouncementsController_mine"];
         put?: never;
         post?: never;
         delete?: never;
@@ -119,10 +140,12 @@ export interface paths {
         get: operations["AnnouncementsController_findOne"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Personel: kendi duyurumu yayından kaldır */
+        delete: operations["AnnouncementsController_remove"];
         options?: never;
         head?: never;
-        patch?: never;
+        /** Personel: kendi duyurumu güncelle */
+        patch: operations["AnnouncementsController_update"];
         trace?: never;
     };
     "/api/v1/admin/announcements": {
@@ -2512,25 +2535,17 @@ export interface components {
             /** @example https://www.firat.edu.tr/files/final-programi.pdf */
             url: string;
         };
-        AnnouncementDto: {
+        AnnouncementAuthorDto: {
             /** Format: uuid */
             id: string;
-            /** @example Güz dönemi final sınav programı açıklandı */
-            title: string;
-            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
-            excerpt: string;
-            category: components["schemas"]["AnnouncementCategory"];
-            /** @example Öğrenci İşleri */
-            unit: string;
-            isPinned: boolean;
-            /** Format: date-time */
-            publishedAt: string | null;
-            /** @description Düz metin; paragraflar boş satırla ayrılır */
-            body: string;
-            keyDates: components["schemas"]["KeyDateDto"][];
-            attachments: components["schemas"]["AttachmentDto"][];
-            /** Format: date-time */
-            expiresAt: string | null;
+            /** @example Deniz Aydın */
+            fullName: string;
+        };
+        AnnouncementDepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
         };
         /** @enum {string} */
         AnnouncementStatus: "DRAFT" | "SCHEDULED" | "PUBLISHED" | "EXPIRED";
@@ -2553,8 +2568,12 @@ export interface components {
             attachments: components["schemas"]["AttachmentDto"][];
             /** Format: date-time */
             expiresAt: string | null;
+            /** @description Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş */
+            author: components["schemas"]["AnnouncementAuthorDto"] | null;
+            /** @description Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür */
+            department: components["schemas"]["AnnouncementDepartmentDto"] | null;
             status: components["schemas"]["AnnouncementStatus"];
-            /** @description Yayına girince herkese bildirim gönderilir */
+            /** @description Yayına girince bildirim gönderilir: bölüm duyurusunda o bölümün öğrencilerine, değilse herkese */
             notify: boolean;
             /** Format: date-time */
             notifiedAt: string | null;
@@ -2562,6 +2581,30 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        AnnouncementDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            body: string;
+            keyDates: components["schemas"]["KeyDateDto"][];
+            attachments: components["schemas"]["AttachmentDto"][];
+            /** Format: date-time */
+            expiresAt: string | null;
+            /** @description Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş */
+            author: components["schemas"]["AnnouncementAuthorDto"] | null;
+            /** @description Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür */
+            department: components["schemas"]["AnnouncementDepartmentDto"] | null;
         };
         KeyDateInput: {
             /** @example Final sınavları */
@@ -2574,6 +2617,46 @@ export interface components {
             name: string;
             /** @example https://www.firat.edu.tr/files/final-programi.pdf */
             url: string;
+        };
+        CreateStaffAnnouncementDto: {
+            title: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bölümün öğrencilerine bildirim gönder
+             * @default false
+             */
+            notify: boolean;
+        };
+        UpdateStaffAnnouncementDto: {
+            title?: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body?: string;
+            category?: components["schemas"]["AnnouncementCategory"];
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bölümün öğrencilerine bildirim gönder
+             * @default false
+             */
+            notify: boolean;
         };
         CreateAnnouncementDto: {
             title: string;
@@ -2594,7 +2677,7 @@ export interface components {
             keyDates?: components["schemas"]["KeyDateInput"][];
             attachments?: components["schemas"]["AttachmentInput"][];
             /**
-             * @description Yayına girince herkese bildirim gönder
+             * @description Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)
              * @default false
              */
             notify: boolean;
@@ -2618,7 +2701,7 @@ export interface components {
             keyDates?: components["schemas"]["KeyDateInput"][];
             attachments?: components["schemas"]["AttachmentInput"][];
             /**
-             * @description Yayına girince herkese bildirim gönder
+             * @description Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)
              * @default false
              */
             notify: boolean;
@@ -2675,6 +2758,8 @@ export interface components {
             failing: boolean;
             /** @description En yeni 50 duyuru */
             items: components["schemas"]["WebAnnouncementDto"][];
+            /** @description Bölümün personelinin uygulamadan yazdığı duyurular (en yeni 20); site tanımlı olmasa da dolar */
+            announcements: components["schemas"]["AnnouncementSummaryDto"][];
         };
         /** @enum {string} */
         UniversityFeedItemKind: "APP" | "WEB";
@@ -2814,8 +2899,8 @@ export interface components {
             /** @example Ayşe Yılmaz */
             fullName: string;
             /**
-             * @description Yalnızca @firat.edu.tr
-             * @example ayse.yilmaz@firat.edu.tr
+             * @description Yalnızca @firat.edu.tr. Numaralı adres (öğrenci no) öğrenci, isimli adres (ad.soyad) personel hesabı açar.
+             * @example 220260007@firat.edu.tr
              */
             email: string;
             /**
@@ -2829,6 +2914,7 @@ export interface components {
              */
             departmentId?: string;
             /**
+             * @description Yalnızca öğrencide; personel hesabında yok sayılır
              * @example YEAR_3
              * @enum {string}
              */
@@ -5192,6 +5278,58 @@ export interface operations {
             };
         };
     };
+    AnnouncementsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStaffAnnouncementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
     AnnouncementsController_findOne: {
         parameters: {
             query?: never;
@@ -5210,6 +5348,52 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["AnnouncementDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AnnouncementsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStaffAnnouncementDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
                     };
                 };
             };

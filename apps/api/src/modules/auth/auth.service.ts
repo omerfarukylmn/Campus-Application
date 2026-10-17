@@ -4,6 +4,7 @@ import {
   isUniversityEmail,
   isValidPassword,
   normalizeEmail,
+  registrationRoleOf,
   Role,
   UNIVERSITY_EMAIL_DOMAIN,
 } from '@kampus/shared';
@@ -64,8 +65,13 @@ export class AuthService {
       );
     }
 
+    // Numaralı adres öğrenci, isimli adres (ad.soyad@) personel olur; personelde sınıf tutulmaz
+    const role = registrationRoleOf(email);
     const passwordHash = await hashPassword(dto.password);
-    const profile = { departmentId: dto.departmentId ?? null, classYear: dto.classYear ?? null };
+    const profile = {
+      departmentId: dto.departmentId ?? null,
+      classYear: role === Role.STUDENT ? (dto.classYear ?? null) : null,
+    };
     const data = { fullName: dto.fullName, passwordHash, kvkkAcceptedAt: new Date() };
 
     // Profil satırı kullanıcıyla aynı işlemde açılır (profile modülü, aynı sahip: Üye 2)
@@ -78,7 +84,7 @@ export class AuthService {
           data: {
             ...data,
             email,
-            roles: { create: { role: Role.STUDENT } },
+            roles: { create: { role } },
             profile: { create: profile },
           },
         });

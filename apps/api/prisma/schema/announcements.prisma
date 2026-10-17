@@ -13,36 +13,49 @@ enum AnnouncementCategory {
   TRANSPORT
 }
 
-/// Üniversitenin resmi duyuruları. Admin panelinden yayımlanır; yayımlanınca isteğe bağlı bildirim gider.
+/**
+ * Uygulama duyuruları. Yönetici herkese duyuru yayımlar (Üniversite sekmesi; bildirim herkese).
+ * Personel kendi bölümünün öğrencilerine yazar: departmentId dolu olur, duyuru o bölümün
+ * "Bölümüm" sekmesinde görünür, bildirim yalnızca o bölümün öğrencilerine gider.
+ */
 model Announcement {
-  id          String               @id @default(uuid()) @db.Uuid
-  title       String
+  id           String               @id @default(uuid()) @db.Uuid
+  title        String
   /// Düz metin; paragraflar boş satırla ayrılır
-  body        String
-  category    AnnouncementCategory
+  body         String
+  category     AnnouncementCategory
   /// Yayımlayan birim (Öğrenci İşleri, SKS Daire Başkanlığı ...)
-  unit        String
-  isPinned    Boolean              @default(false) @map("is_pinned")
+  unit         String
+  isPinned     Boolean              @default(false) @map("is_pinned")
   /// Boşsa taslak, gelecekteyse zamanlanmış; geldiğinde kendiliğinden yayına girer
-  publishedAt DateTime?            @map("published_at")
+  publishedAt  DateTime?            @map("published_at")
   /// Bu andan sonra listede görünmez
-  expiresAt   DateTime?            @map("expires_at")
+  expiresAt    DateTime?            @map("expires_at")
   /// "Önemli tarihler" kutusu: [{ label, value }]
-  keyDates    Json                 @default("[]") @map("key_dates")
+  keyDates     Json                 @default("[]") @map("key_dates")
   /// Ekler: [{ name, url }]
-  attachments Json                 @default("[]")
+  attachments  Json                 @default("[]")
   /// Yayına girdiğinde herkese bildirim gönderilsin mi
-  notify      Boolean              @default(false)
+  notify       Boolean              @default(false)
   /// Bildirimin gönderildiği an (iki kez gönderilmesin diye)
-  notifiedAt  DateTime?            @map("notified_at")
+  notifiedAt   DateTime?            @map("notified_at")
   /// Türkçe duyarsız arama için başlık + birim + metin (packages/shared → foldSearchText)
-  searchText  String               @map("search_text")
-  createdAt   DateTime             @default(now()) @map("created_at")
-  updatedAt   DateTime             @updatedAt @map("updated_at")
-  deletedAt   DateTime?            @map("deleted_at")
+  searchText   String               @map("search_text")
+  /// Duyuruyu yazan personel (yöneticinin panelden yazdıklarında boş)
+  authorId     String?              @map("author_id") @db.Uuid
+  /// Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür ve bu bölüme bildirilir
+  departmentId String?              @map("department_id") @db.Uuid
+  createdAt    DateTime             @default(now()) @map("created_at")
+  updatedAt    DateTime             @updatedAt @map("updated_at")
+  deletedAt    DateTime?            @map("deleted_at")
+
+  author     User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
 
   @@index([deletedAt, publishedAt])
   @@index([notify, notifiedAt])
+  @@index([departmentId, publishedAt])
+  @@index([authorId])
   @@map("announcements")
 }
 

@@ -10,7 +10,7 @@ import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../src/generated/prisma/client.js';
 import { seedLinks } from './links.js';
-import { seedAnnouncements } from './announcements.js';
+import { seedAnnouncements, seedDepartmentAnnouncements } from './announcements.js';
 import { seedDepartments, seedUsers } from './users.js';
 import { seedCommunities } from './communities.js';
 import { seedEvents } from './events.js';
@@ -45,6 +45,7 @@ const referenceSeeds = [
 /** Örnek hesaplar ve içerikler — yalnızca geliştirme. Sıra: önce kullanıcılar, yorumlar en sonda. */
 const demoSeeds = [
   named('seedUsers', seedUsers),
+  named('seedDepartmentAnnouncements', seedDepartmentAnnouncements),
   named('seedCommunities', seedCommunities),
   named('seedEvents', seedEvents),
   named('seedMenu', seedMenu),

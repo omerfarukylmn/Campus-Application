@@ -13,7 +13,7 @@ import { AnnouncementFeedKind, NotificationType } from '../../generated/prisma/e
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { AnnouncementsErrorCode } from './announcements.errors.js';
-import { visibleWhere } from './announcements.service.js';
+import { departmentWhere, generalWhere } from './announcements.service.js';
 import { toAnnouncementSummaryDto } from './dto/announcement.dto.js';
 import {
   type AnnouncementFeedAdminDto,
@@ -55,6 +55,8 @@ const DETAIL_TTL_MS = 12 * 60 * MINUTE;
 /** Bundan eski "yeni" duyuru için bildirim gönderilmez (ör. 2. sayfadan gelen eski kayıt) */
 const NOTIFY_MAX_AGE_MS = 3 * 24 * 60 * MINUTE;
 const DEPARTMENT_FEED_LIMIT = 50;
+/** "Bölümüm" sekmesinde gösterilen, personelin yazdığı en yeni uygulama duyurusu sayısı */
+const DEPARTMENT_APP_LIMIT = 20;
 
 /** "https://bilgisayarmf.firat.edu.tr/" → "bilgisayarmf.firat.edu.tr" */
 export function feedKeyOf(websiteUrl: string): string | null {
@@ -126,9 +128,21 @@ export class AnnouncementFeedsService implements OnApplicationBootstrap, OnModul
     });
     const department = profile?.department ?? null;
     const empty = { syncedAt: null, failing: false, items: [] };
-    if (!department) return { state: 'NO_DEPARTMENT', department: null, ...empty };
+    if (!department) {
+      return { state: 'NO_DEPARTMENT', department: null, ...empty, announcements: [] };
+    }
+    // Bölümün personelinin uygulamadan yazdığı duyurular (site olmasa da gösterilir)
+    const announcements = (
+      await this.prisma.announcement.findMany({
+        where: departmentWhere(department.id),
+        orderBy: { publishedAt: 'desc' },
+        take: DEPARTMENT_APP_LIMIT,
+      })
+    ).map(toAnnouncementSummaryDto);
     const key = department.websiteUrl ? feedKeyOf(department.websiteUrl) : null;
-    if (!department.websiteUrl || !key) return { state: 'NO_WEBSITE', department, ...empty };
+    if (!department.websiteUrl || !key) {
+      return { state: 'NO_WEBSITE', department, ...empty, announcements };
+    }
 
     const feed = await this.touchFeed(
       key,
@@ -148,6 +162,7 @@ export class AnnouncementFeedsService implements OnApplicationBootstrap, OnModul
       syncedAt: current.lastSuccessAt?.toISOString() ?? null,
       failing: !!current.lastError,
       items: items.map(toWebAnnouncementDto),
+      announcements,
     };
   }
 
@@ -167,7 +182,7 @@ export class AnnouncementFeedsService implements OnApplicationBootstrap, OnModul
     }
 
     const appWhere: Prisma.AnnouncementWhereInput = {
-      ...visibleWhere(),
+      ...generalWhere(),
       ...(query.category ? { category: query.category } : {}),
     };
     const webWhere: Prisma.ExternalAnnouncementWhereInput = { feedKey: UNIVERSITY_FEED.key };

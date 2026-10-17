@@ -24,7 +24,8 @@ enum Role {
   STUDENT
   MODERATOR
   ADMIN
-  /// Üniversite personeli (akademik/idari); yemekhanede personel fiyatı, profilde rozet
+  /// Üniversite personeli (akademik/idari). Kayıtta isimli adres (ad.soyad@) personel olur.
+  /// Kendi bölümünün öğrencilerine duyuru yazar; yemekhanede personel fiyatı, profilde rozet.
   STAFF
 }
 
@@ -79,6 +80,8 @@ model User {
   emailCodes          EmailCode[]
   // profile
   profile             Profile?
+  // announcements (personelin yazdığı bölüm duyuruları)
+  announcements       Announcement[]
   // notifications
   notifications       Notification[]
   deviceTokens        DeviceToken[]
