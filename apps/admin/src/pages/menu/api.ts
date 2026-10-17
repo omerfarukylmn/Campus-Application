@@ -12,6 +12,7 @@ export type DishCategory = Schemas['DishCategory'];
 export type SaveDayInput = Schemas['SaveMenuDayDto'];
 export type ImportResult = Schemas['ImportResultDto'];
 export type MenuSettings = Schemas['MenuSettingsDto'];
+export type MenuSyncResult = Schemas['MenuSyncResultDto'];
 
 export interface DishFilters {
   page: number;
@@ -81,6 +82,13 @@ export function useImportMenu() {
   return useMenuMutation(
     async (csv: string) =>
       (await api.post<ApiResponse<ImportResult>>('/admin/menu/import', { csv })).data.data,
+  );
+}
+
+/** Üniversite Evi'nden günün menüsünü hemen çek (sunucu bunu saatte bir kendiliğinden yapar) */
+export function useSyncUnievi() {
+  return useMenuMutation(
+    async () => (await api.post<ApiResponse<MenuSyncResult>>('/admin/menu/sync')).data.data,
   );
 }
 

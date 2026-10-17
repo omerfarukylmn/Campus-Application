@@ -172,6 +172,19 @@ function at(day: number, time: string, now: Date, start = false): Date {
   );
 }
 
+/** Örnek etkinlik yerlerinin haritadaki karşılığı (places örnek verisindeki adlar) */
+const PLACE_OF: Record<string, string> = {
+  'Teknoloji Fak. Kafeterya': 'Teknoloji Fakültesi',
+  'Teknoloji Fak. B Blok Lab 1': 'Teknoloji Fakültesi',
+  'Teknoloji Fak. B Blok Lab 3': 'Teknoloji Fakültesi',
+  'Atatürk Kültür Merkezi (AKM)': 'Atatürk Kültür Merkezi (AKM)',
+  'Mühendislik Fak. Amfi 1': 'Mühendislik Fakültesi',
+  'Mühendislik Fak. Amfi 2': 'Mühendislik Fakültesi',
+  'Rektörlük önü buluşma': 'Rektörlük',
+  'Merkez Kütüphanesi': 'Merkez Kütüphanesi',
+  'Mustafa Temizer Konferans Salonu': 'Mustafa Temizer Konferans Salonu',
+};
+
 /**
  * events örnek verisi — Sahibi: Üye 3. Tekrar çalıştırılabilir: tablo doluysa dokunmaz.
  * Tarihler çalıştırıldığı güne göre ayarlanır (bugün, bu hafta sonu, gelecek ay ... görünsün diye).
@@ -187,6 +200,15 @@ export async function seedEvents(prisma: PrismaClient): Promise<void> {
   const userId = (email: string) => users.find((u) => u.email === email)?.id;
   const creatorId = userId('kulup@firat.edu.tr') ?? null;
   const now = new Date();
+  // Etkinlik yeri → haritadaki nokta ("Haritada göster" ve "Yol tarifi" için; places önce yüklenir)
+  const places = await prisma.place.findMany({
+    where: { name: { in: [...new Set(Object.values(PLACE_OF))] }, deletedAt: null },
+    select: { id: true, name: true },
+  });
+  const placeIdOf = (location: string) => {
+    const name = PLACE_OF[location];
+    return places.find((p) => p.name === name)?.id ?? null;
+  };
 
   for (const sample of SAMPLES) {
     const community = communities.find((c) => c.name === sample.community);
@@ -203,6 +225,7 @@ export async function seedEvents(prisma: PrismaClient): Promise<void> {
         startsAt: at(sample.day, sample.hours[0], now, true),
         endsAt: at(sample.day, sample.hours[1], now),
         location: sample.location,
+        placeId: placeIdOf(sample.location),
         capacity: sample.capacity ?? null,
         priceKurus: sample.priceKurus ?? null,
         coverUrl: sample.cover ?? null,

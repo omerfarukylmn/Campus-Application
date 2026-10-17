@@ -2,6 +2,7 @@
   "title": "Şikayet et",
   "intro": {
     "COMMENT": "Bu yorumu neden bildiriyorsun? Bildirimin moderatörlere anonim olarak iletilir.",
+    "REPLY": "Bu cevabı neden bildiriyorsun? Bildirimin moderatörlere anonim olarak iletilir.",
     "LISTING": "Bu ilanı neden bildiriyorsun? Bildirimin moderatörlere anonim olarak iletilir."
   },
   "reasons": {
@@ -24,5 +25,47 @@
   "sentTitle": "Bildirimin alındı",
   "sentText": "Moderatörlerimiz 24 saat içinde inceleyecek. Teşekkürler!",
   "alreadyTitle": "Zaten bildirmiştin",
-  "alreadyText": "Bu içerik için şikayetin moderatörlerin incelemesini bekliyor."
+  "alreadyText": "Bu içerik için şikayetin moderatörlerin incelemesini bekliyor.",
+  "hide": {
+    "title": "Yayından kaldır",
+    "intro": "İçerik herkesten gizlenir; gerekçe yazara bildirim olarak gider. Panelden geri alabilirsin.",
+    "reason": "Gerekçe",
+    "placeholder": "Örn. Hakaret içerdiği için kaldırıldı.",
+    "presets": {
+      "INSULT": "Hakaret veya kaba dil içerdiği için kaldırıldı.",
+      "SPAM": "Reklam veya spam olduğu için kaldırıldı.",
+      "PERSONAL_INFO": "Kişisel bilgi paylaştığı için kaldırıldı.",
+      "MISINFORMATION": "Yanlış bilgi içerdiği için kaldırıldı."
+    },
+    "error": "Gerekçe en az {{min}} karakter olmalı.",
+    "confirm": "Kaldır",
+    "done": "İçerik yayından kaldırıldı."
+  },
+  "moderation": {
+    "title": "Şikayetler",
+    "emptyTitle": "Açık şikayet yok",
+    "emptyText": "Kullanıcılar bir yorumu, cevabı ya da ilanı bildirince burada görünür.",
+    "count": "{{count}} şikayet",
+    "types": {
+      "COMMENT": "Yorum",
+      "REPLY": "Cevap",
+      "LISTING": "İlan"
+    },
+    "states": {
+      "VISIBLE": "Yayında",
+      "HIDDEN": "Gizlendi",
+      "DELETED": "Silindi"
+    },
+    "autoHidden": "Şikayet sınırını geçtiği için kendiliğinden gizlendi.",
+    "hiddenReason": "Gizleme gerekçesi: {{reason}}",
+    "by": "Yazan: {{name}}",
+    "removed": "Kayıt kaldırılmış",
+    "reasons": "Şikayet nedenleri",
+    "open": "İçeriğe git",
+    "dismiss": "Şikayeti kapat",
+    "dismissHint": "İçerik yayında kalır",
+    "restore": "Yeniden yayına al",
+    "dismissed": "Şikayet kapatıldı; içerik yayında kalıyor.",
+    "restored": "İçerik yeniden yayında."
+  }
 }

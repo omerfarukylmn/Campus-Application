@@ -11,8 +11,10 @@ import {
   Post,
   Put,
   Query,
+  Req,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiNoContentResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { Request } from 'express';
 import {
   ApiDataResponse,
   ApiPaginatedResponse,
@@ -24,6 +26,7 @@ import { AttendeeDto } from './dto/attendee.dto.js';
 import { CheckInDto, CreateEventDto, ReasonDto, UpdateEventDto } from './dto/event-input.dto.js';
 import { EventDto } from './dto/event.dto.js';
 import { AttendeesQueryDto } from './dto/list-events-query.dto.js';
+import { requestOrigin } from '../media/request-origin.js';
 import { EventsManageService } from './events-manage.service.js';
 
 /** Topluluk yöneticisinin etkinlik işleri (yetki: topluluğun yöneticisi veya admin). Sahibi: Üye 3 */
@@ -36,8 +39,12 @@ export class EventsManageController {
   @Post()
   @ApiOperation({ summary: 'Etkinlik oluştur (taslak; submit: true ile onaya gönder)' })
   @ApiDataResponse(EventDto, { status: HttpStatus.CREATED })
-  create(@Body() dto: CreateEventDto, @CurrentUser() viewer: AuthUser): Promise<EventDto> {
-    return this.manage.create(dto, viewer);
+  create(
+    @Body() dto: CreateEventDto,
+    @CurrentUser() viewer: AuthUser,
+    @Req() req: Request,
+  ): Promise<EventDto> {
+    return this.manage.create(dto, viewer, requestOrigin(req));
   }
 
   @Patch(':id')
@@ -47,8 +54,9 @@ export class EventsManageController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateEventDto,
     @CurrentUser() viewer: AuthUser,
+    @Req() req: Request,
   ): Promise<EventDto> {
-    return this.manage.update(id, dto, viewer);
+    return this.manage.update(id, dto, viewer, requestOrigin(req));
   }
 
   @Post(':id/submit')

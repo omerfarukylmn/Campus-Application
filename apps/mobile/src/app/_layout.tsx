@@ -123,6 +123,14 @@ export default function RootLayout() {
                 <Stack.Screen name="listings/new" options={noHeader} />
                 <Stack.Screen name="listings/edit/[id]" options={noHeader} />
                 <Stack.Screen name="listings/mine" options={noHeader} />
+                <Stack.Screen name="users/[id]" options={noHeader} />
+                {/* Yönetim (moderatör ve yönetici; yetki API'de denetlenir) */}
+                <Stack.Screen name="admin/approvals" options={noHeader} />
+                <Stack.Screen name="admin/reports" options={noHeader} />
+                <Stack.Screen name="admin/announcements/index" options={noHeader} />
+                <Stack.Screen name="admin/announcements/[id]" options={noHeader} />
+                <Stack.Screen name="admin/users/index" options={noHeader} />
+                <Stack.Screen name="admin/users/[id]" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

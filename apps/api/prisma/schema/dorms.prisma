@@ -20,7 +20,7 @@ enum DormGender {
 }
 
 /**
- * Yurt. Yönetici panelden ekler; özel yurdun yetkilileri (DORM_MANAGER) bilgi ve fiyat güncellemesini
+ * Yurt. Yönetici panelden ekler; özel yurdun yetkilileri (dorm_managers) bilgi ve fiyat güncellemesini
  * onaya gönderir (DormRevision). Uygulamada her zaman onaylanmış son bilgiler görünür.
  */
 model Dorm {
@@ -87,7 +87,7 @@ model DormRoom {
   @@map("dorm_rooms")
 }
 
-/// Yurt yetkilisi (DORM_MANAGER rolü). Yönetici panelden atar.
+/// Yurt yetkilisi (ayrı bir rol yoktur; görev bu satırdır). Yönetici panelden atar.
 model DormManager {
   dormId    String   @map("dorm_id") @db.Uuid
   userId    String   @map("user_id") @db.Uuid

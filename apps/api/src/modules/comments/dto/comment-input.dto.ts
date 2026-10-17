@@ -131,3 +131,17 @@ export class AdminListCommentsQueryDto extends PaginationQueryDto {
   @MaxLength(60)
   search?: string;
 }
+
+/** Yoruma cevap yaz / cevabı düzenle */
+export class ReplyInputDto {
+  @ApiProperty({ minLength: COMMENT_RULES.REPLY_MIN, maxLength: COMMENT_RULES.REPLY_MAX })
+  @Transform(trim)
+  @IsString()
+  @Matches(new RegExp(`^[\\s\\S]{${COMMENT_RULES.REPLY_MIN},}$`), {
+    message: `Cevap en az ${COMMENT_RULES.REPLY_MIN} karakter olmalı`,
+  })
+  @MaxLength(COMMENT_RULES.REPLY_MAX, {
+    message: `Cevap en fazla ${COMMENT_RULES.REPLY_MAX} karakter olabilir`,
+  })
+  body: string;
+}

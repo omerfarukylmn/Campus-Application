@@ -27,7 +27,12 @@ import {
   ManagedCampaignsQueryDto,
   UpdateCampaignDto,
 } from './dto/campaign-input.dto.js';
-import { CampaignDto, CampaignSummaryDto, ManagedCampaignDto } from './dto/campaign.dto.js';
+import {
+  CampaignDto,
+  CampaignSummaryDto,
+  ManagedCampaignDto,
+  ReminderDto,
+} from './dto/campaign.dto.js';
 
 /** Kampanyalar ve işletme sahibinin işleri. Sahibi: Üye 5 (sabit yollar :id'den önce) */
 @ApiTags('campaigns')
@@ -83,6 +88,28 @@ export class CampaignsController {
     @CurrentUser() viewer: AuthUser,
   ): Promise<CampaignDto> {
     return this.campaigns.update(id, dto, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Post(':id/remind')
+  @ApiOperation({ summary: 'Hatırlat: başlarken ve bitmesine bir gün kala bildirim gelir' })
+  @ApiDataResponse(ReminderDto, { status: 201 })
+  remind(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<ReminderDto> {
+    return this.campaigns.remind(id, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Delete(':id/remind')
+  @ApiOperation({ summary: 'Hatırlatmayı kapat' })
+  @ApiDataResponse(ReminderDto)
+  unremind(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<ReminderDto> {
+    return this.campaigns.unremind(id, viewer);
   }
 
   @ApiBearerAuth()

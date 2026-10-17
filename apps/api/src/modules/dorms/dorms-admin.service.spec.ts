@@ -1,7 +1,7 @@
 import type { AuditService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
-import type { RolesService } from '../roles/roles.service.js';
+import type { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { DormsAdminService, MANAGER_PRICE_SOURCE } from './dorms-admin.service.js';
 import { DormsErrorCode } from './dorms.errors.js';
 import type { DormsService } from './dorms.service.js';
@@ -79,27 +79,27 @@ function setup() {
       .fn()
       .mockResolvedValue({ tariff: null, ratings: new Map(), savedIds: new Set() }),
   };
-  const roles = { grant: vi.fn(), revoke: vi.fn() };
+  const duties = { dutyGranted: vi.fn() };
   const notifications = { notify: vi.fn() };
   const service = new DormsAdminService(
     prisma as unknown as PrismaService,
     dorms as unknown as DormsService,
-    roles as unknown as RolesService,
+    duties as unknown as DutyNotifier,
     { log: vi.fn() } as unknown as AuditService,
     notifications as unknown as NotificationsService,
   );
   vi.spyOn(service, 'findOne').mockResolvedValue({} as never);
-  return { prisma, roles, notifications, service };
+  return { prisma, duties, notifications, service };
 }
 
 describe('DormsAdminService', () => {
-  it('yetkili ata: yeniye DORM_MANAGER ve bildirim, çıkana (başka yurdu yoksa) rol geri', async () => {
-    const { roles, notifications, service } = setup();
+  it('yetkili ata: yalnızca yeni yetkiliye görev bildirimi gider', async () => {
+    const { duties, service } = setup();
     await service.setManagers('d1', ['new', 'm1'], 'admin');
-    expect(roles.grant).toHaveBeenCalledWith('new', 'DORM_MANAGER', 'admin');
-    expect(roles.revoke).toHaveBeenCalledWith('old', 'DORM_MANAGER', 'admin');
-    expect(roles.revoke).not.toHaveBeenCalledWith('m1', expect.anything(), expect.anything());
-    expect(notifications.notify).toHaveBeenCalledWith(['new'], expect.any(Object));
+    expect(duties.dutyGranted).toHaveBeenCalledWith(
+      ['new'],
+      expect.objectContaining({ kind: 'DORM', route: '/dorms/d1' }),
+    );
   });
 
   it('onay: bilgiler ve odalar yurda uygulanır, kaynak "Yurt yetkilisi"', async () => {

@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   FileText,
   MapPin,
+  Navigation,
   Share2,
   Users,
 } from 'lucide-react-native';
@@ -44,6 +45,8 @@ import {
   formatEventWhen,
 } from '@/features/events/format';
 import { ManagePanel } from '@/features/events/manage-panel';
+import { searchMapsUrl, walkingDirectionsUrl } from '@/features/places/format';
+import { ReviewPanel } from '@/features/roles/review-panel';
 import { useTheme } from '@/theme';
 
 const COVER_HEIGHT = 260;
@@ -216,6 +219,7 @@ function Detail({ event }: { event: EventDetail }) {
           ) : null}
 
           {event.canManage ? <ManagePanel event={event} /> : null}
+          <ReviewPanel kind="events" id={event.id} status={event.status} />
 
           <Appear index={1}>
             <ListGroup>
@@ -240,7 +244,31 @@ function Detail({ event }: { event: EventDetail }) {
                       : t('events.full')
                 }
               />
-              <ListRow icon={MapPin} title={event.location} subtitle={t('events.location')} />
+              <ListRow
+                icon={MapPin}
+                title={event.location}
+                subtitle={event.place ? t('events.showOnMap') : t('events.searchOnMap')}
+                onPress={() =>
+                  event.place
+                    ? router.push({ pathname: '/places/[id]', params: { id: event.place.id } })
+                    : void Linking.openURL(searchMapsUrl(event.location))
+                }
+                trailing={
+                  <IconButton
+                    icon={Navigation}
+                    tone="muted"
+                    color={colors.primary}
+                    label={t('events.directions')}
+                    onPress={() =>
+                      void Linking.openURL(
+                        event.place
+                          ? walkingDirectionsUrl(event.place)
+                          : searchMapsUrl(event.location),
+                      )
+                    }
+                  />
+                }
+              />
             </ListGroup>
           </Appear>
 

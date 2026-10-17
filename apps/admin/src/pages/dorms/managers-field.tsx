@@ -11,7 +11,7 @@ interface Option {
 
 /**
  * Yurt yetkilileri: ad veya e-postayla ara, ekle/çıkar, kaydet. Kaydedince yeni yetkililere
- * "Yurt yetkilisi" rolü verilir ve bildirim gider; son yurdundan çıkarılanın rolü geri alınır.
+ * Yetkililik rol değil görevdir; yeni yetkiliye bildirim ve e-posta gider.
  */
 export function ManagersField({ dorm }: { dorm: DormAdmin }) {
   const { message } = App.useApp();

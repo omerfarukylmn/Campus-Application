@@ -67,7 +67,9 @@ export class CommunitiesAdminController {
   }
 
   @Put(':id/managers')
-  @ApiOperation({ summary: 'Topluluk yöneticilerini belirle (COMMUNITY_MANAGER rolü otomatik)' })
+  @ApiOperation({
+    summary: 'Topluluk yöneticilerini belirle (görev; yeni yöneticiye bildirim ve e-posta gider)',
+  })
   @ApiDataResponse(CommunityAdminDto)
   setManagers(
     @Param('id', ParseUUIDPipe) id: string,

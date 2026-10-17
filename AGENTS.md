@@ -17,7 +17,9 @@ Bu dosyayı yalnızca baş mimar (Claude oturumu) ve backend lead (Üye 2) PR il
 Kampüs Cepte (Fırat Üniversitesi kampüs uygulaması): anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
 öğrenci indirim ve kampanyaları, katmanlı kampüs haritası, yurtlar (devlet + özel, fiyatlarıyla), ilanlar (ev eşyası, ev arkadaşı,
 kayıp eşya), kampüs turları, ortak yorum ve puan sistemi, profil, bildirimler, arama.
-Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, MODERATOR, ADMIN. ADMIN her şeye erişir.
+Roller (packages/shared → Role): STUDENT, STAFF, MODERATOR, ADMIN. ADMIN her şeye erişir. Misafir (giriş yapmamış) rol değildir.
+Topluluk, işletme ve yurt yöneticiliği rol değil **görevdir**: kişi o kayda atanır (community_managers, business_owners,
+dorm_managers) ve yalnızca o kaydı yönetir. Yetki bu tablolardan okunur; mobilde görevler `useDuties()` ile gelir.
 
 ## 2. Teknoloji — eğitim verine güvenme, sürümler yeni
 

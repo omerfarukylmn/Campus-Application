@@ -125,12 +125,12 @@ describe('yurtlar (e2e)', () => {
     expect(forbidden.body.error.code).toBe('DORM_FORBIDDEN');
     await http()
       .post(`/api/v1/dorms/${dorm.id}/revisions`)
-      .set('Authorization', as([Role.DORM_MANAGER]))
+      .set('Authorization', as([Role.STUDENT]))
       .send({ rooms: [{ name: '2 kişilik', priceKurus: -5 }] })
       .expect(400);
     await http()
       .post(`/api/v1/dorms/${dorm.id}/revisions`)
-      .set('Authorization', as([Role.DORM_MANAGER]))
+      .set('Authorization', as([Role.STUDENT]))
       .send({ amenities: ['JACUZZI'] })
       .expect(400);
   });

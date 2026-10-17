@@ -11,7 +11,7 @@ interface Option {
 
 /**
  * İşletme sahipleri: ad veya e-postayla ara, ekle/çıkar, kaydet.
- * Kaydedince yeni sahiplere "İşletme" rolü verilir; son işletmesinden çıkarılanın rolü geri alınır.
+ * Sahiplik rol değil görevdir; kaydedince yeni sahiplere bildirim ve e-posta gider.
  * Kullanıcı arama topluluklar sayfasıyla ortaktır (useUserSearch).
  */
 export function OwnersField({ business }: { business: BusinessAdmin }) {

@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '@/core/api/client';
 import { queryClient } from '@/core/api/query-client';
 import { useAuthStore } from '@/core/auth/auth-store';
+import { useAuth } from '@/core/auth/use-auth';
 
 /** Profil ve bölüm listesi — Sahibi: Üye 2 */
 export type Profile = Schemas['ProfileDto'];
@@ -22,6 +23,18 @@ export function useMyProfile(enabled = true) {
     queryFn: async () => (await api.get<ApiResponse<Profile>>('/profile/me')).data.data,
     enabled,
   });
+}
+
+export type Duties = Profile['duties'];
+const NO_DUTIES: Duties = { communities: 0, businesses: 0, dorms: 0 };
+
+/**
+ * Görevler: kişinin yönettiği topluluk, işletme ve yurt sayısı. Bunlar rol değildir; profildeki
+ * "Yönettiğim topluluklar" gibi bölümler görev varsa görünür. Misafirde hepsi 0'dır.
+ */
+export function useDuties(): Duties {
+  const { isSignedIn } = useAuth();
+  return useMyProfile(isSignedIn).data?.duties ?? NO_DUTIES;
 }
 
 /** Kayıt formunda giriş yapılmadan da çalışır; bölüm listesi seyrek değiştiği için uzun süre önbellekte kalır */

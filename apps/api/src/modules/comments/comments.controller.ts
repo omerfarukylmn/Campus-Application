@@ -21,23 +21,34 @@ import {
   PaginationQueryDto,
   Public,
 } from '../../common/index.js';
+import { CommentRepliesService } from './comment-replies.service.js';
 import { CommentsService } from './comments.service.js';
 import {
   CommentTargetQueryDto,
   CreateCommentDto,
   ListCommentsQueryDto,
+  ReplyInputDto,
   UpdateCommentDto,
 } from './dto/comment-input.dto.js';
-import { CommentDto, CommentSummaryDto, HelpfulDto, MyCommentDto } from './dto/comment.dto.js';
+import {
+  CommentDto,
+  CommentReplyDto,
+  CommentSummaryDto,
+  HelpfulDto,
+  MyCommentDto,
+} from './dto/comment.dto.js';
 
 /**
- * Ortak yorum ve puan uç noktaları. Sahibi: Üye 6
- * Sabit yollar (summary, mine) :id'den önce tanımlıdır.
+ * Ortak yorum ve puan uç noktaları; yorumlara cevap. Sahibi: Üye 6
+ * Sabit yollar (summary, mine, users/:userId, replies/:replyId) :id'den önce tanımlıdır.
  */
 @ApiTags('comments')
 @Controller('comments')
 export class CommentsController {
-  constructor(private readonly comments: CommentsService) {}
+  constructor(
+    private readonly comments: CommentsService,
+    private readonly replies: CommentRepliesService,
+  ) {}
 
   @Public()
   @Get()
@@ -70,6 +81,41 @@ export class CommentsController {
     @CurrentUser() viewer: AuthUser,
   ): Promise<Paginated<MyCommentDto>> {
     return this.comments.mine(query, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Get('users/:userId')
+  @ApiOperation({ summary: 'Bir kullanıcının yayındaki yorumları (profil sayfası)' })
+  @ApiPaginatedResponse(MyCommentDto)
+  byAuthor(
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Query() query: PaginationQueryDto,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<Paginated<MyCommentDto>> {
+    return this.comments.byAuthor(userId, query, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Patch('replies/:replyId')
+  @ApiOperation({ summary: 'Kendi cevabını düzenle' })
+  @ApiDataResponse(CommentReplyDto)
+  updateReply(
+    @Param('replyId', ParseUUIDPipe) replyId: string,
+    @Body() dto: ReplyInputDto,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<CommentReplyDto> {
+    return this.replies.update(replyId, dto.body, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Delete('replies/:replyId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Kendi cevabını sil' })
+  removeReply(
+    @Param('replyId', ParseUUIDPipe) replyId: string,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<void> {
+    return this.replies.remove(replyId, viewer);
   }
 
   @ApiBearerAuth()
@@ -120,5 +166,28 @@ export class CommentsController {
     @CurrentUser() viewer: AuthUser,
   ): Promise<HelpfulDto> {
     return this.comments.setHelpful(id, viewer, false);
+  }
+
+  @Public()
+  @Get(':id/replies')
+  @ApiOperation({ summary: 'Yorumun bütün cevapları (eskiden yeniye)' })
+  @ApiDataResponse(CommentReplyDto, { isArray: true })
+  listReplies(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() viewer?: AuthUser,
+  ): Promise<CommentReplyDto[]> {
+    return this.replies.list(id, viewer);
+  }
+
+  @ApiBearerAuth()
+  @Post(':id/replies')
+  @ApiOperation({ summary: 'Yoruma cevap yaz (yorum sahibine bildirim gider)' })
+  @ApiDataResponse(CommentReplyDto, { status: 201 })
+  reply(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ReplyInputDto,
+    @CurrentUser() viewer: AuthUser,
+  ): Promise<CommentReplyDto> {
+    return this.replies.create(id, dto.body, viewer);
   }
 }

@@ -142,11 +142,13 @@ const DEV_USERS: {
   {
     email: 'kulup@firat.edu.tr',
     fullName: 'Kerem Topluluk',
-    roles: [Role.COMMUNITY_MANAGER, Role.STUDENT],
+    // Topluluk yöneticiliği görevdir: communities örnek verisi bu kişiyi topluluklara atar
+    roles: [Role.STUDENT],
     department: 'Yazılım Mühendisliği',
     classYear: 'YEAR_4',
   },
-  { email: 'isletme@firat.edu.tr', fullName: 'Kahve Durağı', roles: [Role.BUSINESS] },
+  // İşletme sahipliği görevdir: campaigns örnek verisi bu hesabı işletmeye atar
+  { email: 'isletme@firat.edu.tr', fullName: 'Kahve Durağı', roles: [Role.STUDENT] },
   {
     email: 'ayse.yilmaz@firat.edu.tr',
     fullName: 'Ayşe Yılmaz',

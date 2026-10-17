@@ -47,6 +47,9 @@ SMTP_URL=smtp://8a1b2c001%40smtp-brevo.com:<SMTP-anahtarı>@smtp-relay.brevo.com
 MAIL_FROM="Kampüs Cepte <2. adımda doğruladığınız adres>"
 ```
 
+5. Ayarı denemek için (bilgisayarınızda `apps/api/.env` ile de çalışır): `pnpm --filter api mail:test adresiniz@ornek.com`.
+   Gelmezse Spam klasörüne bakın; API açılırken de SMTP bağlantısının sonucu terminale yazılır.
+
 ### 1.4 Sunucuyu hazırlayın (bir kez)
 
 ```bash

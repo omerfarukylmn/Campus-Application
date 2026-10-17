@@ -1,5 +1,11 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { type DishCategory, foldSearchText, type IsoDate, type MealType } from '@kampus/shared';
+import {
+  DISH_CATEGORIES,
+  type DishCategory,
+  foldSearchText,
+  type IsoDate,
+  type MealType,
+} from '@kampus/shared';
 import { AppException, AuditService, Paginated } from '../../common/index.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -285,6 +291,87 @@ export class MenuAdminService {
       meta: { meals: meals.size, days, createdDishes },
     });
     return { meals: meals.size, days, createdDishes };
+  }
+
+  // ---------------------------------------------------------------- Üniversite Evi
+
+  /**
+   * Dışarıdan okunan bir günün menüsünü (Üniversite Evi) öğle ve akşama aynı yemeklerle yazar.
+   * Yemekler katalogda adına göre (Türkçe harf ve büyük/küçük harf duyarsız) bulunur; olmayan
+   * yemek türü adından tahmin edilerek eklenir. Yemekler tür sırasına dizilir (çorba, ana yemek…).
+   * O gün zaten aynı yemekler yazılıysa hiçbir şey değişmez (changed: false).
+   */
+  async applyDailyMenu(
+    date: IsoDate,
+    names: string[],
+  ): Promise<{ changed: boolean; dishes: string[]; createdDishes: string[] }> {
+    if (!isValidYmd(date)) throw invalidDate();
+    const catalog = await this.prisma.dish.findMany({
+      select: { id: true, name: true, category: true, deletedAt: true },
+    });
+    const byKey = new Map(catalog.map((dish) => [foldSearchText(dish.name), dish]));
+    const picked = names.map((name, order) => {
+      const found = byKey.get(foldSearchText(name));
+      return {
+        name: found?.name ?? name,
+        id: found?.id ?? null,
+        restore: !!found?.deletedAt,
+        category: found?.category ?? guessCategory(name),
+        order,
+      };
+    });
+    picked.sort(
+      (a, b) =>
+        DISH_CATEGORIES.indexOf(a.category) - DISH_CATEGORIES.indexOf(b.category) ||
+        a.order - b.order,
+    );
+
+    // Değişiklik yoksa yazma (saatlik okumada gereksiz kayıt ve denetim satırı oluşmasın)
+    const day = ymdToDb(date);
+    const [meals, closure] = await Promise.all([
+      this.prisma.meal.findMany({
+        where: { date: day },
+        include: { items: { orderBy: { sortOrder: 'asc' } } },
+      }),
+      this.prisma.menuClosure.findUnique({ where: { date: day } }),
+    ]);
+    const current = (type: MealType) =>
+      meals
+        .find((meal) => meal.type === type)
+        ?.items.map((item) => item.dishId)
+        .join(',') ?? '';
+    const wanted = picked.map((p) => p.id ?? `new:${p.name}`).join(',');
+    if (!closure && current('LUNCH') === wanted && current('DINNER') === wanted) {
+      return { changed: false, dishes: picked.map((p) => p.name), createdDishes: [] };
+    }
+
+    const createdDishes: string[] = [];
+    await this.prisma.$transaction(async (tx) => {
+      const ids: string[] = [];
+      for (const dish of picked) {
+        if (dish.id) {
+          if (dish.restore) {
+            await tx.dish.update({ where: { id: dish.id }, data: { deletedAt: null } });
+          }
+          ids.push(dish.id);
+          continue;
+        }
+        const created = await tx.dish.create({
+          data: { name: dish.name, category: dish.category },
+        });
+        createdDishes.push(created.name);
+        ids.push(created.id);
+      }
+      await this.writeDay(tx, date, ids, ids, null);
+    });
+    await this.audit.log({
+      actorId: null,
+      action: 'menu.sync',
+      targetType: 'MENU_DAY',
+      targetId: date,
+      meta: { source: 'unievi.firat.edu.tr', dishes: picked.map((p) => p.name), createdDishes },
+    });
+    return { changed: true, dishes: picked.map((p) => p.name), createdDishes };
   }
 
   // ---------------------------------------------------------------- ayarlar

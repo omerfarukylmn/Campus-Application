@@ -11,6 +11,7 @@ const user = {
   fullName: 'Ayşe Yılmaz',
   createdAt: new Date('2026-09-01T09:00:00Z'),
   roles: [{ role: Role.STUDENT }],
+  _count: { managedCommunities: 1, ownedBusinesses: 0, managedDorms: 0 },
   profile: {
     classYear: 'YEAR_3',
     interests: ['SOFTWARE'],
@@ -44,13 +45,14 @@ function setup() {
 }
 
 describe('ProfileService', () => {
-  it('profili bölüm ve ilgi alanlarıyla döndürür', async () => {
+  it('profili bölüm, ilgi alanları ve görevleriyle döndürür', async () => {
     const { service } = setup();
     expect(await service.me('u1')).toMatchObject({
       department: { name: 'Bilgisayar Mühendisliği' },
       classYear: 'YEAR_3',
       interests: ['SOFTWARE'],
       memberSince: '2026-09-01T09:00:00.000Z',
+      duties: { communities: 1, businesses: 0, dorms: 0 },
     });
   });
 

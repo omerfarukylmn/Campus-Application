@@ -1,9 +1,15 @@
-import { CopyOutlined, LeftOutlined, RightOutlined, UploadOutlined } from '@ant-design/icons';
+import {
+  CloudDownloadOutlined,
+  CopyOutlined,
+  LeftOutlined,
+  RightOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
 import { formatPriceKurus } from '@kampus/shared';
 import { Alert, App, Button, Modal, Select, Space, Table, Tag, Typography } from 'antd';
 import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
-import { type MenuDay, useAdminMenuWeek, useCopyWeek } from './api';
+import { type MenuDay, useAdminMenuWeek, useCopyWeek, useSyncUnievi } from './api';
 import { DayDrawer } from './day-drawer';
 import { ImportModal } from './import-modal';
 import { addDays, DISH_CATEGORY_COLORS, formatDay, WEEKDAYS } from './labels';
@@ -41,6 +47,7 @@ export function WeekTab() {
   const [copyTarget, setCopyTarget] = useState<number | null>(null);
   const week = useAdminMenuWeek(date);
   const copy = useCopyWeek();
+  const unievi = useSyncUnievi();
   const weekStart = week.data?.weekStart ?? date;
   const day = week.data?.days.find((d) => d.date === selected) ?? null;
   const range = `${formatDay(weekStart)} – ${formatDay(addDays(weekStart, 6))}`;
@@ -58,8 +65,28 @@ export function WeekTab() {
     }
   };
 
+  const onSync = async () => {
+    try {
+      const result = await unievi.mutateAsync();
+      if (result.changed) {
+        message.success(`${formatDay(result.date)} menüsü yazıldı: ${result.dishes.join(', ')}`);
+      } else {
+        message.info(`${formatDay(result.date)} menüsü zaten güncel`);
+      }
+      setDate(result.date);
+    } catch (e) {
+      message.error(errorMessage(e));
+    }
+  };
+
   return (
     <>
+      <Alert
+        type="info"
+        showIcon
+        style={{ marginBottom: 16 }}
+        title="Günün menüsü saatte bir Üniversite Evi sitesinden (unievi.firat.edu.tr) okunur ve öğle ile akşama aynı yazılır. Site okunamazsa menüyü buradan girin."
+      />
       <Space wrap style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }}>
         <Space wrap>
           <Button
@@ -82,6 +109,9 @@ export function WeekTab() {
           ) : null}
         </Space>
         <Space wrap>
+          <Button icon={<CloudDownloadOutlined />} loading={unievi.isPending} onClick={onSync}>
+            Üniversite Evi'nden çek
+          </Button>
           <Button icon={<CopyOutlined />} onClick={() => setCopyTarget(1)}>
             Haftayı kopyala
           </Button>

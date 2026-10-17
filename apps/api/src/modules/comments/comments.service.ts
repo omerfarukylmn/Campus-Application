@@ -91,7 +91,7 @@ export class CommentsService implements OnModuleInit {
 
   async list(query: ListCommentsQueryDto, viewer?: AuthUser): Promise<Paginated<CommentDto>> {
     const where = visibleWhere(query.targetType, query.targetId);
-    const [rows, total] = await Promise.all([
+    const [rows, total, ownerIds] = await Promise.all([
       this.prisma.comment.findMany({
         where,
         include: commentInclude(viewer?.id),
@@ -100,18 +100,25 @@ export class CommentsService implements OnModuleInit {
         take: query.limit,
       }),
       this.prisma.comment.count({ where }),
+      this.ownersOf(query.targetType, query.targetId),
     ]);
     return Paginated.of(
-      rows.map((row) => toCommentDto(row, viewer?.id)),
+      rows.map((row) => toCommentDto(row, viewer?.id, ownerIds)),
       total,
       query,
     );
   }
 
+  /** Kaydın sahipleri (etkinliği düzenleyenler, işletme sahibi): cevaplardaki "yetkili" rozeti */
+  async ownersOf(type: CommentTargetType, id: string): Promise<string[]> {
+    const target = (await this.targets.get(type)?.resolve([id]))?.get(id);
+    return target?.ownerIds ?? [];
+  }
+
   /** Ortalama, yıldız dağılımı ve giriş yapanın kendi yorumu */
   async summary(query: CommentTargetQueryDto, viewer?: AuthUser): Promise<CommentSummaryDto> {
     const where = visibleWhere(query.targetType, query.targetId);
-    const [groups, commentCount, mine] = await Promise.all([
+    const [groups, commentCount, mine, ownerIds] = await Promise.all([
       this.prisma.comment.groupBy({
         by: ['rating'],
         where: { ...where, rating: { not: null } },
@@ -129,6 +136,7 @@ export class CommentsService implements OnModuleInit {
             include: commentInclude(viewer.id),
           })
         : null,
+      this.ownersOf(query.targetType, query.targetId),
     ]);
     const distribution = [5, 4, 3, 2, 1].map(
       (star) => groups.find((g) => g.rating === star)?._count._all ?? 0,
@@ -142,7 +150,7 @@ export class CommentsService implements OnModuleInit {
       ratingCount,
       commentCount,
       distribution,
-      myComment: mine ? toCommentDto(mine, viewer?.id) : null,
+      myComment: mine ? toCommentDto(mine, viewer?.id, ownerIds) : null,
     };
   }
 
@@ -195,6 +203,39 @@ export class CommentsService implements OnModuleInit {
       total,
       query,
     );
+  }
+
+  /** Profil sayfası: bir kullanıcının yayındaki yorumları, hangi kayda yazıldığıyla */
+  async byAuthor(
+    authorId: string,
+    query: PaginationQueryDto,
+    viewer: AuthUser,
+  ): Promise<Paginated<MyCommentDto>> {
+    const where: Prisma.CommentWhereInput = {
+      authorId,
+      deletedAt: null,
+      hiddenAt: null,
+      author: { deletedAt: null },
+    };
+    const [rows, total] = await Promise.all([
+      this.prisma.comment.findMany({
+        where,
+        include: commentInclude(viewer.id),
+        orderBy: { createdAt: 'desc' },
+        skip: query.skip,
+        take: query.limit,
+      }),
+      this.prisma.comment.count({ where }),
+    ]);
+    const targets = await this.targets.resolveMany(
+      rows.map((row) => ({ type: row.targetType as CommentTargetType, id: row.targetId })),
+    );
+    // Yayından kalkmış kayda yazılan yorum profilde gösterilmez
+    const items = rows.flatMap((row) => {
+      const target = targets.get(targetKey(row.targetType, row.targetId));
+      return target ? [toMyCommentDto(row, viewer.id, target)] : [];
+    });
+    return Paginated.of(items, total, query);
   }
 
   async create(dto: CreateCommentDto, viewer: AuthUser): Promise<CommentDto> {

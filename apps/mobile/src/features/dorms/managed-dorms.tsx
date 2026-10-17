@@ -1,10 +1,9 @@
-import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { BedDouble } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, ListGroup, ListRow, type Tone } from '@/components/ui';
-import { useAuth } from '@/core/auth/use-auth';
+import { useDuties } from '@/features/profile/api';
 import { useTheme } from '@/theme';
 import { type ManagedDorm, useManagedDorms } from './api';
 
@@ -19,8 +18,8 @@ export function ManagedDorms() {
   const { t } = useTranslation();
   const router = useRouter();
   const { spacing } = useTheme();
-  const { hasRole } = useAuth();
-  const managed = useManagedDorms(hasRole(Role.DORM_MANAGER));
+  const duties = useDuties();
+  const managed = useManagedDorms(duties.dorms > 0);
   if (!managed.data || managed.data.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm, paddingHorizontal: spacing.lg }}>

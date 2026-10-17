@@ -79,6 +79,21 @@ export class CampaignDto extends CampaignBaseDto {
 
   @ApiProperty({ type: BusinessDto })
   business: BusinessDto;
+
+  @ApiProperty({ description: 'Giriş yapan "Hatırlat" dedi mi' })
+  reminding: boolean;
+}
+
+/** "Hatırlat" sonucu: hangi bildirimlerin geleceği */
+export class ReminderDto {
+  @ApiProperty()
+  reminding: boolean;
+
+  @ApiProperty({ description: 'Kampanya başlayınca bildirim gelecek' })
+  startReminder: boolean;
+
+  @ApiProperty({ description: 'Bitmesine bir gün kala bildirim gelecek' })
+  endReminder: boolean;
 }
 
 /** İşletme sahibinin listesi: bütün durumlar */
@@ -157,7 +172,7 @@ export function toManagedCampaignDto(row: CampaignWithBusiness): ManagedCampaign
 
 export function toCampaignDto(
   row: CampaignWithBusiness,
-  options: { signedIn: boolean; canManage: boolean; now?: Date },
+  options: { signedIn: boolean; canManage: boolean; reminding?: boolean; now?: Date },
 ): CampaignDto {
   const now = options.now ?? new Date();
   return {
@@ -173,6 +188,7 @@ export function toCampaignDto(
     rejectReason: options.canManage ? row.rejectReason : null,
     submittedAt: row.submittedAt?.toISOString() ?? null,
     business: toBusinessDto(row.business, options.canManage),
+    reminding: options.reminding ?? false,
   };
 }
 

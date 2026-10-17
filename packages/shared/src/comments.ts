@@ -13,6 +13,11 @@ export const COMMENT_RULES = {
   TAGS_MAX: 6,
   /** Detay ekranlarındaki önizlemede gösterilen yorum sayısı */
   PREVIEW_LIMIT: 2,
+  /** Yoruma yazılan cevap (tek seviye) */
+  REPLY_MIN: 2,
+  REPLY_MAX: 500,
+  /** Yorum listesinde her yorumla birlikte gelen en fazla cevap; fazlası GET /comments/:id/replies */
+  REPLIES_INCLUDED: 20,
 } as const;
 
 /**
@@ -48,8 +53,12 @@ export const COMMENT_TAGS: Record<CommentTargetType, readonly string[]> = {
   TOUR: ['GUIDE', 'ROUTE', 'INFORMATIVE'],
 };
 
-/** Şikayet edilebilen kayıt türleri (ilanlar listings modülü gelince sağlayıcısını kaydeder) */
-export const REPORT_TARGETS = ['COMMENT', 'LISTING'] as const satisfies readonly TargetType[];
+/** Şikayet edilebilen kayıt türleri: yorum, yoruma yazılan cevap ve ilan */
+export const REPORT_TARGETS = [
+  'COMMENT',
+  'REPLY',
+  'LISTING',
+] as const satisfies readonly TargetType[];
 export type ReportTargetType = (typeof REPORT_TARGETS)[number];
 
 /** Değerler reports.prisma → ReportReason ile birebir aynıdır (reports.service.spec denetler) */

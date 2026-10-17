@@ -87,7 +87,7 @@ export function useBusiness(id: string) {
   });
 }
 
-/** Profil → İşletmelerim (yalnızca BUSINESS rolünde istenir) */
+/** Profil → İşletmelerim (yalnızca işletme sahipliği görevi varsa istenir) */
 export function useManagedBusinesses(enabled: boolean) {
   return useQuery({
     queryKey: businessesKeys.managed(),
@@ -155,6 +155,23 @@ export function useDeleteCampaign() {
       await api.delete(`/campaigns/${id}`);
     },
     onSuccess: () => refresh(),
+  });
+}
+
+export type Reminder = Schemas['ReminderDto'];
+
+/** "Hatırlat": kampanya başlayınca ve bitmesine bir gün kala bildirim gelir */
+export function useCampaignReminder(id: string) {
+  return useMutation({
+    mutationFn: async (on: boolean) =>
+      on
+        ? (await api.post<ApiResponse<Reminder>>(`/campaigns/${id}/remind`)).data.data
+        : (await api.delete<ApiResponse<Reminder>>(`/campaigns/${id}/remind`)).data.data,
+    onSuccess: (reminder) => {
+      queryClient.setQueryData<CampaignDetail>(campaignsKeys.detail(id), (campaign) =>
+        campaign ? { ...campaign, reminding: reminder.reminding } : campaign,
+      );
+    },
   });
 }
 

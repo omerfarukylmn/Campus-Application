@@ -28,6 +28,7 @@ import {
   DishAdminDto,
   ImportMenuDto,
   ImportResultDto,
+  MenuSyncResultDto,
   ListDishesQueryDto,
   MenuSettingsDto,
   SaveMenuDayDto,
@@ -36,6 +37,7 @@ import {
 } from './dto/menu-admin.dto.js';
 import { DateParamDto, MenuDayDto, MenuWeekDto, WeekQueryDto } from './dto/menu.dto.js';
 import { MenuAdminService } from './menu-admin.service.js';
+import { MenuSyncService } from './menu-sync.service.js';
 import { MenuService } from './menu.service.js';
 
 /** Panel → Yemekhane menüsü. Yalnızca admin (SKS). */
@@ -47,6 +49,7 @@ export class MenuAdminController {
   constructor(
     private readonly menu: MenuService,
     private readonly admin: MenuAdminService,
+    private readonly unievi: MenuSyncService,
   ) {}
 
   @Get('week')
@@ -79,6 +82,15 @@ export class MenuAdminController {
   @ApiDataResponse(ImportResultDto, { status: 201 })
   importCsv(@Body() dto: ImportMenuDto, @CurrentUser() user: AuthUser): Promise<ImportResultDto> {
     return this.admin.importCsv(dto.csv, user.id);
+  }
+
+  @Post('sync')
+  @ApiOperation({
+    summary: "Üniversite Evi'nden günün menüsünü hemen çek (öğle ve akşama aynı yazılır)",
+  })
+  @ApiDataResponse(MenuSyncResultDto, { status: 201 })
+  sync(): Promise<MenuSyncResultDto> {
+    return this.unievi.sync();
   }
 
   @Get('dishes')

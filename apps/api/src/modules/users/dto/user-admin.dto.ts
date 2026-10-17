@@ -5,6 +5,18 @@ import type { Prisma } from '../../../generated/prisma/client.js';
 export const userAdminInclude = {
   roles: true,
   profile: { include: { department: true } },
+  managedCommunities: {
+    where: { community: { deletedAt: null } },
+    select: { community: { select: { name: true } } },
+  },
+  ownedBusinesses: {
+    where: { business: { deletedAt: null } },
+    select: { business: { select: { name: true } } },
+  },
+  managedDorms: {
+    where: { dorm: { deletedAt: null } },
+    select: { dorm: { select: { name: true } } },
+  },
 } satisfies Prisma.UserInclude;
 export type UserAdminRecord = Prisma.UserGetPayload<{ include: typeof userAdminInclude }>;
 
@@ -21,6 +33,10 @@ export class UserAdminDto {
 
   @ApiProperty({ enum: Role, isArray: true, enumName: 'Role' })
   roles: Role[];
+
+  /** Görevler (rol değil): "IEEE Fırat · topluluk yöneticisi" */
+  @ApiProperty({ type: [String], example: ['IEEE Fırat · topluluk yöneticisi'] })
+  duties: string[];
 
   @ApiProperty()
   isEmailVerified: boolean;
@@ -50,6 +66,11 @@ export function toUserAdminDto(user: UserAdminRecord): UserAdminDto {
     email: user.email,
     fullName: user.fullName,
     roles: user.roles.map((r) => r.role as Role),
+    duties: [
+      ...user.managedCommunities.map((m) => `${m.community.name} · topluluk yöneticisi`),
+      ...user.ownedBusinesses.map((o) => `${o.business.name} · işletme sahibi`),
+      ...user.managedDorms.map((m) => `${m.dorm.name} · yurt yetkilisi`),
+    ],
     isEmailVerified: user.isEmailVerified,
     departmentName: user.profile?.department?.name ?? null,
     classYear: user.profile?.classYear ?? null,

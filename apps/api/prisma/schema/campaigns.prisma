@@ -15,7 +15,7 @@ enum BusinessCategory {
   OTHER
 }
 
-/// Kampanya veren işletme. Admin ekler ve sahiplerini (BUSINESS rolü) atar.
+/// Kampanya veren işletme. Admin ekler ve sahiplerini atar (business_owners; ayrı bir rol yoktur).
 model Business {
   id           String           @id @default(uuid()) @db.Uuid
   name         String           @unique
@@ -79,10 +79,28 @@ model Campaign {
   updatedAt     DateTime       @updatedAt @map("updated_at")
   deletedAt     DateTime?      @map("deleted_at")
 
-  business  Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
-  createdBy User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  business  Business           @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  createdBy User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  reminders CampaignReminder[]
 
   @@index([status, endsAt])
   @@index([businessId, createdAt])
   @@map("campaigns")
+}
+
+/// "Hatırlat" diyen öğrenci: kampanya başlarken ve bitmesine bir gün kala bildirim alır.
+/// Gönderilen bildirimin anı yazılır; aynı bildirim ikinci kez gitmez.
+model CampaignReminder {
+  campaignId      String    @map("campaign_id") @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  startNotifiedAt DateTime? @map("start_notified_at")
+  endNotifiedAt   DateTime? @map("end_notified_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, userId])
+  @@index([userId])
+  @@map("campaign_reminders")
 }

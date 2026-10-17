@@ -102,14 +102,22 @@ export function UsersTab() {
           { title: 'Ad soyad', dataIndex: 'fullName' },
           { title: 'E-posta', dataIndex: 'email', ellipsis: true },
           {
-            title: 'Roller',
+            title: 'Roller ve görevler',
             dataIndex: 'roles',
-            render: (roles: Role[]) =>
-              roles.map((role) => (
-                <Tag key={role} color={ROLE_COLORS[role]}>
-                  {ROLE_LABELS[role]}
-                </Tag>
-              )),
+            render: (roles: Role[], user) => (
+              <>
+                {roles.map((role) => (
+                  <Tag key={role} color={ROLE_COLORS[role]}>
+                    {ROLE_LABELS[role]}
+                  </Tag>
+                ))}
+                {user.duties.length > 0 ? (
+                  <Tag color="blue" title={user.duties.join('\n')}>
+                    {user.duties.length} görev
+                  </Tag>
+                ) : null}
+              </>
+            ),
           },
           { title: 'Bölüm', dataIndex: 'departmentName', render: (v: string | null) => v ?? '—' },
           { title: 'Durum', width: 140, render: (_: unknown, user) => <StatusTag user={user} /> },
@@ -161,6 +169,9 @@ function UserDetail({ user }: { user: UserAdmin }) {
         <Descriptions.Item label="Sınıf">
           {user.classYear ? (CLASS_YEAR_LABELS[user.classYear] ?? user.classYear) : '—'}
         </Descriptions.Item>
+        <Descriptions.Item label="Görevler">
+          {user.duties.length > 0 ? user.duties.join(', ') : '—'}
+        </Descriptions.Item>
         <Descriptions.Item label="Kayıt">{formatDate(user.createdAt)}</Descriptions.Item>
         <Descriptions.Item label="Son giriş">{formatDate(user.lastLoginAt)}</Descriptions.Item>
         {user.suspendedAt ? (
@@ -170,7 +181,9 @@ function UserDetail({ user }: { user: UserAdmin }) {
 
       <Divider titlePlacement="start">Roller</Divider>
       <Typography.Paragraph type="secondary">
-        Değişiklik kullanıcının bir sonraki oturum yenilemesinde (en geç 15 dakika) geçerli olur.
+        Değişiklik kullanıcının bir sonraki oturum yenilemesinde (en geç 15 dakika) geçerli olur;
+        yeni rol verilen kişiye bildirim ve e-posta gider. Topluluk, işletme ve yurt yöneticiliği
+        rol değil görevdir: Topluluklar, İşletmeler ve Yurtlar sayfalarından atanır.
       </Typography.Paragraph>
       <Checkbox.Group
         value={roles}

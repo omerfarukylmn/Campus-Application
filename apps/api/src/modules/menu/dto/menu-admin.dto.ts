@@ -156,6 +156,23 @@ export class ImportResultDto {
   createdDishes: string[];
 }
 
+export class MenuSyncResultDto {
+  @ApiProperty({ example: '2026-10-16', description: 'Sitede yazan menü günü' })
+  date: string;
+
+  @ApiProperty({ example: 'https://unievi.firat.edu.tr/tr' })
+  source: string;
+
+  @ApiProperty({ description: 'Menü değişti mi (aynıysa yeniden yazılmaz)' })
+  changed: boolean;
+
+  @ApiProperty({ type: [String], example: ['Mercimek çorbası', 'Biber dolması'] })
+  dishes: string[];
+
+  @ApiProperty({ type: [String], description: 'Katalogda olmadığı için yeni eklenen yemekler' })
+  createdDishes: string[];
+}
+
 export class MenuSettingsDto {
   @ApiProperty({ example: 4500 })
   studentPriceKurus: number;

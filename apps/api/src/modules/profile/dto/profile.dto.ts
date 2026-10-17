@@ -6,8 +6,30 @@ import { DepartmentDto, toDepartmentDto } from './department.dto.js';
 export const profileInclude = {
   roles: true,
   profile: { include: { department: true } },
+  _count: {
+    select: {
+      managedCommunities: { where: { community: { deletedAt: null } } },
+      ownedBusinesses: { where: { business: { deletedAt: null } } },
+      managedDorms: { where: { dorm: { deletedAt: null } } },
+    },
+  },
 } satisfies Prisma.UserInclude;
 export type ProfileRecord = Prisma.UserGetPayload<{ include: typeof profileInclude }>;
+
+/**
+ * Görevler: kişinin yönettiği kayıt sayıları. Topluluk, işletme ve yurt yöneticiliği rol değil
+ * görevdir; uygulama "Yönettiğim topluluklar" gibi bölümleri bu sayılara göre gösterir.
+ */
+export class UserDutiesDto {
+  @ApiProperty({ example: 1 })
+  communities: number;
+
+  @ApiProperty({ example: 0 })
+  businesses: number;
+
+  @ApiProperty({ example: 0 })
+  dorms: number;
+}
 
 /** Giriş yapmış kullanıcının kendi profili */
 export class ProfileDto {
@@ -22,6 +44,9 @@ export class ProfileDto {
 
   @ApiProperty({ enum: Role, isArray: true, enumName: 'Role' })
   roles: Role[];
+
+  @ApiProperty({ type: UserDutiesDto })
+  duties: UserDutiesDto;
 
   @ApiPropertyOptional({ type: DepartmentDto, nullable: true })
   department: DepartmentDto | null;
@@ -52,6 +77,11 @@ export function toProfileDto(user: ProfileRecord): ProfileDto {
     email: user.email,
     fullName: user.fullName,
     roles: user.roles.map((r) => r.role as Role),
+    duties: {
+      communities: user._count.managedCommunities,
+      businesses: user._count.ownedBusinesses,
+      dorms: user._count.managedDorms,
+    },
     department: profile?.department ? toDepartmentDto(profile.department) : null,
     classYear: profile?.classYear ?? null,
     interests: profile?.interests ?? [],

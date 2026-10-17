@@ -25,11 +25,14 @@ export function eventListInclude(viewerId?: string) {
   } satisfies Prisma.EventInclude;
 }
 
-/** Detayda: topluluğun takipçi sayısı ve izleyenin takip/yönetici durumu da gelir */
+/** Detayda: topluluğun takipçi sayısı, izleyenin takip/yönetici durumu ve haritadaki nokta da gelir */
 export function eventDetailInclude(viewerId?: string) {
   return {
     community: { include: communityInclude(viewerId) },
     attendees: mine(viewerId),
+    place: {
+      select: { id: true, name: true, lat: true, lng: true, isActive: true, deletedAt: true },
+    },
   } satisfies Prisma.EventInclude;
 }
 
@@ -98,9 +101,27 @@ export class EventSummaryDto extends EventBaseDto {
   community: EventCommunityDto;
 }
 
+/** Etkinliğin haritadaki noktası */
+export class EventPlaceDto {
+  @ApiProperty({ format: 'uuid' })
+  id: string;
+
+  @ApiProperty({ example: 'Mühendislik Fakültesi' })
+  name: string;
+
+  @ApiProperty({ example: 38.6748 })
+  lat: number;
+
+  @ApiProperty({ example: 39.2225 })
+  lng: number;
+}
+
 export class EventDto extends EventBaseDto {
   @ApiProperty()
   description: string;
+
+  @ApiProperty({ type: EventPlaceDto, nullable: true, description: 'Seçilmediyse boş' })
+  place: EventPlaceDto | null;
 
   @ApiProperty({ type: CommunitySummaryDto })
   community: CommunitySummaryDto;
@@ -178,6 +199,10 @@ export function toEventDto(
   return {
     ...toEventBase(event),
     description: event.description,
+    place:
+      event.place && event.place.isActive && !event.place.deletedAt
+        ? { id: event.place.id, name: event.place.name, lat: event.place.lat, lng: event.place.lng }
+        : null,
     community: toCommunitySummaryDto(event.community, viewer),
     cancelReason: event.cancelReason,
     canManage,

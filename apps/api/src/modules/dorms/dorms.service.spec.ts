@@ -1,6 +1,7 @@
-import type { UserLifecycleService } from '../../common/index.js';
+import type { AuthUser, UserLifecycleService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { CommentsService } from '../comments/comments.service.js';
+import type { NotificationsService } from '../notifications/notifications.service.js';
 import { DormsErrorCode } from './dorms.errors.js';
 import { priceOf } from './dorms.mapper.js';
 import { DormsService, roomsCreateData, sameSnapshot } from './dorms.service.js';
@@ -102,12 +103,14 @@ function setup() {
     },
   };
   const comments = { summaries: vi.fn().mockResolvedValue(new Map()) };
+  const notifications = { notifyReviewers: vi.fn() };
   const service = new DormsService(
     prisma as unknown as PrismaService,
     comments as unknown as CommentsService,
     { onUserDeleted: vi.fn() } as unknown as UserLifecycleService,
+    notifications as unknown as NotificationsService,
   );
-  return { prisma, service };
+  return { prisma, notifications, service };
 }
 
 const query = (extra: Record<string, unknown> = {}) =>
@@ -169,7 +172,7 @@ describe('DormsService', () => {
   it('talep: gönderilmeyen alanlar yurdun bilgisiyle dolar; değişiklik yoksa 400', async () => {
     const { prisma, service } = setup();
     prisma.dormManager.count.mockResolvedValue(1);
-    const manager = { id: 'm', roles: ['DORM_MANAGER'] as never };
+    const manager: AuthUser = { id: 'm', roles: ['STUDENT'] };
     await expect(service.submitRevision('c', {}, manager)).rejects.toMatchObject({
       code: DormsErrorCode.DORM_REVISION_NO_CHANGES,
     });

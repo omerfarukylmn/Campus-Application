@@ -45,6 +45,17 @@ export function useSaveAnnouncement() {
   });
 }
 
+/** Tablodan tek dokunuşla sabitle / sabitlemeyi kaldır */
+export function usePinAnnouncement() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, isPinned }: { id: string; isPinned: boolean }) =>
+      (await api.patch<ApiResponse<Announcement>>(`/admin/announcements/${id}`, { isPinned })).data
+        .data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: adminAnnouncementsKeys.all }),
+  });
+}
+
 export function useDeleteAnnouncement() {
   const queryClient = useQueryClient();
   return useMutation({

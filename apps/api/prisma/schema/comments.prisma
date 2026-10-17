@@ -30,6 +30,7 @@ model Comment {
 
   author       User                 @relation(fields: [authorId], references: [id], onDelete: Cascade)
   helpfulVotes CommentHelpfulVote[]
+  replies      CommentReply[]
 
   @@unique([targetType, targetId, authorId])
   @@index([targetType, targetId, createdAt])
@@ -50,4 +51,27 @@ model CommentHelpfulVote {
   @@id([commentId, userId])
   @@index([userId])
   @@map("comment_helpful_votes")
+}
+
+/// Bir yoruma yazılan cevap (tek seviye: cevaba cevap yazılmaz). Yorumun sahibine bildirim gider.
+/// Gizleme ve şikayet yorumlarla aynı kurallarla çalışır (TargetType.REPLY).
+model CommentReply {
+  id           String    @id @default(uuid()) @db.Uuid
+  commentId    String    @map("comment_id") @db.Uuid
+  authorId     String    @map("author_id") @db.Uuid
+  body         String
+  editedAt     DateTime? @map("edited_at")
+  hiddenAt     DateTime? @map("hidden_at")
+  hiddenReason String?   @map("hidden_reason")
+  hiddenById   String?   @map("hidden_by_id") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([commentId, createdAt])
+  @@index([authorId, createdAt])
+  @@map("comment_replies")
 }

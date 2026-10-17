@@ -1,14 +1,16 @@
 import type { AuditService, AuthUser } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { CommunitiesService } from '../communities/communities.service.js';
+import type { MediaService } from '../media/media.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
+import type { PlacesService } from '../places/places.service.js';
 import { assertDates, EventsManageService } from './events-manage.service.js';
 import { EventsErrorCode } from './events.errors.js';
 import type { EventsService } from './events.service.js';
 
 const hour = 3_600_000;
 const later = (h: number) => new Date(Date.now() + h * hour);
-const manager: AuthUser = { id: 'm1', roles: ['COMMUNITY_MANAGER'] };
+const manager: AuthUser = { id: 'm1', roles: ['STUDENT'] };
 
 function setup(status = 'DRAFT') {
   const current = {
@@ -21,6 +23,7 @@ function setup(status = 'DRAFT') {
     startsAt: later(48),
     endsAt: later(50),
     cancelledAt: null,
+    coverUrl: null as string | null,
   };
   const prisma = {
     event: {
@@ -35,17 +38,26 @@ function setup(status = 'DRAFT') {
     assertCanManage: vi.fn(),
     getActiveOrThrow: vi.fn().mockResolvedValue({ name: 'IEEE Fırat' }),
   };
-  const notifications = { notify: vi.fn() };
+  const notifications = { notify: vi.fn(), notifyReviewers: vi.fn() };
   const events = { findOne: vi.fn().mockResolvedValue({ id: 'e1' }) };
+  const places = { getActiveOrThrow: vi.fn().mockResolvedValue({ id: 'p1', name: 'Kütüphane' }) };
+  const media = {
+    claim: vi.fn(async (_u: string, urls: string[]) => urls.map((u) => `${u}?kalici`)),
+    release: vi.fn(),
+  };
   const service = new EventsManageService(
     prisma as unknown as PrismaService,
     audit as unknown as AuditService,
     communities as unknown as CommunitiesService,
     notifications as unknown as NotificationsService,
     events as unknown as EventsService,
+    places as unknown as PlacesService,
+    media as unknown as MediaService,
   );
-  return { prisma, audit, communities, notifications, service };
+  return { prisma, audit, communities, notifications, places, media, current, service };
 }
+
+const ORIGIN = 'https://api.ornek.com';
 
 const input = {
   communityId: 'c1',
@@ -60,7 +72,7 @@ const input = {
 describe('EventsManageService', () => {
   it('yönetici yetkisini kontrol eder ve taslak oluşturur; submit ile onaya gider', async () => {
     const { prisma, communities, service } = setup();
-    await service.create(input, manager);
+    await service.create(input, manager, ORIGIN);
     expect(communities.assertCanManage).toHaveBeenCalledWith(manager, 'c1');
     expect(prisma.event.create.mock.calls[0][0].data).toMatchObject({
       status: 'DRAFT',
@@ -70,15 +82,64 @@ describe('EventsManageService', () => {
     });
     expect(prisma.event.create.mock.calls[0][0].data.searchText).toContain('ieee firat');
 
-    await service.create({ ...input, submit: true, priceKurus: 0 }, manager);
+    await service.create({ ...input, submit: true, priceKurus: 0 }, manager, ORIGIN);
     expect(prisma.event.create.mock.calls[1][0].data).toMatchObject({ status: 'PENDING' });
     expect(prisma.event.create.mock.calls[1][0].data.submittedAt).toBeInstanceOf(Date);
+  });
+
+  it('onaya gönderilince moderatör ve yöneticilere haber verilir (gönderen hariç)', async () => {
+    const { notifications, service } = setup();
+    await service.create(input, manager, ORIGIN);
+    expect(notifications.notifyReviewers).not.toHaveBeenCalled();
+    await service.create({ ...input, submit: true }, manager, ORIGIN);
+    expect(notifications.notifyReviewers).toHaveBeenCalledWith(
+      {
+        title: 'Onay bekleyen etkinlik',
+        body: 'Arduino Atölyesi · IEEE Fırat',
+        route: '/events/e1',
+      },
+      'm1',
+    );
+  });
+
+  it('haritadaki nokta denetlenir, kapak fotoğrafı sahiplenilir', async () => {
+    const { prisma, places, media, service } = setup();
+    await service.create(
+      { ...input, placeId: 'p1', coverUrl: 'https://api.ornek.com/api/v1/media/files/event/k.jpg' },
+      manager,
+      ORIGIN,
+    );
+    expect(places.getActiveOrThrow).toHaveBeenCalledWith('p1');
+    expect(media.claim).toHaveBeenCalledWith(
+      'm1',
+      ['https://api.ornek.com/api/v1/media/files/event/k.jpg'],
+      'EVENT',
+      ORIGIN,
+    );
+    expect(prisma.event.create.mock.calls[0][0].data).toMatchObject({
+      placeId: 'p1',
+      coverUrl: 'https://api.ornek.com/api/v1/media/files/event/k.jpg?kalici',
+    });
+  });
+
+  it('düzenlemede kapak değişirse eskisi bırakılır; aynıysa dokunulmaz', async () => {
+    const { prisma, media, current, service } = setup();
+    current.coverUrl = 'https://api.ornek.com/eski.jpg';
+    await service.update('e1', { coverUrl: 'https://api.ornek.com/eski.jpg' }, manager, ORIGIN);
+    expect(media.claim).not.toHaveBeenCalled();
+    expect(prisma.event.update.mock.calls[0][0].data.coverUrl).toBeUndefined();
+
+    await service.update('e1', { coverUrl: null }, manager, ORIGIN);
+    expect(media.release).toHaveBeenCalledWith(['https://api.ornek.com/eski.jpg']);
+    expect(prisma.event.update.mock.calls[1][0].data.coverUrl).toBeNull();
   });
 
   it('onaydaki ve yayındaki etkinlik düzenlenemez', async () => {
     for (const status of ['PENDING', 'APPROVED']) {
       const { service } = setup(status);
-      await expect(service.update('e1', { title: 'Yeni başlık' }, manager)).rejects.toMatchObject({
+      await expect(
+        service.update('e1', { title: 'Yeni başlık' }, manager, ORIGIN),
+      ).rejects.toMatchObject({
         code: EventsErrorCode.EVENT_NOT_EDITABLE,
       });
     }
@@ -90,6 +151,7 @@ describe('EventsManageService', () => {
       'e1',
       { description: 'Düzeltilmiş açıklama metni.', submit: true },
       manager,
+      ORIGIN,
     );
     expect(prisma.event.update.mock.calls[0][0].data).toMatchObject({ status: 'PENDING' });
   });

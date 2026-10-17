@@ -55,5 +55,54 @@
     "unreachableText": "Bölümünün sitesine şu an ulaşılamıyor. Biraz sonra aşağı çekip yenileyebilirsin.",
     "openSite": "Bölüm sitesini aç"
   },
-  "homeDepartment": "{{name}} · {{day}}"
+  "homeDepartment": "{{name}} · {{day}}",
+  "manage": {
+    "title": "Duyuru yönetimi",
+    "new": "Yeni duyuru",
+    "edit": "Duyuruyu düzenle",
+    "emptyTitle": "Henüz duyuru yok",
+    "emptyText": "İlk duyuruyu yaz; yayımlayınca herkesin anasayfasında görünür.",
+    "status": {
+      "DRAFT": "Taslak",
+      "SCHEDULED": "Zamanlanmış",
+      "PUBLISHED": "Yayında",
+      "EXPIRED": "Süresi doldu"
+    },
+    "pinned": "Sabit",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "pinnedDone": "Duyuru listenin başına sabitlendi.",
+    "unpinnedDone": "Sabitleme kaldırıldı.",
+    "fields": {
+      "title": "Başlık",
+      "category": "Kategori",
+      "unit": "Yayımlayan birim",
+      "unitPlaceholder": "Örn. Öğrenci İşleri Daire Başkanlığı",
+      "body": "Duyuru metni",
+      "bodyHelper": "Paragrafları boş bir satırla ayır."
+    },
+    "pinSwitch": "Listenin başına sabitle",
+    "notifySwitch": "Herkese bildirim gönder",
+    "notifyHint": "Yayımlanınca bir kez gider",
+    "notifyDone": "Bildirim {{date}} gönderildi",
+    "publish": "Yayımla",
+    "saveDraft": "Taslak olarak kaydet",
+    "save": "Kaydet",
+    "published": "Duyuru yayımlandı.",
+    "publishedNotified": "Duyuru yayımlandı ve bildirim gönderildi.",
+    "saved": "Kaydedildi.",
+    "delete": "Yayından kaldır",
+    "deleteTitle": "Duyuru yayından kaldırılsın mı?",
+    "deleteText": "Uygulamada artık görünmez; gönderilmiş bildirimler geri alınamaz.",
+    "deleted": "Duyuru kaldırıldı.",
+    "keep": "Vazgeç",
+    "errors": {
+      "title": "Başlık en az {{min}} karakter olmalı.",
+      "unit": "Birim en az {{min}} karakter olmalı.",
+      "body": "Metin en az {{min}} karakter olmalı.",
+      "category": "Bir kategori seç."
+    },
+    "draft": "Taslak",
+    "publishedAt": "{{date}}"
+  }
 }

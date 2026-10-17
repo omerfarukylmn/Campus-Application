@@ -113,6 +113,7 @@ function Detail({ tour }: { tour: TourDetail }) {
             lat: s.place.lat,
             lng: s.place.lng,
             label: `${t('tours.stopOf', { current: s.position, total: stops.length })}: ${s.place.name}`,
+            name: s.place.name,
             number: s.position,
           }))}
           route={stops.map((s) => s.place)}

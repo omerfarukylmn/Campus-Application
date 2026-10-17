@@ -110,7 +110,7 @@ export function useToggleDormSave(id: string) {
   });
 }
 
-/** Profil → Yurtlarım (yalnızca DORM_MANAGER rolünde istenir) */
+/** Profil → Yurtlarım (yalnızca yurt yetkililiği görevi varsa istenir) */
 export function useManagedDorms(enabled: boolean) {
   return useQuery({
     queryKey: dormsKeys.managed(),

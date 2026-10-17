@@ -39,12 +39,14 @@
     "GAMING": "Oyun"
   },
   "roles": {
-    "COMMUNITY_MANAGER": "Topluluk yöneticisi",
-    "BUSINESS": "İşletme",
     "MODERATOR": "Moderatör",
     "ADMIN": "Yönetici",
-    "STAFF": "Personel",
-    "DORM_MANAGER": "Yurt yetkilisi"
+    "STAFF": "Personel"
+  },
+  "duties": {
+    "communities": "Topluluk yöneticisi",
+    "businesses": "İşletme sahibi",
+    "dorms": "Yurt yetkilisi"
   },
   "guest": {
     "title": "Giriş yap veya kayıt ol",

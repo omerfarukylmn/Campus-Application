@@ -40,6 +40,7 @@ model Place {
   deletedAt    DateTime?     @map("deleted_at")
 
   tourStops TourStop[]
+  events    Event[]
 
   @@index([deletedAt, isActive, category])
   @@map("places")

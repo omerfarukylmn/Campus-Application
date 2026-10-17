@@ -97,7 +97,7 @@ export class DormsAdminController {
   }
 
   @Put(':id/managers')
-  @ApiOperation({ summary: 'Yetkilileri ata (DORM_MANAGER rolü verilir/geri alınır)' })
+  @ApiOperation({ summary: 'Yetkilileri ata (görev; yeni yetkiliye bildirim ve e-posta gider)' })
   @ApiDataResponse(DormAdminDto)
   setManagers(
     @Param('id', ParseUUIDPipe) id: string,

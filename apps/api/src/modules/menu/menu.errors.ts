@@ -5,4 +5,6 @@ export const MenuErrorCode = {
   MENU_DISH_NAME_TAKEN: 'MENU_DISH_NAME_TAKEN',
   MENU_DISH_IN_USE: 'MENU_DISH_IN_USE',
   MENU_IMPORT_INVALID: 'MENU_IMPORT_INVALID',
+  /** Üniversite Evi sitesi açılmadı ya da menü kutusu okunamadı */
+  MENU_SYNC_FAILED: 'MENU_SYNC_FAILED',
 } as const;

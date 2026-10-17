@@ -1,9 +1,10 @@
 import { LogoutOutlined } from '@ant-design/icons';
-import { Button, Layout, Menu, Space, Spin, Typography } from 'antd';
+import { Badge, Button, Layout, Menu, Space, Spin, Typography } from 'antd';
 import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../core/api-client';
 import { clearToken, getRefreshToken, getUser } from '../core/auth';
+import { useMenuBadges } from './menu-badges';
 import { visibleNavItems } from './navigation';
 
 /** Panel iskeleti: sol menü + içerik alanı. Sahibi: Üye 1 */
@@ -13,6 +14,7 @@ export function AdminLayout() {
 
   const user = getUser();
   const items = visibleNavItems(user?.roles ?? []);
+  const badges = useMenuBadges();
 
   const signOut = () => {
     const refreshToken = getRefreshToken();
@@ -33,7 +35,18 @@ export function AdminLayout() {
         <Menu
           mode="inline"
           selectedKeys={[pathname]}
-          items={items.map((item) => ({ key: item.path, icon: item.icon, label: item.label }))}
+          items={items.map((item) => ({
+            key: item.path,
+            icon: item.icon,
+            label: badges[item.path] ? (
+              <Space size={8}>
+                {item.label}
+                <Badge count={badges[item.path]} size="small" />
+              </Space>
+            ) : (
+              item.label
+            ),
+          }))}
           onClick={({ key }) => navigate(key)}
         />
       </Layout.Sider>

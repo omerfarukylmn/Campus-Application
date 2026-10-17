@@ -18,6 +18,7 @@ import {
   type CampaignAdminDto,
   campaignAdminInclude,
   type CampaignDto,
+  type ReminderDto,
   type CampaignSummaryDto,
   type ManagedCampaignDto,
   toCampaignAdminDto,
@@ -49,6 +50,21 @@ const notFound = () =>
   );
 
 const REVIEWERS: Role[] = [Role.ADMIN, Role.MODERATOR];
+
+type ReminderRow = Prisma.CampaignReminderGetPayload<{
+  include: { campaign: { include: { business: true } } };
+}>;
+
+/** Hatırlatmaları kampanyaya göre toplar: tek bildirim isteği, çok alıcı */
+function groupByCampaign(rows: ReminderRow[]) {
+  const groups = new Map<string, { campaign: ReminderRow['campaign']; userIds: string[] }>();
+  for (const row of rows) {
+    const group = groups.get(row.campaignId) ?? { campaign: row.campaign, userIds: [] };
+    group.userIds.push(row.userId);
+    groups.set(row.campaignId, group);
+  }
+  return [...groups.values()].map((g) => [g.campaign, g.userIds] as const);
+}
 
 /**
  * Kampanyalar. Sahibi: Üye 5
@@ -105,7 +121,124 @@ export class CampaignsService {
     const reviewer = viewer?.roles.some((role) => REVIEWERS.includes(role)) ?? false;
     const published = row.status === ApprovalStatus.APPROVED && row.business.isActive;
     if (!published && !canManage && !reviewer) throw notFound();
-    return toCampaignDto(row, { signedIn: viewer !== undefined, canManage });
+    const reminding = viewer
+      ? (await this.prisma.campaignReminder.count({
+          where: { campaignId: id, userId: viewer.id },
+        })) > 0
+      : false;
+    return toCampaignDto(row, { signedIn: viewer !== undefined, canManage, reminding });
+  }
+
+  /**
+   * "Hatırlat": kampanya başlarken (henüz başlamadıysa) ve bitmesine bir gün kala bildirim gelir.
+   * Zaten başlamış kampanyada başlangıç bildirimi atlanır.
+   */
+  async remind(id: string, viewer: AuthUser, now = new Date()): Promise<ReminderDto> {
+    const row = await this.prisma.campaign.findFirst({
+      where: {
+        id,
+        deletedAt: null,
+        status: ApprovalStatus.APPROVED,
+        endsAt: { gt: now },
+        business: activeBusinessWhere,
+      },
+      select: { id: true, startsAt: true, endsAt: true },
+    });
+    if (!row) throw notFound();
+    const started = row.startsAt <= now;
+    const lastDay = row.endsAt.getTime() - now.getTime() <= DAY;
+    await this.prisma.campaignReminder.upsert({
+      where: { campaignId_userId: { campaignId: id, userId: viewer.id } },
+      create: {
+        campaignId: id,
+        userId: viewer.id,
+        startNotifiedAt: started ? now : null,
+        // Bitmesine bir günden az kaldıysa "yarın bitiyor" bildirimi anlamsız
+        endNotifiedAt: lastDay ? now : null,
+      },
+      update: {},
+    });
+    return { reminding: true, startReminder: !started, endReminder: !lastDay };
+  }
+
+  async unremind(id: string, viewer: AuthUser): Promise<ReminderDto> {
+    await this.prisma.campaignReminder.deleteMany({ where: { campaignId: id, userId: viewer.id } });
+    return { reminding: false, startReminder: false, endReminder: false };
+  }
+
+  /**
+   * Zamanlanmış iş (CampaignRemindersJob): başlayan kampanyalar ve 24 saat içinde bitecek
+   * kampanyalar için "Hatırlat" diyenlere bildirim. Gönderilen sayıyı döndürür.
+   */
+  async sendDueReminders(now = new Date()): Promise<number> {
+    const live = {
+      deletedAt: null,
+      status: ApprovalStatus.APPROVED,
+      business: activeBusinessWhere,
+    };
+    const [starting, ending] = await Promise.all([
+      this.prisma.campaignReminder.findMany({
+        where: {
+          startNotifiedAt: null,
+          campaign: { ...live, startsAt: { lte: now }, endsAt: { gt: now } },
+        },
+        include: { campaign: { include: { business: true } } },
+      }),
+      this.prisma.campaignReminder.findMany({
+        where: {
+          endNotifiedAt: null,
+          campaign: { ...live, endsAt: { gt: now, lte: new Date(now.getTime() + DAY) } },
+        },
+        include: { campaign: { include: { business: true } } },
+      }),
+    ]);
+    let sent = 0;
+    // Önce işaretlenir: bildirim iki kez gitmesin (gönderim hata verse bile tekrar denenmez)
+    for (const [campaign, userIds] of groupByCampaign(starting)) {
+      await this.prisma.campaignReminder.updateMany({
+        where: { campaignId: campaign.id, userId: { in: userIds } },
+        data: { startNotifiedAt: now },
+      });
+      await this.notifications.notify(userIds, {
+        type: NotificationType.CAMPAIGN,
+        title: `${campaign.business.name}: kampanya başladı`,
+        body: `${campaign.title} · ${campaign.discountLabel}`,
+        route: `/campaigns/${campaign.id}`,
+      });
+      sent += userIds.length;
+    }
+    for (const [campaign, userIds] of groupByCampaign(ending)) {
+      await this.prisma.campaignReminder.updateMany({
+        where: { campaignId: campaign.id, userId: { in: userIds } },
+        // Başlangıç bildirimi de gitmiş sayılır (kısa kampanyada ikisi üst üste gelmesin)
+        data: { endNotifiedAt: now, startNotifiedAt: now },
+      });
+      await this.notifications.notify(userIds, {
+        type: NotificationType.CAMPAIGN,
+        title: `${campaign.business.name}: kampanya yarın bitiyor`,
+        body: `${campaign.title} · ${campaign.discountLabel}. Kaçırma!`,
+        route: `/campaigns/${campaign.id}`,
+      });
+      sent += userIds.length;
+    }
+    return sent;
+  }
+
+  /** Onay kuyruğuna düşen kampanyayı moderatör ve yöneticilere haber verir */
+  private async alertReviewers(
+    id: string,
+    title: string,
+    businessName: string,
+    senderId: string,
+  ): Promise<void> {
+    await this.notifications.notifyReviewers(
+      {
+        title: 'Onay bekleyen kampanya',
+        body: `${title} · ${businessName}`,
+        route: `/campaigns/${id}`,
+      },
+      senderId,
+    );
   }
 
   async managed(
@@ -154,6 +287,7 @@ export class CampaignsService {
       },
       include: { business: true },
     });
+    if (dto.submit) await this.alertReviewers(row.id, row.title, row.business.name, viewer.id);
     return toCampaignDto(row, { signedIn: true, canManage: true });
   }
 
@@ -212,6 +346,7 @@ export class CampaignsService {
       data: { status: ApprovalStatus.PENDING, submittedAt: now, rejectReason: null },
       include: { business: true },
     });
+    await this.alertReviewers(id, row.title, row.business.name, viewer.id);
     return toCampaignDto(row, { signedIn: true, canManage: true });
   }
 

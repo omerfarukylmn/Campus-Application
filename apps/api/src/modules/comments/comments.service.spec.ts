@@ -27,6 +27,8 @@ const row = (overrides: Record<string, unknown> = {}) => ({
   deletedAt: null,
   author: { id: 'u1', fullName: 'Ayşe Yılmaz', profile: null },
   helpfulVotes: [],
+  replies: [] as unknown[],
+  _count: { replies: 0 },
   ...overrides,
 });
 

@@ -10,6 +10,7 @@ import { BusinessesService } from './businesses.service.js';
 import { CampaignsAdminController } from './campaigns-admin.controller.js';
 import { CampaignsSearchProvider } from './campaigns-search.provider.js';
 import { CampaignsController } from './campaigns.controller.js';
+import { CampaignRemindersJob } from './campaign-reminders.job.js';
 import { CampaignsService } from './campaigns.service.js';
 
 /**
@@ -29,6 +30,7 @@ import { CampaignsService } from './campaigns.service.js';
   providers: [
     BusinessesService,
     CampaignsService,
+    CampaignRemindersJob,
     CampaignsSearchProvider,
     BusinessesCommentTarget,
   ],

@@ -28,6 +28,8 @@ const comment = {
   deletedAt: null,
   author: { id: '6f1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11', fullName: 'Mert Kaya', profile: null },
   helpfulVotes: [],
+  replies: [],
+  _count: { replies: 0 },
 };
 
 const prismaMock = {
@@ -38,6 +40,8 @@ const prismaMock = {
     groupBy: vi.fn().mockResolvedValue([{ rating: 4, _count: { _all: 1 } }]),
   },
   report: { groupBy: vi.fn().mockResolvedValue([]) },
+  // Yorumun bağlı olduğu etkinlik (cevaplardaki "yetkili" rozeti için sahipler okunur)
+  event: { findMany: vi.fn().mockResolvedValue([]) },
   $disconnect: vi.fn(),
 };
 
@@ -77,7 +81,20 @@ describe('yorumlar ve şikayetler (e2e)', () => {
       mine: false,
       author: { fullName: 'Mert Kaya', avatarUrl: null },
       createdAt: '2026-10-06T09:00:00.000Z',
+      replyCount: 0,
+      replies: [],
     });
+  });
+
+  it('cevap yazmak, düzenlemek ve profil sayfası giriş ister; boş cevap 400', async () => {
+    await http().post(`/api/v1/comments/${comment.id}/replies`).send({ body: 'Selam' }).expect(401);
+    await http().patch(`/api/v1/comments/replies/${comment.id}`).send({ body: 'x' }).expect(401);
+    await http().get(`/api/v1/users/${comment.authorId}`).expect(401);
+    await http()
+      .post(`/api/v1/comments/${comment.id}/replies`)
+      .set('Authorization', as([Role.STUDENT]))
+      .send({ body: ' ' })
+      .expect(400);
   });
 
   it('GET /comments/summary: ortalama ve dağılım', async () => {
@@ -152,7 +169,7 @@ describe('yorumlar ve şikayetler (e2e)', () => {
       .expect(403);
     await http()
       .get('/api/v1/admin/comments')
-      .set('Authorization', as([Role.COMMUNITY_MANAGER]))
+      .set('Authorization', as([Role.STUDENT]))
       .expect(403);
     const response = await http()
       .get('/api/v1/admin/reports')

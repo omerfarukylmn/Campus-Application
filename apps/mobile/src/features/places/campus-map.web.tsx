@@ -3,7 +3,12 @@ import { useImperativeHandle, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
 import { useTheme } from '@/theme';
-import { CAMPUS_DELTA, type CampusMapProps, FOCUS_DELTA } from './campus-map.types';
+import {
+  CAMPUS_DELTA,
+  type CampusMapProps,
+  FOCUS_DELTA,
+  LABEL_MAX_POINTS,
+} from './campus-map.types';
 import { MapPin } from './map-pin';
 
 /** Süsleme: yollar ve bina blokları (Tasarım: m3.tsx → BaseMap) */
@@ -121,15 +126,24 @@ export function CampusMap({
         ? points.filter(inside).map((point) => {
             const { x, y } = project(point);
             const active = point.id === selectedId;
+            const label =
+              active || points.length <= LABEL_MAX_POINTS ? (point.name ?? point.label) : undefined;
+            // Etiketli işaret 128 × 124; daire yine (x, y) noktasında kalır
+            const [half, top] = label ? [64, 62] : [26, 26];
             return (
               <Pressable
                 key={point.id}
                 accessibilityRole="button"
                 accessibilityLabel={point.label}
                 onPress={() => onSelect?.(point.id)}
-                style={[styles.marker, { left: x - 26, top: y - 26, zIndex: active ? 10 : 1 }]}
+                style={[styles.marker, { left: x - half, top: y - top, zIndex: active ? 10 : 1 }]}
               >
-                <MapPin category={point.category} active={active} number={point.number} />
+                <MapPin
+                  category={point.category}
+                  active={active}
+                  number={point.number}
+                  label={label}
+                />
               </Pressable>
             );
           })

@@ -7,7 +7,7 @@ import {
   UserLifecycleService,
 } from '../../common/index.js';
 import type { Prisma } from '../../generated/prisma/client.js';
-import { NotificationType } from '../../generated/prisma/enums.js';
+import { NotificationType, Role } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type {
   BroadcastDto,
@@ -69,6 +69,20 @@ export class NotificationsService implements OnModuleInit {
       total += await this.deliver({ id: { in: unique.slice(i, i + USER_CHUNK) } }, input);
     }
     return total;
+  }
+
+  /**
+   * Onay bekleyen bir kayıt geldiğinde moderatör ve yöneticilere haber verir (SYSTEM türü,
+   * kapatılamaz). Kaydı gönderen kişi kendisi yöneticiyse ona gitmez.
+   */
+  notifyReviewers(input: Omit<NotifyInput, 'type'>, exceptUserId?: string): Promise<number> {
+    return this.deliver(
+      {
+        roles: { some: { role: { in: [Role.MODERATOR, Role.ADMIN] } } },
+        ...(exceptUserId ? { id: { not: exceptUserId } } : {}),
+      },
+      { ...input, type: NotificationType.SYSTEM },
+    );
   }
 
   /** Bütün etkin kullanıcılara gönderir (duyuru, sistem bildirimi). */

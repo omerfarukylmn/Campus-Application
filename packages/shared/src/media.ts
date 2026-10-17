@@ -5,7 +5,7 @@
  */
 
 /** Yüklemenin nereye bağlanacağı (anahtarın ilk klasörü) */
-export const MEDIA_PURPOSES = ['LISTING'] as const;
+export const MEDIA_PURPOSES = ['LISTING', 'EVENT'] as const;
 export type MediaPurpose = (typeof MEDIA_PURPOSES)[number];
 
 export const MEDIA_CONTENT_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;

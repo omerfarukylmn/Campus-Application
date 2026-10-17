@@ -1,9 +1,8 @@
-import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, ListGroup } from '@/components/ui';
-import { useAuth } from '@/core/auth/use-auth';
+import { useDuties } from '@/features/profile/api';
 import { useTheme } from '@/theme';
 import { useManagedCommunities } from './api';
 import { CommunityRow } from './community-row';
@@ -13,8 +12,8 @@ export function ManagedCommunities() {
   const { t } = useTranslation();
   const router = useRouter();
   const { spacing } = useTheme();
-  const { hasRole } = useAuth();
-  const managed = useManagedCommunities(hasRole(Role.COMMUNITY_MANAGER));
+  const duties = useDuties();
+  const managed = useManagedCommunities(duties.communities > 0);
   if (!managed.data || managed.data.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm, paddingHorizontal: spacing.lg }}>

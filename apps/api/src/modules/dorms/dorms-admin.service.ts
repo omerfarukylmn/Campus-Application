@@ -1,11 +1,11 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { foldSearchText, KYK_TIERS, Role } from '@kampus/shared';
+import { foldSearchText, KYK_TIERS } from '@kampus/shared';
 import { AppException, AuditService, Paginated } from '../../common/index.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { ApprovalStatus, NotificationType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
-import { RolesService } from '../roles/roles.service.js';
+import { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { DormsErrorCode } from './dorms.errors.js';
 import {
   dormAdminInclude,
@@ -39,8 +39,8 @@ const revisionNotFound = () =>
 
 /**
  * Yurtlar — panel. Sahibi: Üye 6
- * Yönetici yurdu ekler, düzenler ve yetkililerini atar (yetkiliye DORM_MANAGER rolü verilir, son
- * yurdundan çıkınca geri alınır). Yetkilinin güncelleme taleplerini yönetici ya da moderatör onaylar;
+ * Yönetici yurdu ekler, düzenler ve yetkililerini atar (yetkililik rol değil görevdir; yeni yetkiliye
+ * bildirim ve e-posta gider). Yetkilinin güncelleme taleplerini yönetici ya da moderatör onaylar;
  * onaylanan bilgiler yurda aynen uygulanır. KYK ücret tarifesi tek satırdır ve buradan güncellenir.
  */
 @Injectable()
@@ -48,7 +48,7 @@ export class DormsAdminService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly dorms: DormsService,
-    private readonly roles: RolesService,
+    private readonly duties: DutyNotifier,
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
   ) {}
@@ -149,7 +149,6 @@ export class DormsAdminService {
   async remove(id: string, actorId: string): Promise<void> {
     const dorm = await this.prisma.dorm.findFirst({ where: { id, deletedAt: null } });
     if (!dorm) throw dormNotFound();
-    const managers = await this.dorms.managerIds(id);
     await this.prisma.$transaction([
       this.prisma.dorm.update({
         where: { id },
@@ -165,7 +164,6 @@ export class DormsAdminService {
         },
       }),
     ]);
-    await this.revokeIfNoLongerManager(managers, actorId);
     await this.audit.log({ actorId, action: 'dorms.delete', targetType: 'DORM', targetId: id });
   }
 
@@ -193,16 +191,7 @@ export class DormsAdminService {
         skipDuplicates: true,
       }),
     ]);
-    for (const userId of added) await this.roles.grant(userId, Role.DORM_MANAGER, actorId);
-    await this.revokeIfNoLongerManager(removed, actorId);
-    if (added.length > 0) {
-      await this.notifications.notify(added, {
-        type: NotificationType.SYSTEM,
-        title: 'Yurt yetkilisi oldun',
-        body: `${dorm.name} bilgilerini ve fiyatlarını uygulamadan güncelleyebilirsin.`,
-        route: `/dorms/${id}`,
-      });
-    }
+    await this.duties.dutyGranted(added, { kind: 'DORM', name: dorm.name, route: `/dorms/${id}` });
     await this.audit.log({
       actorId,
       action: 'dorms.managers',
@@ -398,13 +387,6 @@ export class DormsAdminService {
         `Bu nokta zaten bir yurda bağlı: ${other.name}`,
         HttpStatus.CONFLICT,
       );
-    }
-  }
-
-  private async revokeIfNoLongerManager(userIds: string[], actorId: string): Promise<void> {
-    for (const userId of userIds) {
-      const stillManages = await this.prisma.dormManager.count({ where: { userId } });
-      if (stillManages === 0) await this.roles.revoke(userId, Role.DORM_MANAGER, actorId);
     }
   }
 

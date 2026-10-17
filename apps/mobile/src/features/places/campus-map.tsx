@@ -1,13 +1,19 @@
 import { CAMPUS_CENTER } from '@kampus/shared';
 import { MapPinOff } from 'lucide-react-native';
-import { useImperativeHandle, useRef } from 'react';
+import { useImperativeHandle, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { AppText } from '@/components/ui';
 import { isExpoGoAndroid } from '@/core/runtime';
 import { useTheme } from '@/theme';
-import { CAMPUS_DELTA, type CampusMapProps, FOCUS_DELTA } from './campus-map.types';
+import {
+  CAMPUS_DELTA,
+  type CampusMapProps,
+  FOCUS_DELTA,
+  LABEL_DELTA,
+  LABEL_MAX_POINTS,
+} from './campus-map.types';
 import { MapPin } from './map-pin';
 
 /**
@@ -33,6 +39,9 @@ export function CampusMap({
   const { t } = useTranslation();
   const { colors, isDark, spacing } = useTheme();
   const map = useRef<MapView>(null);
+  // Yakınlaşınca (veya az işaret varken) mekan adları işaretlerin altında yazar
+  const [zoomedIn, setZoomedIn] = useState(initialCenter !== undefined);
+  const labels = zoomedIn || points.length <= LABEL_MAX_POINTS;
   const center = initialCenter ?? CAMPUS_CENTER;
   const edge = { top: padding.top + 24, right: 48, bottom: padding.bottom + 24, left: 48 };
 
@@ -113,6 +122,7 @@ export function CampusMap({
       onMapReady={() => {
         if (initialFit) fit(initialFit);
       }}
+      onRegionChangeComplete={(region) => setZoomedIn(region.latitudeDelta <= LABEL_DELTA)}
       onPress={(event) => {
         if (event.nativeEvent.action === 'marker-press') return;
         onMapPress?.();
@@ -129,10 +139,11 @@ export function CampusMap({
       ) : null}
       {points.map((point) => {
         const active = point.id === selectedId;
+        const label = labels || active ? (point.name ?? point.label) : undefined;
         return (
           <Marker
-            // Seçim değişince yeniden çizilsin (Android özel işaretleri anlık görüntü olarak tutar)
-            key={`${point.id}-${active ? 'on' : 'off'}`}
+            // Seçim veya etiket değişince yeniden çizilsin (Android özel işaretleri anlık görüntü olarak tutar)
+            key={`${point.id}-${active ? 'on' : 'off'}-${label ? 'name' : 'icon'}`}
             identifier={point.id}
             coordinate={{ latitude: point.lat, longitude: point.lng }}
             anchor={{ x: 0.5, y: 0.5 }}
@@ -141,7 +152,7 @@ export function CampusMap({
             zIndex={active ? 10 : (point.number ?? 1)}
             onPress={() => onSelect?.(point.id)}
           >
-            <MapPin category={point.category} active={active} number={point.number} />
+            <MapPin category={point.category} active={active} number={point.number} label={label} />
           </Marker>
         );
       })}

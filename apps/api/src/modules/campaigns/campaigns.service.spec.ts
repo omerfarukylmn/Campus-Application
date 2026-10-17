@@ -51,6 +51,13 @@ function setup() {
       ),
       update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => campaign(data)),
     },
+    campaignReminder: {
+      count: vi.fn().mockResolvedValue(0),
+      upsert: vi.fn(),
+      deleteMany: vi.fn(),
+      findMany: vi.fn().mockResolvedValue([]),
+      updateMany: vi.fn(),
+    },
   };
   const businesses = {
     canManage: vi.fn().mockResolvedValue(false),
@@ -58,7 +65,7 @@ function setup() {
     getActiveOrThrow: vi.fn().mockResolvedValue(business),
     ownerIds: vi.fn().mockResolvedValue(['o1']),
   };
-  const notifications = { notify: vi.fn(), broadcast: vi.fn() };
+  const notifications = { notify: vi.fn(), broadcast: vi.fn(), notifyReviewers: vi.fn() };
   const audit = { log: vi.fn() };
   const service = new CampaignsService(
     prisma as unknown as PrismaService,
@@ -193,5 +200,60 @@ describe('CampaignsService', () => {
     });
     await service.end('c1', student, now);
     expect(prisma.campaign.update.mock.calls[0]?.[0].data).toEqual({ endsAt: now });
+  });
+
+  it('onaya gönderilince moderatör ve yöneticilere haber verilir', async () => {
+    const { notifications, service } = setup();
+    await service.create(
+      {
+        businessId: 'b1',
+        title: 'Sıcak içecekler',
+        discountLabel: '%20',
+        startsAt: new Date(Date.now() + DAY).toISOString(),
+        endsAt: new Date(Date.now() + 5 * DAY).toISOString(),
+        submit: true,
+      },
+      { id: 'o1', roles: ['STUDENT'] },
+    );
+    expect(notifications.notifyReviewers).toHaveBeenCalledWith(
+      {
+        title: 'Onay bekleyen kampanya',
+        body: 'Sıcak içecekler · Kahve Durağı',
+        route: '/campaigns/c1',
+      },
+      'o1',
+    );
+  });
+
+  it('hatırlat: başlamış kampanyada yalnızca bitiş bildirimi bekler', async () => {
+    const { prisma, service } = setup();
+    expect(await service.remind('c1', student, now)).toEqual({
+      reminding: true,
+      startReminder: false,
+      endReminder: true,
+    });
+    expect(prisma.campaignReminder.upsert.mock.calls[0]?.[0].create).toMatchObject({
+      startNotifiedAt: now,
+      endNotifiedAt: null,
+    });
+  });
+
+  it('zamanı gelen hatırlatmalar kampanya başına tek bildirimle gider', async () => {
+    const { prisma, notifications, service } = setup();
+    const row = (userId: string) => ({ campaignId: 'c1', userId, campaign: campaign() });
+    prisma.campaignReminder.findMany
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([row('u1'), row('u2')]);
+    expect(await service.sendDueReminders(now)).toBe(2);
+    expect(notifications.notify).toHaveBeenCalledWith(['u1', 'u2'], {
+      type: 'CAMPAIGN',
+      title: 'Kahve Durağı: kampanya yarın bitiyor',
+      body: 'Sıcak içecekler · %20. Kaçırma!',
+      route: '/campaigns/c1',
+    });
+    expect(prisma.campaignReminder.updateMany).toHaveBeenCalledWith({
+      where: { campaignId: 'c1', userId: { in: ['u1', 'u2'] } },
+      data: { endNotifiedAt: now, startNotifiedAt: now },
+    });
   });
 });

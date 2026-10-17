@@ -6,7 +6,10 @@ import type { PlaceCategory } from './api';
 /** Haritadaki bir işaret: mekan (tür simgesi) veya tur durağı (numara) */
 export interface MapPoint extends LatLng {
   id: string;
+  /** Ekran okuyucu metni; name verilmezse işaretin altında da bu yazar */
   label: string;
+  /** İşaretin altında yazan kısa ad (ör. tur durağında yalnızca mekanın adı) */
+  name?: string;
   category?: PlaceCategory;
   number?: number;
 }
@@ -43,3 +46,7 @@ export interface CampusMapProps {
 export const CAMPUS_DELTA = 0.024;
 /** Bir noktaya odaklanınca (yaklaşık 500 m) */
 export const FOCUS_DELTA = 0.005;
+/** Bu kadar yakınlaşınca (yaklaşık 1 km) işaretlerin altında mekan adları yazar */
+export const LABEL_DELTA = 0.01;
+/** Haritada en fazla bu kadar işaret varsa (süzülmüş liste, tur durakları) adlar her zaman yazar */
+export const LABEL_MAX_POINTS = 8;

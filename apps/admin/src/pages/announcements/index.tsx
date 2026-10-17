@@ -1,4 +1,4 @@
-import { BellOutlined, PlusOutlined, PushpinFilled } from '@ant-design/icons';
+import { BellOutlined, PlusOutlined, PushpinFilled, PushpinOutlined } from '@ant-design/icons';
 import {
   Alert,
   App,
@@ -27,6 +27,7 @@ import {
   type AnnouncementStatus,
   useAdminAnnouncements,
   useDeleteAnnouncement,
+  usePinAnnouncement,
   useSaveAnnouncement,
 } from './api';
 import {
@@ -59,7 +60,19 @@ export default function AnnouncementsPage() {
   const { data, isFetching, error } = useAdminAnnouncements(filters);
   const save = useSaveAnnouncement();
   const remove = useDeleteAnnouncement();
+  const pin = usePinAnnouncement();
   const current = editing === 'new' ? null : editing;
+
+  const togglePin = async (announcement: Announcement) => {
+    try {
+      await pin.mutateAsync({ id: announcement.id, isPinned: !announcement.isPinned });
+      message.success(
+        announcement.isPinned ? 'Sabitleme kaldırıldı' : 'Duyuru listenin başına sabitlendi',
+      );
+    } catch (e) {
+      message.error(errorMessage(e));
+    }
+  };
 
   const open = (announcement: Announcement | 'new') => {
     setEditing(announcement);
@@ -191,6 +204,24 @@ export default function AnnouncementsPage() {
               ),
             },
             { title: 'Yayın', dataIndex: 'publishedAt', width: 170, render: formatDate },
+            {
+              title: 'Sabitleme',
+              key: 'pin',
+              width: 170,
+              render: (_, record) => (
+                <Button
+                  size="small"
+                  icon={record.isPinned ? <PushpinFilled /> : <PushpinOutlined />}
+                  loading={pin.isPending && pin.variables?.id === record.id}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    void togglePin(record);
+                  }}
+                >
+                  {record.isPinned ? 'Sabitlemeyi kaldır' : 'Sabitle'}
+                </Button>
+              ),
+            },
           ]}
         />
 

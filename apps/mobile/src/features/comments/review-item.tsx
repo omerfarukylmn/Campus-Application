@@ -1,22 +1,32 @@
 import { formatRelativeTr } from '@kampus/shared';
-import { Flag, type LucideIcon, Pencil, ThumbsUp, Trash2 } from 'lucide-react-native';
+import { EyeOff, Flag, MessageCircle, Pencil, ThumbsUp, Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Avatar, Rating, Skeleton } from '@/components/ui';
 import { useTheme } from '@/theme';
 import type { Comment } from './api';
+import { ItemAction } from './item-action';
+import { type ReplyActions, ReplyThread } from './reply-thread';
 
 export interface ReviewItemActions {
   onHelpful?: () => void;
   onReport?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
+  onReply?: () => void;
+  /** Ada ya da fotoğrafa dokununca profil sayfası */
+  onAuthorPress?: () => void;
+  /** Yalnızca moderatör ve yönetici: yayından kaldır */
+  onHide?: () => void;
+  /** Cevaplardaki eylemler; verilmezse cevaplar gösterilmez */
+  replies?: ReplyActions;
 }
 
 /**
  * Tek yorum — Tasarım: design/make/src/kampus/m3.tsx → ReviewItem
- * Avatar, ad, yıldızlar, zaman, metin ve etiketler. Altta başkasının yorumunda "Faydalı (n)" ve
- * "Şikayet et", kendi yorumunda "Düzenle" ve "Sil".
+ * Avatar, ad, yıldızlar, zaman, metin ve etiketler. Altta "Cevapla"; başkasının yorumunda
+ * "Faydalı (n)" ve "Şikayet et", kendi yorumunda "Düzenle" ve "Sil"; moderatörde "Kaldır".
+ * Ada dokununca yazarın profili açılır; cevaplar yorumun altında girintili listelenir.
  */
 export function ReviewItem({ comment, ...actions }: { comment: Comment } & ReviewItemActions) {
   const { t } = useTranslation();
@@ -27,19 +37,27 @@ export function ReviewItem({ comment, ...actions }: { comment: Comment } & Revie
   return (
     <View style={{ paddingVertical: spacing.lg, gap: spacing.sm }}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <Avatar name={comment.author.fullName} uri={comment.author.avatarUrl} />
-        <View style={styles.flex}>
-          <AppText variant="label" numberOfLines={1}>
-            {name}
-          </AppText>
-          {comment.rating !== null ? (
-            <Rating value={comment.rating} size={12} showValue={false} />
-          ) : comment.author.departmentName ? (
-            <AppText variant="caption" muted numberOfLines={1}>
-              {comment.author.departmentName}
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t('comments.openProfile', { name: comment.author.fullName })}
+          disabled={!actions.onAuthorPress}
+          onPress={actions.onAuthorPress}
+          style={[styles.row, styles.flex, { gap: spacing.md }]}
+        >
+          <Avatar name={comment.author.fullName} uri={comment.author.avatarUrl} />
+          <View style={styles.flex}>
+            <AppText variant="label" numberOfLines={1}>
+              {name}
             </AppText>
-          ) : null}
-        </View>
+            {comment.rating !== null ? (
+              <Rating value={comment.rating} size={12} showValue={false} />
+            ) : comment.author.departmentName ? (
+              <AppText variant="caption" muted numberOfLines={1}>
+                {comment.author.departmentName}
+              </AppText>
+            ) : null}
+          </View>
+        </Pressable>
         <AppText variant="caption" muted>
           {formatRelativeTr(comment.createdAt)}
           {comment.edited ? ` · ${t('comments.edited')}` : ''}
@@ -68,7 +86,14 @@ export function ReviewItem({ comment, ...actions }: { comment: Comment } & Revie
         </View>
       ) : null}
 
-      <View style={[styles.row, { marginLeft: -spacing.md }]}>
+      <View style={[styles.row, styles.wrap, { marginLeft: -spacing.md }]}>
+        {actions.onReply ? (
+          <ItemAction
+            icon={MessageCircle}
+            label={t('comments.reply.action')}
+            onPress={actions.onReply}
+          />
+        ) : null}
         {comment.mine ? (
           <>
             {actions.onEdit ? (
@@ -96,51 +121,15 @@ export function ReviewItem({ comment, ...actions }: { comment: Comment } & Revie
             {actions.onReport ? (
               <ItemAction icon={Flag} label={t('comments.report')} onPress={actions.onReport} />
             ) : null}
+            {actions.onHide ? (
+              <ItemAction icon={EyeOff} label={t('comments.hide')} onPress={actions.onHide} />
+            ) : null}
           </>
         )}
       </View>
-    </View>
-  );
-}
 
-function ItemAction({
-  icon: Icon,
-  label,
-  onPress,
-  active = false,
-  accessibilityLabel,
-}: {
-  icon: LucideIcon;
-  label: string;
-  onPress: () => void;
-  active?: boolean;
-  accessibilityLabel?: string;
-}) {
-  const { colors, spacing, radius } = useTheme();
-  const color = active ? colors.primary : colors.textMuted;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ selected: active }}
-      onPress={onPress}
-      hitSlop={4}
-      style={({ pressed }) => [
-        styles.row,
-        styles.action,
-        {
-          gap: 6,
-          paddingHorizontal: spacing.md,
-          borderRadius: radius.pill,
-          backgroundColor: pressed ? colors.surfaceMuted : 'transparent',
-        },
-      ]}
-    >
-      <Icon size={16} color={color} fill={active ? color : 'transparent'} />
-      <AppText variant="small" style={{ color }}>
-        {label}
-      </AppText>
-    </Pressable>
+      {actions.replies ? <ReplyThread comment={comment} actions={actions.replies} /> : null}
+    </View>
   );
 }
 
@@ -167,5 +156,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   flex: { flex: 1, minWidth: 0 },
-  action: { minHeight: 44 },
 });

@@ -17,6 +17,9 @@ const record = {
   lastLoginAt: null,
   createdAt: new Date('2026-10-01T09:00:00Z'),
   roles: [{ role: Role.STUDENT }],
+  managedCommunities: [{ community: { name: 'IEEE Fırat' } }],
+  ownedBusinesses: [],
+  managedDorms: [],
   profile: { classYear: 'YEAR_3', department: { name: 'Bilgisayar Mühendisliği' } },
 };
 
@@ -54,6 +57,7 @@ describe('UsersService', () => {
     expect(result.items[0]).toMatchObject({
       departmentName: 'Bilgisayar Mühendisliği',
       roles: [Role.STUDENT],
+      duties: ['IEEE Fırat · topluluk yöneticisi'],
     });
   });
 

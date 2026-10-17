@@ -43,7 +43,7 @@ model Community {
   @@map("communities")
 }
 
-/// Topluluğu yöneten kullanıcılar (etkinlik açar, katılımcıları görür). Atanınca COMMUNITY_MANAGER rolü verilir.
+/// Topluluğu yöneten kullanıcılar (etkinlik açar, katılımcıları görür). Ayrı bir rol yoktur; görev bu satırdır.
 model CommunityManager {
   communityId String   @map("community_id") @db.Uuid
   userId      String   @map("user_id") @db.Uuid

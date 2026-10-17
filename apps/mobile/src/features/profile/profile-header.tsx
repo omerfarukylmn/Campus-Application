@@ -1,28 +1,46 @@
 import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pencil, Settings } from 'lucide-react-native';
+import { ChevronLeft, Pencil, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Appear, Avatar, Badge, Button, Chip, IconButton, Photo } from '@/components/ui';
 import { useTheme } from '@/theme';
-import type { Profile } from './api';
+import type { Duties } from './api';
+
+/** Başlıkta gösterilenler: kendi profilin (ProfileDto) ya da başkasının (PublicProfileDto) */
+export interface ProfileHeaderData {
+  fullName: string;
+  departmentName?: string | null;
+  classYear?: string | null;
+  interests: string[];
+  avatarUrl?: string | null;
+  coverUrl?: string | null;
+  roles: Role[];
+  duties: Duties;
+}
 
 const COVER_HEIGHT = 150;
+/** Görev rozetleri (rol değil): yönettiği kayıt varsa görünür */
+const DUTY_KEYS = ['communities', 'businesses', 'dorms'] as const;
 const AVATAR_SIZE = 84;
 
 /**
  * Profil başlığı: kapak (kaydırınca 0,4× hızla kayıp hafifçe büyür, aşağı çekince esner), avatar,
- * ad, bölüm · sınıf, özel roller ve ilgi alanları.
+ * ad, bölüm · sınıf, özel roller, görevler ve ilgi alanları. Kendi profilinde "Düzenle" ve ayarlar,
+ * başkasının profilinde geri butonu görünür.
  */
 export function ProfileHeader({
   profile,
   scrollY,
+  editable = true,
 }: {
-  profile: Profile;
+  profile: ProfileHeaderData;
   scrollY: SharedValue<number>;
+  /** false: başkasının profili (düzenle ve ayarlar yerine geri butonu) */
+  editable?: boolean;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -43,12 +61,17 @@ export function ProfileHeader({
   });
 
   const subtitle = [
-    profile.department?.name,
+    profile.departmentName,
     profile.classYear ? t(`profile.classYear.${profile.classYear}`) : undefined,
   ]
     .filter(Boolean)
     .join(' · ');
-  const specialRoles = profile.roles.filter((role) => role !== Role.STUDENT);
+  const badges = [
+    ...profile.roles
+      .filter((role) => role !== Role.STUDENT)
+      .map((role) => t(`profile.roles.${role}`)),
+    ...DUTY_KEYS.filter((key) => profile.duties[key] > 0).map((key) => t(`profile.duties.${key}`)),
+  ];
 
   return (
     <View>
@@ -65,14 +88,25 @@ export function ProfileHeader({
             />
           )}
         </Animated.View>
-        <View style={[styles.coverActions, { top: insets.top + spacing.sm, right: spacing.sm }]}>
-          <IconButton
-            icon={Settings}
-            tone="surface"
-            label={t('profile.settings')}
-            onPress={() => router.push('/profile/settings')}
-          />
-        </View>
+        {editable ? (
+          <View style={[styles.coverActions, { top: insets.top + spacing.sm, right: spacing.sm }]}>
+            <IconButton
+              icon={Settings}
+              tone="surface"
+              label={t('profile.settings')}
+              onPress={() => router.push('/profile/settings')}
+            />
+          </View>
+        ) : (
+          <View style={[styles.coverActions, { top: insets.top + spacing.sm, left: spacing.sm }]}>
+            <IconButton
+              icon={ChevronLeft}
+              tone="surface"
+              label={t('common.back')}
+              onPress={() => router.back()}
+            />
+          </View>
+        )}
       </View>
 
       <View
@@ -81,12 +115,14 @@ export function ProfileHeader({
         <View style={[styles.avatarRing, { backgroundColor: colors.background }]}>
           <Avatar name={profile.fullName} uri={profile.avatarUrl} size={AVATAR_SIZE} />
         </View>
-        <Button
-          variant="tonal"
-          icon={Pencil}
-          label={t('profile.edit')}
-          onPress={() => router.push('/profile/edit')}
-        />
+        {editable ? (
+          <Button
+            variant="tonal"
+            icon={Pencil}
+            label={t('profile.edit')}
+            onPress={() => router.push('/profile/edit')}
+          />
+        ) : null}
       </View>
 
       <Appear index={0} style={{ paddingHorizontal: spacing.lg, marginTop: spacing.md, gap: 2 }}>
@@ -94,10 +130,10 @@ export function ProfileHeader({
           {profile.fullName}
         </AppText>
         <AppText muted>{subtitle || t('profile.noDepartment')}</AppText>
-        {specialRoles.length > 0 ? (
+        {badges.length > 0 ? (
           <View style={[styles.badges, { gap: spacing.xs, marginTop: spacing.sm }]}>
-            {specialRoles.map((role) => (
-              <Badge key={role} tone="tertiary" label={t(`profile.roles.${role}`)} />
+            {badges.map((label) => (
+              <Badge key={label} tone="tertiary" label={label} />
             ))}
           </View>
         ) : null}

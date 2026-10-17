@@ -17,17 +17,15 @@ datasource db {
   provider = "postgresql"
 }
 
+/// Dört rol. Topluluk, işletme ve yurt yöneticiliği rol değil görevdir: kişi o kayda atanınca
+/// (community_managers, business_owners, dorm_managers) yalnızca o kaydı yönetir.
+/// Giriş yapmamış kullanıcı (misafir) bir rol değildir; veritabanında tutulmaz.
 enum Role {
-  GUEST
   STUDENT
-  COMMUNITY_MANAGER
-  BUSINESS
   MODERATOR
   ADMIN
   /// Üniversite personeli (akademik/idari); yemekhanede personel fiyatı, profilde rozet
   STAFF
-  /// Özel yurdun yetkilisi; kendi yurdunun bilgi ve fiyat güncellemesini onaya gönderir (dorms)
-  DORM_MANAGER
 }
 
 enum ApprovalStatus {
@@ -48,6 +46,8 @@ enum TargetType {
   COMMENT
   /// İşletme (kampanya veren); puan ve yorumlar işletmeye bağlanır
   BUSINESS
+  /// Bir yoruma yazılan cevap (yalnızca şikayet ve gizleme için; cevaba yorum yazılmaz)
+  REPLY
 }
 
 model User {
@@ -92,11 +92,13 @@ model User {
   // comments
   comments            Comment[]
   commentHelpfulVotes CommentHelpfulVote[]
+  commentReplies      CommentReply[]
   // reports
   reports             Report[]
   // campaigns
   ownedBusinesses     BusinessOwner[]
   createdCampaigns    Campaign[]
+  campaignReminders   CampaignReminder[]
   // dorms
   managedDorms        DormManager[]
   dormRevisions       DormRevision[]

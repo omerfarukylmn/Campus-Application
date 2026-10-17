@@ -570,6 +570,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcının profil sayfası (e-posta gibi kişisel bilgiler olmadan) */
+        get: operations["UsersController_profile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/users": {
         parameters: {
             query?: never;
@@ -858,7 +875,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Topluluk yöneticilerini belirle (COMMUNITY_MANAGER rolü otomatik) */
+        /** Topluluk yöneticilerini belirle (görev; yeni yöneticiye bildirim ve e-posta gider) */
         put: operations["CommunitiesAdminController_setManagers"];
         post?: never;
         delete?: never;
@@ -1127,6 +1144,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comments/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bir kullanıcının yayındaki yorumları (profil sayfası) */
+        get: operations["CommentsController_byAuthor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/replies/{replyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Kendi cevabını sil */
+        delete: operations["CommentsController_removeReply"];
+        options?: never;
+        head?: never;
+        /** Kendi cevabını düzenle */
+        patch: operations["CommentsController_updateReply"];
+        trace?: never;
+    };
     "/api/v1/comments/{id}": {
         parameters: {
             query?: never;
@@ -1158,6 +1210,24 @@ export interface paths {
         post: operations["CommentsController_helpful"];
         /** "Faydalı" oyunu geri al */
         delete: operations["CommentsController_unhelpful"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yorumun bütün cevapları (eskiden yeniye) */
+        get: operations["CommentsController_listReplies"];
+        put?: never;
+        /** Yoruma cevap yaz (yorum sahibine bildirim gider) */
+        post: operations["CommentsController_reply"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1310,6 +1380,57 @@ export interface paths {
         put?: never;
         /** Kaldırılan içeriği yeniden yayına al */
         post: operations["ReportsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
+        post: operations["MediaController_createUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/upload/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
+        put: operations["MediaController_upload"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yerel depo: fotoğrafı göster */
+        get: operations["MediaController_file"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1558,6 +1679,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/menu/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Üniversite Evi'nden günün menüsünü hemen çek (öğle ve akşama aynı yazılır) */
+        post: operations["MenuAdminController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/menu/dishes": {
         parameters: {
             query?: never;
@@ -1699,6 +1837,24 @@ export interface paths {
         head?: never;
         /** Taslak veya reddedilen kampanyayı düzenle */
         patch: operations["CampaignsController_update"];
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/remind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hatırlat: başlarken ve bitmesine bir gün kala bildirim gelir */
+        post: operations["CampaignsController_remind"];
+        /** Hatırlatmayı kapat */
+        delete: operations["CampaignsController_unremind"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/campaigns/{id}/submit": {
@@ -2005,7 +2161,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Yetkilileri ata (DORM_MANAGER rolü verilir/geri alınır) */
+        /** Yetkilileri ata (görev; yeni yetkiliye bildirim ve e-posta gider) */
         put: operations["DormsAdminController_setManagers"];
         post?: never;
         delete?: never;
@@ -2214,57 +2370,6 @@ export interface paths {
         };
         /** İlan */
         get: operations["ListingsAdminController_findOne"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
-        post: operations["MediaController_createUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/upload/{token}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
-        put: operations["MediaController_upload"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Yerel depo: fotoğrafı göster */
-        get: operations["MediaController_file"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2732,7 +2837,7 @@ export interface components {
             kvkkAccepted: boolean;
         };
         /** @enum {string} */
-        Role: "GUEST" | "STUDENT" | "COMMUNITY_MANAGER" | "BUSINESS" | "MODERATOR" | "ADMIN" | "STAFF" | "DORM_MANAGER";
+        Role: "STUDENT" | "MODERATOR" | "ADMIN" | "STAFF";
         SessionUserDto: {
             /** Format: uuid */
             id: string;
@@ -2792,6 +2897,39 @@ export interface components {
             /** @example yeniSifre2026 */
             newPassword: string;
         };
+        PublicDutiesDto: {
+            /** @example 1 */
+            communities: number;
+            /** @example 0 */
+            businesses: number;
+            /** @example 0 */
+            dorms: number;
+        };
+        PublicProfileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /** @description Öğrenci dışındaki roller (rozet olarak gösterilir) */
+            roles: components["schemas"]["Role"][];
+            duties: components["schemas"]["PublicDutiesDto"];
+            /** @example Bilgisayar Mühendisliği */
+            departmentName?: string | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            avatarUrl?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            memberSince: string;
+            /**
+             * @description Yayındaki yorum sayısı
+             * @example 12
+             */
+            commentCount: number;
+            /** @description İzleyenin kendi profili mi */
+            mine: boolean;
+        };
         UserAdminDto: {
             /** Format: uuid */
             id: string;
@@ -2800,6 +2938,12 @@ export interface components {
             /** @example Ayşe Yılmaz */
             fullName: string;
             roles: components["schemas"]["Role"][];
+            /**
+             * @example [
+             *       "IEEE Fırat · topluluk yöneticisi"
+             *     ]
+             */
+            duties: string[];
             isEmailVerified: boolean;
             /** @example Bilgisayar Mühendisliği */
             departmentName?: string | null;
@@ -2860,6 +3004,14 @@ export interface components {
             sortOrder: number;
             isActive: boolean;
         };
+        UserDutiesDto: {
+            /** @example 1 */
+            communities: number;
+            /** @example 0 */
+            businesses: number;
+            /** @example 0 */
+            dorms: number;
+        };
         ProfileDto: {
             /** Format: uuid */
             id: string;
@@ -2868,6 +3020,7 @@ export interface components {
             /** @example Ayşe Yılmaz */
             fullName: string;
             roles: components["schemas"]["Role"][];
+            duties: components["schemas"]["UserDutiesDto"];
             department?: components["schemas"]["DepartmentDto"] | null;
             /** @enum {string|null} */
             classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
@@ -3104,6 +3257,16 @@ export interface components {
             /** Format: date-time */
             submittedAt: string | null;
         };
+        EventPlaceDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Mühendislik Fakültesi */
+            name: string;
+            /** @example 38.6748 */
+            lat: number;
+            /** @example 39.2225 */
+            lng: number;
+        };
         EventDto: {
             /** Format: uuid */
             id: string;
@@ -3132,6 +3295,8 @@ export interface components {
             /** Format: date-time */
             cancelledAt: string | null;
             description: string;
+            /** @description Seçilmediyse boş */
+            place: components["schemas"]["EventPlaceDto"] | null;
             community: components["schemas"]["CommunitySummaryDto"];
             cancelReason: string | null;
             /** @description Giriş yapan kullanıcı bu etkinliği yönetebilir mi */
@@ -3164,9 +3329,15 @@ export interface components {
             endsAt: string;
             /** @example Mühendislik Fak. Amfi 2 */
             location: string;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta (GET /places); seçilirse "Haritada göster" ve "Yol tarifi" çalışır
+             */
+            placeId?: string | null;
             capacity?: number | null;
             /** @description Kuruş; boş veya 0 ücretsiz */
             priceKurus?: number | null;
+            /** @description POST /media/uploads (purpose: EVENT) ile yüklenen kapak fotoğrafının fileUrl adresi */
             coverUrl?: string | null;
             /** @description true: kaydedip onaya gönder; boş: taslak */
             submit?: boolean;
@@ -3182,9 +3353,15 @@ export interface components {
             endsAt?: string;
             /** @example Mühendislik Fak. Amfi 2 */
             location?: string;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta (GET /places); seçilirse "Haritada göster" ve "Yol tarifi" çalışır
+             */
+            placeId?: string | null;
             capacity?: number | null;
             /** @description Kuruş; boş veya 0 ücretsiz */
             priceKurus?: number | null;
+            /** @description POST /media/uploads (purpose: EVENT) ile yüklenen kapak fotoğrafının fileUrl adresi */
             coverUrl?: string | null;
             /** @description true: kaydedip onaya gönder; boş: taslak */
             submit?: boolean;
@@ -3264,6 +3441,22 @@ export interface components {
             /** @example Bilgisayar Mühendisliği */
             departmentName: string | null;
         };
+        CommentReplyDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            commentId: string;
+            /** @example Teşekkürler, bir sonraki etkinlikte salonu büyüteceğiz. */
+            body: string;
+            /** @description İzleyenin kendi cevabı mı */
+            mine: boolean;
+            /** @description Yazan, yorumun yapıldığı kaydın sahibi mi (etkinliği düzenleyen, işletme sahibi) */
+            official: boolean;
+            edited: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+        };
         CommentDto: {
             /** Format: uuid */
             id: string;
@@ -3292,6 +3485,13 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             author: components["schemas"]["CommentAuthorDto"];
+            /**
+             * @description Yayındaki cevap sayısı
+             * @example 2
+             */
+            replyCount: number;
+            /** @description Eskiden yeniye ilk cevaplar (en fazla 20); fazlası GET /comments/:id/replies */
+            replies: components["schemas"]["CommentReplyDto"][];
         };
         /** @enum {string} */
         CommentSort: "new" | "helpful" | "high" | "low";
@@ -3362,9 +3562,19 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             author: components["schemas"]["CommentAuthorDto"];
+            /**
+             * @description Yayındaki cevap sayısı
+             * @example 2
+             */
+            replyCount: number;
+            /** @description Eskiden yeniye ilk cevaplar (en fazla 20); fazlası GET /comments/:id/replies */
+            replies: components["schemas"]["CommentReplyDto"][];
             /** @description Kayıt yayından kalktıysa boş */
             target: components["schemas"]["CommentTargetDto"] | null;
             hiddenReason: string | null;
+        };
+        ReplyInputDto: {
+            body: string;
         };
         CreateCommentDto: {
             /** @description Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik) */
@@ -3428,7 +3638,7 @@ export interface components {
             alreadyReported: boolean;
         };
         /** @enum {string} */
-        ReportTargetType: "COMMENT" | "LISTING";
+        ReportTargetType: "COMMENT" | "REPLY" | "LISTING";
         /** @enum {string} */
         ReportReason: "INSULT" | "SPAM" | "MISINFORMATION" | "PERSONAL_INFO" | "OTHER";
         CreateReportDto: {
@@ -3502,6 +3712,39 @@ export interface components {
         DismissReportsDto: {
             /** @description Moderatörün notu */
             note?: string;
+        };
+        MediaUploadTargetDto: {
+            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
+            key: string;
+            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
+            uploadUrl: string;
+            /** @enum {string} */
+            method: "PUT";
+            /**
+             * @example {
+             *       "content-type": "image/jpeg"
+             *     }
+             */
+            headers: {
+                [key: string]: string;
+            };
+            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
+            fileUrl: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        /** @enum {string} */
+        MediaPurpose: "LISTING" | "EVENT";
+        /** @enum {string} */
+        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
+        CreateMediaUploadDto: {
+            purpose: components["schemas"]["MediaPurpose"];
+            contentType: components["schemas"]["MediaContentType"];
+            /**
+             * @description Dosya boyutu (bayt), en fazla 10 MB
+             * @example 1250000
+             */
+            size: number;
         };
         /** @enum {string} */
         PlaceCategory: "FACULTY" | "LIBRARY" | "FOOD" | "TRANSIT" | "ATM" | "HEALTH" | "SPORTS" | "DORM" | "OTHER";
@@ -3837,6 +4080,26 @@ export interface components {
              */
             csv: string;
         };
+        MenuSyncResultDto: {
+            /**
+             * @description Sitede yazan menü günü
+             * @example 2026-10-16
+             */
+            date: string;
+            /** @example https://unievi.firat.edu.tr/tr */
+            source: string;
+            /** @description Menü değişti mi (aynıysa yeniden yazılmaz) */
+            changed: boolean;
+            /**
+             * @example [
+             *       "Mercimek çorbası",
+             *       "Biber dolması"
+             *     ]
+             */
+            dishes: string[];
+            /** @description Katalogda olmadığı için yeni eklenen yemekler */
+            createdDishes: string[];
+        };
         DishAdminDto: {
             /** Format: uuid */
             id: string;
@@ -4003,6 +4266,8 @@ export interface components {
             /** Format: date-time */
             submittedAt: string | null;
             business: components["schemas"]["BusinessDto"];
+            /** @description Giriş yapan "Hatırlat" dedi mi */
+            reminding: boolean;
         };
         CreateCampaignDto: {
             /** Format: uuid */
@@ -4044,6 +4309,13 @@ export interface components {
             startsAt?: string;
             /** Format: date-time */
             endsAt?: string;
+        };
+        ReminderDto: {
+            reminding: boolean;
+            /** @description Kampanya başlayınca bildirim gelecek */
+            startReminder: boolean;
+            /** @description Bitmesine bir gün kala bildirim gelecek */
+            endReminder: boolean;
         };
         BusinessOwnerDto: {
             /** Format: uuid */
@@ -4710,39 +4982,6 @@ export interface components {
             closedAt: string | null;
             /** Format: date-time */
             createdAt: string;
-        };
-        MediaUploadTargetDto: {
-            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
-            key: string;
-            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
-            uploadUrl: string;
-            /** @enum {string} */
-            method: "PUT";
-            /**
-             * @example {
-             *       "content-type": "image/jpeg"
-             *     }
-             */
-            headers: {
-                [key: string]: string;
-            };
-            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
-            fileUrl: string;
-            /** Format: date-time */
-            expiresAt: string;
-        };
-        /** @enum {string} */
-        MediaPurpose: "LISTING";
-        /** @enum {string} */
-        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
-        CreateMediaUploadDto: {
-            purpose: components["schemas"]["MediaPurpose"];
-            contentType: components["schemas"]["MediaContentType"];
-            /**
-             * @description Dosya boyutu (bayt), en fazla 10 MB
-             * @example 1250000
-             */
-            size: number;
         };
     };
     responses: never;
@@ -5655,6 +5894,29 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["TokensDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersController_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PublicProfileDto"];
                     };
                 };
             };
@@ -6809,6 +7071,81 @@ export interface operations {
             };
         };
     };
+    CommentsController_byAuthor: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyCommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_removeReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                replyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommentsController_updateReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                replyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"];
+                    };
+                };
+            };
+        };
+    };
     CommentsController_remove: {
         parameters: {
             query?: never;
@@ -6896,6 +7233,56 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["HelpfulDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_listReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"][];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_reply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"];
                     };
                 };
             };
@@ -7140,6 +7527,73 @@ export interface operations {
                         data: components["schemas"]["ReportDetailDto"];
                     };
                 };
+            };
+        };
+    };
+    MediaController_createUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMediaUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MediaUploadTargetDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose: string;
+                year: string;
+                month: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -7586,6 +8040,27 @@ export interface operations {
             };
         };
     };
+    MenuAdminController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSyncResultDto"];
+                    };
+                };
+            };
+        };
+    };
     MenuAdminController_dishes: {
         parameters: {
             query?: {
@@ -7951,6 +8426,52 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_remind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReminderDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_unremind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReminderDto"];
                     };
                 };
             };
@@ -8987,73 +9508,6 @@ export interface operations {
                         data: components["schemas"]["ListingAdminDto"];
                     };
                 };
-            };
-        };
-    };
-    MediaController_createUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateMediaUploadDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["MediaUploadTargetDto"];
-                    };
-                };
-            };
-        };
-    };
-    MediaController_upload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    MediaController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                purpose: string;
-                year: string;
-                month: string;
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

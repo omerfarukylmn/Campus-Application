@@ -12,12 +12,20 @@ import {
   toAuditLogDto,
 } from './dto/audit-log.dto.js';
 import type { ListUsersQueryDto } from './dto/list-users-query.dto.js';
+import {
+  type PublicProfileDto,
+  publicProfileInclude,
+  toPublicProfileDto,
+} from './dto/public-profile.dto.js';
 import { toUserAdminDto, type UserAdminDto, userAdminInclude } from './dto/user-admin.dto.js';
 import { UsersErrorCode } from './users.errors.js';
 
 const SORTABLE_FIELDS = ['fullName', 'email', 'createdAt', 'lastLoginAt'] as const;
 
-/** Panelden kullanıcı yönetimi: arama, rol atama, askıya alma, işlem kayıtları. Sahibi: Üye 2 */
+/**
+ * Panelden kullanıcı yönetimi: arama, rol atama, askıya alma, işlem kayıtları; uygulamada başka
+ * bir kullanıcının profil sayfası. Sahibi: Üye 2
+ */
 @Injectable()
 export class UsersService {
   constructor(
@@ -26,6 +34,22 @@ export class UsersService {
     private readonly roles: RolesService,
     private readonly tokens: TokenService,
   ) {}
+
+  /** Profil sayfası (yorumlarda ada dokununca). Silinmiş veya askıdaki hesap görünmez. */
+  async publicProfile(id: string, viewerId: string): Promise<PublicProfileDto> {
+    const user = await this.prisma.user.findFirst({
+      where: { id, deletedAt: null, suspendedAt: null, isEmailVerified: true },
+      include: publicProfileInclude,
+    });
+    if (!user) {
+      throw new AppException(
+        UsersErrorCode.USER_NOT_FOUND,
+        'Kullanıcı bulunamadı',
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return toPublicProfileDto(user, viewerId);
+  }
 
   async findAll(query: ListUsersQueryDto): Promise<Paginated<UserAdminDto>> {
     const where: Prisma.UserWhereInput = { deletedAt: null };

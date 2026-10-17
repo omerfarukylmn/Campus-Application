@@ -1,5 +1,28 @@
 import { existsSync } from 'node:fs';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import { type ConfigPlugin, withAndroidManifest } from 'expo/config-plugins';
+
+/**
+ * Anasayfa linklerinden doğrudan açılan Android uygulamaları (Google Play adresindeki id=…).
+ * Android 11+ başka bir uygulamanın yüklü olduğunu ancak manifest'te <queries> ile adı geçerse görür;
+ * listede olmayan uygulama için mağaza sayfası açılır. Yeni bir uygulama linki eklenirse buraya da yazılır.
+ */
+const LAUNCHABLE_ANDROID_APPS = ['com.asis.elazigulasim'];
+
+const withLaunchableApps: ConfigPlugin<string[]> = (config, packages) =>
+  withAndroidManifest(config, (mod) => {
+    const manifest = mod.modResults.manifest;
+    const queries = manifest.queries ?? [];
+    const known = new Set(
+      queries.flatMap((query) => (query.package ?? []).map((p) => p.$['android:name'])),
+    );
+    const missing = packages.filter((name) => !known.has(name));
+    if (missing.length > 0) {
+      queries.push({ package: missing.map((name) => ({ $: { 'android:name': name } })) });
+    }
+    manifest.queries = queries;
+    return mod;
+  });
 
 /**
  * Ortama göre değişen uygulama ayarları — Sahibi: Üye 4
@@ -35,17 +58,20 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     }
   }
 
-  return {
-    ...config,
-    name: config.name ?? 'Kampüs Cepte',
-    slug: config.slug ?? 'kampus-cepte',
-    android: {
-      ...config.android,
-      ...(googleServicesFile ? { googleServicesFile } : {}),
+  return withLaunchableApps(
+    {
+      ...config,
+      name: config.name ?? 'Kampüs Cepte',
+      slug: config.slug ?? 'kampus-cepte',
+      android: {
+        ...config.android,
+        ...(googleServicesFile ? { googleServicesFile } : {}),
+      },
+      plugins: [
+        ...(config.plugins ?? []),
+        ['react-native-maps', { androidGoogleMapsApiKey: mapsKey }],
+      ],
     },
-    plugins: [
-      ...(config.plugins ?? []),
-      ['react-native-maps', { androidGoogleMapsApiKey: mapsKey }],
-    ],
-  };
+    LAUNCHABLE_ANDROID_APPS,
+  );
 };

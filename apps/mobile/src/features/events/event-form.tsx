@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, Banner, Button, FormScreen, Select, TextField } from '@/components/ui';
+import { PhotoUploader } from '@/features/media/photo-uploader';
+import { usePlaces } from '@/features/places/api';
 import { useTheme } from '@/theme';
 import type { CreateEventInput, EventCategory, EventDetail } from './api';
 import { EVENT_CATEGORIES } from './category';
@@ -15,11 +17,16 @@ interface Values {
   start: string | undefined;
   end: string | undefined;
   location: string;
+  /** Haritadaki nokta; NO_PLACE: haritada gösterme */
+  placeId: string;
+  /** Kapak fotoğrafı (en fazla 1, yüklenmiş adres) */
+  cover: string[];
   capacity: string;
   price: string;
   description: string;
 }
 
+const NO_PLACE = 'none';
 const DAYS_AHEAD = 180;
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -38,6 +45,8 @@ function valuesOf(event?: EventDetail): Values {
       start: undefined,
       end: undefined,
       location: '',
+      placeId: NO_PLACE,
+      cover: [],
       capacity: '',
       price: '',
       description: '',
@@ -50,6 +59,8 @@ function valuesOf(event?: EventDetail): Values {
     start: formatTimeTr(event.startsAt),
     end: formatTimeTr(event.endsAt),
     location: event.location,
+    placeId: event.place?.id ?? NO_PLACE,
+    cover: event.coverUrl ? [event.coverUrl] : [],
     capacity: event.capacity ? String(event.capacity) : '',
     price: event.priceKurus ? String(event.priceKurus / 100).replace('.', ',') : '',
     description: event.description,
@@ -98,6 +109,8 @@ function validate(
       startsAt,
       endsAt,
       location: v.location.trim(),
+      placeId: v.placeId === NO_PLACE ? null : v.placeId,
+      coverUrl: v.cover[0] ?? null,
       capacity,
       priceKurus: price ? Math.round(price * 100) : null,
     },
@@ -107,7 +120,8 @@ function validate(
 /**
  * Etkinlik formu (oluştur ve düzenle) — Sahibi: Üye 3 · Tasarım: Events.tsx → EventForm
  * İki eylem: "Taslak kaydet" ve "Onaya gönder" (reddedilmişse "Yeniden gönder").
- * Afiş yükleme media modülüyle (8. adım) eklenecek.
+ * Kapak fotoğrafı media modülüyle yüklenir; yer haritadaki bir noktaya bağlanırsa etkinlik
+ * sayfasında "Haritada göster" ve "Yol tarifi" çalışır.
  */
 export function EventForm({
   title,
@@ -128,6 +142,25 @@ export function EventForm({
   const { spacing } = useTheme();
   const [values, setValues] = useState<Values>(() => valuesOf(event));
   const [errors, setErrors] = useState<Errors>({});
+  const [uploading, setUploading] = useState(false);
+  const places = usePlaces();
+  const placeOptions = [
+    [NO_PLACE, t('events.form.noPlace')] as const,
+    ...(places.data ?? [])
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+      .map((place) => [place.id, place.name] as const),
+  ];
+  const pickPlace = (placeId: string) => {
+    const place = places.data?.find((p) => p.id === placeId);
+    setValues((current) => ({
+      ...current,
+      placeId,
+      // Yer adı boşsa seçilen noktanın adı yazılır; kişi sonra ayrıntı ekleyebilir (Amfi 2 ...)
+      location: current.location.trim() || !place ? current.location : place.name,
+    }));
+    setErrors((current) => ({ ...current, location: undefined }));
+  };
   const set =
     <K extends keyof Values>(key: K) =>
     (value: Values[K]) => {
@@ -169,7 +202,7 @@ export function EventForm({
               variant="tonal"
               label={t('events.form.saveDraft')}
               loading={saving === 'draft'}
-              disabled={saving !== null}
+              disabled={saving !== null || uploading}
               onPress={() => save(false)}
             />
           </View>
@@ -180,7 +213,7 @@ export function EventForm({
                 event?.status === 'REJECTED' ? t('events.form.resubmit') : t('events.form.submit')
               }
               loading={saving === 'submit'}
-              disabled={saving !== null}
+              disabled={saving !== null || uploading}
               onPress={() => save(true)}
             />
           </View>
@@ -195,6 +228,15 @@ export function EventForm({
         {event?.status === 'REJECTED' && event.rejectReason ? (
           <Banner message={`${t('events.rejectReason')}: ${event.rejectReason}`} />
         ) : null}
+        <PhotoUploader
+          purpose="EVENT"
+          max={1}
+          label={t('events.form.cover')}
+          hint={t('events.form.coverHint')}
+          value={values.cover}
+          onChange={set('cover')}
+          onBusyChange={setUploading}
+        />
         <TextField
           label={t('events.form.title')}
           placeholder={t('events.form.titlePlaceholder')}
@@ -237,9 +279,16 @@ export function EventForm({
             />
           </View>
         </View>
+        <Select
+          label={t('events.form.place')}
+          options={placeOptions}
+          value={values.placeId}
+          onChange={pickPlace}
+        />
         <TextField
           label={t('events.form.location')}
           placeholder={t('events.form.locationPlaceholder')}
+          helper={t('events.form.locationHint')}
           value={values.location}
           onChangeText={set('location')}
           error={errors.location}

@@ -1,3 +1,17 @@
 {
-  "title": "Fotoğraflar"
+  "title": "Fotoğraflar",
+  "uploader": {
+    "photos": "Fotoğraflar ({{count}}/{{max}})",
+    "photosHint": "İlk fotoğraf kapak olarak görünür.",
+    "photosFull": "En fazla {{max}} fotoğraf ekleyebilirsin.",
+    "addPhoto": "Ekle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "cover": "Kapak",
+    "makeCover": "Kapak yap",
+    "pickTitle": "Fotoğraf ekle",
+    "takePhoto": "Fotoğraf çek",
+    "fromLibrary": "Galeriden seç",
+    "uploadFailed": "Fotoğraf yüklenemedi; tekrar dene",
+    "cameraDenied": "Kamera izni verilmedi. Ayarlar'dan izin verebilirsin."
+  }
 }

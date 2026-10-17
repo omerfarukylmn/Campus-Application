@@ -5,7 +5,9 @@ import type { Event, Prisma } from '../../generated/prisma/client.js';
 import { ApprovalStatus, NotificationType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CommunitiesService } from '../communities/communities.service.js';
+import { MediaService } from '../media/media.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
+import { PlacesService } from '../places/places.service.js';
 import { type AttendeeDto, attendeeInclude, toAttendeeDto } from './dto/attendee.dto.js';
 import {
   type EventDto,
@@ -26,6 +28,8 @@ const EDITABLE: ApprovalStatus[] = [ApprovalStatus.DRAFT, ApprovalStatus.REJECTE
  * Topluluk yöneticisinin etkinlik işleri: oluştur, düzenle, onaya gönder, iptal et, sil,
  * katılımcı listesi ve yoklama. Sahibi: Üye 3
  * Onaydaki (PENDING) ve yayındaki (APPROVED) etkinlik düzenlenemez; yayındaki iptal edilir.
+ * Onaya gönderilince moderatör ve yöneticilere bildirim gider. Kapak fotoğrafı media modülüyle
+ * yüklenir (purpose: EVENT); konum isteğe bağlı olarak haritadaki bir noktaya bağlanır.
  */
 @Injectable()
 export class EventsManageService {
@@ -35,6 +39,8 @@ export class EventsManageService {
     private readonly communities: CommunitiesService,
     private readonly notifications: NotificationsService,
     private readonly events: EventsService,
+    private readonly places: PlacesService,
+    private readonly media: MediaService,
   ) {}
 
   async managed(
@@ -56,12 +62,16 @@ export class EventsManageService {
     return Paginated.of(items.map(toManagedEventDto), total, query);
   }
 
-  async create(dto: CreateEventDto, viewer: AuthUser): Promise<EventDto> {
+  async create(dto: CreateEventDto, viewer: AuthUser, origin: string): Promise<EventDto> {
     await this.communities.assertCanManage(viewer, dto.communityId);
     const community = await this.communities.getActiveOrThrow(dto.communityId);
     const startsAt = new Date(dto.startsAt);
     const endsAt = new Date(dto.endsAt);
     assertDates(startsAt, endsAt);
+    if (dto.placeId) await this.places.getActiveOrThrow(dto.placeId);
+    const [coverUrl = null] = dto.coverUrl
+      ? await this.media.claim(viewer.id, [dto.coverUrl], 'EVENT', origin)
+      : [];
 
     const now = new Date();
     const event = await this.prisma.event.create({
@@ -74,9 +84,10 @@ export class EventsManageService {
         startsAt,
         endsAt,
         location: dto.location,
+        placeId: dto.placeId ?? null,
         capacity: dto.capacity ?? null,
         priceKurus: dto.priceKurus || null,
-        coverUrl: dto.coverUrl ?? null,
+        coverUrl,
         status: dto.submit ? ApprovalStatus.PENDING : ApprovalStatus.DRAFT,
         submittedAt: dto.submit ? now : null,
         searchText: searchTextOf(dto.title, dto.location, dto.description, community.name),
@@ -88,15 +99,23 @@ export class EventsManageService {
       targetType: 'EVENT',
       targetId: event.id,
     });
+    if (dto.submit) await this.alertReviewers(event.id, dto.title, community.name, viewer.id);
     return this.events.findOne(event.id, viewer);
   }
 
-  async update(id: string, dto: UpdateEventDto, viewer: AuthUser): Promise<EventDto> {
+  async update(
+    id: string,
+    dto: UpdateEventDto,
+    viewer: AuthUser,
+    origin: string,
+  ): Promise<EventDto> {
     const current = await this.manageableOrThrow(id, viewer);
     assertEditable(current);
     const startsAt = dto.startsAt ? new Date(dto.startsAt) : current.startsAt;
     const endsAt = dto.endsAt ? new Date(dto.endsAt) : current.endsAt;
     assertDates(startsAt, endsAt);
+    if (dto.placeId) await this.places.getActiveOrThrow(dto.placeId);
+    const coverUrl = await this.nextCover(current, dto.coverUrl, viewer.id, origin);
 
     const community = await this.communities.getActiveOrThrow(current.communityId);
     const title = dto.title ?? current.title;
@@ -111,9 +130,10 @@ export class EventsManageService {
         startsAt,
         endsAt,
         location: dto.location,
+        placeId: dto.placeId,
         capacity: dto.capacity,
         priceKurus: dto.priceKurus === undefined ? undefined : dto.priceKurus || null,
-        coverUrl: dto.coverUrl,
+        coverUrl,
         ...(dto.submit ? { status: ApprovalStatus.PENDING, submittedAt: new Date() } : {}),
         searchText: searchTextOf(title, location, description, community.name),
       },
@@ -124,6 +144,7 @@ export class EventsManageService {
       targetType: 'EVENT',
       targetId: id,
     });
+    if (dto.submit) await this.alertReviewers(id, title, community.name, viewer.id);
     return this.events.findOne(id, viewer);
   }
 
@@ -141,6 +162,8 @@ export class EventsManageService {
       targetType: 'EVENT',
       targetId: id,
     });
+    const community = await this.communities.getActiveOrThrow(event.communityId);
+    await this.alertReviewers(id, event.title, community.name, viewer.id);
     return this.events.findOne(id, viewer);
   }
 
@@ -196,6 +219,7 @@ export class EventsManageService {
       );
     }
     await this.prisma.event.update({ where: { id }, data: { deletedAt: new Date() } });
+    if (event.coverUrl) await this.media.release([event.coverUrl]);
     await this.audit.log({
       actorId: viewer.id,
       action: 'events.delete',
@@ -267,6 +291,41 @@ export class EventsManageService {
       include: attendeeInclude,
     });
     return toAttendeeDto(row);
+  }
+
+  /** Onay kuyruğuna düşen etkinliği moderatör ve yöneticilere haber verir */
+  private async alertReviewers(
+    id: string,
+    title: string,
+    communityName: string,
+    senderId: string,
+  ): Promise<void> {
+    await this.notifications.notifyReviewers(
+      {
+        title: 'Onay bekleyen etkinlik',
+        body: `${title} · ${communityName}`,
+        route: `/events/${id}`,
+      },
+      senderId,
+    );
+  }
+
+  /**
+   * Düzenlemede kapak: alan gönderilmediyse aynı kalır; yeni yüklenen fotoğraf sahiplenilir,
+   * eskisi temizliğe bırakılır; null gelirse kapak kaldırılır.
+   */
+  private async nextCover(
+    current: Event,
+    requested: string | null | undefined,
+    userId: string,
+    origin: string,
+  ): Promise<string | null | undefined> {
+    if (requested === undefined || requested === current.coverUrl) return undefined;
+    const [claimed = null] = requested
+      ? await this.media.claim(userId, [requested], 'EVENT', origin)
+      : [];
+    if (current.coverUrl) await this.media.release([current.coverUrl]);
+    return claimed;
   }
 
   private async manageableOrThrow(id: string, viewer: AuthUser): Promise<Event> {

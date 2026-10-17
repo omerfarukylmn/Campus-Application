@@ -2,29 +2,28 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { Role } from '@kampus/shared';
 import { AppException, AuditService } from '../../common/index.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { DutyNotifier } from './duty-notifier.service.js';
 import { RolesErrorCode } from './roles.errors.js';
 
-/** GUEST giriş yapmamış kişidir; kullanıcıya atanmaz */
+/** Dört rolün hepsi atanabilir. Topluluk, işletme ve yurt yöneticiliği rol değil görevdir. */
 export const ASSIGNABLE_ROLES: readonly Role[] = [
   Role.STUDENT,
   Role.STAFF,
-  Role.COMMUNITY_MANAGER,
-  Role.BUSINESS,
-  Role.DORM_MANAGER,
   Role.MODERATOR,
   Role.ADMIN,
 ];
 
 /**
- * Rol atama ve kaldırma — Sahibi: Üye 2
- * Diğer modüller (ör. communities topluluk yöneticisi atarken) rolleri yalnızca bu servisle değiştirir.
+ * Rol atama — Sahibi: Üye 2
  * Rol değişikliği kullanıcının bir sonraki oturum yenilemesinde (en geç 15 dk) geçerli olur.
+ * Yeni rol verilen kişiye bildirim ve e-posta gider (DutyNotifier).
  */
 @Injectable()
 export class RolesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
+    private readonly notifier: DutyNotifier,
   ) {}
 
   async rolesOf(userId: string): Promise<Role[]> {
@@ -68,22 +67,11 @@ export class RolesService {
       targetId: userId,
       meta: { before, after: roles },
     });
+    await this.notifier.rolesGranted(
+      userId,
+      roles.filter((role) => !before.includes(role)),
+    );
     return roles;
-  }
-
-  /** Tek bir rol ekler (zaten varsa bir şey yapmaz) */
-  async grant(userId: string, role: Role, actorId: string): Promise<void> {
-    const before = await this.currentRoles(userId);
-    if (before.includes(role)) return;
-    await this.setRoles(userId, [...before, role], actorId);
-  }
-
-  /** Tek bir rolü kaldırır; son rolse kullanıcı STUDENT olarak kalır */
-  async revoke(userId: string, role: Role, actorId: string): Promise<void> {
-    const before = await this.currentRoles(userId);
-    if (!before.includes(role)) return;
-    const after = before.filter((r) => r !== role);
-    await this.setRoles(userId, after.length > 0 ? after : [Role.STUDENT], actorId);
   }
 
   private async currentRoles(userId: string): Promise<Role[]> {

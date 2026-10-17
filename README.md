@@ -63,11 +63,7 @@ pnpm dev:mobile    # karekodu Expo Go ile okutun (bkz. Telefonda deneme)
 
 | E-posta                    | Rol                 |
 | -------------------------- | ------------------- |
-| `admin@firat.edu.tr`       | Yönetici (panel)    |
-| `moderator@firat.edu.tr`   | Moderatör (panel)   |
-| `kulup@firat.edu.tr`       | Topluluk yöneticisi |
-| `isletme@firat.edu.tr`     | İşletme             |
-| `ayse.yilmaz@firat.edu.tr` | Öğrenci             |
+           |
 
 Kayıt ve şifre sıfırlama kodları gerçek e-postaya gitmez; `docker compose` ile gelen Mailpit'e düşer:
 http://localhost:8025. Swagger'da denemek için `POST /auth/login` yanıtındaki `accessToken`'ı **Authorize**

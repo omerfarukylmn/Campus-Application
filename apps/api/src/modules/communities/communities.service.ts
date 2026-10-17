@@ -10,7 +10,7 @@ import {
 import { ApprovalStatus } from '../../generated/prisma/enums.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { RolesService } from '../roles/roles.service.js';
+import { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { CommunitiesErrorCode } from './communities.errors.js';
 import {
   type AdminListCommunitiesQueryDto,
@@ -58,7 +58,7 @@ export class CommunitiesService implements OnModuleInit {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
-    private readonly roles: RolesService,
+    private readonly duties: DutyNotifier,
     private readonly lifecycle: UserLifecycleService,
   ) {}
 
@@ -308,12 +308,10 @@ export class CommunitiesService implements OnModuleInit {
         HttpStatus.CONFLICT,
       );
     }
-    const managers = await this.managerIds(id);
     await this.prisma.$transaction([
       this.prisma.community.update({ where: { id }, data: { deletedAt: new Date() } }),
       this.prisma.communityManager.deleteMany({ where: { communityId: id } }),
     ]);
-    await this.revokeIfNoLongerManager(managers, actorId);
     await this.audit.log({
       actorId,
       action: 'communities.delete',
@@ -323,11 +321,11 @@ export class CommunitiesService implements OnModuleInit {
   }
 
   /**
-   * Yöneticileri belirler. Yeni yöneticiye COMMUNITY_MANAGER rolü verilir; başka topluluk
-   * yönetmeyen eski yöneticiden rol geri alınır.
+   * Yöneticileri belirler. Yöneticilik bir rol değil görevdir (community_managers satırı);
+   * yeni yöneticilere bildirim ve e-posta gider.
    */
   async setManagers(id: string, userIds: string[], actorId: string): Promise<CommunityAdminDto> {
-    await this.getOrThrow(id);
+    const target = await this.getOrThrow(id);
     const users = await this.prisma.user.findMany({
       where: { id: { in: userIds }, deletedAt: null },
       select: { id: true },
@@ -352,8 +350,11 @@ export class CommunitiesService implements OnModuleInit {
         skipDuplicates: true,
       }),
     ]);
-    for (const userId of added) await this.roles.grant(userId, Role.COMMUNITY_MANAGER, actorId);
-    await this.revokeIfNoLongerManager(removed, actorId);
+    await this.duties.dutyGranted(added, {
+      kind: 'COMMUNITY',
+      name: target.name,
+      route: `/communities/${id}`,
+    });
 
     await this.audit.log({
       actorId,
@@ -370,13 +371,6 @@ export class CommunitiesService implements OnModuleInit {
   }
 
   // ---------------------------------------------------------------- yardımcılar
-
-  private async revokeIfNoLongerManager(userIds: string[], actorId: string): Promise<void> {
-    for (const userId of userIds) {
-      const stillManages = await this.prisma.communityManager.count({ where: { userId } });
-      if (stillManages === 0) await this.roles.revoke(userId, Role.COMMUNITY_MANAGER, actorId);
-    }
-  }
 
   private async followState(id: string, following: boolean): Promise<FollowDto> {
     const followerCount = await this.prisma.communityFollower.count({

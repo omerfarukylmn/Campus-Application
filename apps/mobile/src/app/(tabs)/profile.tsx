@@ -10,12 +10,14 @@ import { MyListingsSection } from '@/features/listings/my-listings-section';
 import { useMyProfile } from '@/features/profile/api';
 import { GuestProfile } from '@/features/profile/guest-profile';
 import { ProfileHeader } from '@/features/profile/profile-header';
+import { AdminSection } from '@/features/roles/admin-section';
 import { useTheme } from '@/theme';
 
 /**
  * Profil sekmesi — Sahibi: Üye 2
- * Giriş yapılmadıysa misafir ekranı. Topluluk yöneticisine "Yönettiğim topluluklar", işletme
- * sahibine "İşletmelerim", yurt yetkilisine "Yurtlarım" görünür; herkese "İlanlarım", yorum yazana "Yorumlarım".
+ * Giriş yapılmadıysa misafir ekranı. Moderatör ve yöneticiye "Yönetim", topluluk yöneticisine
+ * "Yönettiğim topluluklar", işletme sahibine "İşletmelerim", yurt yetkilisine "Yurtlarım" görünür;
+ * herkese "İlanlarım", yorum yazana "Yorumlarım".
  */
 export default function ProfileScreen() {
   const { isSignedIn } = useAuth();
@@ -67,8 +69,12 @@ function SignedInProfile() {
         />
       }
     >
-      <ProfileHeader profile={profile.data} scrollY={scrollY} />
+      <ProfileHeader
+        profile={{ ...profile.data, departmentName: profile.data.department?.name ?? null }}
+        scrollY={scrollY}
+      />
       <View style={{ marginTop: spacing.lg, gap: spacing.xl }}>
+        <AdminSection />
         <ManagedCommunities />
         <ManagedBusinesses />
         <ManagedDorms />

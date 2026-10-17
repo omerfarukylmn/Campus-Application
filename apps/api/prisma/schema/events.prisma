@@ -26,8 +26,10 @@ model Event {
   category       EventCategory
   startsAt       DateTime       @map("starts_at")
   endsAt         DateTime       @map("ends_at")
-  /// Yer adı (Mühendislik Fak. Amfi 2); harita bağlantısı places modülüyle gelecek
+  /// Yer adı (Mühendislik Fak. Amfi 2); ekranda gösterilen metin
   location       String
+  /// Haritadaki nokta (isteğe bağlı): seçildiyse "Haritada göster" ve "Yol tarifi" bu konumu kullanır
+  placeId        String?        @map("place_id") @db.Uuid
   /// Boşsa kontenjan yok
   capacity       Int?
   /// Boşsa ücretsiz
@@ -52,10 +54,12 @@ model Event {
 
   community Community       @relation(fields: [communityId], references: [id], onDelete: Restrict)
   createdBy User?           @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  place     Place?          @relation(fields: [placeId], references: [id], onDelete: SetNull)
   attendees EventAttendee[]
 
   @@index([status, startsAt])
   @@index([communityId, startsAt])
+  @@index([placeId])
   @@map("events")
 }
 

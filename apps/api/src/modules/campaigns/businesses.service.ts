@@ -10,7 +10,7 @@ import {
 import { type Business, Prisma } from '../../generated/prisma/client.js';
 import { ApprovalStatus } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { RolesService } from '../roles/roles.service.js';
+import { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { CampaignsErrorCode } from './campaigns.errors.js';
 import {
   type AdminListBusinessesQueryDto,
@@ -47,15 +47,15 @@ const forbidden = () =>
 
 /**
  * İşletmeler. Sahibi: Üye 5
- * Admin ekler ve sahiplerini atar (sahiplere BUSINESS rolü verilir, son işletmesinden çıkınca
- * geri alınır). Sahip yalnızca açıklama, adres, telefon, saat ve logoyu düzenler. ADMIN her
+ * Admin ekler ve sahiplerini atar (sahiplik rol değil görevdir; yeni sahibe bildirim ve e-posta
+ * gider). Sahip yalnızca açıklama, adres, telefon, saat ve logoyu düzenler. ADMIN her
  * işletmeyi yönetebilir.
  */
 @Injectable()
 export class BusinessesService implements OnModuleInit {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly roles: RolesService,
+    private readonly duties: DutyNotifier,
     private readonly audit: AuditService,
     private readonly lifecycle: UserLifecycleService,
   ) {}
@@ -207,12 +207,10 @@ export class BusinessesService implements OnModuleInit {
         HttpStatus.CONFLICT,
       );
     }
-    const owners = await this.ownerIds(id);
     await this.prisma.$transaction([
       this.prisma.business.update({ where: { id }, data: { deletedAt: new Date() } }),
       this.prisma.businessOwner.deleteMany({ where: { businessId: id } }),
     ]);
-    await this.revokeIfNoLongerOwner(owners, actorId);
     await this.audit.log({
       actorId,
       action: 'campaigns.business.delete',
@@ -245,8 +243,11 @@ export class BusinessesService implements OnModuleInit {
         skipDuplicates: true,
       }),
     ]);
-    for (const userId of added) await this.roles.grant(userId, Role.BUSINESS, actorId);
-    await this.revokeIfNoLongerOwner(removed, actorId);
+    await this.duties.dutyGranted(added, {
+      kind: 'BUSINESS',
+      name: business.name,
+      route: `/businesses/${id}`,
+    });
     await this.audit.log({
       actorId,
       action: 'campaigns.business.owners',
@@ -259,13 +260,6 @@ export class BusinessesService implements OnModuleInit {
       include: businessAdminInclude,
     });
     return toBusinessAdminDto(row);
-  }
-
-  private async revokeIfNoLongerOwner(userIds: string[], actorId: string): Promise<void> {
-    for (const userId of userIds) {
-      const stillOwns = await this.prisma.businessOwner.count({ where: { userId } });
-      if (stillOwns === 0) await this.roles.revoke(userId, Role.BUSINESS, actorId);
-    }
   }
 
   private async uniqueName<T>(write: () => Promise<T>): Promise<T> {

@@ -10,6 +10,7 @@ import type { Dorm, Prisma } from '../../generated/prisma/client.js';
 import { ApprovalStatus } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CommentsService } from '../comments/comments.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { DormsErrorCode } from './dorms.errors.js';
 import {
   activeDormWhere,
@@ -85,6 +86,7 @@ export class DormsService implements OnModuleInit {
     private readonly prisma: PrismaService,
     private readonly comments: CommentsService,
     private readonly lifecycle: UserLifecycleService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   onModuleInit(): void {
@@ -278,6 +280,14 @@ export class DormsService implements OnModuleInit {
           data: { dormId: id, authorId: viewer.id, changes: json },
           include: revisionInclude,
         });
+    await this.notifications.notifyReviewers(
+      {
+        title: 'Onay bekleyen yurt güncellemesi',
+        body: `${dorm.name}: bilgi ve fiyat güncellemesi`,
+        route: '/admin/approvals',
+      },
+      viewer.id,
+    );
     return toDormRevisionDto({ ...revision, dorm });
   }
 

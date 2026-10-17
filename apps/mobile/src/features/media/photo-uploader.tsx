@@ -44,6 +44,8 @@ export function PhotoUploader({
   purpose,
   max,
   error,
+  label,
+  hint,
 }: {
   value: string[];
   onChange: (urls: string[]) => void;
@@ -51,6 +53,10 @@ export function PhotoUploader({
   purpose: MediaPurpose;
   max: number;
   error?: string;
+  /** Başlık; verilmezse "Fotoğraflar (1/5)" */
+  label?: string;
+  /** Alttaki açıklama; verilmezse "İlk fotoğraf kapak olarak görünür." */
+  hint?: string;
 }) {
   const { t } = useTranslation();
   const snackbar = useSnackbar();
@@ -86,7 +92,7 @@ export function PhotoUploader({
       .then((url) => update(item.key, { url, state: 'done' }))
       .catch(() => {
         update(item.key, { state: 'error' });
-        snackbar.show(t('listings.form.uploadFailed'));
+        snackbar.show(t('media.uploader.uploadFailed'));
       });
   };
 
@@ -114,7 +120,7 @@ export function PhotoUploader({
     if (source === 'camera') {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
       if (!permission.granted) {
-        snackbar.show(t('listings.form.cameraDenied'));
+        snackbar.show(t('media.uploader.cameraDenied'));
         return;
       }
       const result = await ImagePicker.launchCameraAsync(options);
@@ -146,7 +152,9 @@ export function PhotoUploader({
   const full = items.length >= max;
   return (
     <View style={{ gap: spacing.sm }}>
-      <AppText variant="label">{t('listings.form.photos', { count: items.length, max })}</AppText>
+      <AppText variant="label">
+        {label ?? t('media.uploader.photos', { count: items.length, max })}
+      </AppText>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -155,7 +163,7 @@ export function PhotoUploader({
         {full ? null : (
           <PressableScale
             accessibilityRole="button"
-            accessibilityLabel={t('listings.form.pickTitle')}
+            accessibilityLabel={t('media.uploader.pickTitle')}
             onPress={() => (Platform.OS === 'web' ? void pick('library') : setPicking(true))}
             style={[
               styles.tile,
@@ -169,7 +177,7 @@ export function PhotoUploader({
           >
             <Camera size={24} color={error ? colors.danger : colors.primary} />
             <AppText variant="small" style={{ color: error ? colors.danger : colors.primary }}>
-              {t('listings.form.addPhoto')}
+              {t('media.uploader.addPhoto')}
             </AppText>
           </PressableScale>
         )}
@@ -184,8 +192,8 @@ export function PhotoUploader({
                 item.state === 'error'
                   ? t('common.retry')
                   : index === 0
-                    ? t('listings.form.cover')
-                    : t('listings.form.makeCover')
+                    ? t('media.uploader.cover')
+                    : t('media.uploader.makeCover')
               }
               onPress={() => {
                 if (item.state === 'error') {
@@ -216,12 +224,12 @@ export function PhotoUploader({
                 pointerEvents="none"
                 style={[styles.badge, { left: spacing.xs, bottom: spacing.xs }]}
               >
-                <Badge label={t('listings.form.cover')} tone="neutral" />
+                <Badge label={t('media.uploader.cover')} tone="neutral" />
               </View>
             ) : null}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t('listings.form.removePhoto')}
+              accessibilityLabel={t('media.uploader.removePhoto')}
               hitSlop={4}
               onPress={() => remove(item.key)}
               style={styles.remove}
@@ -234,23 +242,26 @@ export function PhotoUploader({
         ))}
       </ScrollView>
       <AppText variant="caption" style={{ color: error ? colors.danger : colors.textMuted }}>
-        {error ?? (full ? t('listings.form.photosFull', { max }) : t('listings.form.photosHint'))}
+        {error ??
+          (full
+            ? t('media.uploader.photosFull', { max })
+            : (hint ?? t('media.uploader.photosHint')))}
       </AppText>
 
       <Sheet
         visible={picking}
         onClose={() => setPicking(false)}
-        title={t('listings.form.pickTitle')}
+        title={t('media.uploader.pickTitle')}
       >
         <ListGroup>
           <ListRow
             icon={Camera}
-            title={t('listings.form.takePhoto')}
+            title={t('media.uploader.takePhoto')}
             onPress={() => void pick('camera')}
           />
           <ListRow
             icon={ImagePlus}
-            title={t('listings.form.fromLibrary')}
+            title={t('media.uploader.fromLibrary')}
             onPress={() => void pick('library')}
           />
         </ListGroup>

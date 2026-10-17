@@ -21,6 +21,8 @@ import { BUSINESS_CATEGORY_ICON } from '@/features/campaigns/category';
 import { CodePanel } from '@/features/campaigns/code-panel';
 import { formatUntil } from '@/features/campaigns/format';
 import { CampaignManagePanel } from '@/features/campaigns/manage-panel';
+import { RemindButton } from '@/features/campaigns/remind-button';
+import { ReviewPanel } from '@/features/roles/review-panel';
 import { useTheme } from '@/theme';
 
 const COVER_HEIGHT = 160;
@@ -112,6 +114,7 @@ function Detail({ campaign }: { campaign: CampaignDetail }) {
   const CategoryIcon = BUSINESS_CATEGORY_ICON[business.category];
   const cover = campaign.coverUrl ?? business.logoUrl;
   const live = campaign.status === 'APPROVED' && !campaign.ended && !campaign.upcoming;
+  const remindable = campaign.status === 'APPROVED' && !campaign.ended;
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}>
@@ -177,7 +180,14 @@ function Detail({ campaign }: { campaign: CampaignDetail }) {
           />
         ) : null}
 
+        {remindable ? (
+          <Appear index={1}>
+            <RemindButton campaign={campaign} />
+          </Appear>
+        ) : null}
+
         {campaign.canManage ? <CampaignManagePanel campaign={campaign} /> : null}
+        <ReviewPanel kind="campaigns" id={campaign.id} status={campaign.status} />
 
         {live || campaign.canManage ? (
           <Appear index={1}>

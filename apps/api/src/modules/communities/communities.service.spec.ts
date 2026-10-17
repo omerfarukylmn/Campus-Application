@@ -1,6 +1,6 @@
 import type { AuditService, AuthUser, UserLifecycleService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
-import type { RolesService } from '../roles/roles.service.js';
+import type { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { CommunitiesErrorCode } from './communities.errors.js';
 import { CommunitiesService } from './communities.service.js';
 
@@ -41,15 +41,15 @@ function setup() {
     $transaction: vi.fn(),
   };
   const audit = { log: vi.fn() };
-  const roles = { grant: vi.fn(), revoke: vi.fn() };
+  const duties = { dutyGranted: vi.fn() };
   const lifecycle = { onUserDeleted: vi.fn() };
   const service = new CommunitiesService(
     prisma as unknown as PrismaService,
     audit as unknown as AuditService,
-    roles as unknown as RolesService,
+    duties as unknown as DutyNotifier,
     lifecycle as unknown as UserLifecycleService,
   );
-  return { prisma, audit, roles, service };
+  return { prisma, audit, duties, service };
 }
 
 const student: AuthUser = { id: 'u1', roles: ['STUDENT'] };
@@ -80,21 +80,17 @@ describe('CommunitiesService', () => {
     });
   });
 
-  it('yönetici değişince yeni yöneticiye rol verilir, başka topluluk yönetmeyenden geri alınır', async () => {
-    const { roles, audit, service } = setup();
+  it('yönetici değişince yalnızca yeni yöneticiye görev bildirimi gider', async () => {
+    const { duties, audit, service } = setup();
     await service.setManagers('c1', ['new'], 'admin');
-    expect(roles.grant).toHaveBeenCalledWith('new', 'COMMUNITY_MANAGER', 'admin');
-    expect(roles.revoke).toHaveBeenCalledWith('old', 'COMMUNITY_MANAGER', 'admin');
+    expect(duties.dutyGranted).toHaveBeenCalledWith(['new'], {
+      kind: 'COMMUNITY',
+      name: 'IEEE Fırat',
+      route: '/communities/c1',
+    });
     expect(audit.log).toHaveBeenCalledWith(
       expect.objectContaining({ meta: { added: ['new'], removed: ['old'] } }),
     );
-  });
-
-  it('başka topluluğu da yöneten kişinin rolü kalır', async () => {
-    const { prisma, roles, service } = setup();
-    prisma.communityManager.count.mockResolvedValue(1);
-    await service.setManagers('c1', ['new'], 'admin');
-    expect(roles.revoke).not.toHaveBeenCalled();
   });
 
   it('yaklaşan etkinliği olan topluluk silinemez', async () => {

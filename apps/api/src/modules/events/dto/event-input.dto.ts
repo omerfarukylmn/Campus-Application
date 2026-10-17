@@ -52,6 +52,17 @@ export class CreateEventDto {
   @Length(3, 120)
   location: string;
 
+  @ApiPropertyOptional({
+    type: String,
+    format: 'uuid',
+    nullable: true,
+    description:
+      'Haritadaki nokta (GET /places); seçilirse "Haritada göster" ve "Yol tarifi" çalışır',
+  })
+  @IsOptional()
+  @IsUUID()
+  placeId?: string | null;
+
   @ApiPropertyOptional({ type: Number, nullable: true, minimum: 1, maximum: 10000 })
   @IsOptional()
   @IsInt()
@@ -66,9 +77,14 @@ export class CreateEventDto {
   @Max(1_000_000)
   priceKurus?: number | null;
 
-  @ApiPropertyOptional({ type: String, nullable: true })
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description:
+      'POST /media/uploads (purpose: EVENT) ile yüklenen kapak fotoğrafının fileUrl adresi',
+  })
   @IsOptional()
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  @IsUrl({ require_protocol: true, require_tld: false })
   coverUrl?: string | null;
 
   @ApiPropertyOptional({ description: 'true: kaydedip onaya gönder; boş: taslak' })

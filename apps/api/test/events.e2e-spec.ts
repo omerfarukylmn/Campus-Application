@@ -99,14 +99,14 @@ describe('topluluklar ve etkinlikler (e2e)', () => {
   it('etkinliklerimiz topluluk kimliği ister', async () => {
     await http()
       .get('/api/v1/events/managed')
-      .set('Authorization', as([Role.COMMUNITY_MANAGER]))
+      .set('Authorization', as([Role.STUDENT]))
       .expect(400);
   });
 
   it('eksik alanlı etkinlik 400 VALIDATION_FAILED', async () => {
     const response = await http()
       .post('/api/v1/events')
-      .set('Authorization', as([Role.COMMUNITY_MANAGER]))
+      .set('Authorization', as([Role.STUDENT]))
       .send({ title: 'Kısa' })
       .expect(400);
     expect(response.body.error.code).toBe('VALIDATION_FAILED');

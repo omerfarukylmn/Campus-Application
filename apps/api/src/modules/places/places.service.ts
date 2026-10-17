@@ -89,6 +89,19 @@ export class PlacesService {
     );
   }
 
+  /**
+   * Başka modüllerin (ör. etkinlik konumu) bağladığı noktanın aktif olduğunu denetler.
+   * Bulunamazsa 404 PLACE_NOT_FOUND.
+   */
+  async getActiveOrThrow(id: string): Promise<{ id: string; name: string }> {
+    const place = await this.prisma.place.findFirst({
+      where: { id, ...activePlaceWhere },
+      select: { id: true, name: true },
+    });
+    if (!place) throw placeNotFound();
+    return place;
+  }
+
   /** Arama: aktif mekanlar, ada göre */
   async search(query: string, limit: number): Promise<{ total: number; items: Place[] }> {
     const where: Prisma.PlaceWhereInput = {

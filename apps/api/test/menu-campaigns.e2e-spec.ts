@@ -51,6 +51,11 @@ const prismaMock = {
     findFirst: vi.fn().mockResolvedValue(campaign),
   },
   businessOwner: { count: vi.fn().mockResolvedValue(0) },
+  campaignReminder: {
+    count: vi.fn().mockResolvedValue(0),
+    upsert: vi.fn().mockResolvedValue({}),
+    deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
+  },
   $disconnect: vi.fn(),
 };
 
@@ -118,6 +123,21 @@ describe('yemekhane ve kampanyalar (e2e)', () => {
       .set('Authorization', as([Role.STUDENT]))
       .expect(200);
     expect(signedIn.body.data.code).toBe('FIRAT20');
+    expect(signedIn.body.data.reminding).toBe(false);
+  });
+
+  it('"Hatırlat" giriş ister; açılıp kapatılır', async () => {
+    await http().post(`/api/v1/campaigns/${campaign.id}/remind`).expect(401);
+    const on = await http()
+      .post(`/api/v1/campaigns/${campaign.id}/remind`)
+      .set('Authorization', as([Role.STUDENT]))
+      .expect(201);
+    expect(on.body.data).toMatchObject({ reminding: true });
+    const off = await http()
+      .delete(`/api/v1/campaigns/${campaign.id}/remind`)
+      .set('Authorization', as([Role.STUDENT]))
+      .expect(200);
+    expect(off.body.data).toEqual({ reminding: false, startReminder: false, endReminder: false });
   });
 
   it('kampanya oluşturmak giriş ister; tür ve tarih doğrulanır', async () => {
@@ -125,7 +145,7 @@ describe('yemekhane ve kampanyalar (e2e)', () => {
     await http().get('/api/v1/campaigns?category=FOOOD').expect(400);
     await http()
       .post('/api/v1/campaigns')
-      .set('Authorization', as([Role.BUSINESS]))
+      .set('Authorization', as([Role.STUDENT]))
       .send({
         businessId: business.id,
         title: 'Kampanya',

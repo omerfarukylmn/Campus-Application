@@ -20,6 +20,7 @@ import { queryClient } from '@/core/api/query-client';
 export type Comment = Schemas['CommentDto'];
 export type CommentSummary = Schemas['CommentSummaryDto'];
 export type MyComment = Schemas['MyCommentDto'];
+export type CommentReply = Schemas['CommentReplyDto'];
 type Helpful = Schemas['HelpfulDto'];
 
 /** Yorumların bağlandığı kayıt: { type: 'EVENT', id } */
@@ -46,6 +47,8 @@ export const commentsKeys = {
   list: (t: CommentTargetRef, order: CommentSort) =>
     [...commentsKeys.target(t), 'list', order] as const,
   mine: () => [...commentsKeys.all, 'mine'] as const,
+  replies: (commentId: string) => [...commentsKeys.all, 'replies', commentId] as const,
+  byUser: (userId: string) => [...commentsKeys.all, 'user', userId] as const,
 };
 
 const targetParams = (t: CommentTargetRef) => ({ targetType: t.type, targetId: t.id });
@@ -109,6 +112,71 @@ export function useMyComments(enabled = true) {
       total: data.pages[0]?.meta.total ?? 0,
     }),
     enabled,
+  });
+}
+
+/** Profil sayfası: bir kullanıcının yayındaki yorumları */
+export function useUserComments(userId: string) {
+  return useInfiniteQuery({
+    queryKey: commentsKeys.byUser(userId),
+    initialPageParam: 1,
+    queryFn: async ({ pageParam }) =>
+      (
+        await api.get<Page<MyComment>>(`/comments/users/${userId}`, {
+          params: { page: pageParam, limit: PAGE_SIZE },
+        })
+      ).data,
+    getNextPageParam: nextPage<MyComment>,
+    select: (data) => ({
+      items: data.pages.flatMap((page) => page.data),
+      total: data.pages[0]?.meta.total ?? 0,
+    }),
+    enabled: !!userId,
+  });
+}
+
+/** Yorumun bütün cevapları ("n cevabı daha gör" açılınca) */
+export function useAllReplies(commentId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: commentsKeys.replies(commentId),
+    queryFn: async () =>
+      (await api.get<ApiResponse<CommentReply[]>>(`/comments/${commentId}/replies`)).data.data,
+    enabled,
+  });
+}
+
+function refreshReplies(target: CommentTargetRef, commentId: string) {
+  refreshTarget(target);
+  void queryClient.invalidateQueries({ queryKey: commentsKeys.replies(commentId) });
+}
+
+/** Cevap yaz (replyId yoksa) veya düzenle */
+export function useSaveReply(target: CommentTargetRef) {
+  return useMutation({
+    mutationFn: async ({
+      commentId,
+      replyId,
+      body,
+    }: {
+      commentId: string;
+      replyId?: string;
+      body: string;
+    }) =>
+      replyId
+        ? (await api.patch<ApiResponse<CommentReply>>(`/comments/replies/${replyId}`, { body }))
+            .data.data
+        : (await api.post<ApiResponse<CommentReply>>(`/comments/${commentId}/replies`, { body }))
+            .data.data,
+    onSuccess: (_reply, { commentId }) => refreshReplies(target, commentId),
+  });
+}
+
+export function useDeleteReply(target: CommentTargetRef) {
+  return useMutation({
+    mutationFn: async ({ replyId }: { replyId: string; commentId: string }) => {
+      await api.delete(`/comments/replies/${replyId}`);
+    },
+    onSuccess: (_void, { commentId }) => refreshReplies(target, commentId),
   });
 }
 

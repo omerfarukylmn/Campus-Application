@@ -1,10 +1,9 @@
-import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, Avatar, ListGroup, ListRow } from '@/components/ui';
-import { useAuth } from '@/core/auth/use-auth';
+import { useDuties } from '@/features/profile/api';
 import { useTheme } from '@/theme';
 import { useManagedBusinesses } from './api';
 
@@ -13,8 +12,8 @@ export function ManagedBusinesses() {
   const { t } = useTranslation();
   const router = useRouter();
   const { spacing, colors } = useTheme();
-  const { hasRole } = useAuth();
-  const managed = useManagedBusinesses(hasRole(Role.BUSINESS));
+  const duties = useDuties();
+  const managed = useManagedBusinesses(duties.businesses > 0);
   if (!managed.data || managed.data.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm, paddingHorizontal: spacing.lg }}>

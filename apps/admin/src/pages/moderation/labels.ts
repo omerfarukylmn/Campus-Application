@@ -37,6 +37,7 @@ export const REPORT_STATUS_COLORS: Record<ReportStatus, string> = {
 
 export const REPORT_TARGET_LABELS: Record<ReportTargetType, string> = {
   COMMENT: 'Yorum',
+  REPLY: 'Yorum cevabı',
   LISTING: 'İlan',
 };
 

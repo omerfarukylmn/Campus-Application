@@ -2,35 +2,23 @@ import { formatDateTimeTr, Role } from '@kampus/shared';
 
 /** Panelde rol ve sınıf adlarının Türkçesi */
 export const ROLE_LABELS: Record<Role, string> = {
-  GUEST: 'Misafir',
   STUDENT: 'Öğrenci',
-  COMMUNITY_MANAGER: 'Topluluk yöneticisi',
-  BUSINESS: 'İşletme',
+  STAFF: 'Personel',
   MODERATOR: 'Moderatör',
   ADMIN: 'Yönetici',
-  STAFF: 'Personel',
-  DORM_MANAGER: 'Yurt yetkilisi',
 };
 
 export const ROLE_COLORS: Partial<Record<Role, string>> = {
   ADMIN: 'red',
   MODERATOR: 'orange',
-  COMMUNITY_MANAGER: 'blue',
-  BUSINESS: 'purple',
   STAFF: 'cyan',
-  DORM_MANAGER: 'green',
 };
 
-/** Atanabilir roller (API'deki ASSIGNABLE_ROLES ile aynı) */
-export const ASSIGNABLE_ROLES: Role[] = [
-  Role.STUDENT,
-  Role.STAFF,
-  Role.COMMUNITY_MANAGER,
-  Role.BUSINESS,
-  Role.DORM_MANAGER,
-  Role.MODERATOR,
-  Role.ADMIN,
-];
+/**
+ * Atanabilir roller (API'deki ASSIGNABLE_ROLES ile aynı). Topluluk, işletme ve yurt yöneticiliği
+ * rol değil görevdir: ilgili sayfadan (Topluluklar, İşletmeler, Yurtlar) kişi o kayda atanır.
+ */
+export const ASSIGNABLE_ROLES: Role[] = [Role.STUDENT, Role.STAFF, Role.MODERATOR, Role.ADMIN];
 
 export const CLASS_YEAR_LABELS: Record<string, string> = {
   PREP: 'Hazırlık',

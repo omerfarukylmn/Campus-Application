@@ -1,6 +1,6 @@
 import type { AuditService, UserLifecycleService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
-import type { RolesService } from '../roles/roles.service.js';
+import type { DutyNotifier } from '../roles/duty-notifier.service.js';
 import { BusinessesService } from './businesses.service.js';
 import { CampaignsErrorCode } from './campaigns.errors.js';
 
@@ -34,15 +34,15 @@ function setup() {
     campaign: { count: vi.fn().mockResolvedValue(0) },
     $transaction: vi.fn((ops: unknown[]) => Promise.all(ops)),
   };
-  const roles = { grant: vi.fn(), revoke: vi.fn() };
+  const duties = { dutyGranted: vi.fn() };
   const audit = { log: vi.fn() };
   const service = new BusinessesService(
     prisma as unknown as PrismaService,
-    roles as unknown as RolesService,
+    duties as unknown as DutyNotifier,
     audit as unknown as AuditService,
     { onUserDeleted: vi.fn() } as unknown as UserLifecycleService,
   );
-  return { prisma, roles, service };
+  return { prisma, duties, service };
 }
 
 describe('BusinessesService', () => {
@@ -51,14 +51,17 @@ describe('BusinessesService', () => {
     expect(await service.canManage({ id: 'a', roles: ['ADMIN'] }, 'b1')).toBe(true);
     expect(await service.canManage(undefined, 'b1')).toBe(false);
     prisma.businessOwner.count.mockResolvedValueOnce(1);
-    expect(await service.canManage({ id: 'o', roles: ['BUSINESS'] }, 'b1')).toBe(true);
+    expect(await service.canManage({ id: 'o', roles: ['STUDENT'] }, 'b1')).toBe(true);
   });
 
-  it('sahip ata: yeniye BUSINESS rolü, çıkana (başka işletmesi yoksa) rol geri', async () => {
-    const { roles, service } = setup();
+  it('sahip ata: yalnızca yeni sahibe görev bildirimi gider', async () => {
+    const { duties, service } = setup();
     await service.setOwners('b1', ['new'], 'admin');
-    expect(roles.grant).toHaveBeenCalledWith('new', 'BUSINESS', 'admin');
-    expect(roles.revoke).toHaveBeenCalledWith('old', 'BUSINESS', 'admin');
+    expect(duties.dutyGranted).toHaveBeenCalledWith(['new'], {
+      kind: 'BUSINESS',
+      name: 'Kahve Durağı',
+      route: '/businesses/b1',
+    });
   });
 
   it('pasif işletme kampanya açamaz; herkese 404', async () => {
@@ -78,7 +81,7 @@ describe('BusinessesService', () => {
     await service.updateInfo(
       'b1',
       { address: 'Harput Mahallesi' },
-      { id: 'o', roles: ['BUSINESS'] },
+      { id: 'o', roles: ['STUDENT'] },
     );
     expect(prisma.business.update.mock.calls[0]?.[0].data.searchText).toContain('harput mahallesi');
   });

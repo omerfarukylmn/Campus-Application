@@ -22,6 +22,17 @@
   "endedText": "{{business}} işletmesinin bu kampanyası {{date}} tarihinde bitti. Benzer kampanyalara göz at.",
   "backToList": "Kampanyalara dön",
   "upcoming": "{{date}} tarihinde başlıyor",
+  "remind": {
+    "on": "Hatırlat",
+    "active": "Hatırlatılacak",
+    "hintOn": "Kampanya başlayınca ve bitmesine bir gün kala bildirim gönderir",
+    "hintActive": "Hatırlatmayı kapatmak için dokun",
+    "both": "Kampanya başlayınca ve bitmesine bir gün kala bildirim göndereceğiz.",
+    "startOnly": "Kampanya başlayınca bildirim göndereceğiz.",
+    "endOnly": "Bitmesine bir gün kala bildirim göndereceğiz.",
+    "none": "Kampanya bir günden kısa sürede bitiyor; kaçırma!",
+    "off": "Hatırlatma kapatıldı."
+  },
   "qr": "QR kod",
   "code": "İndirim kodu",
   "qrHint": "Kasada bu kodu okut.",

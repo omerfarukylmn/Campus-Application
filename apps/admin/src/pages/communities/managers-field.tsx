@@ -10,7 +10,7 @@ interface Option {
 
 /**
  * Topluluk yöneticileri: ad veya e-postayla ara, ekle/çıkar, kaydet.
- * Kaydedince yeni yöneticilere "Topluluk yöneticisi" rolü kendiliğinden verilir.
+ * Yöneticilik rol değil görevdir; kaydedince yeni yöneticilere bildirim ve e-posta gider.
  */
 export function ManagersField({ community }: { community: CommunityAdmin }) {
   const { message } = App.useApp();

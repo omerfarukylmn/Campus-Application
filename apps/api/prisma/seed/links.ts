@@ -3,8 +3,9 @@ import type { PrismaClient } from '../../src/generated/prisma/client.js';
 /**
  * links verisi — Sahibi: Üye 1. Tekrar çalıştırılabilir: başlığa göre bulunur, adresler güncellenir.
  * Adresler Fırat Üniversitesi'nin resmi adresleridir (Ekim 2026). Panelden eklenen başka linklere dokunmaz.
- * Ulaşım: Elazığ Belediyesi'nin "Elazığ Ulaşım" uygulaması (otobüs saatleri ve duraklar); iPhone'da
- * App Store, Android'de Google Play sayfası açılır, uygulama yüklüyse oradan "Aç" denir.
+ * Ulaşım: Elazığ Belediyesi'nin "Elazığ Ulaşım" uygulaması (otobüs saatleri ve duraklar). Android'de
+ * uygulama yüklüyse doğrudan açılır (mobil: features/links/open-link.ts), değilse Google Play sayfası;
+ * iPhone'da App Store sayfası açılır, uygulama yüklüyse oradan "Aç" denir.
  */
 const LINKS = [
   {

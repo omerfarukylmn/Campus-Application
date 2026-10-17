@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { CommentsModule } from '../comments/comments.module.js';
 import { CommunitiesModule } from '../communities/communities.module.js';
+import { MediaModule } from '../media/media.module.js';
 import { NotificationsModule } from '../notifications/notifications.module.js';
+import { PlacesModule } from '../places/places.module.js';
 import { SearchModule } from '../search/search.module.js';
 import { EventsAdminController } from './events-admin.controller.js';
 import { EventsCommentTarget } from './events-comment-target.js';
@@ -19,7 +21,14 @@ import { EventsService } from './events.service.js';
  * (EventsCommentTarget).
  */
 @Module({
-  imports: [CommentsModule, CommunitiesModule, NotificationsModule, SearchModule],
+  imports: [
+    CommentsModule,
+    CommunitiesModule,
+    MediaModule,
+    NotificationsModule,
+    PlacesModule,
+    SearchModule,
+  ],
   controllers: [EventsController, EventsManageController, EventsAdminController],
   providers: [
     EventsService,

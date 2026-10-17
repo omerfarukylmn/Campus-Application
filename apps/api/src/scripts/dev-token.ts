@@ -1,7 +1,7 @@
 /**
  * Auth modülü hazır olana kadar geliştirme için test token'ı üretir.
  *   pnpm --filter api dev-token ADMIN
- *   pnpm --filter api dev-token COMMUNITY_MANAGER STUDENT
+ *   pnpm --filter api dev-token MODERATOR STUDENT
  * Çıkan token'ı Swagger'daki "Authorize" butonuna veya admin panelinin giriş ekranına yapıştırın.
  * Yalnızca yerelde kullanın; üretimde çalışmaz.
  */

@@ -1,4 +1,4 @@
-import { foldSearchText, Role } from '@kampus/shared';
+import { foldSearchText } from '@kampus/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
 import type { CommunityCategory } from '../../src/generated/prisma/enums.js';
 
@@ -62,7 +62,7 @@ const SAMPLES: SampleCommunity[] = [
 
 /**
  * communities örnek verisi — Sahibi: Üye 3. Tekrar çalıştırılabilir: tablo doluysa dokunmaz.
- * kulup@firat.edu.tr IEEE Fırat'ın yöneticisi olur (COMMUNITY_MANAGER rolü seed/users.ts'te verilir).
+ * kulup@firat.edu.tr IEEE Fırat'ın yöneticisi olur (rol değil görev: community_managers tablosu).
  */
 export async function seedCommunities(prisma: PrismaClient): Promise<void> {
   if ((await prisma.community.count()) > 0) return;
@@ -89,10 +89,6 @@ export async function seedCommunities(prisma: PrismaClient): Promise<void> {
     if (managerId) {
       await prisma.communityManager.create({
         data: { communityId: community.id, userId: managerId },
-      });
-      await prisma.userRole.createMany({
-        data: [{ userId: managerId, role: Role.COMMUNITY_MANAGER }],
-        skipDuplicates: true,
       });
     }
     const followerIds = sample.followers.map(idOf).filter((id): id is string => !!id);
