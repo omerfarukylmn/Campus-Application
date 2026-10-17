@@ -15,8 +15,10 @@ import {
   IsIn,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Length,
+  MaxLength,
   ValidateIf,
 } from 'class-validator';
 
@@ -52,4 +54,27 @@ export class UpdateProfileDto {
   @ArrayUnique()
   @IsIn(INTERESTS, { each: true })
   interests?: Interest[];
+
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    description:
+      'Profil fotoğrafı: POST /media/uploads (purpose AVATAR) ile yüklenen adres; null kaldırır',
+  })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsUrl({ require_protocol: true, require_tld: false })
+  @MaxLength(500)
+  avatarUrl?: string | null;
+
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    description: 'Kapak fotoğrafı: purpose COVER ile yüklenen adres; null kaldırır',
+  })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsUrl({ require_protocol: true, require_tld: false })
+  @MaxLength(500)
+  coverUrl?: string | null;
 }

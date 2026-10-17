@@ -1,5 +1,5 @@
 import type { MediaPurpose } from '@kampus/shared';
-import * as ImagePicker from 'expo-image-picker';
+import type { ImagePickerAsset } from 'expo-image-picker';
 import { Camera, ImagePlus, RotateCcw, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,7 @@ import {
 } from '@/components/ui';
 import { useTheme } from '@/theme';
 import { uploadPhoto } from './api';
+import { afterSheetClose, type PhotoSource, pickPhotos, uploadErrorMessage } from './pick';
 
 const TILE = 88;
 
@@ -26,6 +27,7 @@ interface Item {
   url?: string;
   state: 'uploading' | 'done' | 'error';
   mimeType?: string | null;
+  fileSize?: number | null;
 }
 
 let seq = 0;
@@ -88,20 +90,21 @@ export function PhotoUploader({
   };
 
   const start = (item: Item) => {
-    uploadPhoto({ uri: item.uri, mimeType: item.mimeType }, purpose)
+    uploadPhoto({ uri: item.uri, mimeType: item.mimeType, fileSize: item.fileSize }, purpose)
       .then((url) => update(item.key, { url, state: 'done' }))
-      .catch(() => {
+      .catch((error: unknown) => {
         update(item.key, { state: 'error' });
-        snackbar.show(t('media.uploader.uploadFailed'));
+        snackbar.show(uploadErrorMessage(t, error));
       });
   };
 
-  const add = (assets: ImagePicker.ImagePickerAsset[]) => {
+  const add = (assets: ImagePickerAsset[]) => {
     const room = max - items.length;
     const fresh: Item[] = assets.slice(0, room).map((a) => ({
       key: nextKey(),
       uri: a.uri,
       mimeType: a.mimeType,
+      fileSize: a.fileSize,
       state: 'uploading',
     }));
     if (fresh.length === 0) return;
@@ -110,30 +113,15 @@ export function PhotoUploader({
     fresh.forEach(start);
   };
 
-  const pick = async (source: 'camera' | 'library') => {
+  const pick = async (source: PhotoSource) => {
     setPicking(false);
-    const options: ImagePicker.ImagePickerOptions = {
-      mediaTypes: ['images'],
-      quality: 0.7,
-      exif: false,
-    };
-    if (source === 'camera') {
-      const permission = await ImagePicker.requestCameraPermissionsAsync();
-      if (!permission.granted) {
-        snackbar.show(t('media.uploader.cameraDenied'));
-        return;
-      }
-      const result = await ImagePicker.launchCameraAsync(options);
-      if (!result.canceled) add(result.assets);
+    await afterSheetClose();
+    const assets = await pickPhotos(source, { limit: max - items.length });
+    if (assets === 'denied') {
+      snackbar.show(t('media.uploader.cameraDenied'));
       return;
     }
-    const result = await ImagePicker.launchImageLibraryAsync({
-      ...options,
-      allowsMultipleSelection: true,
-      selectionLimit: max - items.length,
-      orderedSelection: true,
-    });
-    if (!result.canceled) add(result.assets);
+    add(assets);
   };
 
   const remove = (key: string) => {

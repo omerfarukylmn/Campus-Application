@@ -164,7 +164,7 @@ function AttendeeRow({
         },
       ]}
     >
-      <Avatar name={a.fullName} />
+      <Avatar name={a.fullName} uri={a.avatarUrl} />
       <View style={styles.flex}>
         <AppText variant="label" numberOfLines={1}>
           {a.fullName}

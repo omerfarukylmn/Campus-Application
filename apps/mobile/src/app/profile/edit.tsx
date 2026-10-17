@@ -1,26 +1,33 @@
 import type { ClassYear, Interest } from '@kampus/shared';
 import { AUTH_RULES } from '@kampus/shared';
 import { useRouter } from 'expo-router';
+import { Camera, ImageIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
+  AppText,
+  Avatar,
   Banner,
   Button,
   ErrorState,
   FormScreen,
+  ListGroup,
+  ListRow,
+  Photo,
   Skeleton,
   TextField,
   useSnackbar,
 } from '@/components/ui';
 import { type Profile, useMyProfile, useUpdateProfile } from '@/features/profile/api';
 import { InterestPicker } from '@/features/profile/interest-picker';
+import { useProfilePhoto } from '@/features/profile/profile-photo';
 import { StudentFields } from '@/features/profile/student-fields';
 import { useTheme } from '@/theme';
 
 /**
  * Profili düzenle — Sahibi: Üye 2
- * Avatar ve kapak fotoğrafı değiştirme media modülü (fotoğraf yükleme) hazır olunca eklenecek.
+ * Profil ve kapak fotoğrafı seçilince hemen kaydedilir; ad, bölüm, sınıf ve ilgi alanları "Kaydet" ile.
  */
 export default function EditProfileScreen() {
   const { t } = useTranslation();
@@ -49,8 +56,9 @@ function EditForm({ profile }: { profile: Profile }) {
   const { t } = useTranslation();
   const router = useRouter();
   const snackbar = useSnackbar();
-  const { spacing } = useTheme();
+  const { colors, spacing, radius } = useTheme();
   const update = useUpdateProfile();
+  const photos = useProfilePhoto();
   const [fullName, setFullName] = useState(profile.fullName);
   const [departmentId, setDepartmentId] = useState(profile.department?.id);
   const [classYear, setClassYear] = useState(profile.classYear as ClassYear | undefined);
@@ -89,6 +97,40 @@ function EditForm({ profile }: { profile: Profile }) {
     >
       <View style={{ height: spacing.sm }} />
       {update.isError ? <Banner message={update.error.message} /> : null}
+      <View style={{ gap: spacing.sm }}>
+        <AppText variant="label">{t('profile.photo.section')}</AppText>
+        <ListGroup>
+          <ListRow
+            icon={Camera}
+            title={t('profile.photo.avatarTitle')}
+            subtitle={t(profile.avatarUrl ? 'profile.photo.has' : 'profile.photo.none')}
+            trailing={
+              photos.busy === 'avatar' ? (
+                <ActivityIndicator color={colors.primary} />
+              ) : (
+                <Avatar name={profile.fullName} uri={profile.avatarUrl} size={40} />
+              )
+            }
+            onPress={() => photos.open('avatar')}
+          />
+          <ListRow
+            icon={ImageIcon}
+            title={t('profile.photo.coverTitle')}
+            subtitle={t(profile.coverUrl ? 'profile.photo.has' : 'profile.photo.none')}
+            trailing={
+              photos.busy === 'cover' ? (
+                <ActivityIndicator color={colors.primary} />
+              ) : profile.coverUrl ? (
+                <Photo uri={profile.coverUrl} radius={radius.sm} style={styles.coverThumb} />
+              ) : undefined
+            }
+            onPress={() => photos.open('cover')}
+          />
+        </ListGroup>
+        <AppText variant="caption" muted>
+          {t('profile.photo.sectionHint')}
+        </AppText>
+      </View>
       <TextField
         label={t('auth.register.fullName')}
         value={fullName}
@@ -104,6 +146,11 @@ function EditForm({ profile }: { profile: Profile }) {
         onClassYearChange={setClassYear}
       />
       <InterestPicker value={interests} onChange={setInterests} />
+      {photos.element}
     </FormScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  coverThumb: { width: 72, height: 24 },
+});

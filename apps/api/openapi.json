@@ -2264,7 +2264,7 @@
             "bearer": []
           }
         ],
-        "summary": "Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları)",
+        "summary": "Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları, profil ve kapak fotoğrafı)",
         "tags": [
           "profile"
         ]
@@ -2493,6 +2493,123 @@
         "summary": "Bölüm sil (öğrencisi yoksa)",
         "tags": [
           "admin/departments"
+        ]
+      }
+    },
+    "/api/v1/media/uploads": {
+      "post": {
+        "operationId": "MediaController_createUpload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMediaUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MediaUploadTargetDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder)",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/upload/{token}": {
+      "put": {
+        "operationId": "MediaController_upload",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi)",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+      "get": {
+        "operationId": "MediaController_file",
+        "parameters": [
+          {
+            "name": "purpose",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fotoğraf (image/jpeg, image/png, image/webp)"
+          }
+        },
+        "summary": "Yerel depo: fotoğrafı göster",
+        "tags": [
+          "media"
         ]
       }
     },
@@ -5306,123 +5423,6 @@
         "summary": "Kaldırılan içeriği yeniden yayına al",
         "tags": [
           "admin/reports"
-        ]
-      }
-    },
-    "/api/v1/media/uploads": {
-      "post": {
-        "operationId": "MediaController_createUpload",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateMediaUploadDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "data"
-                  ],
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/MediaUploadTargetDto"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder)",
-        "tags": [
-          "media"
-        ]
-      }
-    },
-    "/api/v1/media/upload/{token}": {
-      "put": {
-        "operationId": "MediaController_upload",
-        "parameters": [
-          {
-            "name": "token",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi)",
-        "tags": [
-          "media"
-        ]
-      }
-    },
-    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
-      "get": {
-        "operationId": "MediaController_file",
-        "parameters": [
-          {
-            "name": "purpose",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "year",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "month",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Fotoğraf (image/jpeg, image/png, image/webp)"
-          }
-        },
-        "summary": "Yerel depo: fotoğrafı göster",
-        "tags": [
-          "media"
         ]
       }
     },
@@ -11023,6 +11023,11 @@
           "isEmailVerified": {
             "type": "boolean"
           },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Profil fotoğrafı"
+          },
           "departmentName": {
             "type": "string",
             "example": "Bilgisayar Mühendisliği",
@@ -11359,6 +11364,16 @@
                 "GAMING"
               ]
             }
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Profil fotoğrafı: POST /media/uploads (purpose AVATAR) ile yüklenen adres; null kaldırır"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kapak fotoğrafı: purpose COVER ile yüklenen adres; null kaldırır"
           }
         }
       },
@@ -11429,6 +11444,96 @@
             "type": "boolean"
           }
         }
+      },
+      "MediaUploadTargetDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "description": "Dosyanın gönderileceği adres (15 dk geçerli)"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "PUT"
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "content-type": "image/jpeg"
+            }
+          },
+          "fileUrl": {
+            "type": "string",
+            "description": "Yükleme bitince fotoğrafın adresi; kayda bu yazılır"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "uploadUrl",
+          "method",
+          "headers",
+          "fileUrl",
+          "expiresAt"
+        ]
+      },
+      "MediaPurpose": {
+        "type": "string",
+        "enum": [
+          "LISTING",
+          "EVENT",
+          "AVATAR",
+          "COVER"
+        ]
+      },
+      "MediaContentType": {
+        "type": "string",
+        "enum": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      },
+      "CreateMediaUploadDto": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaPurpose"
+              }
+            ]
+          },
+          "contentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaContentType"
+              }
+            ]
+          },
+          "size": {
+            "type": "number",
+            "example": 1250000,
+            "description": "Dosya boyutu (bayt), en fazla 10 MB"
+          }
+        },
+        "required": [
+          "purpose",
+          "contentType",
+          "size"
+        ]
       },
       "CommunityCategory": {
         "type": "string",
@@ -12370,6 +12475,11 @@
             "type": "string",
             "example": "Zeynep Kara"
           },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Profil fotoğrafı"
+          },
           "departmentName": {
             "type": "string",
             "nullable": true,
@@ -12392,6 +12502,7 @@
         "required": [
           "userId",
           "fullName",
+          "avatarUrl",
           "departmentName",
           "classYear",
           "checkedIn",
@@ -13469,94 +13580,6 @@
             "description": "Moderatörün notu"
           }
         }
-      },
-      "MediaUploadTargetDto": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg"
-          },
-          "uploadUrl": {
-            "type": "string",
-            "description": "Dosyanın gönderileceği adres (15 dk geçerli)"
-          },
-          "method": {
-            "type": "string",
-            "enum": [
-              "PUT"
-            ]
-          },
-          "headers": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
-            "example": {
-              "content-type": "image/jpeg"
-            }
-          },
-          "fileUrl": {
-            "type": "string",
-            "description": "Yükleme bitince fotoğrafın adresi; kayda bu yazılır"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "key",
-          "uploadUrl",
-          "method",
-          "headers",
-          "fileUrl",
-          "expiresAt"
-        ]
-      },
-      "MediaPurpose": {
-        "type": "string",
-        "enum": [
-          "LISTING",
-          "EVENT"
-        ]
-      },
-      "MediaContentType": {
-        "type": "string",
-        "enum": [
-          "image/jpeg",
-          "image/png",
-          "image/webp"
-        ]
-      },
-      "CreateMediaUploadDto": {
-        "type": "object",
-        "properties": {
-          "purpose": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaPurpose"
-              }
-            ]
-          },
-          "contentType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaContentType"
-              }
-            ]
-          },
-          "size": {
-            "type": "number",
-            "example": 1250000,
-            "description": "Dosya boyutu (bayt), en fazla 10 MB"
-          }
-        },
-        "required": [
-          "purpose",
-          "contentType",
-          "size"
-        ]
       },
       "PlaceCategory": {
         "type": "string",

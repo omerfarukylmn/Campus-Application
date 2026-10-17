@@ -1,5 +1,7 @@
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { mediaUri } from '@/core/api/media-url';
 import { useTheme } from '@/theme';
 
 export interface AvatarProps {
@@ -9,9 +11,10 @@ export interface AvatarProps {
   size?: number;
 }
 
-/** Yuvarlak avatar: fotoğraf veya secondaryContainer zeminde baş harfler */
+/** Yuvarlak avatar: fotoğraf veya (fotoğraf yoksa ya da açılmazsa) secondaryContainer zeminde baş harfler */
 export function Avatar({ name, uri, size = 40 }: AvatarProps) {
   const { colors, typography } = useTheme();
+  const [failedUri, setFailedUri] = useState<string | null>(null);
   const fontFamily = typography.label.fontFamily;
   const initials = name
     .split(' ')
@@ -21,10 +24,11 @@ export function Avatar({ name, uri, size = 40 }: AvatarProps) {
     .join('');
   const box = { width: size, height: size, borderRadius: size / 2 };
 
-  if (uri) {
+  if (uri && uri !== failedUri) {
     return (
       <Image
-        source={{ uri }}
+        source={{ uri: mediaUri(uri) ?? undefined }}
+        onError={() => setFailedUri(uri)}
         accessibilityLabel={name}
         style={[box, { backgroundColor: colors.surfaceMuted }]}
         transition={200}

@@ -5,7 +5,8 @@
  */
 
 /** Yüklemenin nereye bağlanacağı (anahtarın ilk klasörü) */
-export const MEDIA_PURPOSES = ['LISTING', 'EVENT'] as const;
+/** AVATAR: profil fotoğrafı, COVER: profildeki kapak fotoğrafı */
+export const MEDIA_PURPOSES = ['LISTING', 'EVENT', 'AVATAR', 'COVER'] as const;
 export type MediaPurpose = (typeof MEDIA_PURPOSES)[number];
 
 export const MEDIA_CONTENT_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;

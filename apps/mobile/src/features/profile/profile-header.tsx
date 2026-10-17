@@ -1,14 +1,15 @@
 import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronLeft, Pencil, Settings } from 'lucide-react-native';
+import { Camera, ChevronLeft, Pencil, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Appear, Avatar, Badge, Button, Chip, IconButton, Photo } from '@/components/ui';
 import { useTheme } from '@/theme';
 import type { Duties } from './api';
+import type { ProfilePhotoKind } from './profile-photo';
 
 /** Başlıkta gösterilenler: kendi profilin (ProfileDto) ya da başkasının (PublicProfileDto) */
 export interface ProfileHeaderData {
@@ -26,26 +27,34 @@ const COVER_HEIGHT = 150;
 /** Görev rozetleri (rol değil): yönettiği kayıt varsa görünür */
 const DUTY_KEYS = ['communities', 'businesses', 'dorms'] as const;
 const AVATAR_SIZE = 84;
+const CAMERA_DOT = 30;
 
 /**
  * Profil başlığı: kapak (kaydırınca 0,4× hızla kayıp hafifçe büyür, aşağı çekince esner), avatar,
- * ad, bölüm · sınıf, özel roller, görevler ve ilgi alanları. Kendi profilinde "Düzenle" ve ayarlar,
- * başkasının profilinde geri butonu görünür.
+ * ad, bölüm · sınıf, özel roller, görevler ve ilgi alanları. Kendi profilinde "Düzenle", ayarlar ve
+ * fotoğraf değiştirme (avatardaki ve kapaktaki kamera), başkasının profilinde geri butonu görünür.
  */
 export function ProfileHeader({
   profile,
   scrollY,
   editable = true,
+  onChangePhoto,
+  photoBusy,
 }: {
   profile: ProfileHeaderData;
   scrollY: SharedValue<number>;
   /** false: başkasının profili (düzenle ve ayarlar yerine geri butonu) */
   editable?: boolean;
+  /** Verilirse avatara ve kapağa dokununca fotoğraf değiştirilir */
+  onChangePhoto?: (kind: ProfilePhotoKind) => void;
+  /** Yüklenmekte olan fotoğraf */
+  photoBusy?: ProfilePhotoKind | null;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, spacing } = useTheme();
+  const canChange = editable && !!onChangePhoto;
   const coverHeight = COVER_HEIGHT + insets.top;
 
   const coverStyle = useAnimatedStyle(() => {
@@ -88,6 +97,22 @@ export function ProfileHeader({
             />
           )}
         </Animated.View>
+        {canChange ? (
+          <View style={[styles.coverActions, { bottom: spacing.sm, right: spacing.sm }]}>
+            {photoBusy === 'cover' ? (
+              <View style={[styles.busy, { backgroundColor: colors.surface }]}>
+                <ActivityIndicator color={colors.primary} />
+              </View>
+            ) : (
+              <IconButton
+                icon={Camera}
+                tone="surface"
+                label={t('profile.photo.changeCover')}
+                onPress={() => onChangePhoto('cover')}
+              />
+            )}
+          </View>
+        ) : null}
         {editable ? (
           <View style={[styles.coverActions, { top: insets.top + spacing.sm, right: spacing.sm }]}>
             <IconButton
@@ -112,9 +137,30 @@ export function ProfileHeader({
       <View
         style={[styles.avatarRow, { paddingHorizontal: spacing.lg, marginTop: -AVATAR_SIZE / 2 }]}
       >
-        <View style={[styles.avatarRing, { backgroundColor: colors.background }]}>
+        <Pressable
+          disabled={!canChange || photoBusy === 'avatar'}
+          accessibilityRole={canChange ? 'button' : 'image'}
+          accessibilityLabel={canChange ? t('profile.photo.changeAvatar') : profile.fullName}
+          onPress={() => onChangePhoto?.('avatar')}
+          style={[styles.avatarRing, { backgroundColor: colors.background }]}
+        >
           <Avatar name={profile.fullName} uri={profile.avatarUrl} size={AVATAR_SIZE} />
-        </View>
+          {photoBusy === 'avatar' ? (
+            <View style={[styles.avatarBusy, { backgroundColor: colors.scrim }]}>
+              <ActivityIndicator color={colors.onImage} />
+            </View>
+          ) : null}
+          {canChange ? (
+            <View
+              style={[
+                styles.cameraDot,
+                { backgroundColor: colors.primary, borderColor: colors.background },
+              ]}
+            >
+              <Camera size={15} color={colors.onPrimary} />
+            </View>
+          ) : null}
+        </Pressable>
         {editable ? (
           <Button
             variant="tonal"
@@ -166,5 +212,34 @@ const styles = StyleSheet.create({
   coverActions: { position: 'absolute', flexDirection: 'row' },
   avatarRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   avatarRing: { borderRadius: 999, padding: 3 },
+  avatarBusy: {
+    position: 'absolute',
+    top: 3,
+    left: 3,
+    width: AVATAR_SIZE,
+    height: AVATAR_SIZE,
+    borderRadius: AVATAR_SIZE / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 0.8,
+  },
+  cameraDot: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    width: CAMERA_DOT,
+    height: CAMERA_DOT,
+    borderRadius: CAMERA_DOT / 2,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  busy: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   badges: { flexDirection: 'row', flexWrap: 'wrap' },
 });

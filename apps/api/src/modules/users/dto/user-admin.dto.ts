@@ -41,6 +41,9 @@ export class UserAdminDto {
   @ApiProperty()
   isEmailVerified: boolean;
 
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Profil fotoğrafı' })
+  avatarUrl: string | null;
+
   @ApiPropertyOptional({ example: 'Bilgisayar Mühendisliği', nullable: true, type: String })
   departmentName: string | null;
 
@@ -72,6 +75,7 @@ export function toUserAdminDto(user: UserAdminRecord): UserAdminDto {
       ...user.managedDorms.map((m) => `${m.dorm.name} · yurt yetkilisi`),
     ],
     isEmailVerified: user.isEmailVerified,
+    avatarUrl: user.profile?.avatarUrl ?? null,
     departmentName: user.profile?.department?.name ?? null,
     classYear: user.profile?.classYear ?? null,
     suspendedAt: user.suspendedAt?.toISOString() ?? null,

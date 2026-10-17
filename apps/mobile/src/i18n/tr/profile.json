@@ -84,5 +84,22 @@
     "repeat": "Yeni şifre (tekrar)",
     "submit": "Şifreyi kaydet",
     "done": "Şifren değiştirildi. Diğer cihazlardaki oturumların kapatıldı."
+  },
+  "photo": {
+    "section": "Fotoğraflar",
+    "sectionHint": "Fotoğraf seçince hemen kaydedilir.",
+    "avatarTitle": "Profil fotoğrafı",
+    "coverTitle": "Kapak fotoğrafı",
+    "changeAvatar": "Profil fotoğrafını değiştir",
+    "changeCover": "Kapak fotoğrafını değiştir",
+    "take": "Fotoğraf çek",
+    "library": "Galeriden seç",
+    "remove": "Fotoğrafı kaldır",
+    "avatarSaved": "Profil fotoğrafın güncellendi",
+    "coverSaved": "Kapak fotoğrafın güncellendi",
+    "removed": "Fotoğraf kaldırıldı",
+    "uploading": "Fotoğraf yükleniyor…",
+    "has": "Değiştir veya kaldır",
+    "none": "Eklemek için dokun"
   }
 }

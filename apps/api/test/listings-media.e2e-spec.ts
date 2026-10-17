@@ -126,7 +126,7 @@ describe('ilanlar ve fotoğraf yükleme (e2e)', () => {
     await http()
       .post('/api/v1/media/uploads')
       .set('Authorization', as([Role.STUDENT]))
-      .send({ purpose: 'AVATAR', contentType: 'image/gif', size: 0 })
+      .send({ purpose: 'BANNER', contentType: 'image/gif', size: 0 })
       .expect(400);
     const invalid = await http()
       .put('/api/v1/media/upload/bozuk.imza')

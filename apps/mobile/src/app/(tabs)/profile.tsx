@@ -10,6 +10,7 @@ import { MyListingsSection } from '@/features/listings/my-listings-section';
 import { useMyProfile } from '@/features/profile/api';
 import { GuestProfile } from '@/features/profile/guest-profile';
 import { ProfileHeader } from '@/features/profile/profile-header';
+import { useProfilePhoto } from '@/features/profile/profile-photo';
 import { AdminSection } from '@/features/roles/admin-section';
 import { useTheme } from '@/theme';
 
@@ -28,6 +29,7 @@ function SignedInProfile() {
   const { colors, spacing } = useTheme();
   const bottom = useTabBarSpace();
   const profile = useMyProfile();
+  const photos = useProfilePhoto();
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.set(e.contentOffset.y);
@@ -72,6 +74,8 @@ function SignedInProfile() {
       <ProfileHeader
         profile={{ ...profile.data, departmentName: profile.data.department?.name ?? null }}
         scrollY={scrollY}
+        onChangePhoto={photos.open}
+        photoBusy={photos.busy}
       />
       <View style={{ marginTop: spacing.lg, gap: spacing.xl }}>
         <AdminSection />
@@ -81,6 +85,7 @@ function SignedInProfile() {
         <MyListingsSection />
         <MyCommentsSection />
       </View>
+      {photos.element}
     </Animated.ScrollView>
   );
 }

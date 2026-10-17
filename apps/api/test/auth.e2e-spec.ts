@@ -172,6 +172,16 @@ describe('auth (e2e)', () => {
     await request(app.getHttpServer()).get('/api/v1/profile/me').expect(401);
   });
 
+  it('profil ve kapak fotoğrafı adres olmalı', async () => {
+    const response = await request(app.getHttpServer())
+      .patch('/api/v1/profile/me')
+      .set('Authorization', `Bearer ${tokenFor([Role.STUDENT])}`)
+      .send({ avatarUrl: 'dosya.jpg', coverUrl: 42 })
+      .expect(400);
+    const fields = response.body.error.details.map((d: { field: string }) => d.field);
+    expect(fields).toEqual(expect.arrayContaining(['avatarUrl', 'coverUrl']));
+  });
+
   it('hesap silme onaysız 400', async () => {
     const response = await request(app.getHttpServer())
       .delete('/api/v1/profile/me')

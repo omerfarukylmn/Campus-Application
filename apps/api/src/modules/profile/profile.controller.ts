@@ -1,6 +1,8 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiNoContentResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { Request } from 'express';
 import { ApiDataResponse, type AuthUser, CurrentUser, Public } from '../../common/index.js';
+import { requestOrigin } from '../media/request-origin.js';
 import { DepartmentsService } from './departments.service.js';
 import { DeleteAccountDto } from './dto/delete-account.dto.js';
 import { DepartmentDto } from './dto/department.dto.js';
@@ -34,10 +36,16 @@ export class ProfileController {
 
   @Patch('me')
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları)' })
+  @ApiOperation({
+    summary: 'Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları, profil ve kapak fotoğrafı)',
+  })
   @ApiDataResponse(ProfileDto)
-  update(@CurrentUser() user: AuthUser, @Body() dto: UpdateProfileDto): Promise<ProfileDto> {
-    return this.profile.update(user.id, dto);
+  update(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: UpdateProfileDto,
+    @Req() req: Request,
+  ): Promise<ProfileDto> {
+    return this.profile.update(user.id, dto, requestOrigin(req));
   }
 
   @Delete('me')

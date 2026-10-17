@@ -150,7 +150,7 @@ function Detail({ user }: { user: AdminUser }) {
       }}
     >
       <View style={[styles.row, { gap: spacing.md }]}>
-        <Avatar name={user.fullName} size={64} />
+        <Avatar name={user.fullName} uri={user.avatarUrl} size={64} />
         <View style={[styles.flex, { gap: spacing.xs }]}>
           <AppText variant="heading" accessibilityRole="header">
             {user.fullName}

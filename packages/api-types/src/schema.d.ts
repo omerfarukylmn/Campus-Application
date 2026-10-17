@@ -721,7 +721,7 @@ export interface paths {
         delete: operations["ProfileController_deleteAccount"];
         options?: never;
         head?: never;
-        /** Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları) */
+        /** Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları, profil ve kapak fotoğrafı) */
         patch: operations["ProfileController_update"];
         trace?: never;
     };
@@ -759,6 +759,57 @@ export interface paths {
         head?: never;
         /** Bölüm güncelle / pasife al */
         patch: operations["DepartmentsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/media/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
+        post: operations["MediaController_createUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/upload/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
+        put: operations["MediaController_upload"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yerel depo: fotoğrafı göster */
+        get: operations["MediaController_file"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/communities": {
@@ -1380,57 +1431,6 @@ export interface paths {
         put?: never;
         /** Kaldırılan içeriği yeniden yayına al */
         post: operations["ReportsAdminController_restore"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
-        post: operations["MediaController_createUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/upload/{token}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
-        put: operations["MediaController_upload"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Yerel depo: fotoğrafı göster */
-        get: operations["MediaController_file"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2945,6 +2945,8 @@ export interface components {
              */
             duties: string[];
             isEmailVerified: boolean;
+            /** @description Profil fotoğrafı */
+            avatarUrl?: string | null;
             /** @example Bilgisayar Mühendisliği */
             departmentName?: string | null;
             /** @example YEAR_3 */
@@ -3043,6 +3045,10 @@ export interface components {
             /** @enum {string|null} */
             classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
             interests?: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            /** @description Profil fotoğrafı: POST /media/uploads (purpose AVATAR) ile yüklenen adres; null kaldırır */
+            avatarUrl?: string | null;
+            /** @description Kapak fotoğrafı: purpose COVER ile yüklenen adres; null kaldırır */
+            coverUrl?: string | null;
         };
         DeleteAccountDto: {
             /** @description "Anladım, hesabımı silmek istiyorum" onayı; true olmalı */
@@ -3075,6 +3081,39 @@ export interface components {
             /** @example 0 */
             sortOrder?: number;
             isActive?: boolean;
+        };
+        MediaUploadTargetDto: {
+            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
+            key: string;
+            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
+            uploadUrl: string;
+            /** @enum {string} */
+            method: "PUT";
+            /**
+             * @example {
+             *       "content-type": "image/jpeg"
+             *     }
+             */
+            headers: {
+                [key: string]: string;
+            };
+            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
+            fileUrl: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        /** @enum {string} */
+        MediaPurpose: "LISTING" | "EVENT" | "AVATAR" | "COVER";
+        /** @enum {string} */
+        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
+        CreateMediaUploadDto: {
+            purpose: components["schemas"]["MediaPurpose"];
+            contentType: components["schemas"]["MediaContentType"];
+            /**
+             * @description Dosya boyutu (bayt), en fazla 10 MB
+             * @example 1250000
+             */
+            size: number;
         };
         /** @enum {string} */
         CommunityCategory: "TECHNOLOGY" | "ARTS" | "SPORTS" | "NATURE" | "CULTURE" | "ACADEMIC" | "SOCIAL" | "GAMES";
@@ -3375,6 +3414,8 @@ export interface components {
             userId: string;
             /** @example Zeynep Kara */
             fullName: string;
+            /** @description Profil fotoğrafı */
+            avatarUrl: string | null;
             /** @example Bilgisayar Mühendisliği */
             departmentName: string | null;
             /** @example YEAR_2 */
@@ -3712,39 +3753,6 @@ export interface components {
         DismissReportsDto: {
             /** @description Moderatörün notu */
             note?: string;
-        };
-        MediaUploadTargetDto: {
-            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
-            key: string;
-            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
-            uploadUrl: string;
-            /** @enum {string} */
-            method: "PUT";
-            /**
-             * @example {
-             *       "content-type": "image/jpeg"
-             *     }
-             */
-            headers: {
-                [key: string]: string;
-            };
-            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
-            fileUrl: string;
-            /** Format: date-time */
-            expiresAt: string;
-        };
-        /** @enum {string} */
-        MediaPurpose: "LISTING" | "EVENT";
-        /** @enum {string} */
-        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
-        CreateMediaUploadDto: {
-            purpose: components["schemas"]["MediaPurpose"];
-            contentType: components["schemas"]["MediaContentType"];
-            /**
-             * @description Dosya boyutu (bayt), en fazla 10 MB
-             * @example 1250000
-             */
-            size: number;
         };
         /** @enum {string} */
         PlaceCategory: "FACULTY" | "LIBRARY" | "FOOD" | "TRANSIT" | "ATM" | "HEALTH" | "SPORTS" | "DORM" | "OTHER";
@@ -6271,6 +6279,73 @@ export interface operations {
             };
         };
     };
+    MediaController_createUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMediaUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MediaUploadTargetDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose: string;
+                year: string;
+                month: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     CommunitiesController_list: {
         parameters: {
             query?: {
@@ -7527,73 +7602,6 @@ export interface operations {
                         data: components["schemas"]["ReportDetailDto"];
                     };
                 };
-            };
-        };
-    };
-    MediaController_createUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateMediaUploadDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data: components["schemas"]["MediaUploadTargetDto"];
-                    };
-                };
-            };
-        };
-    };
-    MediaController_upload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    MediaController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                purpose: string;
-                year: string;
-                month: string;
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

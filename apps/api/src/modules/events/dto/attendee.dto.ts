@@ -6,7 +6,9 @@ export const attendeeInclude = {
     select: {
       id: true,
       fullName: true,
-      profile: { select: { classYear: true, department: { select: { name: true } } } },
+      profile: {
+        select: { classYear: true, avatarUrl: true, department: { select: { name: true } } },
+      },
     },
   },
 } satisfies Prisma.EventAttendeeInclude;
@@ -19,6 +21,9 @@ export class AttendeeDto {
 
   @ApiProperty({ example: 'Zeynep Kara' })
   fullName: string;
+
+  @ApiProperty({ type: String, nullable: true, description: 'Profil fotoğrafı' })
+  avatarUrl: string | null;
 
   @ApiProperty({ type: String, nullable: true, example: 'Bilgisayar Mühendisliği' })
   departmentName: string | null;
@@ -37,6 +42,7 @@ export function toAttendeeDto(row: AttendeeRecord): AttendeeDto {
   return {
     userId: row.user.id,
     fullName: row.user.fullName,
+    avatarUrl: row.user.profile?.avatarUrl ?? null,
     departmentName: row.user.profile?.department?.name ?? null,
     classYear: row.user.profile?.classYear ?? null,
     checkedIn: row.checkedInAt !== null,

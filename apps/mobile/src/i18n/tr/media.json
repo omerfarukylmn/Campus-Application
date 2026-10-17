@@ -12,6 +12,12 @@
     "takePhoto": "Fotoğraf çek",
     "fromLibrary": "Galeriden seç",
     "uploadFailed": "Fotoğraf yüklenemedi; tekrar dene",
-    "cameraDenied": "Kamera izni verilmedi. Ayarlar'dan izin verebilirsin."
+    "cameraDenied": "Kamera izni verilmedi. Ayarlar'dan izin verebilirsin.",
+    "errors": {
+      "type": "Bu dosya türü yüklenemiyor ({{detail}}). JPEG, PNG veya WebP fotoğraf seç.",
+      "size": "Fotoğraf 10 MB’tan büyük; daha küçük bir fotoğraf seç.",
+      "server": "Sunucu fotoğrafı kabul etmedi (kod {{detail}}). Tekrar dene.",
+      "network": "Fotoğraf gönderilemedi. İnternet bağlantını ve bilgisayardaki API’nin açık olduğunu kontrol et."
+    }
   }
 }
