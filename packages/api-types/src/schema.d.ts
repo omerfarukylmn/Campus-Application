@@ -1607,7 +1607,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Haftalık menü (pazartesi–pazar), fiyatlar ve yemek puanları */
+        /** Haftalık menü (pazartesi–pazar), fiyatlar, yemek puanları ve menünün kaynağı */
         get: operations["MenuController_week"];
         put?: never;
         post?: never;
@@ -4094,6 +4094,11 @@ export interface components {
             totalCalories: number;
             items: components["schemas"]["MenuDishDto"][];
         };
+        /**
+         * @description UNIEVI: Üniversite Evi sitesindeki "Günün Menüsü"nden okundu · MANUAL: panelden girildi · menü yoksa boş
+         * @enum {string}
+         */
+        MenuSource: "MANUAL" | "UNIEVI";
         MenuDayDto: {
             /** @example 2026-11-23 */
             date: string;
@@ -4108,6 +4113,13 @@ export interface components {
             /** @example Cumhuriyet Bayramı */
             closedReason: string | null;
             meals: components["schemas"]["MenuMealDto"][];
+            /** @description UNIEVI: Üniversite Evi sitesindeki "Günün Menüsü"nden okundu · MANUAL: panelden girildi · menü yoksa boş */
+            source: components["schemas"]["MenuSource"] | null;
+            /**
+             * Format: date-time
+             * @description Üniversite Evi sitesinde en son kontrol edildiği an
+             */
+            syncedAt: string | null;
         };
         MenuWeekDto: {
             /**
@@ -4121,6 +4133,11 @@ export interface components {
             staffPriceKurus: number;
             /** @description Pazartesiden pazara 7 gün */
             days: components["schemas"]["MenuDayDto"][];
+            /**
+             * @description Menünün okunduğu Üniversite Evi sayfası
+             * @example https://unievi.firat.edu.tr/tr
+             */
+            sourceUrl: string;
         };
         ServedOnDto: {
             /** @example 2026-11-23 */
@@ -8089,6 +8106,8 @@ export interface operations {
             query?: {
                 /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
                 date?: string;
+                /** @description Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir) */
+                refresh?: boolean;
             };
             header?: never;
             path?: never;
@@ -8136,6 +8155,8 @@ export interface operations {
             query?: {
                 /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
                 date?: string;
+                /** @description Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir) */
+                refresh?: boolean;
             };
             header?: never;
             path?: never;

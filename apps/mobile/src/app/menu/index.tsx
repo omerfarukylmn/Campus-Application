@@ -1,9 +1,17 @@
-import { formatPriceKurus, type IsoDate } from '@kampus/shared';
+import { formatPriceKurus, formatRelativeTr, type IsoDate } from '@kampus/shared';
 import { useRouter } from 'expo-router';
-import { CalendarX2, ChevronLeft, ChevronRight, Info, UtensilsCrossed } from 'lucide-react-native';
+import {
+  CalendarX2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Info,
+  Landmark,
+  UtensilsCrossed,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppText,
@@ -11,6 +19,8 @@ import {
   EmptyState,
   ErrorState,
   IconButton,
+  ListGroup,
+  ListRow,
   Segmented,
   Skeleton,
   TopBar,
@@ -18,7 +28,7 @@ import {
 import { usePullToRefresh } from '@/core/api/use-pull-to-refresh';
 import { type MenuDay, useMenuWeek } from '@/features/menu/api';
 import { DayStrip } from '@/features/menu/day-strip';
-import { formatWeekRange, shiftDays } from '@/features/menu/format';
+import { formatWeekRange, istanbulToday, shiftDays } from '@/features/menu/format';
 import { MealCard, MealCardSkeleton } from '@/features/menu/meal-card';
 import { useStaffPrice } from '@/features/menu/use-staff-price';
 import { WeekList } from '@/features/menu/week-list';
@@ -29,6 +39,8 @@ type View_ = 'day' | 'week';
 /**
  * Yemekhane — Sahibi: Üye 5 · Tasarım: design/make/src/kampus/Dining.tsx → Dining
  * Günlük (gün şeridi + öğle/akşam kartları) ve haftalık görünüm; önceki/sonraki hafta.
+ * Günün menüsü Üniversite Evi sitesinden okunur (sunucu saatte bir; çekip yenileyince hemen);
+ * o günün altında kaynağı ve en son ne zaman kontrol edildiği yazar, dokununca site açılır.
  */
 export default function MenuScreen() {
   const { t } = useTranslation();
@@ -39,8 +51,10 @@ export default function MenuScreen() {
   /** Gösterilen haftanın herhangi bir günü; boşsa bu hafta */
   const [weekOf, setWeekOf] = useState<IsoDate | undefined>(undefined);
   const [selected, setSelected] = useState<IsoDate | undefined>(undefined);
+  // Ekran açıldığı günün tarihi (ileriki / geçmiş gün yazısı için); her çizimde saat okunmaz
+  const [today] = useState(() => istanbulToday());
   const query = useMenuWeek(weekOf);
-  const refresh = usePullToRefresh(query.refetch);
+  const refresh = usePullToRefresh(query.refresh);
   const week = query.data;
   const day: MenuDay | undefined = week
     ? (week.days.find((d) => d.date === selected) ??
@@ -61,6 +75,8 @@ export default function MenuScreen() {
     if (!week || !day) return null;
     if (day.status !== 'OPEN') {
       const weekend = day.weekday >= 6;
+      // Üniversite Evi yalnızca günün menüsünü yayımlar: bugün, ileriki ve geçmiş gün ayrı anlatılır
+      const when = day.isToday ? 'Today' : day.date > today ? 'Future' : 'Past';
       return (
         <EmptyState
           icon={day.status === 'CLOSED' ? CalendarX2 : UtensilsCrossed}
@@ -70,7 +86,7 @@ export default function MenuScreen() {
               : t('menu.notPublishedTitle')
           }
           description={
-            day.status === 'CLOSED' ? (day.closedReason ?? '') : t('menu.notPublishedText')
+            day.status === 'CLOSED' ? (day.closedReason ?? '') : t(`menu.notPublished${when}`)
           }
           actionLabel={weekend ? t('menu.goMonday') : undefined}
           onAction={weekend ? () => moveWeek(7) : undefined}
@@ -112,6 +128,23 @@ export default function MenuScreen() {
             />
           </Appear>
         ))}
+        {day.source === 'UNIEVI' ? (
+          <Appear index={day.meals.length + 1}>
+            <ListGroup>
+              <ListRow
+                icon={Landmark}
+                title={t('menu.source.title')}
+                subtitle={
+                  day.syncedAt
+                    ? t('menu.source.checked', { time: formatRelativeTr(day.syncedAt) })
+                    : t('menu.source.site')
+                }
+                trailing={<ExternalLink size={18} color={colors.textMuted} />}
+                onPress={() => void Linking.openURL(week.sourceUrl)}
+              />
+            </ListGroup>
+          </Appear>
+        ) : null}
       </View>
     );
   };

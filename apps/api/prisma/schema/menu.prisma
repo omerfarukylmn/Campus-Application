@@ -39,13 +39,24 @@ model Dish {
 }
 
 /// Bir günün bir öğünü. O gün hiç öğün yoksa yemekhane kapalı sayılır.
+/// Öğünün nereden geldiği
+enum MenuSource {
+  /// Panelden, CSV'den ya da kopyalanarak girildi
+  MANUAL
+  /// Üniversite Evi sitesindeki "Günün Menüsü"nden okundu (unievi.firat.edu.tr)
+  UNIEVI
+}
+
 model Meal {
-  id        String   @id @default(uuid()) @db.Uuid
+  id        String     @id @default(uuid()) @db.Uuid
   /// İstanbul takvim günü
-  date      DateTime @db.Date
+  date      DateTime   @db.Date
   type      MealType
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  source    MenuSource @default(MANUAL)
+  /// Üniversite Evi sitesinde en son görüldüğü (kontrol edildiği) an; elle girilende boş
+  syncedAt  DateTime?  @map("synced_at")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
 
   items MealItem[]
 

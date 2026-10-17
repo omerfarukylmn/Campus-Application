@@ -21,6 +21,9 @@ import { isValidYmd, istanbulYmd } from './menu-dates.js';
  * Yemek adları büyük harfle ve bazen kısaltmayla yazılır; katalogdaki biçime ("Mercimek çorbası")
  * çevrilir. Site tasarımı değişirse ayrıştırıcı null döner, hata fırlatmaz (servis bunu loglar).
  */
+/** Üniversite Evi anasayfası: "Günün Menüsü" kutusu buradadır */
+export const UNIEVI_URL = 'https://unievi.firat.edu.tr/tr';
+
 export interface DailyMenu {
   date: IsoDate;
   /** Sitedeki sırayla, katalog biçiminde ("Biber dolması") */
@@ -48,19 +51,50 @@ const ABBREVIATIONS: [RegExp, string][] = [
   [/^p\. ?pilav(i)?$/, 'Pirinç pilavı'],
 ];
 
-/** Sayfada yemek sanılmaması gereken kısa yazılar */
-const NOT_DISHES = new Set(['ebys', 'tumu', 'devami', 'detay', 'menu', 'aylik yemek menusu']);
+/**
+ * Sayfada yemek sanılmaması gereken kısa yazılar. Menü kutusunun hemen altında hizmet bağlantıları
+ * (EBYS, ABS, Takvim, OBS, Uzaktan Eğitim, E-posta) ve "Üniversiteden Haberler" başlığı gelir.
+ */
+const NOT_DISHES = new Set([
+  'ebys',
+  'abs',
+  'obs',
+  'takvim',
+  'uzaktan egitim',
+  'e-posta',
+  'eposta',
+  'universiteden haberler',
+  'haberler',
+  'duyurular',
+  'tumu',
+  'devami',
+  'detay',
+  'menu',
+  'aylik yemek menusu',
+]);
 
 export function parseDailyMenu(html: string): DailyMenu | null {
   const decoded = decodeEntities(html);
-  const start = decoded.search(HEADING);
-  if (start < 0) return null;
-  let chunk = decoded.slice(start, start + CHUNK_MAX);
+  // "Günün Menüsü" yazısı sayfada birden çok yerde geçebilir (menü bağlantısı, başlık etiketi);
+  // tarih ve yemek okunabilen ilk kutu alınır
+  const heading = new RegExp(HEADING.source, 'gi');
+  for (const match of decoded.matchAll(heading)) {
+    const menu = parseBox(decoded.slice(match.index, match.index + CHUNK_MAX));
+    if (menu) return menu;
+  }
+  return null;
+}
+
+/** Başlıktan başlayan HTML parçasından tarihi ve yemekleri okur */
+function parseBox(html: string): DailyMenu | null {
+  let chunk = html;
   // Kutunun sonu: tarihten sonraki ilk </section> veya <footer> (başlık ayrı bir bölümde olabilir)
   const dateAt = Math.max(0, chunk.search(DATE_IN_HTML));
   const end = chunk.slice(dateAt).search(/<\/section>|<footer/i);
   if (end >= 0) chunk = chunk.slice(0, dateAt + end);
 
+  // Yan yana bağlantılar ("ABS", "Takvim", "OBS") tek satırda birleşmesin: her biri ayrı satır
+  chunk = chunk.replace(/<a\b/gi, '<br><a').replace(/<\/a>/gi, '</a><br>');
   const lines = htmlToText(chunk)
     .split('\n')
     .map((line) => line.replace(/^[•\-–*\s]+/, '').trim())

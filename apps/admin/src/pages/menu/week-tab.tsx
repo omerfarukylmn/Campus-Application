@@ -5,7 +5,7 @@ import {
   RightOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
-import { formatPriceKurus } from '@kampus/shared';
+import { formatPriceKurus, formatRelativeTr } from '@kampus/shared';
 import { Alert, App, Button, Modal, Select, Space, Table, Tag, Typography } from 'antd';
 import { useState } from 'react';
 import { errorMessage } from '../../core/api-client';
@@ -162,6 +162,15 @@ export function WeekTab() {
                 {record.status === 'CLOSED' ? (
                   <Typography.Text type="secondary" style={{ fontSize: 12 }}>
                     {record.closedReason}
+                  </Typography.Text>
+                ) : null}
+                {/* Üniversite Evi'nden okunan gün; panelden değiştirilirse elle girilmiş sayılır */}
+                {record.source === 'UNIEVI' ? (
+                  <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                    Üniversite Evi
+                    {record.syncedAt
+                      ? ` · ${formatRelativeTr(record.syncedAt)} kontrol edildi`
+                      : ''}
                   </Typography.Text>
                 ) : null}
               </Space>

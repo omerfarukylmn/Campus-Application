@@ -26,6 +26,10 @@ import { MenuErrorCode } from './menu.errors.js';
 import { dishNotFound, invalidDate, MenuService } from './menu.service.js';
 
 /** CSV'de öğün adları */
+/** Öğünün kaynağı: elle (panel, CSV, kopyalama) ya da Üniversite Evi sitesi */
+type MealOrigin = { source: 'MANUAL' | 'UNIEVI'; syncedAt: Date | null };
+const MANUAL: MealOrigin = { source: 'MANUAL', syncedAt: null };
+
 const MEAL_WORDS: Record<string, MealType> = {
   ogle: 'LUNCH',
   'ogle yemegi': 'LUNCH',
@@ -279,6 +283,7 @@ export class MenuAdminService {
           date,
           type,
           names.map((name) => idOf.get(name) ?? ''),
+          MANUAL,
         );
       }
     });
@@ -341,7 +346,13 @@ export class MenuAdminService {
         ?.items.map((item) => item.dishId)
         .join(',') ?? '';
     const wanted = picked.map((p) => p.id ?? `new:${p.name}`).join(',');
+    const syncedAt = new Date();
     if (!closure && current('LUNCH') === wanted && current('DINNER') === wanted) {
+      // Menü aynı: yalnızca "sitede görüldü" anı tazelenir (uygulamada "… kontrol edildi")
+      await this.prisma.meal.updateMany({
+        where: { date: day },
+        data: { source: 'UNIEVI', syncedAt },
+      });
       return { changed: false, dishes: picked.map((p) => p.name), createdDishes: [] };
     }
 
@@ -362,7 +373,7 @@ export class MenuAdminService {
         createdDishes.push(created.name);
         ids.push(created.id);
       }
-      await this.writeDay(tx, date, ids, ids, null);
+      await this.writeDay(tx, date, ids, ids, null, { source: 'UNIEVI', syncedAt });
     });
     await this.audit.log({
       actorId: null,
@@ -399,12 +410,14 @@ export class MenuAdminService {
 
   // ---------------------------------------------------------------- yardımcılar
 
+  /** origin: panel/CSV/kopyalama elle girilmiş sayılır; Üniversite Evi okuması kaynağıyla yazılır */
   private async writeDay(
     tx: Prisma.TransactionClient,
     date: IsoDate,
     lunch: string[],
     dinner: string[],
     closedReason: string | null,
+    origin: MealOrigin = MANUAL,
   ): Promise<void> {
     const day = ymdToDb(date);
     if (closedReason) {
@@ -416,8 +429,8 @@ export class MenuAdminService {
     } else {
       await tx.menuClosure.deleteMany({ where: { date: day } });
     }
-    await this.writeMeal(tx, date, 'LUNCH', lunch);
-    await this.writeMeal(tx, date, 'DINNER', dinner);
+    await this.writeMeal(tx, date, 'LUNCH', lunch, origin);
+    await this.writeMeal(tx, date, 'DINNER', dinner, origin);
   }
 
   private async writeMeal(
@@ -425,6 +438,7 @@ export class MenuAdminService {
     date: IsoDate,
     type: MealType,
     dishIds: string[],
+    origin: MealOrigin,
   ): Promise<void> {
     const key = { date: ymdToDb(date), type };
     if (dishIds.length === 0) {
@@ -433,8 +447,8 @@ export class MenuAdminService {
     }
     const meal = await tx.meal.upsert({
       where: { date_type: key },
-      create: key,
-      update: {},
+      create: { ...key, ...origin },
+      update: origin,
     });
     await tx.mealItem.deleteMany({ where: { mealId: meal.id } });
     await tx.mealItem.createMany({

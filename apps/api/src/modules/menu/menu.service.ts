@@ -23,6 +23,7 @@ import {
   ymdToDb,
 } from './menu-dates.js';
 import { MenuErrorCode } from './menu.errors.js';
+import { UNIEVI_URL } from './unievi-html.js';
 
 /** Ayar satırı hiç girilmediyse kullanılan değerler */
 export const DEFAULT_SETTINGS: MenuSettingsDto = {
@@ -102,6 +103,12 @@ export class MenuService {
           : weekend
             ? 'CLOSED'
             : 'NOT_PUBLISHED';
+      // Üniversite Evi'nden okunan öğün varsa gün o kaynakla gösterilir
+      const synced = dayMeals.filter((m) => m.source === 'UNIEVI');
+      const syncedAt = synced
+        .map((m) => m.syncedAt)
+        .filter((at): at is Date => !!at)
+        .sort((a, b) => b.getTime() - a.getTime())[0];
       return {
         date: ymd,
         weekday: weekdayOf(ymd),
@@ -109,6 +116,8 @@ export class MenuService {
         status,
         closedReason: closure?.reason ?? (status === 'CLOSED' ? WEEKEND_REASON : null),
         meals: status === 'OPEN' ? dayMeals.map(toMeal) : [],
+        source: status !== 'OPEN' ? null : synced.length > 0 ? 'UNIEVI' : 'MANUAL',
+        syncedAt: status === 'OPEN' ? (syncedAt?.toISOString() ?? null) : null,
       };
     });
 
@@ -117,6 +126,7 @@ export class MenuService {
       studentPriceKurus: settings.studentPriceKurus,
       staffPriceKurus: settings.staffPriceKurus,
       days,
+      sourceUrl: UNIEVI_URL,
     };
   }
 

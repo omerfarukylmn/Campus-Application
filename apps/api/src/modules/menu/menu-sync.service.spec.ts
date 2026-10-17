@@ -31,7 +31,10 @@ function setup(existing: { type: string; items: { dishId: string }[] }[] = []) {
   };
   const prisma = {
     dish: { findMany: vi.fn().mockResolvedValue(catalog) },
-    meal: { findMany: vi.fn().mockResolvedValue(existing) },
+    meal: {
+      findMany: vi.fn().mockResolvedValue(existing),
+      updateMany: vi.fn().mockResolvedValue({ count: 2 }),
+    },
     menuClosure: { findUnique: vi.fn().mockResolvedValue(null) },
     $transaction: vi.fn((fn: (t: typeof tx) => unknown) => fn(tx)),
   };
@@ -46,7 +49,7 @@ function setup(existing: { type: string; items: { dishId: string }[] }[] = []) {
   const service = new MenuSyncService(fetcher as unknown as WebPageFetcher, admin, {
     get: () => 'test',
   } as unknown as ConfigService);
-  return { tx, audit, fetcher, service };
+  return { tx, prisma, audit, fetcher, service };
 }
 
 describe('MenuSyncService (Üniversite Evi)', () => {
@@ -70,15 +73,20 @@ describe('MenuSyncService (Üniversite Evi)', () => {
     expect(
       tx.meal.upsert.mock.calls.map(([arg]) => (arg as { create: { type: string } }).create.type),
     ).toEqual(['LUNCH', 'DINNER']);
+    // Öğünler kaynağıyla yazılır: uygulamada "Üniversite Evi'nden" görünür
+    expect(tx.meal.upsert.mock.calls[0]?.[0]).toMatchObject({
+      create: { source: 'UNIEVI', syncedAt: expect.any(Date) },
+      update: { source: 'UNIEVI', syncedAt: expect.any(Date) },
+    });
     expect(audit.log).toHaveBeenCalledWith(
       expect.objectContaining({ action: 'menu.sync', actorId: null, targetId: '2026-10-16' }),
     );
   });
 
-  it('menü zaten aynıysa hiçbir şey yazılmaz', async () => {
+  it('menü zaten aynıysa yemekler yazılmaz; yalnızca kontrol anı tazelenir', async () => {
     const PAGE_KNOWN = `<h3>Günün Menüsü</h3><h4>16 Ekim 2026</h4><p>M.ÇORBA</p><p>BİBER DOLMASI</p>`;
     const items = [{ dishId: 'soup' }, { dishId: 'main' }];
-    const { tx, audit, fetcher, service } = setup([
+    const { tx, prisma, audit, fetcher, service } = setup([
       { type: 'LUNCH', items },
       { type: 'DINNER', items },
     ]);
@@ -87,6 +95,10 @@ describe('MenuSyncService (Üniversite Evi)', () => {
     expect(result.changed).toBe(false);
     expect(tx.mealItem.createMany).not.toHaveBeenCalled();
     expect(audit.log).not.toHaveBeenCalled();
+    expect(prisma.meal.updateMany).toHaveBeenCalledWith({
+      where: { date: expect.any(Date) },
+      data: { source: 'UNIEVI', syncedAt: expect.any(Date) },
+    });
   });
 
   it('site açılmazsa veya menü bulunamazsa MENU_SYNC_FAILED; menüye dokunulmaz', async () => {
@@ -96,5 +108,12 @@ describe('MenuSyncService (Üniversite Evi)', () => {
     fetcher.get.mockResolvedValueOnce('<html><body>Bakım</body></html>');
     await expect(service.sync()).rejects.toMatchObject({ code: MenuErrorCode.MENU_SYNC_FAILED });
     expect(tx.mealItem.createMany).not.toHaveBeenCalled();
+  });
+
+  it('aynı anda gelen iki okuma isteği siteyi bir kez okur', async () => {
+    const { fetcher, service } = setup();
+    const [a, b] = await Promise.all([service.sync(), service.sync()]);
+    expect(a).toBe(b);
+    expect(fetcher.get).toHaveBeenCalledTimes(1);
   });
 });

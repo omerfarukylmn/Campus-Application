@@ -2,6 +2,7 @@ import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiDataResponse, Public } from '../../common/index.js';
 import { DishDto, MenuWeekDto, WeekQueryDto } from './dto/menu.dto.js';
+import { MenuSyncService } from './menu-sync.service.js';
 import { MenuService } from './menu.service.js';
 
 /** Yemekhane menüsü (herkese açık). Sahibi: Üye 5 */
@@ -9,12 +10,18 @@ import { MenuService } from './menu.service.js';
 @Public()
 @Controller('menu')
 export class MenuController {
-  constructor(private readonly menu: MenuService) {}
+  constructor(
+    private readonly menu: MenuService,
+    private readonly sync: MenuSyncService,
+  ) {}
 
   @Get('week')
-  @ApiOperation({ summary: 'Haftalık menü (pazartesi–pazar), fiyatlar ve yemek puanları' })
+  @ApiOperation({
+    summary: 'Haftalık menü (pazartesi–pazar), fiyatlar, yemek puanları ve menünün kaynağı',
+  })
   @ApiDataResponse(MenuWeekDto)
-  week(@Query() query: WeekQueryDto): Promise<MenuWeekDto> {
+  async week(@Query() query: WeekQueryDto): Promise<MenuWeekDto> {
+    if (query.refresh) await this.sync.refreshIfStale(query.date);
     return this.menu.week(query.date);
   }
 

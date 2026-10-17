@@ -43,6 +43,39 @@ describe('Üniversite Evi günün menüsü', () => {
     expect(parseDailyMenu(html)?.dishes).toEqual(['Karnıyarık']);
   });
 
+  it('sitenin düzeni: menüden sonra yazısız görseller ve hizmet bağlantıları gelir', () => {
+    // Ekim 2026'daki anasayfa: Üniversite Evi başlığı, görsel, Günün Menüsü kutusu, ardından
+    // yazısız görseller ve EBYS (yalnız görsel), ABS, Takvim, OBS ... bağlantıları
+    const html = `<nav><a href="/tr/page/35865">Aylık Yemek Menüsü</a></nav>
+      <h2>Üniversite Evi</h2><img src="/university-food.jpg">
+      <div class="menu"><h3>Günün Menüsü</h3><span>16 Ekim 2026 Cuma</span>
+      <ul><li>BİBER DOLMASI</li><li>M.ÇORBA</li><li>İRMİK HELVASI</li><li>YOĞURT</li></ul></div>
+      <div><img src="a.png"><img src="b.png"></div>
+      <div class="links"><a href="https://ebys.firat.edu.tr"><img src="ebys.png"></a>
+      <a href="https://abs.firat.edu.tr">ABS</a><a href="/takvim.pdf">Takvim</a><a>OBS</a>
+      <a>Uzaktan Eğitim</a><a>E-posta</a></div><h2>Üniversiteden Haberler</h2>`;
+    expect(parseDailyMenu(html)).toEqual({
+      date: '2026-10-16',
+      dishes: ['Biber dolması', 'Mercimek çorbası', 'İrmik helvası', 'Yoğurt'],
+    });
+  });
+
+  it('başlık sayfada önce başka yerde geçse de menü kutusu bulunur', () => {
+    // Ekim 2026: başlık düz yazı, tarih h4, yemekler ayrı paragraflar, ardından 3 süs görseli ve
+    // görünür yazısı adres olan EBYS bağlantısı
+    const html = `<head><title>Günün Menüsü | Üniversite Evi</title></head>
+      <div class="box"><div class="title">Günün Menüsü</div><h4>16 Ekim 2026 Cuma</h4>
+      <p>BİBER DOLMASI</p><p>M.ÇORBA</p><p>İRMİK HELVASI</p><p>YOĞURT</p></div>
+      <img src="home-shape2.svg" alt=""><img src="home-shape2.svg" alt=""><img src="home-shape2.svg" alt="">
+      <a href="https://ebys.firat.edu.tr">https://ebys.firat.edu.tr</a><span>EBYS</span>`;
+    expect(parseDailyMenu(html)?.dishes).toEqual([
+      'Biber dolması',
+      'Mercimek çorbası',
+      'İrmik helvası',
+      'Yoğurt',
+    ]);
+  });
+
   it('başlık ayrı bölümde, yemekler sonraki bölümde olabilir', () => {
     const html = `<section><h2>Günün <span>Menüsü</span></h2></section>
       <section><h4>22 Ekim 2026 Perşembe</h4><p>ETLİ NOHUT</p><p>P.PİLAVI</p></section>

@@ -6229,6 +6229,15 @@
               "example": "2026-11-23",
               "type": "string"
             }
+          },
+          {
+            "name": "refresh",
+            "required": false,
+            "in": "query",
+            "description": "Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir)",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -6251,7 +6260,7 @@
             }
           }
         },
-        "summary": "Haftalık menü (pazartesi–pazar), fiyatlar ve yemek puanları",
+        "summary": "Haftalık menü (pazartesi–pazar), fiyatlar, yemek puanları ve menünün kaynağı",
         "tags": [
           "menu"
         ]
@@ -6308,6 +6317,15 @@
             "schema": {
               "example": "2026-11-23",
               "type": "string"
+            }
+          },
+          {
+            "name": "refresh",
+            "required": false,
+            "in": "query",
+            "description": "Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir)",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -14755,6 +14773,14 @@
           "items"
         ]
       },
+      "MenuSource": {
+        "type": "string",
+        "enum": [
+          "MANUAL",
+          "UNIEVI"
+        ],
+        "description": "UNIEVI: Üniversite Evi sitesindeki \"Günün Menüsü\"nden okundu · MANUAL: panelden girildi · menü yoksa boş"
+      },
       "MenuDayDto": {
         "type": "object",
         "properties": {
@@ -14788,6 +14814,21 @@
             "items": {
               "$ref": "#/components/schemas/MenuMealDto"
             }
+          },
+          "source": {
+            "nullable": true,
+            "description": "UNIEVI: Üniversite Evi sitesindeki \"Günün Menüsü\"nden okundu · MANUAL: panelden girildi · menü yoksa boş",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MenuSource"
+              }
+            ]
+          },
+          "syncedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Üniversite Evi sitesinde en son kontrol edildiği an"
           }
         },
         "required": [
@@ -14796,7 +14837,9 @@
           "isToday",
           "status",
           "closedReason",
-          "meals"
+          "meals",
+          "source",
+          "syncedAt"
         ]
       },
       "MenuWeekDto": {
@@ -14821,13 +14864,19 @@
             "items": {
               "$ref": "#/components/schemas/MenuDayDto"
             }
+          },
+          "sourceUrl": {
+            "type": "string",
+            "example": "https://unievi.firat.edu.tr/tr",
+            "description": "Menünün okunduğu Üniversite Evi sayfası"
           }
         },
         "required": [
           "weekStart",
           "studentPriceKurus",
           "staffPriceKurus",
-          "days"
+          "days",
+          "sourceUrl"
         ]
       },
       "ServedOnDto": {

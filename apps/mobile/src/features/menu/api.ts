@@ -1,6 +1,6 @@
 import type { Schemas } from '@kampus/api-types';
 import type { ApiResponse, IsoDate } from '@kampus/shared';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/core/api/client';
 
 /** Yemekhane — Sahibi: Üye 5 */
@@ -19,12 +19,27 @@ export const menuKeys = {
   dish: (id: string) => [...menuKeys.all, 'dish', id] as const,
 };
 
+const getWeek = async (date: IsoDate | undefined, refresh: boolean) =>
+  (
+    await api.get<ApiResponse<MenuWeek>>('/menu/week', {
+      params: refresh ? { date, refresh: true } : { date },
+    })
+  ).data.data;
+
+/**
+ * Haftalık menü. refresh(): çekip yenilemede bu haftaysa sunucu Üniversite Evi sitesini hemen
+ * okur (günün menüsü az önce yayımlandıysa beklemeden gelir).
+ */
 export function useMenuWeek(date?: IsoDate) {
-  return useQuery({
+  const queryClient = useQueryClient();
+  const query = useQuery({
     queryKey: menuKeys.week(date),
-    queryFn: async () =>
-      (await api.get<ApiResponse<MenuWeek>>('/menu/week', { params: { date } })).data.data,
+    queryFn: () => getWeek(date, false),
   });
+  const refresh = async () => {
+    queryClient.setQueryData(menuKeys.week(date), await getWeek(date, true));
+  };
+  return { ...query, refresh };
 }
 
 export function useDish(id: string) {

@@ -36,3 +36,7 @@ export function istanbulMinutesNow(now = Date.now()): number {
   const local = new Date(now + 3 * 3_600_000);
   return local.getUTCHours() * 60 + local.getUTCMinutes();
 }
+
+/** İstanbul'da bugünün tarihi: "2026-10-17" (Türkiye sürekli UTC+3) */
+export const istanbulToday = (now = Date.now()): IsoDate =>
+  new Date(now + 3 * 3_600_000).toISOString().slice(0, 10) as IsoDate;

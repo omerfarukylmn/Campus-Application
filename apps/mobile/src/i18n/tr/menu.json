@@ -22,7 +22,9 @@
   "closedTitle": "Yemekhane kapalı",
   "closedTodayTitle": "Bugün yemekhane kapalı",
   "notPublishedTitle": "Menü henüz açıklanmadı",
-  "notPublishedText": "SKS bu günün menüsünü girince burada görünecek.",
+  "notPublishedToday": "Üniversite Evi bugünün menüsünü henüz yayımlamadı. Yayımlanınca burada görünür; aşağı çekip yenileyebilirsin.",
+  "notPublishedFuture": "Üniversite Evi menüyü o günün sabahı yayımlar; o gün burada görünür.",
+  "notPublishedPast": "Bu günün menüsü kaydedilmedi.",
   "goMonday": "Pazartesiye git",
   "dishCount": "{{count}} çeşit",
   "categories": {
@@ -46,5 +48,10 @@
     "closed": "Bugün kapalı",
     "notPublished": "Menü yakında",
     "done": "Bugünlük bitti"
+  },
+  "source": {
+    "title": "Üniversite Evi'nden alındı",
+    "checked": "{{time}} kontrol edildi",
+    "site": "Siteyi açmak için dokun"
   }
 }
