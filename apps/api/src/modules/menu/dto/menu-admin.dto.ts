@@ -156,8 +156,23 @@ export class ImportResultDto {
   createdDishes: string[];
 }
 
+/** Sitedeki haftalık menünün bir günü */
+export class MenuSyncDayDto {
+  @ApiProperty({ example: '2026-10-20' })
+  date: string;
+
+  @ApiProperty({ description: 'Bu günün menüsü değişti mi (aynıysa yeniden yazılmaz)' })
+  changed: boolean;
+
+  @ApiProperty({ type: [String], example: ['Yayla çorbası', 'Orman kebap'] })
+  dishes: string[];
+}
+
 export class MenuSyncResultDto {
-  @ApiProperty({ example: '2026-10-16', description: 'Sitede yazan menü günü' })
+  @ApiProperty({
+    example: '2026-10-20',
+    description: 'Özetlenen gün: bugün sitedeyse bugün, değilse sitedeki ilk gün',
+  })
   date: string;
 
   @ApiProperty({ example: 'https://unievi.firat.edu.tr/tr' })
@@ -171,6 +186,9 @@ export class MenuSyncResultDto {
 
   @ApiProperty({ type: [String], description: 'Katalogda olmadığı için yeni eklenen yemekler' })
   createdDishes: string[];
+
+  @ApiProperty({ type: [MenuSyncDayDto], description: 'Sitedeki bütün günler (haftalık menü)' })
+  days: MenuSyncDayDto[];
 }
 
 export class MenuSettingsDto {

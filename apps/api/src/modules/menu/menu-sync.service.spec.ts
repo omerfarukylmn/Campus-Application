@@ -110,6 +110,23 @@ describe('MenuSyncService (Üniversite Evi)', () => {
     expect(tx.mealItem.createMany).not.toHaveBeenCalled();
   });
 
+  it('haftalık menüdeki her günü ayrı yazar', async () => {
+    const { tx, fetcher, service } = setup();
+    fetcher.get.mockResolvedValue(`<p>Haftalık Menü</p>
+      <h4>19 Ekim 2026, Pazartesi</h4><p>MERCİMEK ÇORBA</p><p>BİBER DOLMASI</p>
+      <h4>20 Ekim 2026, Salı Bugün</h4><p>YAYLA ÇORBA</p><p>ORMAN KEBAP</p>
+      <a href="https://ebys.firat.edu.tr">https://ebys.firat.edu.tr</a>`);
+    const result = await service.sync();
+    expect(result.days.map((d) => [d.date, d.dishes])).toEqual([
+      ['2026-10-19', ['Mercimek çorbası', 'Biber dolması']],
+      ['2026-10-20', ['Yayla çorbası', 'Orman kebap']],
+    ]);
+    expect(result.changed).toBe(true);
+    expect(result.createdDishes).toEqual(['Yayla çorbası', 'Orman kebap']);
+    // Her gün öğle ve akşam: 2 gün × 2 öğün
+    expect(tx.meal.upsert).toHaveBeenCalledTimes(4);
+  });
+
   it('aynı anda gelen iki okuma isteği siteyi bir kez okur', async () => {
     const { fetcher, service } = setup();
     const [a, b] = await Promise.all([service.sync(), service.sync()]);

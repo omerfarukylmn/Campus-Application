@@ -14,7 +14,7 @@ import { MenuService } from './menu.service.js';
  * menu modülü — Sahibi: Üye 5
  * Yemekhane menüsü, öğünler, CSV içe aktarma. Haftalık menü (MenuService), panel işleri
  * (MenuAdminService), 10:30 "bugün öğlen" bildirimi (MenuNotifierService), Üniversite Evi'nden
- * saatlik günün menüsü (MenuSyncService), yemek puanları (MenuCommentTarget → comments, TargetType MEAL).
+ * saatlik Üniversite Evi haftalık menüsü (MenuSyncService), yemek puanları (MenuCommentTarget → comments, TargetType MEAL).
  */
 @Module({
   imports: [CommentsModule, NotificationsModule],

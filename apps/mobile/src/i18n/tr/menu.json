@@ -23,7 +23,7 @@
   "closedTodayTitle": "Bugün yemekhane kapalı",
   "notPublishedTitle": "Menü henüz açıklanmadı",
   "notPublishedToday": "Üniversite Evi bugünün menüsünü henüz yayımlamadı. Yayımlanınca burada görünür; aşağı çekip yenileyebilirsin.",
-  "notPublishedFuture": "Üniversite Evi menüyü o günün sabahı yayımlar; o gün burada görünür.",
+  "notPublishedFuture": "Üniversite Evi bu günün menüsünü henüz yayımlamadı; haftalık menü yayımlanınca burada görünür.",
   "notPublishedPast": "Bu günün menüsü kaydedilmedi.",
   "goMonday": "Pazartesiye git",
   "dishCount": "{{count}} çeşit",

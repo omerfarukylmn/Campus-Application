@@ -39,7 +39,7 @@ type View_ = 'day' | 'week';
 /**
  * Yemekhane — Sahibi: Üye 5 · Tasarım: design/make/src/kampus/Dining.tsx → Dining
  * Günlük (gün şeridi + öğle/akşam kartları) ve haftalık görünüm; önceki/sonraki hafta.
- * Günün menüsü Üniversite Evi sitesinden okunur (sunucu saatte bir; çekip yenileyince hemen);
+ * Haftalık menü Üniversite Evi sitesinden okunur (sunucu saatte bir; çekip yenileyince hemen);
  * o günün altında kaynağı ve en son ne zaman kontrol edildiği yazar, dokununca site açılır.
  */
 export default function MenuScreen() {

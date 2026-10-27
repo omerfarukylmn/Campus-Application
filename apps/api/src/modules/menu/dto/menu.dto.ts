@@ -105,7 +105,7 @@ export class MenuDayDto {
     enumName: 'MenuSource',
     nullable: true,
     description:
-      'UNIEVI: Üniversite Evi sitesindeki "Günün Menüsü"nden okundu · MANUAL: panelden girildi · menü yoksa boş',
+      'UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş',
   })
   source: MenuSource | null;
 

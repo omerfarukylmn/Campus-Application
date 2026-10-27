@@ -68,10 +68,13 @@ export function WeekTab() {
   const onSync = async () => {
     try {
       const result = await unievi.mutateAsync();
-      if (result.changed) {
-        message.success(`${formatDay(result.date)} menüsü yazıldı: ${result.dishes.join(', ')}`);
+      const changed = result.days.filter((d) => d.changed).length;
+      if (changed > 0) {
+        message.success(
+          `Üniversite Evi'nden ${result.days.length} günün menüsü okundu, ${changed} gün güncellendi`,
+        );
       } else {
-        message.info(`${formatDay(result.date)} menüsü zaten güncel`);
+        message.info(`Üniversite Evi menüsü zaten güncel (${result.days.length} gün)`);
       }
       setDate(result.date);
     } catch (e) {
@@ -85,7 +88,7 @@ export function WeekTab() {
         type="info"
         showIcon
         style={{ marginBottom: 16 }}
-        title="Günün menüsü saatte bir Üniversite Evi sitesinden (unievi.firat.edu.tr) okunur ve öğle ile akşama aynı yazılır. Site okunamazsa menüyü buradan girin."
+        title="Haftalık menü saatte bir Üniversite Evi sitesinden (unievi.firat.edu.tr) okunur; her gün öğle ile akşama aynı yazılır. Site okunamazsa menüyü buradan girin."
       />
       <Space wrap style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }}>
         <Space wrap>

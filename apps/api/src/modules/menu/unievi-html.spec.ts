@@ -1,4 +1,4 @@
-import { dateOf, normalizeDishName, parseDailyMenu } from './unievi-html.js';
+import { dateOf, normalizeDishName, parseDailyMenu, parseMenus } from './unievi-html.js';
 
 /** Üniversite Evi anasayfasının menü kutusuna benzeyen sayfa (Ekim 2026'daki görünüm) */
 const page = (menu: string) => `<!doctype html><html><body>
@@ -99,5 +99,59 @@ describe('Üniversite Evi günün menüsü', () => {
     expect(normalizeDishName('K. FASULYE')).toBe('Kuru fasulye');
     expect(normalizeDishName('İZMİR KÖFTE')).toBe('İzmir köfte');
     expect(normalizeDishName('SIRA')).toBe('Sıra');
+  });
+});
+
+/** 20 Ekim 2026'dan beri: "Haftalık Menü", her gün h4 tarih + ayrı paragraflarda yemekler */
+const WEEK = `<!doctype html><html><body>
+<nav><a href="/tr/page/35865">Aylık Yemek Menüsü</a></nav>
+<h3>Üniversite Evi</h3><img src="/designV2/assets/front/img/university-food.jpg">
+<div class="menu"><div class="title">Haftalık Menü</div>
+<div class="day"><h4>19 Ekim 2026, Pazartesi</h4>
+<p>ETLİ TAZE FASULYE</p><p>PİRİNÇ PİLAVI</p><p>MERCİMEK ÇORBA</p><p>YOĞURT</p></div>
+<div class="day today"><h4>20 Ekim 2026, Salı <span class="badge">Bugün</span></h4>
+<p>ORMAN KEBAP</p><p>BULGUR PİLAVI</p><p>YAYLA ÇORBA</p><p>MEYVE</p></div>
+<div class="day"><h4>21 Ekim 2026, Çarşamba</h4>
+<p>ROSTO KÖFTE</p><p>MAKARNA</p><p>DOMATES ÇORBA</p><p>TATLI</p></div>
+<div class="day"><h4>22 Ekim 2026, Perşembe</h4>
+<p>FIRINDA TAVUK</p><p>BULGUR PİLAVI</p><p>MERCİMEK ÇORBA</p><p>YOĞURT</p></div>
+<div class="day"><h4>23 Ekim 2026, Cuma</h4>
+<p>ETLİ KURU FASULYE</p><p>PİRİNÇ PİLAVI</p><p>MEVSİM SALATA</p><p>T.HELVA</p></div></div>
+<img src="home-shape2.svg" alt="">
+<a href="https://ebys.firat.edu.tr">https://ebys.firat.edu.tr</a><span>EBYS</span>
+<h2>Üniversiteden Haberler</h2></body></html>`;
+
+describe('Üniversite Evi haftalık menüsü', () => {
+  it('beş günü tarihleriyle okur; "Bugün" ve gün adları yemek sanılmaz', () => {
+    const days = parseMenus(WEEK);
+    expect(days.map((d) => d.date)).toEqual([
+      '2026-10-19',
+      '2026-10-20',
+      '2026-10-21',
+      '2026-10-22',
+      '2026-10-23',
+    ]);
+    expect(days[1]).toEqual({
+      date: '2026-10-20',
+      dishes: ['Orman kebap', 'Bulgur pilavı', 'Yayla çorbası', 'Meyve'],
+    });
+    expect(days[4]?.dishes).toEqual([
+      'Etli kuru fasulye',
+      'Pirinç pilavı',
+      'Mevsim salata',
+      'Tahin helvası',
+    ]);
+  });
+
+  it('"Bugün" ayrı satırda olsa da, gün adı tarihin altında yazsa da çalışır', () => {
+    const html = `<p>Haftalık Menü</p><h4>21 Ekim 2026</h4><p>Çarşamba</p><p>Bugün</p>
+      <p>ROSTO KÖFTE</p><p>MAKARNA</p><a href="https://abs.firat.edu.tr">ABS</a>`;
+    expect(parseMenus(html)).toEqual([{ date: '2026-10-21', dishes: ['Rosto köfte', 'Makarna'] }]);
+  });
+
+  it('"... ÇORBA" katalog biçimine çevrilir', () => {
+    expect(normalizeDishName('MERCİMEK ÇORBA')).toBe('Mercimek çorbası');
+    expect(normalizeDishName('DOMATES ÇORBASI')).toBe('Domates çorbası');
+    expect(normalizeDishName('ÇORBA')).toBe('Çorba');
   });
 });

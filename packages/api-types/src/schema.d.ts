@@ -1711,7 +1711,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Üniversite Evi'nden günün menüsünü hemen çek (öğle ve akşama aynı yazılır) */
+        /** Üniversite Evi'nden haftalık menüyü hemen çek (her gün öğle ve akşama aynı yazılır) */
         post: operations["MenuAdminController_sync"];
         delete?: never;
         options?: never;
@@ -4095,7 +4095,7 @@ export interface components {
             items: components["schemas"]["MenuDishDto"][];
         };
         /**
-         * @description UNIEVI: Üniversite Evi sitesindeki "Günün Menüsü"nden okundu · MANUAL: panelden girildi · menü yoksa boş
+         * @description UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş
          * @enum {string}
          */
         MenuSource: "MANUAL" | "UNIEVI";
@@ -4113,7 +4113,7 @@ export interface components {
             /** @example Cumhuriyet Bayramı */
             closedReason: string | null;
             meals: components["schemas"]["MenuMealDto"][];
-            /** @description UNIEVI: Üniversite Evi sitesindeki "Günün Menüsü"nden okundu · MANUAL: panelden girildi · menü yoksa boş */
+            /** @description UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş */
             source: components["schemas"]["MenuSource"] | null;
             /**
              * Format: date-time
@@ -4191,10 +4191,23 @@ export interface components {
              */
             csv: string;
         };
+        MenuSyncDayDto: {
+            /** @example 2026-10-20 */
+            date: string;
+            /** @description Bu günün menüsü değişti mi (aynıysa yeniden yazılmaz) */
+            changed: boolean;
+            /**
+             * @example [
+             *       "Yayla çorbası",
+             *       "Orman kebap"
+             *     ]
+             */
+            dishes: string[];
+        };
         MenuSyncResultDto: {
             /**
-             * @description Sitede yazan menü günü
-             * @example 2026-10-16
+             * @description Özetlenen gün: bugün sitedeyse bugün, değilse sitedeki ilk gün
+             * @example 2026-10-20
              */
             date: string;
             /** @example https://unievi.firat.edu.tr/tr */
@@ -4210,6 +4223,8 @@ export interface components {
             dishes: string[];
             /** @description Katalogda olmadığı için yeni eklenen yemekler */
             createdDishes: string[];
+            /** @description Sitedeki bütün günler (haftalık menü) */
+            days: components["schemas"]["MenuSyncDayDto"][];
         };
         DishAdminDto: {
             /** Format: uuid */

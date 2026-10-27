@@ -43,7 +43,7 @@ model Dish {
 enum MenuSource {
   /// Panelden, CSV'den ya da kopyalanarak girildi
   MANUAL
-  /// Üniversite Evi sitesindeki "Günün Menüsü"nden okundu (unievi.firat.edu.tr)
+  /// Üniversite Evi sitesindeki menüden okundu (unievi.firat.edu.tr, haftalık menü)
   UNIEVI
 }
 

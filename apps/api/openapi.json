@@ -6534,7 +6534,7 @@
             "bearer": []
           }
         ],
-        "summary": "Üniversite Evi'nden günün menüsünü hemen çek (öğle ve akşama aynı yazılır)",
+        "summary": "Üniversite Evi'nden haftalık menüyü hemen çek (her gün öğle ve akşama aynı yazılır)",
         "tags": [
           "admin/menu"
         ]
@@ -14779,7 +14779,7 @@
           "MANUAL",
           "UNIEVI"
         ],
-        "description": "UNIEVI: Üniversite Evi sitesindeki \"Günün Menüsü\"nden okundu · MANUAL: panelden girildi · menü yoksa boş"
+        "description": "UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş"
       },
       "MenuDayDto": {
         "type": "object",
@@ -14817,7 +14817,7 @@
           },
           "source": {
             "nullable": true,
-            "description": "UNIEVI: Üniversite Evi sitesindeki \"Günün Menüsü\"nden okundu · MANUAL: panelden girildi · menü yoksa boş",
+            "description": "UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MenuSource"
@@ -15040,13 +15040,41 @@
           "csv"
         ]
       },
+      "MenuSyncDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-10-20"
+          },
+          "changed": {
+            "type": "boolean",
+            "description": "Bu günün menüsü değişti mi (aynıysa yeniden yazılmaz)"
+          },
+          "dishes": {
+            "example": [
+              "Yayla çorbası",
+              "Orman kebap"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "date",
+          "changed",
+          "dishes"
+        ]
+      },
       "MenuSyncResultDto": {
         "type": "object",
         "properties": {
           "date": {
             "type": "string",
-            "example": "2026-10-16",
-            "description": "Sitede yazan menü günü"
+            "example": "2026-10-20",
+            "description": "Özetlenen gün: bugün sitedeyse bugün, değilse sitedeki ilk gün"
           },
           "source": {
             "type": "string",
@@ -15072,6 +15100,13 @@
             "items": {
               "type": "string"
             }
+          },
+          "days": {
+            "description": "Sitedeki bütün günler (haftalık menü)",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuSyncDayDto"
+            }
           }
         },
         "required": [
@@ -15079,7 +15114,8 @@
           "source",
           "changed",
           "dishes",
-          "createdDishes"
+          "createdDishes",
+          "days"
         ]
       },
       "DishAdminDto": {

@@ -8,11 +8,11 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { AppException } from '../../common/index.js';
 import { WebPageFetcher } from '../announcements/web-page.fetcher.js';
-import type { MenuSyncResultDto } from './dto/menu-admin.dto.js';
+import type { MenuSyncDayDto, MenuSyncResultDto } from './dto/menu-admin.dto.js';
 import { MenuAdminService } from './menu-admin.service.js';
 import { istanbulYmd, weekStartOf } from './menu-dates.js';
 import { MenuErrorCode } from './menu.errors.js';
-import { parseDailyMenu, UNIEVI_URL } from './unievi-html.js';
+import { parseMenus, UNIEVI_URL } from './unievi-html.js';
 
 export { UNIEVI_URL };
 /** Saatte bir okunur (sayfa küçük; menü genelde sabah güncellenir) */
@@ -23,8 +23,9 @@ const REFRESH_MIN_MS = 2 * 60 * 1000;
 const FIRST_RUN_MS = 20 * 1000;
 
 /**
- * Üniversite Evi'nin "Günün Menüsü" kutusunu okuyup yemekhane menüsüne yazar. Sahibi: Üye 5
- * Okunan yemekler öğle ve akşam öğününe aynı yazılır (Üniversite Evi tek menü yayımlar).
+ * Üniversite Evi'nin "Haftalık Menü" kutusunu (pazartesi–cuma) okuyup yemekhane menüsüne yazar.
+ * Sahibi: Üye 5. Okunan yemekler öğle ve akşam öğününe aynı yazılır (Üniversite Evi günde tek
+ * menü yayımlar).
  * Saatte bir çalışır; panelden "Üniversite Evi'nden çek" ile ya da uygulamada bu haftanın menüsü
  * çekip yenilenince (en fazla 2 dakikada bir) hemen de çalışır.
  * Site açılmazsa ya da kutu okunamazsa menüye dokunulmaz, neden loglanır.
@@ -95,17 +96,37 @@ export class MenuSyncService implements OnApplicationBootstrap, OnModuleDestroy 
         `Üniversite Evi sitesi açılamadı (${error instanceof Error ? error.message : String(error)}).`,
       );
     }
-    const menu = parseDailyMenu(html);
-    if (!menu) {
+    const menus = parseMenus(html);
+    if (menus.length === 0) {
       throw syncFailed(
-        'Üniversite Evi sayfasında "Günün Menüsü" bulunamadı; site değişmiş olabilir. Menüyü panelden girin.',
+        'Üniversite Evi sayfasında menü ("Haftalık Menü") bulunamadı; site değişmiş olabilir. Menüyü panelden girin.',
       );
     }
-    const result = await this.admin.applyDailyMenu(menu.date, menu.dishes);
-    if (result.changed) {
-      this.logger.log(`Üniversite Evi menüsü yazıldı (${menu.date}): ${result.dishes.join(', ')}`);
+    // Haftalık kutudaki her gün ayrı yazılır (değişmeyen gün yeniden yazılmaz)
+    const days: MenuSyncDayDto[] = [];
+    const created = new Set<string>();
+    for (const menu of menus) {
+      const result = await this.admin.applyDailyMenu(menu.date, menu.dishes);
+      result.createdDishes.forEach((name) => created.add(name));
+      days.push({ date: menu.date, changed: result.changed, dishes: result.dishes });
+      if (result.changed) {
+        this.logger.log(
+          `Üniversite Evi menüsü yazıldı (${menu.date}): ${result.dishes.join(', ')}`,
+        );
+      }
     }
-    return { date: menu.date, source: UNIEVI_URL, ...result };
+    // Özet: bugün sitedeyse bugün, değilse ilk gün
+    const today = istanbulYmd(new Date());
+    const main = days.find((d) => d.date === today) ?? days[0];
+    if (!main) throw syncFailed('Üniversite Evi menüsü okunamadı.');
+    return {
+      date: main.date,
+      source: UNIEVI_URL,
+      changed: days.some((d) => d.changed),
+      dishes: main.dishes,
+      createdDishes: [...created],
+      days,
+    };
   }
 }
 

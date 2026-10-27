@@ -8,20 +8,22 @@ import {
 import { isValidYmd, istanbulYmd } from './menu-dates.js';
 
 /**
- * Üniversite Evi (https://unievi.firat.edu.tr/tr) anasayfasındaki "Günün Menüsü" kutusunu okur.
- * Sahibi: Üye 5
+ * Üniversite Evi (https://unievi.firat.edu.tr/tr) anasayfasındaki menü kutusunu okur. Sahibi: Üye 5
  *
- * Kutu şöyle görünür (Ekim 2026):
- *   Günün Menüsü
- *   16 Ekim 2026 Cuma
- *   BİBER DOLMASI
- *   M.ÇORBA
- *   İRMİK HELVASI
+ * 20 Ekim 2026'dan beri kutu haftalıktır (pazartesi–cuma); bugünün yanında "Bugün" yazar:
+ *   Haftalık Menü
+ *   19 Ekim 2026, Pazartesi        ← h4
+ *   ETLİ TAZE FASULYE              ← her yemek ayrı paragraf
+ *   PİRİNÇ PİLAVI
+ *   MERCİMEK ÇORBA
  *   YOĞURT
+ *   20 Ekim 2026, Salı Bugün
+ *   ...
+ * Daha önce yalnızca "Günün Menüsü" (tek gün) vardı; iki biçim de okunur.
  * Yemek adları büyük harfle ve bazen kısaltmayla yazılır; katalogdaki biçime ("Mercimek çorbası")
- * çevrilir. Site tasarımı değişirse ayrıştırıcı null döner, hata fırlatmaz (servis bunu loglar).
+ * çevrilir. Site tasarımı değişirse ayrıştırıcı boş döner, hata fırlatmaz (servis bunu loglar).
  */
-/** Üniversite Evi anasayfası: "Günün Menüsü" kutusu buradadır */
+/** Üniversite Evi anasayfası: menü kutusu buradadır */
 export const UNIEVI_URL = 'https://unievi.firat.edu.tr/tr';
 
 export interface DailyMenu {
@@ -32,12 +34,14 @@ export interface DailyMenu {
 
 /** Bir öğünde en fazla yemek (panel ve CSV ile aynı sınır) */
 export const DAILY_MENU_MAX = 6;
-const HEADING = /g[üu]n[üu]n(?:\s|<[^>]*>)+men[üu]s[üu]/i;
-/** Başlıktan sonra okunan en fazla HTML (kutunun dışına taşmasın) */
-const CHUNK_MAX = 8000;
+/** "Haftalık Menü" ya da (eski) "Günün Menüsü" başlığı */
+const HEADING = /(?:haftal[ıi]k|g[üu]n[üu]n)(?:\s|<[^>]*>)+men[üu](?:s[üu])?/i;
+/** Başlıktan sonra okunan en fazla HTML (haftalık kutu beş gün tutar) */
+const CHUNK_MAX = 24000;
 const NAME_MAX = 60;
-const DATE_IN_HTML = /\d{1,2}\s+[A-Za-zÇĞİÖŞÜçğıöşü]+\s+\d{4}|\d{1,2}[./-]\d{1,2}[./-]\d{4}/;
 const WORDS_MAX = 6;
+/** Bir haftada en fazla gün */
+const DAYS_MAX = 7;
 
 /** Sık kullanılan kısaltmalar (katlanmış biçimde eşleşir: "m.corba", "k. fasulye") */
 const ABBREVIATIONS: [RegExp, string][] = [
@@ -48,6 +52,7 @@ const ABBREVIATIONS: [RegExp, string][] = [
   [/^t\. ?corba(si)?$/, 'Tarhana çorbası'],
   [/^k\. ?fasulye$/, 'Kuru fasulye'],
   [/^b\. ?pilav(i)?$/, 'Bulgur pilavı'],
+  [/^t\. ?helva(si)?$/, 'Tahin helvası'],
   [/^p\. ?pilav(i)?$/, 'Pirinç pilavı'],
 ];
 
@@ -73,51 +78,87 @@ const NOT_DISHES = new Set([
   'aylik yemek menusu',
 ]);
 
-export function parseDailyMenu(html: string): DailyMenu | null {
+/**
+ * Menü kutusundaki günleri tarih sırasıyla döndürür (haftalık kutuda beş gün, eski kutuda bir gün).
+ * Kutu bulunamazsa boş dizi.
+ */
+export function parseMenus(html: string): DailyMenu[] {
   const decoded = decodeEntities(html);
-  // "Günün Menüsü" yazısı sayfada birden çok yerde geçebilir (menü bağlantısı, başlık etiketi);
+  // Başlık sayfada birden çok yerde geçebilir (menü bağlantısı, başlık etiketi);
   // tarih ve yemek okunabilen ilk kutu alınır
   const heading = new RegExp(HEADING.source, 'gi');
   for (const match of decoded.matchAll(heading)) {
-    const menu = parseBox(decoded.slice(match.index, match.index + CHUNK_MAX));
-    if (menu) return menu;
+    const days = parseBox(decoded.slice(match.index, match.index + CHUNK_MAX));
+    if (days.length > 0) return days.sort((a, b) => a.date.localeCompare(b.date));
   }
-  return null;
+  return [];
 }
 
-/** Başlıktan başlayan HTML parçasından tarihi ve yemekleri okur */
-function parseBox(html: string): DailyMenu | null {
-  let chunk = html;
-  // Kutunun sonu: tarihten sonraki ilk </section> veya <footer> (başlık ayrı bir bölümde olabilir)
-  const dateAt = Math.max(0, chunk.search(DATE_IN_HTML));
-  const end = chunk.slice(dateAt).search(/<\/section>|<footer/i);
-  if (end >= 0) chunk = chunk.slice(0, dateAt + end);
+/** Tek gün gereken yerler için: kutudaki ilk gün */
+export function parseDailyMenu(html: string): DailyMenu | null {
+  return parseMenus(html)[0] ?? null;
+}
 
+/** Tarih satırının yanında ya da altında duran, yemek olmayan sözcükler */
+const DAY_WORDS = new Set([
+  'bugun',
+  'yarin',
+  'pazartesi',
+  'sali',
+  'carsamba',
+  'persembe',
+  'cuma',
+  'cumartesi',
+  'pazar',
+]);
+
+/** Başlıktan başlayan HTML parçasından günleri ve yemeklerini okur */
+function parseBox(html: string): DailyMenu[] {
+  let chunk = html;
+  const footer = chunk.search(/<footer/i);
+  if (footer >= 0) chunk = chunk.slice(0, footer);
   // Yan yana bağlantılar ("ABS", "Takvim", "OBS") tek satırda birleşmesin: her biri ayrı satır
   chunk = chunk.replace(/<a\b/gi, '<br><a').replace(/<\/a>/gi, '</a><br>');
   const lines = htmlToText(chunk)
     .split('\n')
     .map((line) => line.replace(/^[•\-–*\s]+/, '').trim())
     .filter(Boolean);
-  // Tarih başlığın hemen altındadır
-  const dateIndex = lines.slice(0, 4).findIndex((line) => dateOf(line) !== null);
-  if (dateIndex < 0) return null;
-  const date = dateOf(lines[dateIndex] ?? '');
-  if (!date) return null;
 
-  const dishes: string[] = [];
-  for (const line of lines.slice(dateIndex + 1)) {
+  const days: DailyMenu[] = [];
+  let current: DailyMenu | null = null;
+  let beforeFirstDate = 0;
+  for (const line of lines) {
+    const date = dateOf(line);
+    if (date) {
+      if (days.length >= DAYS_MAX) break;
+      current = days.find((d) => d.date === date) ?? null;
+      if (!current) {
+        current = { date, dishes: [] };
+        days.push(current);
+      }
+      continue;
+    }
+    // İlk tarih başlığın hemen altındadır; bulunamazsa bu kutu değildir
+    if (!current) {
+      if (++beforeFirstDate > 3) break;
+      continue;
+    }
+    if (DAY_WORDS.has(foldSearchText(line))) continue;
     const parts = line.split(/\s*,\s*|\s+[-–]\s+/).filter(Boolean);
+    // Yemek olmayan ilk yazı kutunun sonudur (hizmet bağlantıları, başka bölümün başlığı)
     if (!parts.every(isDishText)) break;
     for (const part of parts) {
       const name = normalizeDishName(part);
-      if (name && !dishes.some((d) => foldSearchText(d) === foldSearchText(name))) {
-        dishes.push(name);
+      if (
+        name &&
+        current.dishes.length < DAILY_MENU_MAX &&
+        !current.dishes.some((d) => foldSearchText(d) === foldSearchText(name))
+      ) {
+        current.dishes.push(name);
       }
     }
-    if (dishes.length >= DAILY_MENU_MAX) break;
   }
-  return dishes.length > 0 ? { date, dishes: dishes.slice(0, DAILY_MENU_MAX) } : null;
+  return days.filter((d) => d.dishes.length > 0);
 }
 
 /** "16 Ekim 2026 Cuma" veya "16.10.2026" → "2026-10-16" */
@@ -165,6 +206,7 @@ export function normalizeDishName(raw: string): string {
   const folded = foldSearchText(text);
   const known = ABBREVIATIONS.find(([pattern]) => pattern.test(folded));
   if (known) return known[1];
-  const lower = text.toLocaleLowerCase('tr-TR');
+  // Menüde "MERCİMEK ÇORBA" diye yazılır; katalogda "Mercimek çorbası"
+  const lower = text.toLocaleLowerCase('tr-TR').replace(/(\S) çorba$/, '$1 çorbası');
   return lower.charAt(0).toLocaleUpperCase('tr-TR') + lower.slice(1);
 }

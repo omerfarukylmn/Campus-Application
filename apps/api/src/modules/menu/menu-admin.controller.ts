@@ -86,7 +86,7 @@ export class MenuAdminController {
 
   @Post('sync')
   @ApiOperation({
-    summary: "Üniversite Evi'nden günün menüsünü hemen çek (öğle ve akşama aynı yazılır)",
+    summary: "Üniversite Evi'nden haftalık menüyü hemen çek (her gün öğle ve akşama aynı yazılır)",
   })
   @ApiDataResponse(MenuSyncResultDto, { status: 201 })
   sync(): Promise<MenuSyncResultDto> {
