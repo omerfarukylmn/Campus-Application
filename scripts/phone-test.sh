@@ -10,6 +10,16 @@ cd "$(dirname "$0")/.."
 
 say() { printf '\n\033[1m%s\033[0m\n' "$1"; }
 fail() { printf '\n\033[31m✗ %s\033[0m\n' "$1" >&2; exit 1; }
+# apps/api/.env'deki SMTP_URL'e göre doğrulama kodlarının nereye gittiği
+mail_mode() {
+  local smtp
+  smtp="$(grep -E '^SMTP_URL=' apps/api/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d "\"'" || true)"
+  case "$smtp" in
+    "") echo "log" ;;
+    *localhost:1025* | *127.0.0.1:1025*) echo "mailpit" ;;
+    *) echo "gercek" ;;
+  esac
+}
 
 command -v cloudflared >/dev/null 2>&1 || fail "cloudflared kurulu değil. Bir kez çalıştırın: brew install cloudflared"
 command -v docker >/dev/null 2>&1 || fail "Docker bulunamadı. Docker Desktop'ı açın."
@@ -77,11 +87,16 @@ VITE_API_URL="$API_URL/api/v1" pnpm --filter admin exec vite --port "$PANEL_PORT
 PIDS+=("$!")
 
 say "5/5 Uygulama hazırlanıyor"
+case "$(mail_mode)" in
+  gercek) MAIL_TEXT="kayıt ve şifre kodları kişinin gerçek e-posta adresine gider (Brevo)" ;;
+  mailpit) MAIL_TEXT="http://localhost:8025  (kayıt ve şifre kodları buraya düşer)" ;;
+  *) MAIL_TEXT="SMTP_URL boş; kodlar yalnızca API kaydına yazılır (Kayıtlar klasörü → api.log)" ;;
+esac
 cat <<EOF
 
   API ........ $API_URL/api/v1
   Panel ...... $PANEL_URL
-  E-postalar . http://localhost:8025  (kayıt ve şifre kodları buraya düşer)
+  E-postalar . $MAIL_TEXT
   Kayıtlar ... $LOGS
 
   Telefonda: Expo Go uygulamasını açın, birazdan çıkacak karekodu okutun

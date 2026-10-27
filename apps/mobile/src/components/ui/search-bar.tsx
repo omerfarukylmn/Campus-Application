@@ -1,5 +1,12 @@
 import { Search, X } from 'lucide-react-native';
-import { Pressable, StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  type TextInputProps,
+  View,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { AppText } from './app-text';
@@ -90,5 +97,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   flex: { flex: 1 },
   // minWidth 0: dar alanda simge değil yazı kutusu küçülsün
-  input: { flex: 1, minWidth: 0 },
+  // Web'de tarayıcının kendi odak çerçevesi çizilmesin
+  input: { flex: 1, minWidth: 0, ...(Platform.OS === 'web' ? { outlineWidth: 0 } : null) },
 });

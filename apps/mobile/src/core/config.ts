@@ -19,12 +19,17 @@ function devMachineApiUrl(): string | null {
 
 /**
  * API adresi:
- * 1. EXPO_PUBLIC_API_URL (apps/mobile/.env, EAS derlemesi veya pnpm telefon betiği) — localhost değilse
- * 2. Geliştirmede bilgisayarın ağdaki adresi (telefonda localhost çalışmaz)
- * 3. localhost (web ve iOS simülatörü)
+ * 1. Web sürümünde "/api/v1" gibi göreli adres: sayfanın açıldığı adrese eklenir (pnpm sinif; uygulama
+ *    ve API aynı adresten sunulur, tünel adresi değişse de yeniden derlemek gerekmez)
+ * 2. EXPO_PUBLIC_API_URL (apps/mobile/.env, EAS derlemesi veya pnpm telefon betiği) — localhost değilse
+ * 3. Geliştirmede bilgisayarın ağdaki adresi (telefonda localhost çalışmaz)
+ * 4. localhost (web ve iOS simülatörü)
  */
 function resolveApiUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
+  if (fromEnv?.startsWith('/') && Platform.OS === 'web' && typeof window !== 'undefined') {
+    return `${window.location.origin}${fromEnv}`;
+  }
   const pointsToLocalhost = !fromEnv || /\/\/(localhost|127\.0\.0\.1)[:/]/.test(fromEnv);
   if (fromEnv && !pointsToLocalhost) return fromEnv;
   return devMachineApiUrl() ?? fromEnv ?? `http://localhost:${API_PORT}/api/v1`;

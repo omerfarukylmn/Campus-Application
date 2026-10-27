@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -146,7 +146,12 @@ export function TextField({
 const styles = StyleSheet.create({
   root: { alignSelf: 'stretch' },
   box: { flexDirection: 'row', alignItems: 'center', borderWidth: 2 },
-  input: { flex: 1, paddingVertical: 12 },
+  // Web'de tarayıcının kendi odak çerçevesi çizilmesin; alanın odak kenarlığı zaten var
+  input: {
+    flex: 1,
+    paddingVertical: 12,
+    ...(Platform.OS === 'web' ? { outlineWidth: 0 } : null),
+  },
   // Çok satırlı kutu (multiline): en az 5 satır yüksekliğinde, yazı üstten başlar
   boxMultiline: { alignItems: 'flex-start' },
   multiline: { minHeight: 120, textAlignVertical: 'top' },
