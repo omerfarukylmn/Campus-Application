@@ -122,6 +122,26 @@ describe('ilanlar ve fotoğraf yükleme (e2e)', () => {
     );
   });
 
+  it('küfürlü ilan başlığı/açıklaması 400 CONTENT_REJECTED; mesaj kelimeyi gösterir', async () => {
+    const res = await http()
+      .post('/api/v1/listings')
+      .set('Authorization', as([Role.STUDENT]))
+      .send({
+        kind: 'LOST',
+        lostType: 'FOUND',
+        title: 'Cüzdan buldum',
+        description: 'Sahibi gelsin yoksa siktir',
+        location: 'Merkez Kütüphane',
+        contactMethod: 'EMAIL',
+      })
+      .expect(400);
+    expect(res.body.error.code).toBe('CONTENT_REJECTED');
+    expect(res.body.error.message).toContain('İlan açıklamasında uygun olmayan bir ifade var');
+    expect(res.body.error.details).toEqual([
+      { field: 'description', word: 'siktir', reason: null, source: 'list' },
+    ]);
+  });
+
   it('yükleme isteği doğrulanır; bozuk yükleme adresi 400, olmayan fotoğraf 404', async () => {
     await http()
       .post('/api/v1/media/uploads')

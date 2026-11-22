@@ -42,7 +42,7 @@ export default function EditListingScreen() {
     <ListingForm
       initial={query.data}
       saving={save.isPending}
-      error={save.error?.message}
+      error={save.error}
       onSubmit={({ kind: _kind, ...input }) =>
         save.mutate(
           { id, input },

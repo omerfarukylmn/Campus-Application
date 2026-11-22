@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, Button, Sheet, TextField, useSnackbar } from '@/components/ui';
+import { ModerationNotice } from '@/features/moderation/moderation-notice';
+import { contentRejection } from '@/features/moderation/rejection';
 import { useTheme } from '@/theme';
 import { type Comment, type CommentReply, type CommentTargetRef, useSaveReply } from './api';
 
@@ -31,12 +33,15 @@ export function ReplySheet({
   const save = useSaveReply(target);
   const [body, setBody] = useState('');
   const [error, setError] = useState<string>();
+  /** Küfür/hakaret denetiminin uyarısı (sunucudan) */
+  const [notice, setNotice] = useState<string>();
   const [prevVisible, setPrevVisible] = useState(visible);
   if (visible !== prevVisible) {
     setPrevVisible(visible);
     if (visible) {
       setBody(existing?.body ?? '');
       setError(undefined);
+      setNotice(undefined);
     }
   }
 
@@ -54,7 +59,11 @@ export function ReplySheet({
           onClose();
           snackbar.show(existing ? t('comments.reply.updated') : t('comments.reply.sent'));
         },
-        onError: (e) => setError(e.message),
+        onError: (e) => {
+          const rejection = contentRejection(e);
+          if (rejection) setNotice(rejection.message);
+          else setError(e.message);
+        },
       },
     );
   };
@@ -65,12 +74,15 @@ export function ReplySheet({
       onClose={onClose}
       title={existing ? t('comments.reply.editTitle') : t('comments.reply.title')}
       footer={
-        <Button
-          fullWidth
-          label={existing ? t('comments.reply.save') : t('comments.reply.send')}
-          loading={save.isPending}
-          onPress={send}
-        />
+        <View style={{ gap: spacing.md }}>
+          {notice ? <ModerationNotice message={notice} /> : null}
+          <Button
+            fullWidth
+            label={existing ? t('comments.reply.save') : t('comments.reply.send')}
+            loading={save.isPending}
+            onPress={send}
+          />
+        </View>
       }
     >
       <View style={{ gap: spacing.md }}>
@@ -88,6 +100,7 @@ export function ReplySheet({
           onChangeText={(text) => {
             setBody(text);
             setError(undefined);
+            setNotice(undefined);
           }}
           error={error}
           multiline

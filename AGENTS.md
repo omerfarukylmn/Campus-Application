@@ -120,6 +120,8 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 - Modül içeriği: `<modul>.module.ts`, `<modul>.controller.ts`, gerekirse `<modul>-admin.controller.ts`, `<modul>.service.ts`,
   `<modul>.errors.ts`, `dto/`, `<modul>.service.spec.ts`. Kalıp: `src/modules/links`.
 - Ortak parçalar `../../common/index.js`'ten alınır: `Roles`, `Public`, `CurrentUser`, `AppException`, `AuditService`, `Paginated`, `PaginationQueryDto`.
+- Herkese görünen kullanıcı metni (yorum, cevap, ilan başlığı/açıklaması) kaydedilmeden önce
+  `ContentModerationService.assertClean([...])` ile denetlenir (küfür/hakaret → 400 `CONTENT_REJECTED`).
 - Her uç nokta varsayılan olarak giriş ister. Herkese açık uç noktaya `@Public()`, rol kısıtına `@Roles(Role.X)` koy; kendi guard'ını yazma.
 - Controller ince olur: doğrulama, yetki, servis çağrısı. İş mantığı serviste.
 - Girdi doğrulama class-validator DTO'larıyla; bilinmeyen alanlar otomatik reddedilir.

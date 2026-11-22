@@ -30,6 +30,13 @@ export interface Env {
   S3_BUCKET?: string;
   S3_ACCESS_KEY_ID?: string;
   S3_SECRET_ACCESS_KEY?: string;
+  /**
+   * Küfür/hakaret denetiminin yapay zekâ katmanı (console.anthropic.com → API Keys).
+   * Boşsa yalnızca kelime listesi çalışır.
+   */
+  ANTHROPIC_API_KEY?: string;
+  /** Denetimde kullanılan Claude modeli */
+  MODERATION_MODEL: string;
 }
 
 export function validateEnv(raw: Record<string, unknown>): Env {
@@ -103,5 +110,7 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     S3_BUCKET: read('S3_BUCKET'),
     S3_ACCESS_KEY_ID: read('S3_ACCESS_KEY_ID'),
     S3_SECRET_ACCESS_KEY: read('S3_SECRET_ACCESS_KEY'),
+    ANTHROPIC_API_KEY: read('ANTHROPIC_API_KEY'),
+    MODERATION_MODEL: read('MODERATION_MODEL') ?? 'claude-haiku-5-5',
   };
 }

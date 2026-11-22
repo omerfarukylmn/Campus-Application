@@ -11,6 +11,7 @@ import { foldSearchText, LISTING_RULES, normalizeTrMobile, Role } from '@kampus/
 import {
   AppException,
   type AuthUser,
+  ContentModerationService,
   Paginated,
   UserLifecycleService,
 } from '../../common/index.js';
@@ -52,6 +53,12 @@ export const listingNotFound = () =>
 const invalid = (message: string) =>
   new AppException(ListingsErrorCode.LISTING_INVALID, message, HttpStatus.BAD_REQUEST);
 
+/** Küfür/hakaret denetimine giden ilan metinleri */
+const listingTexts = (title?: string, description?: string | null) => [
+  { field: 'title', place: 'İlan başlığında', text: title },
+  { field: 'description', place: 'İlan açıklamasında', text: description },
+];
+
 export const listingSearchText = (l: Pick<Listing, 'title' | 'description' | 'location'>) =>
   foldSearchText(`${l.title} ${l.location} ${l.description}`);
 
@@ -87,6 +94,7 @@ export class ListingsService implements OnModuleInit, OnApplicationBootstrap, On
     private readonly notifications: NotificationsService,
     private readonly lifecycle: UserLifecycleService,
     private readonly config: ConfigService,
+    private readonly moderation: ContentModerationService,
   ) {}
 
   onModuleInit(): void {
@@ -310,6 +318,7 @@ export class ListingsService implements OnModuleInit, OnApplicationBootstrap, On
       contactPhone: dto.contactPhone ?? null,
       photos: dto.photos ?? [],
     });
+    await this.moderation.assertClean(listingTexts(dto.title, dto.description));
     const photos = await this.media.claim(viewer.id, fields.photos, 'LISTING', origin);
     const data = {
       title: dto.title,
@@ -351,6 +360,8 @@ export class ListingsService implements OnModuleInit, OnApplicationBootstrap, On
       contactPhone: dto.contactPhone !== undefined ? dto.contactPhone : listing.contactPhone,
       photos: dto.photos ?? listing.photos,
     });
+    // Yalnızca değişen metinler denetlenir
+    await this.moderation.assertClean(listingTexts(dto.title, dto.description));
     const photos = dto.photos
       ? await this.media.claim(viewer.id, fields.photos, 'LISTING', origin, listing.photos)
       : listing.photos;

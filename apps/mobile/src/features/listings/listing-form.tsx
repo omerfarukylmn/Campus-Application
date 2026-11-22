@@ -1,6 +1,7 @@
 import {
   CONTACT_METHODS,
   type ContactMethod,
+  formatTrMobileInput,
   ITEM_CONDITIONS,
   type ItemCondition,
   kurusToTlInput,
@@ -31,6 +32,8 @@ import {
 } from '@/components/ui';
 import { useAuth } from '@/core/auth/use-auth';
 import { PhotoUploader } from '@/features/media/photo-uploader';
+import { ModerationNotice } from '@/features/moderation/moderation-notice';
+import { contentRejection } from '@/features/moderation/rejection';
 import { useTheme } from '@/theme';
 import type { CreateListingInput, ListingDetail } from './api';
 import { LISTING_KIND_ICON } from './kind';
@@ -62,7 +65,8 @@ export function ListingForm({
   initial?: ListingDetail;
   initialKind?: ListingKind;
   saving: boolean;
-  error?: string;
+  /** Kaydetme hatası; küfür/hakaret denetimindense yayınla düğmesinin üstünde asistan balonu çıkar */
+  error?: Error | null;
   onSubmit: (input: CreateListingInput) => void;
 }) {
   const { t } = useTranslation();
@@ -79,6 +83,13 @@ export function ListingForm({
   const [uploading, setUploading] = useState(false);
   const [title, setTitle] = useState(initial?.title ?? '');
   const [description, setDescription] = useState(initial?.description ?? '');
+  const rejection = contentRejection(error);
+  // Başlık ya da açıklama değişince asistanın uyarısı kalkar (sonraki gönderişte yeniden denetlenir)
+  const [dismissed, setDismissed] = useState<unknown>(null);
+  const notice = rejection && error !== dismissed ? rejection.message : undefined;
+  const dismissNotice = () => {
+    if (notice) setDismissed(error);
+  };
   const [price, setPrice] = useState(kurusToTlInput(initial?.priceKurus ?? null));
   const [condition, setCondition] = useState<ItemCondition | null>(initial?.condition ?? null);
   const [roommateGender, setRoommateGender] = useState<RoommateGender>(
@@ -89,7 +100,8 @@ export function ListingForm({
   const [contactMethod, setContactMethod] = useState<ContactMethod>(
     initial?.contact?.method ?? 'WHATSAPP',
   );
-  const [phone, setPhone] = useState(initial?.contact?.phone ?? '');
+  // Yazarken maske: yalnızca rakam, en fazla 11 hane (0532 418 27 64)
+  const [phone, setPhone] = useState(formatTrMobileInput(initial?.contact?.phone ?? ''));
   const [errors, setErrors] = useState<Errors>({});
   const [shake, setShake] = useState(0);
   const onPhotos = useCallback((urls: string[]) => setPhotos(urls), []);
@@ -148,17 +160,20 @@ export function ListingForm({
     <FormScreen
       title={editing ? t('listings.form.editTitle') : t('listings.form.createTitle')}
       footer={
-        <Button
-          fullWidth
-          label={editing ? t('listings.form.saveChanges') : t('listings.form.publish')}
-          loading={saving}
-          disabled={uploading}
-          onPress={submit}
-        />
+        <View style={{ gap: spacing.md }}>
+          {notice ? <ModerationNotice message={notice} /> : null}
+          <Button
+            fullWidth
+            label={editing ? t('listings.form.saveChanges') : t('listings.form.publish')}
+            loading={saving}
+            disabled={uploading}
+            onPress={submit}
+          />
+        </View>
       }
     >
       <View style={{ gap: spacing.xl, paddingTop: spacing.md }}>
-        {error ? <Banner message={error} /> : null}
+        {error && !rejection ? <Banner message={error.message} /> : null}
         {uploading ? <Banner tone="primary" message={t('listings.form.errors.uploading')} /> : null}
 
         {editing ? null : (
@@ -214,7 +229,10 @@ export function ListingForm({
           label={t('listings.form.title')}
           placeholder={t('listings.form.titlePlaceholder')}
           value={title}
-          onChangeText={setTitle}
+          onChangeText={(text) => {
+            setTitle(text);
+            dismissNotice();
+          }}
           error={errors.title}
           shakeKey={shake}
           maxLength={LISTING_RULES.TITLE_MAX}
@@ -223,7 +241,10 @@ export function ListingForm({
           label={t('listings.form.description')}
           placeholder={t('listings.form.descriptionPlaceholder')}
           value={description}
-          onChangeText={setDescription}
+          onChangeText={(text) => {
+            setDescription(text);
+            dismissNotice();
+          }}
           multiline
           maxLength={LISTING_RULES.DESCRIPTION_MAX}
           helper={`${description.length} / ${LISTING_RULES.DESCRIPTION_MAX}`}
@@ -355,7 +376,7 @@ export function ListingForm({
             placeholder={t('listings.form.phonePlaceholder')}
             keyboardType="phone-pad"
             value={phone}
-            onChangeText={setPhone}
+            onChangeText={(text) => setPhone(formatTrMobileInput(text))}
             error={errors.phone}
             shakeKey={shake}
             maxLength={20}

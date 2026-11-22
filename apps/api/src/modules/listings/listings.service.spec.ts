@@ -1,5 +1,5 @@
 import type { ConfigService } from '@nestjs/config';
-import type { UserLifecycleService } from '../../common/index.js';
+import type { ContentModerationService, UserLifecycleService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { MediaService } from '../media/media.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
@@ -28,6 +28,7 @@ function setup() {
     notifications as unknown as NotificationsService,
     { onUserDeleted: vi.fn() } as unknown as UserLifecycleService,
     { get: vi.fn() } as unknown as ConfigService,
+    { assertClean: vi.fn() } as unknown as ContentModerationService,
   );
   return { prisma, notifications, service };
 }

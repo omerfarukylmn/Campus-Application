@@ -3,7 +3,7 @@ import type { ImagePickerAsset } from 'expo-image-picker';
 import { Camera, ImagePlus, RotateCcw, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   AppText,
   Badge,
@@ -152,7 +152,7 @@ export function PhotoUploader({
           <PressableScale
             accessibilityRole="button"
             accessibilityLabel={t('media.uploader.pickTitle')}
-            onPress={() => (Platform.OS === 'web' ? void pick('library') : setPicking(true))}
+            onPress={() => setPicking(true)}
             style={[
               styles.tile,
               styles.add,

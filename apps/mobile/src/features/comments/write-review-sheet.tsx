@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Button, Chip, Sheet, TextField, useSnackbar } from '@/components/ui';
+import { ModerationNotice } from '@/features/moderation/moderation-notice';
+import { contentRejection } from '@/features/moderation/rejection';
 import { useTheme } from '@/theme';
 import { type Comment, type CommentTargetRef, useSaveComment } from './api';
 
@@ -41,6 +43,8 @@ export function WriteReviewSheet({
   const [tags, setTags] = useState<string[]>(existing?.tags ?? []);
   const [body, setBody] = useState(existing?.body ?? '');
   const [errors, setErrors] = useState<Errors>({});
+  /** Küfür/hakaret denetiminin uyarısı (sunucudan) */
+  const [notice, setNotice] = useState<string>();
   const [shake, setShake] = useState(0);
   const [prevVisible, setPrevVisible] = useState(visible);
   if (visible !== prevVisible) {
@@ -51,6 +55,7 @@ export function WriteReviewSheet({
       setTags(existing?.tags ?? []);
       setBody(existing?.body ?? '');
       setErrors({});
+      setNotice(undefined);
     }
   }
 
@@ -78,7 +83,15 @@ export function WriteReviewSheet({
           onClose();
           snackbar.show(t(existing ? 'comments.toast.updated' : 'comments.toast.created'));
         },
-        onError: (error) => snackbar.show(error.message),
+        onError: (error) => {
+          const rejection = contentRejection(error);
+          if (rejection) {
+            setNotice(rejection.message);
+            setShake((n) => n + 1);
+          } else {
+            snackbar.show(error.message);
+          }
+        },
       },
     );
   };
@@ -89,12 +102,15 @@ export function WriteReviewSheet({
       onClose={onClose}
       title={t(existing ? 'comments.form.editTitle' : 'comments.form.title')}
       footer={
-        <Button
-          fullWidth
-          label={t(existing ? 'comments.form.save' : 'comments.form.submit')}
-          loading={save.isPending}
-          onPress={submit}
-        />
+        <View style={{ gap: spacing.md }}>
+          {notice ? <ModerationNotice message={notice} /> : null}
+          <Button
+            fullWidth
+            label={t(existing ? 'comments.form.save' : 'comments.form.submit')}
+            loading={save.isPending}
+            onPress={submit}
+          />
+        </View>
       }
     >
       <View style={[styles.center, { gap: spacing.xs }]}>
@@ -157,6 +173,7 @@ export function WriteReviewSheet({
           onChangeText={(text) => {
             setBody(text);
             if (errors.body) setErrors((e) => ({ ...e, body: undefined }));
+            setNotice(undefined);
           }}
           multiline
           maxLength={COMMENT_RULES.BODY_MAX}

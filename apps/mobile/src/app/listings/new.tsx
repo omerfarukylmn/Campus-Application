@@ -20,7 +20,7 @@ export default function NewListingScreen() {
     <ListingForm
       initialKind={initialKind}
       saving={save.isPending}
-      error={save.error?.message}
+      error={save.error}
       onSubmit={(input) =>
         save.mutate(
           { input },

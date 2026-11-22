@@ -34,7 +34,11 @@ export async function pickPhotos(
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) return 'denied';
-    const result = await ImagePicker.launchCameraAsync(options);
+    // Arka kamera; web'de <input capture="environment"> olur ve telefon tarayıcısı kamerayı açar
+    const result = await ImagePicker.launchCameraAsync({
+      ...options,
+      cameraType: ImagePicker.CameraType.back,
+    });
     return result.canceled ? [] : result.assets;
   }
   const result = await ImagePicker.launchImageLibraryAsync(

@@ -1,4 +1,6 @@
-import type { UserLifecycleService } from '../../common/index.js';
+import type { ConfigService } from '@nestjs/config';
+import { CommonErrorCode } from '@kampus/shared';
+import { ContentModerationService, type UserLifecycleService } from '../../common/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
 import type { ReportsService } from '../reports/reports.service.js';
@@ -56,6 +58,7 @@ function setup() {
     notifications as unknown as NotificationsService,
     reports as unknown as ReportsService,
     { onUserDeleted: vi.fn() } as unknown as UserLifecycleService,
+    new ContentModerationService({ get: vi.fn() } as unknown as ConfigService),
   );
   return { prisma, notifications, reports, service };
 }
@@ -72,6 +75,17 @@ describe('CommentRepliesService', () => {
       body: 'Arduino Atölyesi: Teşekkürler, salonu büyüteceğiz.',
       route: '/events/e1',
     });
+  });
+
+  it('küfürlü cevap kaydedilmez', async () => {
+    const { prisma, service } = setup();
+    await expect(
+      service.create('c1', 'Sen kimsin o.r.o.s.p.u', { id: 'u2', roles: [] }),
+    ).rejects.toMatchObject({
+      code: CommonErrorCode.CONTENT_REJECTED,
+      message: expect.stringContaining('Cevabında uygun olmayan bir ifade var: “o.r.o.s.p.u”'),
+    });
+    expect(prisma.commentReply.create).not.toHaveBeenCalled();
   });
 
   it('gizlenmiş veya silinmiş yoruma cevap yazılamaz', async () => {

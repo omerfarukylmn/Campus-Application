@@ -9,6 +9,7 @@ import {
 import {
   AppException,
   type AuthUser,
+  ContentModerationService,
   Paginated,
   type PaginationQueryDto,
   UserLifecycleService,
@@ -83,6 +84,7 @@ export class CommentsService implements OnModuleInit {
     private readonly notifications: NotificationsService,
     private readonly reports: ReportsService,
     private readonly lifecycle: UserLifecycleService,
+    private readonly moderation: ContentModerationService,
   ) {}
 
   onModuleInit(): void {
@@ -250,6 +252,7 @@ export class CommentsService implements OnModuleInit {
       where: { targetType_targetId_authorId: key },
     });
     if (existing && !existing.deletedAt) throw alreadyExists();
+    await this.moderation.assertClean([{ field: 'body', place: 'Yorumunda', text: content.body }]);
 
     let row;
     try {
@@ -301,6 +304,11 @@ export class CommentsService implements OnModuleInit {
       body: dto.body ?? existing.body,
       tags: dto.tags ?? existing.tags,
     });
+    if (dto.body !== undefined) {
+      await this.moderation.assertClean([
+        { field: 'body', place: 'Yorumunda', text: content.body },
+      ]);
+    }
     const row = await this.prisma.comment.update({
       where: { id },
       data: { ...content, editedAt: new Date() },

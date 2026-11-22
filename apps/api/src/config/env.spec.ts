@@ -20,6 +20,9 @@ describe('validateEnv', () => {
     expect(env.PORT).toBe(3000);
     expect(env.MEDIA_DRIVER).toBe('local');
     expect(env.MEDIA_PUBLIC_URL).toBeUndefined();
+    // Yapay zekâ denetimi isteğe bağlı: anahtar yoksa yalnızca kelime listesi
+    expect(env.ANTHROPIC_API_KEY).toBeUndefined();
+    expect(env.MODERATION_MODEL).toBe('claude-haiku-5-5');
   });
 
   it('kısa JWT anahtarını reddeder', () => {

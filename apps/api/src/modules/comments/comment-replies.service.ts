@@ -1,6 +1,11 @@
 import { HttpStatus, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { CommentTargetType } from '@kampus/shared';
-import { AppException, type AuthUser, UserLifecycleService } from '../../common/index.js';
+import {
+  AppException,
+  type AuthUser,
+  ContentModerationService,
+  UserLifecycleService,
+} from '../../common/index.js';
 import { NotificationType } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
@@ -38,6 +43,7 @@ export class CommentRepliesService implements OnModuleInit {
     private readonly notifications: NotificationsService,
     private readonly reports: ReportsService,
     private readonly lifecycle: UserLifecycleService,
+    private readonly moderation: ContentModerationService,
   ) {}
 
   onModuleInit(): void {
@@ -63,6 +69,7 @@ export class CommentRepliesService implements OnModuleInit {
     const comment = await this.visibleCommentOrThrow(commentId);
     const target = await this.targetOf(comment);
     if (!target) throw commentNotFound();
+    await this.moderation.assertClean([{ field: 'body', place: 'Cevabında', text: body }]);
     const row = await this.prisma.commentReply.create({
       data: { commentId, authorId: viewer.id, body: body.trim() },
       include: replyInclude,
@@ -92,6 +99,7 @@ export class CommentRepliesService implements OnModuleInit {
 
   async update(id: string, body: string, viewer: AuthUser): Promise<CommentReplyDto> {
     const reply = await this.ownOrThrow(id, viewer);
+    await this.moderation.assertClean([{ field: 'body', place: 'Cevabında', text: body }]);
     const row = await this.prisma.commentReply.update({
       where: { id },
       data: { body: body.trim(), editedAt: new Date() },

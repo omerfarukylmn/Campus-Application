@@ -43,6 +43,8 @@ export const CommonErrorCode = {
   NOT_FOUND: 'NOT_FOUND',
   CONFLICT: 'CONFLICT',
   RATE_LIMITED: 'RATE_LIMITED',
+  /** Metinde küfür, hakaret vb. var; details[0] = { field, word?, reason?, source } */
+  CONTENT_REJECTED: 'CONTENT_REJECTED',
   INTERNAL_ERROR: 'INTERNAL_ERROR',
 } as const;
 export type CommonErrorCode = (typeof CommonErrorCode)[keyof typeof CommonErrorCode];

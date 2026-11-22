@@ -1,4 +1,6 @@
-import type { UserLifecycleService } from '../../common/index.js';
+import type { ConfigService } from '@nestjs/config';
+import { CommonErrorCode } from '@kampus/shared';
+import { ContentModerationService, type UserLifecycleService } from '../../common/index.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
@@ -84,6 +86,8 @@ function setup() {
     notifications as unknown as NotificationsService,
     reports as unknown as ReportsService,
     lifecycle as unknown as UserLifecycleService,
+    // Gerçek denetim, yalnızca kelime listesiyle (yapay zekâ anahtarı yok)
+    new ContentModerationService({ get: vi.fn() } as unknown as ConfigService),
   );
   return { prisma, tx, notifications, reports, lifecycle, service };
 }
@@ -158,6 +162,25 @@ describe('CommentsService', () => {
     await expect(
       service.create({ targetType: 'EVENT', targetId: 'e1', rating: 3, tags: ['WIFI'] }, viewer),
     ).rejects.toMatchObject({ code: CommentsErrorCode.COMMENT_INVALID_TAG, details: ['WIFI'] });
+  });
+
+  it('küfürlü yorum kaydedilmez; düzenlemede de denetlenir', async () => {
+    const { prisma, service } = setup();
+    await expect(
+      service.create(
+        { targetType: 'EVENT', targetId: 'e1', rating: 1, body: 'Rezalet amk' },
+        viewer,
+      ),
+    ).rejects.toMatchObject({
+      code: CommonErrorCode.CONTENT_REJECTED,
+      details: [{ field: 'body', word: 'amk', source: 'list' }],
+    });
+    expect(prisma.comment.create).not.toHaveBeenCalled();
+    prisma.comment.findFirst.mockResolvedValue(row());
+    await expect(service.update('c1', { body: 'Siktir git' }, viewer)).rejects.toMatchObject({
+      code: CommonErrorCode.CONTENT_REJECTED,
+    });
+    expect(prisma.comment.update).not.toHaveBeenCalled();
   });
 
   it('ikinci yorum 409; eşzamanlı istek de 409', async () => {

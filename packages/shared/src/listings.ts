@@ -67,6 +67,18 @@ export function formatTrMobile(phone: string): string {
   return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9)}`;
 }
 
+/**
+ * Yazarken telefon maskesi: yalnızca rakam kalır, en fazla 11 hane (05xx xxx xx xx).
+ * "+90 532…" ya da "532…" yapıştırılırsa başına 0 konur. Örn. "0532418276455" → "0532 418 27 64"
+ */
+export function formatTrMobileInput(input: string): string {
+  let d = input.replace(/\D/g, '');
+  if (d.length > 2 && d.startsWith('90')) d = d.slice(2);
+  if (d.startsWith('5')) d = `0${d}`;
+  d = d.slice(0, 11);
+  return [d.slice(0, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)].filter(Boolean).join(' ');
+}
+
 /** WhatsApp bağlantısı: wa.me uluslararası numara ister (905324182764) */
 export function whatsappUrl(phone: string, text?: string): string {
   const d = phone.replace(/\D/g, '').replace(/^0/, '');

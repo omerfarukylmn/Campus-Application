@@ -103,13 +103,11 @@ export function useProfilePhoto(): {
       title={t(lastKind === 'avatar' ? 'profile.photo.avatarTitle' : 'profile.photo.coverTitle')}
     >
       <ListGroup>
-        {Platform.OS === 'web' ? null : (
-          <ListRow
-            icon={Camera}
-            title={t('profile.photo.take')}
-            onPress={() => void choose('camera')}
-          />
-        )}
+        <ListRow
+          icon={Camera}
+          title={t('profile.photo.take')}
+          onPress={() => void choose('camera')}
+        />
         <ListRow
           icon={ImagePlus}
           title={t('profile.photo.library')}
