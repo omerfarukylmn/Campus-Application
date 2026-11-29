@@ -1,3 +1,38 @@
 {
-  "title": "Bildirimler"
+  "title": "Bildirimler",
+  "unread": "{{count}} okunmamış bildirim",
+  "allRead": "Hepsi okundu",
+  "markAllRead": "Tümünü okundu işaretle",
+  "today": "Bugün",
+  "earlier": "Daha önce",
+  "unreadDot": "Okunmadı",
+  "emptyTitle": "Bildirimin yok",
+  "emptyText": "Etkinlik hatırlatmaları, ilan mesajları ve duyurular burada görünür.",
+  "emptyAction": "Bildirim ayarları",
+  "settings": {
+    "group": "Bildirimler",
+    "types": {
+      "ANNOUNCEMENT": "Duyurular",
+      "EVENT": "Etkinlikler",
+      "COMMUNITY": "Topluluklar",
+      "LISTING": "İlan mesajları",
+      "MENU": "Günün menüsü",
+      "CAMPAIGN": "Kampanyalar",
+      "COMMENT": "Yorum yanıtları"
+    },
+    "hints": {
+      "ANNOUNCEMENT": "Üniversitenin resmi duyuruları",
+      "EVENT": "Katıldığın etkinliklerin hatırlatmaları ve onaylar",
+      "COMMUNITY": "Takip ettiğin toplulukların yeni etkinlikleri",
+      "LISTING": "İlanınla ilgilenen olduğunda",
+      "MENU": "Her sabah yemekhane menüsü",
+      "CAMPAIGN": "Öğrenci indirimleri ve kampanyalar",
+      "COMMENT": "Yorumuna yanıt veya beğeni geldiğinde"
+    },
+    "system": "Güvenlik ve sistem bildirimleri her zaman gelir.",
+    "saveError": "Tercih kaydedilemedi",
+    "phoneOff": "Telefon bildirimleri kapalı",
+    "phoneOffHint": "Bildirimler yalnızca uygulamada görünür. Açmak için dokun.",
+    "phoneOn": "Telefon bildirimleri açık"
+  }
 }

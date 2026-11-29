@@ -2,6 +2,7 @@ import { Image, type ImageProps } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+import { mediaUri } from '@/core/api/media-url';
 import { useTheme } from '@/theme';
 
 export interface PhotoProps {
@@ -33,7 +34,7 @@ export function Photo({ uri, alt, style, radius, scrim, contentFit = 'cover' }: 
     >
       {uri && !failed ? (
         <Image
-          source={{ uri }}
+          source={{ uri: mediaUri(uri) ?? undefined }}
           contentFit={contentFit}
           transition={200}
           onError={() => setFailed(true)}

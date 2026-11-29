@@ -5,13 +5,21 @@ import { type ReactNode, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { queryClient } from './core/api-client';
-import { getToken } from './core/auth';
+import { getToken, getUser } from './core/auth';
 import { AdminLayout } from './layout/admin-layout';
-import { NAV_ITEMS } from './layout/navigation';
+import { canSee, NAV_ITEMS, type NavItem, visibleNavItems } from './layout/navigation';
 import LoginPage from './pages/login';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   return getToken() ? children : <Navigate to="/login" replace />;
+}
+
+/** Rolün göremediği sayfaya adresten gelinirse kullanabildiği ilk sayfaya gönderir */
+function RequireRole({ item, children }: { item: NavItem; children: ReactNode }) {
+  const roles = getUser()?.roles ?? [];
+  if (canSee(item, roles)) return children;
+  const first = visibleNavItems(roles).find((i) => i.path !== item.path);
+  return <Navigate to={first?.path ?? '/login'} replace />;
 }
 
 /** Panel girişi ve rotalar — Sahibi: Üye 1. Rotalar layout/navigation.tsx'ten üretilir. */
@@ -30,8 +38,16 @@ createRoot(document.getElementById('root')!).render(
                   </RequireAuth>
                 }
               >
-                {NAV_ITEMS.map(({ path, page: Page }) => (
-                  <Route key={path} path={path} element={<Page />} />
+                {NAV_ITEMS.map((item) => (
+                  <Route
+                    key={item.path}
+                    path={item.path}
+                    element={
+                      <RequireRole item={item}>
+                        <item.page />
+                      </RequireRole>
+                    }
+                  />
                 ))}
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

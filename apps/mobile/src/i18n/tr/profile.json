@@ -1,3 +1,105 @@
 {
-  "title": "Profil"
+  "title": "Profil",
+  "settings": "Ayarlar",
+  "edit": "Düzenle",
+  "editTitle": "Profili düzenle",
+  "save": "Kaydet",
+  "saved": "Profilin kaydedildi.",
+  "department": "Bölüm",
+  "classYearLabel": "Sınıf",
+  "interestsLabel": "İlgi alanları",
+  "interestsCount": "{{count}}/{{max}} seçili",
+  "interestsMax": "En fazla {{max}} ilgi alanı seçebilirsin.",
+  "memberSince": "{{date}} tarihinden beri üye",
+  "noDepartment": "Bölüm bilgisi yok",
+  "loadingDepartments": "Bölümler yükleniyor",
+  "classYear": {
+    "PREP": "Hazırlık",
+    "YEAR_1": "1. sınıf",
+    "YEAR_2": "2. sınıf",
+    "YEAR_3": "3. sınıf",
+    "YEAR_4": "4. sınıf",
+    "YEAR_5": "5. sınıf",
+    "YEAR_6": "6. sınıf",
+    "MASTERS": "Yüksek lisans",
+    "PHD": "Doktora"
+  },
+  "interests": {
+    "SOFTWARE": "Yazılım",
+    "PHOTOGRAPHY": "Fotoğrafçılık",
+    "HIKING": "Doğa yürüyüşü",
+    "CHESS": "Satranç",
+    "MUSIC": "Müzik",
+    "THEATRE": "Tiyatro",
+    "BASKETBALL": "Basketbol",
+    "FOOTBALL": "Futbol",
+    "ENTREPRENEURSHIP": "Girişimcilik",
+    "BOOK_CLUB": "Kitap kulübü",
+    "VOLUNTEERING": "Gönüllülük",
+    "GAMING": "Oyun"
+  },
+  "roles": {
+    "MODERATOR": "Moderatör",
+    "ADMIN": "Yönetici",
+    "STAFF": "Personel"
+  },
+  "duties": {
+    "communities": "Topluluk yöneticisi",
+    "businesses": "İşletme sahibi",
+    "dorms": "Yurt yetkilisi"
+  },
+  "guest": {
+    "title": "Giriş yap veya kayıt ol",
+    "text": "Etkinliklere katılmak, ilan vermek ve yorum yazmak için Fırat e-postanla hesap oluştur.",
+    "perkEvents": "Etkinlikleri takvimine ekle",
+    "perkListings": "İlan ver ve mesajlaş",
+    "perkPlaces": "Favori mekanlarını kaydet",
+    "login": "Giriş yap",
+    "register": "Kayıt ol"
+  },
+  "settingsScreen": {
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "privacy": "Gizlilik ve güvenlik",
+    "changePassword": "Şifreyi değiştir",
+    "passwordChangedAt": "Son değişiklik: {{date}}",
+    "kvkk": "KVKK aydınlatma metni",
+    "account": "Hesap",
+    "signOut": "Çıkış yap",
+    "deleteAccount": "Hesabı sil",
+    "deleteTitle": "Hesabın silinsin mi?",
+    "deleteText": "Profilin, etkinlik katılımların, ilanların ve yorumların kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "deleteConfirm": "Anladım, hesabımı silmek istiyorum.",
+    "deleteCancel": "Vazgeç",
+    "deleteSubmit": "Hesabı sil",
+    "deleted": "Hesabın silindi.",
+    "version": "Kampüs Cepte v{{version}}"
+  },
+  "changePassword": {
+    "title": "Şifreyi değiştir",
+    "current": "Mevcut şifre",
+    "new": "Yeni şifre",
+    "repeat": "Yeni şifre (tekrar)",
+    "submit": "Şifreyi kaydet",
+    "done": "Şifren değiştirildi. Diğer cihazlardaki oturumların kapatıldı."
+  },
+  "photo": {
+    "section": "Fotoğraflar",
+    "sectionHint": "Fotoğraf seçince hemen kaydedilir.",
+    "avatarTitle": "Profil fotoğrafı",
+    "coverTitle": "Kapak fotoğrafı",
+    "changeAvatar": "Profil fotoğrafını değiştir",
+    "changeCover": "Kapak fotoğrafını değiştir",
+    "take": "Fotoğraf çek",
+    "library": "Galeriden seç",
+    "remove": "Fotoğrafı kaldır",
+    "avatarSaved": "Profil fotoğrafın güncellendi",
+    "coverSaved": "Kapak fotoğrafın güncellendi",
+    "removed": "Fotoğraf kaldırıldı",
+    "uploading": "Fotoğraf yükleniyor…",
+    "has": "Değiştir veya kaldır",
+    "none": "Eklemek için dokun"
+  }
 }

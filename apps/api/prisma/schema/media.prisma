@@ -4,3 +4,30 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/**
+ * Yüklenen dosya (fotoğraf). Telefon önce yükleme adresi ister (kayıt oluşur), dosyayı o adrese
+ * gönderir (uploadedAt), sonra bir kayda (ilan ...) bağlar (attachedAt). Hiçbir kayda bağlanmayan
+ * yüklemeler 24 saat sonra dosyasıyla birlikte silinir.
+ */
+model MediaUpload {
+  id          String    @id @default(uuid()) @db.Uuid
+  /// Depodaki yol: listing/2026/10/<uuid>.jpg
+  key         String    @unique
+  ownerId     String?   @map("owner_id") @db.Uuid
+  /// packages/shared → MEDIA_PURPOSES
+  purpose     String
+  contentType String    @map("content_type")
+  /// Bayt; yerel depoda yükleme bitince yazılır
+  size        Int?
+  uploadedAt  DateTime? @map("uploaded_at")
+  attachedAt  DateTime? @map("attached_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  owner User? @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([attachedAt, createdAt])
+  @@index([ownerId])
+  @@map("media_uploads")
+}

@@ -12,6 +12,22 @@ export class LinkDto {
   @ApiProperty({ example: 'https://obs.firat.edu.tr' })
   url: string;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: 'https://apps.apple.com/tr/app/elaz%C4%B1%C4%9F-ula%C5%9F%C4%B1m/id1128652035',
+    description: "iPhone'da açılacak adres (boşsa url)",
+  })
+  iosUrl: string | null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: 'https://play.google.com/store/apps/details?id=com.asis.elazigulasim',
+    description: "Android'de açılacak adres (boşsa url)",
+  })
+  androidUrl: string | null;
+
   @ApiPropertyOptional({ example: 'school', nullable: true, type: String })
   icon: string | null;
 
@@ -33,6 +49,8 @@ export function toLinkDto(link: Link): LinkDto {
     id: link.id,
     title: link.title,
     url: link.url,
+    iosUrl: link.iosUrl,
+    androidUrl: link.androidUrl,
     icon: link.icon,
     sortOrder: link.sortOrder,
     isActive: link.isActive,

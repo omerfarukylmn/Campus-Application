@@ -13,14 +13,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-    "prisma:generate": "prisma generate",
+    "prisma:generate": "prisma generate --no-hints",
     "prisma:validate": "prisma validate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "openapi": "nest build && node dist/scripts/export-openapi.js",
-    "dev-token": "tsx src/scripts/dev-token.ts"
+    "dev-token": "tsx src/scripts/dev-token.ts",
+    "create-admin": "tsx src/scripts/create-admin.ts",
+    "mail:test": "tsx src/scripts/mail-test.ts"
   },
   "dependencies": {
     "@kampus/shared": "workspace:*",
@@ -35,6 +37,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "dotenv": "^18.0.4",
+    "nodemailer": "^10.0.15",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
@@ -44,6 +47,7 @@
     "@nestjs/testing": "^12.0.1",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^7.0.0",
     "prisma": "7.10.0",
     "source-map-support": "^0.5.21",

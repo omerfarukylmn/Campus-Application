@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -16,6 +16,8 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
   label?: string;
   /** Hata mesajı; verilince çerçeve danger olur, kutu sallanır, yazı aşağı kayarak gelir */
   error?: string;
+  /** Mesaj göstermeden kırmızı çerçeve (hata mesajı formun üstündeki Banner'daysa) */
+  invalid?: boolean;
   /** Hata yokken altta gösterilen yardımcı yazı */
   helper?: string;
   leading?: LucideIcon;
@@ -33,6 +35,7 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
 export function TextField({
   label,
   error,
+  invalid = false,
   helper,
   leading: Leading,
   trailing,
@@ -46,15 +49,19 @@ export function TextField({
   const [focused, setFocused] = useState(false);
   const ring = useSharedValue(0);
   const shake = useSharedValue(0);
-  const prev = useRef({ error, shakeKey });
+  const failed = !!error || invalid;
+  const prev = useRef({ failed, error, shakeKey });
 
   useEffect(() => {
-    ring.set(withTiming(error ? 2 : focused ? 1 : 0, { duration: motion.duration.fast }));
-  }, [error, focused, ring, motion.duration.fast]);
+    ring.set(withTiming(failed ? 2 : focused ? 1 : 0, { duration: motion.duration.fast }));
+  }, [failed, focused, ring, motion.duration.fast]);
 
   useEffect(() => {
-    const changed = error !== prev.current.error || shakeKey !== prev.current.shakeKey;
-    if (error && changed) {
+    const changed =
+      failed !== prev.current.failed ||
+      error !== prev.current.error ||
+      shakeKey !== prev.current.shakeKey;
+    if (failed && changed) {
       const d = { duration: 60 };
       shake.set(
         withSequence(
@@ -66,8 +73,8 @@ export function TextField({
         ),
       );
     }
-    prev.current = { error, shakeKey };
-  }, [error, shakeKey, shake]);
+    prev.current = { failed, error, shakeKey };
+  }, [failed, error, shakeKey, shake]);
 
   const boxStyle = useAnimatedStyle(() => ({
     borderColor: interpolateColor(
@@ -92,6 +99,7 @@ export function TextField({
             paddingRight: trailing ? spacing.xs : spacing.lg,
             gap: spacing.sm,
           },
+          input.multiline && styles.boxMultiline,
           boxStyle,
         ]}
       >
@@ -111,7 +119,12 @@ export function TextField({
             setFocused(false);
             onBlur?.(e);
           }}
-          style={[styles.input, typography.body, { color: colors.text }]}
+          style={[
+            styles.input,
+            typography.body,
+            { color: colors.text },
+            input.multiline && styles.multiline,
+          ]}
         />
         {trailing}
       </Animated.View>
@@ -133,5 +146,13 @@ export function TextField({
 const styles = StyleSheet.create({
   root: { alignSelf: 'stretch' },
   box: { flexDirection: 'row', alignItems: 'center', borderWidth: 2 },
-  input: { flex: 1, paddingVertical: 12 },
+  // Web'de tarayıcının kendi odak çerçevesi çizilmesin; alanın odak kenarlığı zaten var
+  input: {
+    flex: 1,
+    paddingVertical: 12,
+    ...(Platform.OS === 'web' ? { outlineWidth: 0 } : null),
+  },
+  // Çok satırlı kutu (multiline): en az 5 satır yüksekliğinde, yazı üstten başlar
+  boxMultiline: { alignItems: 'flex-start' },
+  multiline: { minHeight: 120, textAlignVertical: 'top' },
 });

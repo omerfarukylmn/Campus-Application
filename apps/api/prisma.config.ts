@@ -10,6 +10,6 @@ export default defineConfig({
     seed: 'tsx prisma/seed/index.ts',
   },
   datasource: {
-    url: process.env.DATABASE_URL ?? 'postgresql://kampus:kampus@localhost:5432/kampus',
+    url: process.env.DATABASE_URL ?? 'postgresql://kampus:kampus@localhost:5433/kampus',
   },
 });

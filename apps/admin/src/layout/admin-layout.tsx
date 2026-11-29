@@ -1,16 +1,24 @@
 import { LogoutOutlined } from '@ant-design/icons';
-import { Button, Layout, Menu, Spin, Typography } from 'antd';
+import { Badge, Button, Layout, Menu, Space, Spin, Typography } from 'antd';
 import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { clearToken } from '../core/auth';
-import { NAV_ITEMS } from './navigation';
+import { api } from '../core/api-client';
+import { clearToken, getRefreshToken, getUser } from '../core/auth';
+import { useMenuBadges } from './menu-badges';
+import { visibleNavItems } from './navigation';
 
 /** Panel iskeleti: sol menü + içerik alanı. Sahibi: Üye 1 */
 export function AdminLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
+  const user = getUser();
+  const items = visibleNavItems(user?.roles ?? []);
+  const badges = useMenuBadges();
+
   const signOut = () => {
+    const refreshToken = getRefreshToken();
+    if (refreshToken) void api.post('/auth/logout', { refreshToken }).catch(() => undefined);
     clearToken();
     navigate('/login');
   };
@@ -18,13 +26,27 @@ export function AdminLayout() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Layout.Sider breakpoint="lg" collapsedWidth={0} width={240} theme="light">
-        <Typography.Title level={4} style={{ padding: '16px 24px', margin: 0 }}>
-          Kampüs Paneli
-        </Typography.Title>
+        <div style={{ padding: '16px 24px' }}>
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            Kampüs Cepte
+          </Typography.Title>
+          <Typography.Text type="secondary">Yönetim paneli</Typography.Text>
+        </div>
         <Menu
           mode="inline"
           selectedKeys={[pathname]}
-          items={NAV_ITEMS.map((item) => ({ key: item.path, icon: item.icon, label: item.label }))}
+          items={items.map((item) => ({
+            key: item.path,
+            icon: item.icon,
+            label: badges[item.path] ? (
+              <Space size={8}>
+                {item.label}
+                <Badge count={badges[item.path]} size="small" />
+              </Space>
+            ) : (
+              item.label
+            ),
+          }))}
           onClick={({ key }) => navigate(key)}
         />
       </Layout.Sider>
@@ -37,9 +59,12 @@ export function AdminLayout() {
             alignItems: 'center',
           }}
         >
-          <Button icon={<LogoutOutlined />} onClick={signOut}>
-            Çıkış
-          </Button>
+          <Space>
+            {user ? <Typography.Text type="secondary">{user.fullName}</Typography.Text> : null}
+            <Button icon={<LogoutOutlined />} onClick={signOut}>
+              Çıkış
+            </Button>
+          </Space>
         </Layout.Header>
         <Layout.Content style={{ padding: 24 }}>
           <Suspense fallback={<Spin />}>

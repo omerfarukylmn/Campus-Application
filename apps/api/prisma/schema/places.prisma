@@ -4,3 +4,44 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → PLACE_CATEGORIES ile aynıdır (haritadaki katmanlar)
+enum PlaceCategory {
+  FACULTY
+  LIBRARY
+  FOOD
+  TRANSIT
+  ATM
+  HEALTH
+  SPORTS
+  DORM
+  OTHER
+}
+
+/// Haritadaki nokta: fakülte, yemekhane, ring durağı, ATM ... Admin ekler.
+/// Konum enlem/boylam olarak saklanır; yakınlık ve mesafe uygulamada (haversine) hesaplanır.
+model Place {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String
+  category     PlaceCategory
+  description  String        @default("")
+  lat          Float
+  lng          Float
+  /// "B blok, zemin kat" gibi bina içi tarif
+  locationHint String?       @map("location_hint")
+  /// "08:00–17:00 · Hafta içi"
+  openingHours String?       @map("opening_hours")
+  phone        String?
+  photos       String[]      @default([])
+  isActive     Boolean       @default(true) @map("is_active")
+  searchText   String        @map("search_text")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
+
+  tourStops TourStop[]
+  events    Event[]
+
+  @@index([deletedAt, isActive, category])
+  @@map("places")
+}

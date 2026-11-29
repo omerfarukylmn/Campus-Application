@@ -1,11 +1,12 @@
-import { formatPriceKurus } from '@kampus/shared';
 import type { LucideIcon } from 'lucide-react-native';
 import { CalendarClock, Utensils } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, PressableScale } from '@/components/ui';
 import { useTheme } from '@/theme';
-import { nextEvent, todayMenu } from './mocks';
+import type { EventSummary } from '@/features/events/api';
+import { formatEventShort } from '@/features/events/format';
+import type { TodayMenu } from '@/features/menu/use-today-menu';
 
 /** "Pazartesi, 23 Kasım" biçiminde bugünün tarihi */
 const todayLabel = () => {
@@ -57,15 +58,40 @@ function SummaryTile({ icon: Icon, corner, caption, title, onPress }: TileProps)
 
 export interface WelcomeCardProps {
   name?: string;
+  /** Sıradaki etkinlik: katıldığı ilk etkinlik, yoksa ilk yaklaşan etkinlik */
+  nextEvent?: EventSummary | null;
+  /** Bugünün menüsü (features/menu → useTodayMenu) */
+  todayMenu: TodayMenu;
   onMenuPress: () => void;
   onEventPress: () => void;
 }
 
 /** Anasayfa karşılama alanı: primaryContainer zemin, 28 köşe, display selam + iki özet kutusu */
-export function WelcomeCard({ name, onMenuPress, onEventPress }: WelcomeCardProps) {
+export function WelcomeCard({
+  name,
+  nextEvent,
+  todayMenu,
+  onMenuPress,
+  onEventPress,
+}: WelcomeCardProps) {
   const { t } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const fg = { color: colors.onPrimaryContainer };
+  const menu =
+    todayMenu.state === 'meal' && todayMenu.meal
+      ? {
+          corner: todayMenu.meal.hours,
+          caption: t('common.home.todayMenu', {
+            meal: t(todayMenu.meal.type === 'LUNCH' ? 'common.home.lunch' : 'common.home.dinner'),
+            price: todayMenu.price,
+          }),
+          title: todayMenu.dish ?? '',
+        }
+      : {
+          corner: '',
+          caption: t('menu.title'),
+          title: todayMenu.state === 'loading' ? '…' : t(`menu.home.${todayMenu.state}`),
+        };
   const greeting = name
     ? `${t('common.home.greeting')}, ${name.split(' ')[0]}`
     : t('common.home.greeting');
@@ -87,19 +113,23 @@ export function WelcomeCard({ name, onMenuPress, onEventPress }: WelcomeCardProp
       <View style={[styles.tiles, { gap: spacing.sm, marginTop: spacing.xl - 4 }]}>
         <SummaryTile
           icon={Utensils}
-          corner={todayMenu.hours}
-          caption={t('common.home.todayMenu', {
-            meal: t(`common.home.${todayMenu.meal}`),
-            price: formatPriceKurus(todayMenu.priceKurus),
-          })}
-          title={todayMenu.dish}
+          corner={menu.corner}
+          caption={menu.caption}
+          title={menu.title}
           onPress={onMenuPress}
         />
         <SummaryTile
           icon={CalendarClock}
-          corner={nextEvent.when}
-          caption={nextEvent.place}
-          title={nextEvent.title}
+          corner={
+            nextEvent
+              ? formatEventShort(nextEvent.startsAt, {
+                  today: t('common.home.today'),
+                  tomorrow: t('common.home.tomorrow'),
+                })
+              : ''
+          }
+          caption={nextEvent ? nextEvent.location : t('common.home.noEventCaption')}
+          title={nextEvent ? nextEvent.title : t('common.home.noEvent')}
           onPress={onEventPress}
         />
       </View>

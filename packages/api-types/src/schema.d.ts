@@ -74,6 +74,2333 @@ export interface paths {
         patch: operations["LinksAdminController_update"];
         trace?: never;
     };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlik, mekan, duyuru, ilan, yurt ... hepsinde arama (Türkçe harf duyarsız) */
+        get: operations["SearchController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Herkese açık duyurular: önce sabitlenenler, sonra en yeniler (bölüm duyuruları hariç) */
+        get: operations["AnnouncementsController_list"];
+        put?: never;
+        /**
+         * Personel: bölüm duyurusu yaz
+         * @description Birim ve hedef bölüm profildeki bölümden gelir (seçilmemişse 400 ANNOUNCEMENT_NO_DEPARTMENT). Duyuru yalnızca o bölümün "Bölümüm" sekmesinde görünür; bildirim o bölümün öğrencilerine gider.
+         */
+        post: operations["AnnouncementsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Personel: yazdığım bölüm duyuruları (taslaklar dahil) */
+        get: operations["AnnouncementsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Duyuru detayı */
+        get: operations["AnnouncementsController_findOne"];
+        put?: never;
+        post?: never;
+        /** Personel: kendi duyurumu yayından kaldır */
+        delete: operations["AnnouncementsController_remove"];
+        options?: never;
+        head?: never;
+        /** Personel: kendi duyurumu güncelle */
+        patch: operations["AnnouncementsController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm duyurular (taslak ve zamanlanmışlar dahil) */
+        get: operations["AnnouncementsAdminController_list"];
+        put?: never;
+        /** Duyuru ekle */
+        post: operations["AnnouncementsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Duyuruyu yayından kaldır */
+        delete: operations["AnnouncementsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Duyuruyu güncelle */
+        patch: operations["AnnouncementsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/announcement-feeds/department": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bölümüm: profildeki bölümün web sitesindeki duyurular (en yeni 50) */
+        get: operations["AnnouncementFeedsController_department"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcement-feeds/university": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Üniversite: panel duyuruları ve www.firat.edu.tr duyuruları, tarih sırasıyla */
+        get: operations["AnnouncementFeedsController_university"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcement-feeds/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Siteden okunan duyurunun ayrıntısı (metin ve ekler) */
+        get: operations["AnnouncementFeedsController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcement-feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Okunan siteler (ana site + öğrencilerin açtığı bölüm siteleri) */
+        get: operations["AnnouncementFeedsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcement-feeds/{key}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Siteyi hemen oku */
+        post: operations["AnnouncementFeedsAdminController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bildirimlerim (yeniden eskiye, sayfalı) */
+        get: operations["NotificationsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Okunmamış bildirim sayısı (anasayfadaki zil) */
+        get: operations["NotificationsController_unreadCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tümünü okundu işaretle */
+        post: operations["NotificationsController_markAllRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bildirimi okundu işaretle */
+        post: operations["NotificationsController_markRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bildirim tercihlerim */
+        get: operations["NotificationsController_settings"];
+        /** Bildirim tercihlerini kaydet (kapatılan türler) */
+        put: operations["NotificationsController_updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Telefonu push bildirimleri için kaydet */
+        post: operations["NotificationsController_registerDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Telefonun kaydını sil (çıkış yaparken) */
+        delete: operations["NotificationsController_unregisterDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Push alabilen telefon ve son 7 gün bildirim sayısı */
+        get: operations["NotificationsAdminController_stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/broadcast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bütün kullanıcılara sistem bildirimi gönder */
+        post: operations["NotificationsAdminController_broadcast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kayıt ol (@firat.edu.tr); e-postaya doğrulama kodu gider */
+        post: operations["AuthController_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-postadaki kodu doğrula ve oturum aç */
+        post: operations["AuthController_verifyEmail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Doğrulama kodunu yeniden gönder (60 saniyede bir) */
+        post: operations["AuthController_resendVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** E-posta ve şifreyle giriş */
+        post: operations["AuthController_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yenileme anahtarıyla yeni erişim anahtarı al */
+        post: operations["AuthController_refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bu cihazdaki oturumu kapat */
+        post: operations["AuthController_logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Şifre sıfırlama kodu gönder */
+        post: operations["AuthController_forgotPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/verify-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sıfırlama kodunu doğrula; yeni şifre için anahtar al */
+        post: operations["AuthController_verifyResetCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yeni şifreyi kaydet; tüm cihazlardan çıkış yapılır */
+        post: operations["AuthController_resetPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Şifreyi değiştir (giriş yapmış kullanıcı); diğer cihazlardan çıkılır */
+        post: operations["AuthController_changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcının profil sayfası (e-posta gibi kişisel bilgiler olmadan) */
+        get: operations["UsersController_profile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcılar (arama, rol ve durum filtresi) */
+        get: operations["UsersAdminController_findAll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kullanıcı ayrıntısı */
+        get: operations["UsersAdminController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rolleri değiştir */
+        put: operations["UsersAdminController_setRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hesabı askıya al (gerekçe zorunlu) */
+        post: operations["UsersAdminController_suspend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/unsuspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Askıyı kaldır */
+        post: operations["UsersAdminController_unsuspend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşlem kayıtları (onay, silme, rol değişikliği ...) */
+        get: operations["AuditLogsAdminController_findAll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bölüm listesi (kayıt ve profil formu) */
+        get: operations["ProfileController_departmentList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kendi profilim */
+        get: operations["ProfileController_me"];
+        put?: never;
+        post?: never;
+        /** Hesabımı sil (geri alınamaz) */
+        delete: operations["ProfileController_deleteAccount"];
+        options?: never;
+        head?: never;
+        /** Profilimi düzenle (ad, bölüm, sınıf, ilgi alanları, profil ve kapak fotoğrafı) */
+        patch: operations["ProfileController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm bölümler (pasifler dahil) */
+        get: operations["DepartmentsAdminController_findAll"];
+        put?: never;
+        /** Bölüm ekle */
+        post: operations["DepartmentsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/departments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Bölüm sil (öğrencisi yoksa) */
+        delete: operations["DepartmentsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Bölüm güncelle / pasife al */
+        patch: operations["DepartmentsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/media/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yükleme adresi al (sonra dosyayı uploadUrl adresine PUT ile gönder) */
+        post: operations["MediaController_createUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/upload/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yerel depo: dosyayı gönder (gövde: fotoğrafın kendisi) */
+        put: operations["MediaController_upload"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/files/{purpose}/{year}/{month}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yerel depo: fotoğrafı göster */
+        get: operations["MediaController_file"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluklar (en çok takip edilen önce) */
+        get: operations["CommunitiesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communities/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yönettiğim topluluklar */
+        get: operations["CommunitiesController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluk profili */
+        get: operations["CommunitiesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Topluluk bilgilerini düzenle (yönetici) */
+        patch: operations["CommunitiesController_updateInfo"];
+        trace?: never;
+    };
+    "/api/v1/communities/{id}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takip et */
+        post: operations["CommunitiesController_follow"];
+        /** Takibi bırak */
+        delete: operations["CommunitiesController_unfollow"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/communities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tüm topluluklar (pasifler dahil) */
+        get: operations["CommunitiesAdminController_list"];
+        put?: never;
+        /** Topluluk ekle */
+        post: operations["CommunitiesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/communities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Topluluğu kaldır */
+        delete: operations["CommunitiesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Topluluğu güncelle */
+        patch: operations["CommunitiesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/communities/{id}/managers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Topluluk yöneticilerini belirle (görev; yeni yöneticiye bildirim ve e-posta gider) */
+        put: operations["CommunitiesAdminController_setManagers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki etkinlikler (kategori, tarih aralığı, topluluk süzgeci) */
+        get: operations["EventsController_list"];
+        put?: never;
+        /** Etkinlik oluştur (taslak; submit: true ile onaya gönder) */
+        post: operations["EventsManageController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/joined": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Katıldığım etkinlikler */
+        get: operations["EventsController_joined"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topluluğumun bütün etkinlikleri (taslak, onayda, reddedilen dahil) */
+        get: operations["EventsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlik detayı */
+        get: operations["EventsController_findOne"];
+        put?: never;
+        post?: never;
+        /** Yayında olmayan etkinliği sil */
+        delete: operations["EventsManageController_remove"];
+        options?: never;
+        head?: never;
+        /** Taslak veya reddedilen etkinliği düzenle */
+        patch: operations["EventsManageController_update"];
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Etkinliğe katıl */
+        post: operations["EventsController_attend"];
+        /** Katılımı geri al */
+        delete: operations["EventsController_leave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onaya gönder */
+        post: operations["EventsManageController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yayındaki etkinliği iptal et (katılanlara bildirim gider) */
+        post: operations["EventsManageController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attendees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Katılımcı listesi */
+        get: operations["EventsManageController_attendees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{id}/attendees/{userId}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yoklama: geldi / gelmedi */
+        put: operations["EventsManageController_checkIn"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etkinlikler (status=PENDING: onay kuyruğu) */
+        get: operations["EventsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (yayına alır, takipçilere bildirim gider) */
+        post: operations["EventsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/events/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerekçeyle reddet */
+        post: operations["EventsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bir kaydın yorumları (targetType + targetId) */
+        get: operations["CommentsController_list"];
+        put?: never;
+        /** Yorum yaz (kayıt başına bir yorum) */
+        post: operations["CommentsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ortalama puan, yıldız dağılımı ve giriş yapanın kendi yorumu */
+        get: operations["CommentsController_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yorumlarım (kaldırılanlar gerekçesiyle) */
+        get: operations["CommentsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bir kullanıcının yayındaki yorumları (profil sayfası) */
+        get: operations["CommentsController_byAuthor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/replies/{replyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Kendi cevabını sil */
+        delete: operations["CommentsController_removeReply"];
+        options?: never;
+        head?: never;
+        /** Kendi cevabını düzenle */
+        patch: operations["CommentsController_updateReply"];
+        trace?: never;
+    };
+    "/api/v1/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Kendi yorumunu sil */
+        delete: operations["CommentsController_remove"];
+        options?: never;
+        head?: never;
+        /** Kendi yorumunu düzenle */
+        patch: operations["CommentsController_update"];
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/helpful": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** "Faydalı" de */
+        post: operations["CommentsController_helpful"];
+        /** "Faydalı" oyunu geri al */
+        delete: operations["CommentsController_unhelpful"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yorumun bütün cevapları (eskiden yeniye) */
+        get: operations["CommentsController_listReplies"];
+        put?: never;
+        /** Yoruma cevap yaz (yorum sahibine bildirim gider) */
+        post: operations["CommentsController_reply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bütün yorumlar (en yeni önce; durum, tür ve metin süzgeci) */
+        get: operations["CommentsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments/{id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yorumu kaldır (gerekçe yazara bildirilir) */
+        post: operations["CommentsAdminController_hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/comments/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kaldırılan yorumu yeniden yayına al */
+        post: operations["CommentsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bir yorumu veya ilanı şikayet et (kişi başına içerik başına bir kez) */
+        post: operations["ReportsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Şikayet edilen içerikler (içerik başına bir satır; varsayılan: açık) */
+        get: operations["ReportsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İçerik ve ona gelen bütün şikayetler */
+        get: operations["ReportsAdminController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İçeriği kaldır (gerekçe yazara gider; şikayet edenlere bildirim) */
+        post: operations["ReportsAdminController_hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sorun yok: açık şikayetleri kapat */
+        post: operations["ReportsAdminController_dismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{targetType}/{targetId}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kaldırılan içeriği yeniden yayına al */
+        post: operations["ReportsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Haritadaki aktif noktalar (tür ve ad süzgeci) */
+        get: operations["PlacesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mekan ayrıntısı (saatler, telefon, fotoğraflar, geçen turlar) */
+        get: operations["PlacesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Harita noktaları (pasifler dahil) */
+        get: operations["PlacesAdminController_list"];
+        put?: never;
+        /** Nokta ekle */
+        post: operations["PlacesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Noktayı sil (bir turun durağı değilse) */
+        delete: operations["PlacesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Noktayı düzenle (konum, saatler, pasife alma) */
+        patch: operations["PlacesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/tours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki turlar (önerilenler önce) */
+        get: operations["ToursController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tours/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tur ve sıralı durakları (yayında değilse yalnızca admin) */
+        get: operations["ToursController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/tours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Turlar (taslaklar dahil, duraklarıyla) */
+        get: operations["ToursAdminController_list"];
+        put?: never;
+        /** Tur ekle */
+        post: operations["ToursAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/tours/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Turu sil */
+        delete: operations["ToursAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Turu düzenle (stops verilirse duraklar baştan yazılır) */
+        patch: operations["ToursAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Haftalık menü (pazartesi–pazar), fiyatlar, yemek puanları ve menünün kaynağı */
+        get: operations["MenuController_week"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/dishes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yemek: kalori, en son ve sıradaki çıkış günü */
+        get: operations["MenuController_dish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Düzenlenecek hafta */
+        get: operations["MenuAdminController_week"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/days/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Günün menüsünü kaydet (veya kapalı işaretle) */
+        put: operations["MenuAdminController_saveDay"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/copy-week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bir haftanın menüsünü başka haftaya kopyala */
+        post: operations["MenuAdminController_copyWeek"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** CSV ile menü yükle (tarih;öğün;yemek1;yemek2;…) */
+        post: operations["MenuAdminController_importCsv"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Üniversite Evi'nden haftalık menüyü hemen çek (her gün öğle ve akşama aynı yazılır) */
+        post: operations["MenuAdminController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/dishes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yemek kataloğu */
+        get: operations["MenuAdminController_dishes"];
+        put?: never;
+        /** Yemek ekle */
+        post: operations["MenuAdminController_createDish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/menu/dishes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Yemeği katalogdan kaldır (gelecek menüde yoksa) */
+        delete: operations["MenuAdminController_removeDish"];
+        options?: never;
+        head?: never;
+        /** Yemeği düzenle */
+        patch: operations["MenuAdminController_updateDish"];
+        trace?: never;
+    };
+    "/api/v1/admin/menu/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fiyatlar ve öğün saatleri */
+        get: operations["MenuAdminController_settings"];
+        /** Fiyatları ve öğün saatlerini güncelle */
+        put: operations["MenuAdminController_updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/businesses/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmelerim (sahibi olduğum) */
+        get: operations["BusinessesController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/businesses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletme bilgileri */
+        get: operations["BusinessesController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** İşletme bilgilerini güncelle (sahibi) */
+        patch: operations["BusinessesController_update"];
+        trace?: never;
+    };
+    "/api/v1/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Geçerli kampanyalar (işletme türü süzgeci) */
+        get: operations["CampaignsController_list"];
+        put?: never;
+        /** Kampanya oluştur (submit: true ise onaya gönderir) */
+        post: operations["CampaignsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmemin bütün kampanyaları (taslak, onayda, reddedilen dahil) */
+        get: operations["CampaignsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kampanya detayı (indirim kodu yalnızca giriş yapana) */
+        get: operations["CampaignsController_findOne"];
+        put?: never;
+        post?: never;
+        /** Kampanyayı sil (yayında veya onayda değilse) */
+        delete: operations["CampaignsController_remove"];
+        options?: never;
+        head?: never;
+        /** Taslak veya reddedilen kampanyayı düzenle */
+        patch: operations["CampaignsController_update"];
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/remind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hatırlat: başlarken ve bitmesine bir gün kala bildirim gelir */
+        post: operations["CampaignsController_remind"];
+        /** Hatırlatmayı kapat */
+        delete: operations["CampaignsController_unremind"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onaya gönder */
+        post: operations["CampaignsController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yayındaki kampanyayı hemen bitir */
+        post: operations["CampaignsController_end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İşletmeler */
+        get: operations["BusinessesAdminController_list"];
+        put?: never;
+        /** İşletme ekle */
+        post: operations["BusinessesAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** İşletmeyi sil (yayında kampanyası yoksa) */
+        delete: operations["BusinessesAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** İşletmeyi düzenle (pasife alınca kampanyaları görünmez) */
+        patch: operations["BusinessesAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{id}/owners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sahipleri ata (BUSINESS rolü verilir/geri alınır) */
+        put: operations["BusinessesAdminController_setOwners"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kampanyalar (status=PENDING: onay kuyruğu, en eski önce) */
+        get: operations["CampaignsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (sahiplere ve öğrencilere bildirim gider) */
+        post: operations["CampaignsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/campaigns/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerekçeyle reddet */
+        post: operations["CampaignsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlar (tür, cinsiyet, fiyat aralığı, kaydettiklerim; kampüse yakın önce) */
+        get: operations["DormsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/managed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlarım (yetkilisi olduğum) */
+        get: operations["DormsController_managed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurt ayrıntısı (odalar, fiyatlar, KYK tarifesi, imkânlar) */
+        get: operations["DormsController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yurdu kaydet */
+        post: operations["DormsController_save"];
+        /** Kaydı kaldır */
+        delete: operations["DormsController_unsave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Güncelleme ekranı: yurdun şu anki bilgileri ve son talebin durumu (yetkili) */
+        get: operations["DormsController_manage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dorms/{id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bilgi ve fiyat güncellemesini onaya gönder (yetkili; bekleyen talebin yerine geçer) */
+        post: operations["DormsController_submitRevision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurtlar */
+        get: operations["DormsAdminController_list"];
+        put?: never;
+        /** Yurt ekle */
+        post: operations["DormsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/kyk-tariff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** KYK ücret tarifesi (girilmediyse data boş) */
+        get: operations["DormsAdminController_tariff"];
+        /** KYK ücret tarifesini güncelle (Tip 1–6) */
+        put: operations["DormsAdminController_updateTariff"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yurt */
+        get: operations["DormsAdminController_findOne"];
+        put?: never;
+        post?: never;
+        /** Yurdu sil */
+        delete: operations["DormsAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Yurdu düzenle (odalar gönderilirse tamamı yenilenir) */
+        patch: operations["DormsAdminController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/dorms/{id}/managers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Yetkilileri ata (görev; yeni yetkiliye bildirim ve e-posta gider) */
+        put: operations["DormsAdminController_setManagers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Güncelleme talepleri (status=PENDING: en eski önce) */
+        get: operations["DormRevisionsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onayla (bilgiler yurda uygulanır, yetkiliye bildirim gider) */
+        post: operations["DormRevisionsAdminController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dorm-revisions/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reddet (gerekçe yetkiliye gider) */
+        post: operations["DormRevisionsAdminController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Yayındaki ilanlar (tür, arama, kaydettiklerim; yeni önce) */
+        get: operations["ListingsController_list"];
+        put?: never;
+        /** İlan ver (hemen yayınlanır, 30 gün yayında kalır) */
+        post: operations["ListingsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlanlarım (active: yayında · closed: kapanan, süresi dolan, kaldırılan) */
+        get: operations["ListingsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlan ayrıntısı (iletişim bilgisi yalnızca giriş yapanlara; açış görüntülenmeyi artırır) */
+        get: operations["ListingsController_findOne"];
+        put?: never;
+        post?: never;
+        /** İlanı sil (sahibi) */
+        delete: operations["ListingsController_remove"];
+        options?: never;
+        head?: never;
+        /** İlanı düzenle (sahibi) */
+        patch: operations["ListingsController_update"];
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kapat: satıldı / ev arkadaşı bulundu / sahibine ulaştı (sahibi) */
+        post: operations["ListingsController_close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/republish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kapanan ya da süresi dolan ilanı 30 gün daha yayınla (sahibi) */
+        post: operations["ListingsController_republish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İlanı kaydet */
+        post: operations["ListingsController_save"];
+        /** Kaydı kaldır */
+        delete: operations["ListingsController_unsave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listings/{id}/interest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** İletişim butonuna basıldı: ilan sahibine (kişi başına bir kez) bildirim gider */
+        post: operations["ListingsController_interest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlanlar (tür, durum, arama; yeni önce) */
+        get: operations["ListingsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/listings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** İlan */
+        get: operations["ListingsAdminController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -91,6 +2418,16 @@ export interface components {
             title: string;
             /** @example https://obs.firat.edu.tr */
             url: string;
+            /**
+             * @description iPhone'da açılacak adres (boşsa url)
+             * @example https://apps.apple.com/tr/app/elaz%C4%B1%C4%9F-ula%C5%9F%C4%B1m/id1128652035
+             */
+            iosUrl: string | null;
+            /**
+             * @description Android'de açılacak adres (boşsa url)
+             * @example https://play.google.com/store/apps/details?id=com.asis.elazigulasim
+             */
+            androidUrl: string | null;
             /** @example school */
             icon?: string | null;
             /** @example 0 */
@@ -114,6 +2451,10 @@ export interface components {
             title: string;
             /** @example https://obs.firat.edu.tr */
             url: string;
+            /** @description iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir. */
+            iosUrl?: string | null;
+            /** @description Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir. */
+            androidUrl?: string | null;
             /** @example school */
             icon?: string;
             /** @example 0 */
@@ -126,12 +2467,2647 @@ export interface components {
             title?: string;
             /** @example https://obs.firat.edu.tr */
             url?: string;
+            /** @description iPhone'da açılacak adres (App Store sayfası). null gönderilirse silinir. */
+            iosUrl?: string | null;
+            /** @description Android'de açılacak adres (Google Play sayfası). null gönderilirse silinir. */
+            androidUrl?: string | null;
             /** @example school */
             icon?: string;
             /** @example 0 */
             sortOrder?: number;
             /** @default true */
             isActive: boolean;
+        };
+        /** @enum {string} */
+        SearchType: "EVENT" | "COMMUNITY" | "PLACE" | "ANNOUNCEMENT" | "LISTING" | "DORM" | "CAMPAIGN" | "TOUR" | "LINK";
+        SearchHitDto: {
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Öğrenci İşleri · 21 Kas 2026 */
+            subtitle: string;
+            /** @example /announcements/6f1c2c1e-… */
+            route: string | null;
+            /** @example null */
+            url: string | null;
+            imageUrl: string | null;
+        };
+        SearchGroupDto: {
+            type: components["schemas"]["SearchType"];
+            /**
+             * @description Bu türde toplam eşleşme
+             * @example 12
+             */
+            total: number;
+            items: components["schemas"]["SearchHitDto"][];
+        };
+        SearchResultDto: {
+            /** @example final */
+            query: string;
+            /** @description Yalnızca sonucu olan gruplar */
+            groups: components["schemas"]["SearchGroupDto"][];
+        };
+        /** @enum {string} */
+        AnnouncementCategory: "ACADEMIC" | "CAMPUS" | "DINING" | "CAREER" | "TRANSPORT";
+        AnnouncementSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+        };
+        KeyDateDto: {
+            /** @example Final sınavları */
+            label: string;
+            /** @example 5–16 Oca 2027 */
+            value: string;
+        };
+        AttachmentDto: {
+            /** @example Final_Programi_Guz_2026.pdf */
+            name: string;
+            /** @example https://www.firat.edu.tr/files/final-programi.pdf */
+            url: string;
+        };
+        AnnouncementAuthorDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Deniz Aydın */
+            fullName: string;
+        };
+        AnnouncementDepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
+        };
+        /** @enum {string} */
+        AnnouncementStatus: "DRAFT" | "SCHEDULED" | "PUBLISHED" | "EXPIRED";
+        AnnouncementAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            body: string;
+            keyDates: components["schemas"]["KeyDateDto"][];
+            attachments: components["schemas"]["AttachmentDto"][];
+            /** Format: date-time */
+            expiresAt: string | null;
+            /** @description Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş */
+            author: components["schemas"]["AnnouncementAuthorDto"] | null;
+            /** @description Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür */
+            department: components["schemas"]["AnnouncementDepartmentDto"] | null;
+            status: components["schemas"]["AnnouncementStatus"];
+            /** @description Yayına girince bildirim gönderilir: bölüm duyurusunda o bölümün öğrencilerine, değilse herkese */
+            notify: boolean;
+            /** Format: date-time */
+            notifiedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AnnouncementDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Final sınavları 5–16 Oca 2027 tarihleri arasında yapılacak. */
+            excerpt: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            isPinned: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            body: string;
+            keyDates: components["schemas"]["KeyDateDto"][];
+            attachments: components["schemas"]["AttachmentDto"][];
+            /** Format: date-time */
+            expiresAt: string | null;
+            /** @description Duyuruyu yazan personel; yöneticinin panelden yazdıklarında boş */
+            author: components["schemas"]["AnnouncementAuthorDto"] | null;
+            /** @description Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür */
+            department: components["schemas"]["AnnouncementDepartmentDto"] | null;
+        };
+        KeyDateInput: {
+            /** @example Final sınavları */
+            label: string;
+            /** @example 5–16 Oca 2027 */
+            value: string;
+        };
+        AttachmentInput: {
+            /** @example Final_Programi.pdf */
+            name: string;
+            /** @example https://www.firat.edu.tr/files/final-programi.pdf */
+            url: string;
+        };
+        CreateStaffAnnouncementDto: {
+            title: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bölümün öğrencilerine bildirim gönder
+             * @default false
+             */
+            notify: boolean;
+        };
+        UpdateStaffAnnouncementDto: {
+            title?: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body?: string;
+            category?: components["schemas"]["AnnouncementCategory"];
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bölümün öğrencilerine bildirim gönder
+             * @default false
+             */
+            notify: boolean;
+        };
+        CreateAnnouncementDto: {
+            title: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body: string;
+            category: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit: string;
+            /** @default false */
+            isPinned: boolean;
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)
+             * @default false
+             */
+            notify: boolean;
+        };
+        UpdateAnnouncementDto: {
+            title?: string;
+            /** @description Paragrafları boş satırla ayırın */
+            body?: string;
+            category?: components["schemas"]["AnnouncementCategory"];
+            /** @example Öğrenci İşleri */
+            unit?: string;
+            /** @default false */
+            isPinned: boolean;
+            /**
+             * Format: date-time
+             * @description Boş: taslak. Şimdi veya geçmiş: hemen yayında. Gelecek: o anda yayına girer.
+             */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            keyDates?: components["schemas"]["KeyDateInput"][];
+            attachments?: components["schemas"]["AttachmentInput"][];
+            /**
+             * @description Yayına girince bildirim gönder: herkese (bölüm duyurusunda yalnızca o bölümün öğrencilerine)
+             * @default false
+             */
+            notify: boolean;
+        };
+        /**
+         * @description OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil
+         * @enum {string}
+         */
+        DepartmentFeedState: "OK" | "NO_DEPARTMENT" | "NO_WEBSITE";
+        FeedDepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
+            /** @example Mühendislik Fakültesi */
+            faculty: string;
+            /** @example https://bilgisayarmf.firat.edu.tr */
+            websiteUrl: string | null;
+        };
+        /** @enum {string} */
+        AnnouncementFeedKind: "DEPARTMENT" | "UNIVERSITY";
+        WebAnnouncementDto: {
+            /** Format: uuid */
+            id: string;
+            source: components["schemas"]["AnnouncementFeedKind"];
+            /**
+             * @description Duyurunun okunduğu site
+             * @example bilgisayarmf.firat.edu.tr
+             */
+            sourceHost: string;
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-detail/53881 */
+            url: string;
+            /** @example Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine */
+            title: string;
+            /** @example Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim… */
+            summary: string;
+            imageUrl: string | null;
+            /**
+             * Format: date-time
+             * @description Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)
+             */
+            publishedAt: string;
+        };
+        DepartmentFeedDto: {
+            /** @description OK: liste hazır · NO_DEPARTMENT: profilde bölüm seçilmemiş · NO_WEBSITE: bölümün sitesi tanımlı değil */
+            state: components["schemas"]["DepartmentFeedState"];
+            department: components["schemas"]["FeedDepartmentDto"] | null;
+            /**
+             * Format: date-time
+             * @description Siteden en son başarıyla okunduğu an
+             */
+            syncedAt: string | null;
+            /** @description Son okuma denemesi başarısız oldu (liste eski olabilir) */
+            failing: boolean;
+            /** @description En yeni 50 duyuru */
+            items: components["schemas"]["WebAnnouncementDto"][];
+            /** @description Bölümün personelinin uygulamadan yazdığı duyurular (en yeni 20); site tanımlı olmasa da dolar */
+            announcements: components["schemas"]["AnnouncementSummaryDto"][];
+        };
+        /** @enum {string} */
+        UniversityFeedItemKind: "APP" | "WEB";
+        UniversityFeedItemDto: {
+            kind: components["schemas"]["UniversityFeedItemKind"];
+            /** @description kind = APP ise */
+            announcement: components["schemas"]["AnnouncementSummaryDto"] | null;
+            /** @description kind = WEB ise */
+            web: components["schemas"]["WebAnnouncementDto"] | null;
+        };
+        WebAnnouncementDetailDto: {
+            /** Format: uuid */
+            id: string;
+            source: components["schemas"]["AnnouncementFeedKind"];
+            /**
+             * @description Duyurunun okunduğu site
+             * @example bilgisayarmf.firat.edu.tr
+             */
+            sourceHost: string;
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-detail/53881 */
+            url: string;
+            /** @example Yaz Dönemi Staj Yapan Öğrencilerin Dikkatine */
+            title: string;
+            /** @example Staj defterlerini en geç 16 Ekim 2026 Cuma günü teslim… */
+            summary: string;
+            imageUrl: string | null;
+            /**
+             * Format: date-time
+             * @description Sitedeki tarih; saat yazmıyorsa o günün 12:00’si (İstanbul)
+             */
+            publishedAt: string;
+            /** @description Düz metin (paragraflar boş satırla ayrılır). null: site şu an okunamadı, tamamı sitede */
+            body: string | null;
+            /** @description Ekler ve bağlantılar */
+            attachments: components["schemas"]["AttachmentDto"][];
+        };
+        AnnouncementFeedAdminDto: {
+            /** @example bilgisayarmf.firat.edu.tr */
+            key: string;
+            kind: components["schemas"]["AnnouncementFeedKind"];
+            /** @example https://bilgisayarmf.firat.edu.tr/announcements-all */
+            url: string;
+            /** @description Bu siteyi kullanan bölümler */
+            departments: string[];
+            /** @example 24 */
+            itemCount: number;
+            /** Format: date-time */
+            lastSyncedAt: string | null;
+            /** Format: date-time */
+            lastSuccessAt: string | null;
+            lastError: string | null;
+            /** Format: date-time */
+            lastRequestedAt: string | null;
+        };
+        /** @enum {string} */
+        NotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "SYSTEM";
+        NotificationDto: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["NotificationType"];
+            /** @example Güz dönemi final sınav programı açıklandı */
+            title: string;
+            /** @example Öğrenci İşleri · Final sınavları 5–16 Ocak tarihleri arasında. */
+            body: string;
+            /**
+             * @description Dokununca açılacak uygulama içi yol
+             * @example /announcements/6f1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11
+             */
+            route: string | null;
+            /** Format: date-time */
+            readAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UnreadCountDto: {
+            /** @example 3 */
+            count: number;
+        };
+        /** @enum {string} */
+        ConfigurableNotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT";
+        NotificationSettingsDto: {
+            /**
+             * @example [
+             *       "CAMPAIGN"
+             *     ]
+             */
+            disabledTypes: components["schemas"]["ConfigurableNotificationType"][];
+        };
+        RegisterDeviceDto: {
+            /** @example ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx] */
+            token: string;
+            /** @enum {string} */
+            platform: "ios" | "android";
+        };
+        NotificationStatsDto: {
+            /**
+             * @description Push alabilen telefon sayısı
+             * @example 860
+             */
+            devices: number;
+            /**
+             * @description En az bir telefonu kayıtlı kullanıcı
+             * @example 812
+             */
+            usersWithDevices: number;
+            /**
+             * @description Son 7 günde oluşturulan bildirim
+             * @example 15400
+             */
+            sentLast7Days: number;
+        };
+        BroadcastResultDto: {
+            /**
+             * @description Bildirimin gittiği kullanıcı sayısı
+             * @example 1240
+             */
+            recipients: number;
+        };
+        BroadcastDto: {
+            /** @example Kampüs Cepte güncellendi */
+            title: string;
+            /** @example Yeni sürümde yemekhane menüsü ve harita eklendi. */
+            body: string;
+            /**
+             * @description Dokununca açılacak ekran
+             * @example /announcements
+             */
+            route?: string;
+        };
+        CodeSentDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** Format: date-time */
+            resendAvailableAt: string;
+        };
+        RegisterDto: {
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /**
+             * @description Yalnızca @firat.edu.tr. Numaralı adres (öğrenci no) öğrenci, isimli adres (ad.soyad) personel hesabı açar.
+             * @example 220260007@firat.edu.tr
+             */
+            email: string;
+            /**
+             * @description En az 8 karakter, bir harf ve bir rakam
+             * @example kampus2026
+             */
+            password: string;
+            /**
+             * Format: uuid
+             * @description GET /profile/departments listesinden
+             */
+            departmentId?: string;
+            /**
+             * @description Yalnızca öğrencide; personel hesabında yok sayılır
+             * @example YEAR_3
+             * @enum {string}
+             */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD";
+            /** @description KVKK aydınlatma metni onayı; true olmalı */
+            kvkkAccepted: boolean;
+        };
+        /** @enum {string} */
+        Role: "STUDENT" | "MODERATOR" | "ADMIN" | "STAFF";
+        SessionUserDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+        };
+        SessionDto: {
+            /** @description 15 dakika geçerli; Authorization: Bearer <accessToken> */
+            accessToken: string;
+            /** @description 30 gün geçerli; her kullanımda yenisi verilir */
+            refreshToken: string;
+            user: components["schemas"]["SessionUserDto"];
+        };
+        VerifyCodeDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /**
+             * @description 6 haneli kod
+             * @example 481903
+             */
+            code: string;
+        };
+        EmailDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+        };
+        LoginDto: {
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example kampus2026 */
+            password: string;
+        };
+        TokensDto: {
+            /** @description 15 dakika geçerli; Authorization: Bearer <accessToken> */
+            accessToken: string;
+            /** @description 30 gün geçerli; her kullanımda yenisi verilir */
+            refreshToken: string;
+        };
+        RefreshTokenDto: {
+            refreshToken: string;
+        };
+        ResetTokenDto: {
+            /** @description 10 dakika geçerli, tek kullanımlık */
+            resetToken: string;
+        };
+        ResetPasswordDto: {
+            /** @description POST /auth/password/verify-code yanıtındaki resetToken */
+            resetToken: string;
+            /** @example yeniSifre2026 */
+            newPassword: string;
+        };
+        ChangePasswordDto: {
+            currentPassword: string;
+            /** @example yeniSifre2026 */
+            newPassword: string;
+        };
+        PublicDutiesDto: {
+            /** @example 1 */
+            communities: number;
+            /** @example 0 */
+            businesses: number;
+            /** @example 0 */
+            dorms: number;
+        };
+        PublicProfileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /** @description Öğrenci dışındaki roller (rozet olarak gösterilir) */
+            roles: components["schemas"]["Role"][];
+            duties: components["schemas"]["PublicDutiesDto"];
+            /** @example Bilgisayar Mühendisliği */
+            departmentName?: string | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            avatarUrl?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            memberSince: string;
+            /**
+             * @description Yayındaki yorum sayısı
+             * @example 12
+             */
+            commentCount: number;
+            /** @description İzleyenin kendi profili mi */
+            mine: boolean;
+        };
+        UserAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+            /**
+             * @example [
+             *       "IEEE Fırat · topluluk yöneticisi"
+             *     ]
+             */
+            duties: string[];
+            isEmailVerified: boolean;
+            /** @description Profil fotoğrafı */
+            avatarUrl?: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName?: string | null;
+            /** @example YEAR_3 */
+            classYear?: string | null;
+            /** Format: date-time */
+            suspendedAt?: string | null;
+            suspendReason?: string | null;
+            /** Format: date-time */
+            lastLoginAt?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SetRolesDto: {
+            /**
+             * @example [
+             *       "STUDENT"
+             *     ]
+             */
+            roles: components["schemas"]["Role"][];
+        };
+        SuspendUserDto: {
+            /** @example Topluluk kurallarını tekrar tekrar ihlal */
+            reason: string;
+        };
+        AuditActorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        AuditLogDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example roles.update */
+            action: string;
+            /** @example USER */
+            targetType: string;
+            targetId: string;
+            meta?: Record<string, never> | null;
+            actor?: components["schemas"]["AuditActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        DepartmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Bilgisayar Mühendisliği */
+            name: string;
+            /** @example Mühendislik Fakültesi */
+            faculty: string;
+            /**
+             * @description Bölüm web sitesi; bölüm duyuruları buradan okunur
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl: string | null;
+            /** @example 0 */
+            sortOrder: number;
+            isActive: boolean;
+        };
+        UserDutiesDto: {
+            /** @example 1 */
+            communities: number;
+            /** @example 0 */
+            businesses: number;
+            /** @example 0 */
+            dorms: number;
+        };
+        ProfileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            roles: components["schemas"]["Role"][];
+            duties: components["schemas"]["UserDutiesDto"];
+            department?: components["schemas"]["DepartmentDto"] | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            avatarUrl?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            memberSince: string;
+            /** Format: date-time */
+            passwordChangedAt?: string | null;
+        };
+        UpdateProfileDto: {
+            /** @example Ayşe Yılmaz */
+            fullName?: string;
+            /**
+             * Format: uuid
+             * @description null: bölümü kaldır
+             */
+            departmentId?: string | null;
+            /** @enum {string|null} */
+            classYear?: "PREP" | "YEAR_1" | "YEAR_2" | "YEAR_3" | "YEAR_4" | "YEAR_5" | "YEAR_6" | "MASTERS" | "PHD" | null;
+            interests?: ("SOFTWARE" | "PHOTOGRAPHY" | "HIKING" | "CHESS" | "MUSIC" | "THEATRE" | "BASKETBALL" | "FOOTBALL" | "ENTREPRENEURSHIP" | "BOOK_CLUB" | "VOLUNTEERING" | "GAMING")[];
+            /** @description Profil fotoğrafı: POST /media/uploads (purpose AVATAR) ile yüklenen adres; null kaldırır */
+            avatarUrl?: string | null;
+            /** @description Kapak fotoğrafı: purpose COVER ile yüklenen adres; null kaldırır */
+            coverUrl?: string | null;
+        };
+        DeleteAccountDto: {
+            /** @description "Anladım, hesabımı silmek istiyorum" onayı; true olmalı */
+            confirm: boolean;
+        };
+        CreateDepartmentDto: {
+            /** @example Yazılım Mühendisliği */
+            name: string;
+            /** @example Teknoloji Fakültesi */
+            faculty: string;
+            /**
+             * @description Boş (null) gönderilirse silinir
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl?: string | null;
+            /** @example 0 */
+            sortOrder?: number;
+            isActive?: boolean;
+        };
+        UpdateDepartmentDto: {
+            /** @example Yazılım Mühendisliği */
+            name?: string;
+            /** @example Teknoloji Fakültesi */
+            faculty?: string;
+            /**
+             * @description Boş (null) gönderilirse silinir
+             * @example https://bilgisayarmf.firat.edu.tr
+             */
+            websiteUrl?: string | null;
+            /** @example 0 */
+            sortOrder?: number;
+            isActive?: boolean;
+        };
+        MediaUploadTargetDto: {
+            /** @example listing/2026/10/5a1c2c1e-2f6a-4b6e-9d0a-3f7a1f2b8c11.jpg */
+            key: string;
+            /** @description Dosyanın gönderileceği adres (15 dk geçerli) */
+            uploadUrl: string;
+            /** @enum {string} */
+            method: "PUT";
+            /**
+             * @example {
+             *       "content-type": "image/jpeg"
+             *     }
+             */
+            headers: {
+                [key: string]: string;
+            };
+            /** @description Yükleme bitince fotoğrafın adresi; kayda bu yazılır */
+            fileUrl: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        /** @enum {string} */
+        MediaPurpose: "LISTING" | "EVENT" | "AVATAR" | "COVER";
+        /** @enum {string} */
+        MediaContentType: "image/jpeg" | "image/png" | "image/webp";
+        CreateMediaUploadDto: {
+            purpose: components["schemas"]["MediaPurpose"];
+            contentType: components["schemas"]["MediaContentType"];
+            /**
+             * @description Dosya boyutu (bayt), en fazla 10 MB
+             * @example 1250000
+             */
+            size: number;
+        };
+        /** @enum {string} */
+        CommunityCategory: "TECHNOLOGY" | "ARTS" | "SPORTS" | "NATURE" | "CULTURE" | "ACADEMIC" | "SOCIAL" | "GAMES";
+        CommunitySummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            logoUrl: string | null;
+            /** @example 640 */
+            followerCount: number;
+            /** @description Giriş yapan kullanıcı takip ediyor mu */
+            following: boolean;
+            /** @description Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin) */
+            canManage: boolean;
+        };
+        CommunityDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            logoUrl: string | null;
+            /** @example 640 */
+            followerCount: number;
+            /** @description Giriş yapan kullanıcı takip ediyor mu */
+            following: boolean;
+            /** @description Giriş yapan kullanıcı bu topluluğu yönetebilir mi (yönetici veya admin) */
+            canManage: boolean;
+            description: string;
+            /** @example 2009 */
+            foundedYear: number | null;
+            /** @example ieeefirat */
+            instagram: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail: string | null;
+            /** @example 2 */
+            upcomingEventCount: number;
+            /** @example 18 */
+            pastEventCount: number;
+        };
+        UpdateCommunityInfoDto: {
+            description?: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+        };
+        FollowDto: {
+            following: boolean;
+            /** @example 641 */
+            followerCount: number;
+        };
+        CommunityManagerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        CommunityAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            description: string;
+            foundedYear: number | null;
+            logoUrl: string | null;
+            instagram: string | null;
+            contactEmail: string | null;
+            isActive: boolean;
+            followerCount: number;
+            eventCount: number;
+            managers: components["schemas"]["CommunityManagerDto"][];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateCommunityDto: {
+            /** @example IEEE Fırat */
+            name: string;
+            category: components["schemas"]["CommunityCategory"];
+            description: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+            /** @example 2009 */
+            foundedYear?: number | null;
+            logoUrl?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdateCommunityDto: {
+            /** @example IEEE Fırat */
+            name?: string;
+            category?: components["schemas"]["CommunityCategory"];
+            description?: string;
+            /** @example ieeefirat */
+            instagram?: string | null;
+            /** @example ieee@firat.edu.tr */
+            contactEmail?: string | null;
+            /** @example 2009 */
+            foundedYear?: number | null;
+            logoUrl?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        SetCommunityManagersDto: {
+            userIds: string[];
+        };
+        /** @enum {string} */
+        EventCategory: "CONCERT" | "TALK" | "SPORTS" | "TRIP" | "WORKSHOP" | "THEATER" | "SOCIAL" | "OTHER";
+        /** @enum {string} */
+        ApprovalStatus: "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
+        EventCommunityDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example IEEE Fırat */
+            name: string;
+            logoUrl: string | null;
+        };
+        EventSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+        };
+        ManagedEventDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+        };
+        EventPlaceDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Mühendislik Fakültesi */
+            name: string;
+            /** @example 38.6748 */
+            lat: number;
+            /** @example 39.2225 */
+            lng: number;
+        };
+        EventDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            description: string;
+            /** @description Seçilmediyse boş */
+            place: components["schemas"]["EventPlaceDto"] | null;
+            community: components["schemas"]["CommunitySummaryDto"];
+            cancelReason: string | null;
+            /** @description Giriş yapan kullanıcı bu etkinliği yönetebilir mi */
+            canManage: boolean;
+            /** @description Yalnızca yöneticiye döner */
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+        };
+        AttendanceDto: {
+            attending: boolean;
+            /** @example 187 */
+            attendeeCount: number;
+        };
+        CreateEventDto: {
+            /**
+             * Format: uuid
+             * @description Etkinliği açan topluluk
+             */
+            communityId: string;
+            /** @example Arduino Atölyesi */
+            title: string;
+            description: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta (GET /places); seçilirse "Haritada göster" ve "Yol tarifi" çalışır
+             */
+            placeId?: string | null;
+            capacity?: number | null;
+            /** @description Kuruş; boş veya 0 ücretsiz */
+            priceKurus?: number | null;
+            /** @description POST /media/uploads (purpose: EVENT) ile yüklenen kapak fotoğrafının fileUrl adresi */
+            coverUrl?: string | null;
+            /** @description true: kaydedip onaya gönder; boş: taslak */
+            submit?: boolean;
+        };
+        UpdateEventDto: {
+            /** @example Arduino Atölyesi */
+            title?: string;
+            description?: string;
+            category?: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location?: string;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta (GET /places); seçilirse "Haritada göster" ve "Yol tarifi" çalışır
+             */
+            placeId?: string | null;
+            capacity?: number | null;
+            /** @description Kuruş; boş veya 0 ücretsiz */
+            priceKurus?: number | null;
+            /** @description POST /media/uploads (purpose: EVENT) ile yüklenen kapak fotoğrafının fileUrl adresi */
+            coverUrl?: string | null;
+            /** @description true: kaydedip onaya gönder; boş: taslak */
+            submit?: boolean;
+        };
+        ReasonDto: {
+            /** @example Salon rezervasyon belgesi eksik. */
+            reason: string;
+        };
+        AttendeeDto: {
+            /** Format: uuid */
+            userId: string;
+            /** @example Zeynep Kara */
+            fullName: string;
+            /** @description Profil fotoğrafı */
+            avatarUrl: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName: string | null;
+            /** @example YEAR_2 */
+            classYear: string | null;
+            /** @description Yoklamada geldi olarak işaretlendi */
+            checkedIn: boolean;
+            /** Format: date-time */
+            joinedAt: string;
+        };
+        CheckInDto: {
+            checkedIn: boolean;
+        };
+        EventCreatorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        EventAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            category: components["schemas"]["EventCategory"];
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example Mühendislik Fak. Amfi 2 */
+            location: string;
+            coverUrl: string | null;
+            /**
+             * @description Boşsa kontenjan yok
+             * @example 250
+             */
+            capacity: number | null;
+            /** @description Kuruş; boşsa ücretsiz */
+            priceKurus: number | null;
+            /** @example 186 */
+            attendeeCount: number;
+            /** @description Giriş yapan kullanıcı katılıyor mu */
+            attending: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** Format: date-time */
+            cancelledAt: string | null;
+            community: components["schemas"]["EventCommunityDto"];
+            description: string;
+            createdBy: components["schemas"]["EventCreatorDto"] | null;
+            rejectReason: string | null;
+            cancelReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+        };
+        /** @enum {string} */
+        CommentTargetType: "MEAL" | "EVENT" | "PLACE" | "DORM" | "BUSINESS" | "TOUR";
+        CommentAuthorDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Zeynep Kara */
+            fullName: string;
+            avatarUrl: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            departmentName: string | null;
+        };
+        CommentReplyDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            commentId: string;
+            /** @example Teşekkürler, bir sonraki etkinlikte salonu büyüteceğiz. */
+            body: string;
+            /** @description İzleyenin kendi cevabı mı */
+            mine: boolean;
+            /** @description Yazan, yorumun yapıldığı kaydın sahibi mi (etkinliği düzenleyen, işletme sahibi) */
+            official: boolean;
+            edited: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+        };
+        CommentDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            rating: number | null;
+            /** @example Amfi 2 çabuk doluyor, erken gelmenizi öneririm. */
+            body: string;
+            /**
+             * @example [
+             *       "CONTENT",
+             *       "SPEAKERS"
+             *     ]
+             */
+            tags: string[];
+            /** @example 12 */
+            helpfulCount: number;
+            /** @description İzleyen "faydalı" dedi mi */
+            helpful: boolean;
+            /** @description İzleyenin kendi yorumu mu */
+            mine: boolean;
+            edited: boolean;
+            /** @description Moderatör kaldırdı (yalnızca yazar görür) */
+            hidden: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+            /**
+             * @description Yayındaki cevap sayısı
+             * @example 2
+             */
+            replyCount: number;
+            /** @description Eskiden yeniye ilk cevaplar (en fazla 20); fazlası GET /comments/:id/replies */
+            replies: components["schemas"]["CommentReplyDto"][];
+        };
+        /** @enum {string} */
+        CommentSort: "new" | "helpful" | "high" | "low";
+        CommentSummaryDto: {
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            /**
+             * @description Puan yoksa boş
+             * @example 4.4
+             */
+            average: number | null;
+            /**
+             * @description Puan veren yorum sayısı
+             * @example 92
+             */
+            ratingCount: number;
+            /**
+             * @description Yayındaki bütün yorumlar
+             * @example 96
+             */
+            commentCount: number;
+            /**
+             * @description 5, 4, 3, 2, 1 yıldız sırasıyla yorum sayıları
+             * @example [
+             *       58,
+             *       24,
+             *       10,
+             *       5,
+             *       3
+             *     ]
+             */
+            distribution: number[];
+            /** @description Giriş yapanın bu kayda yorumu */
+            myComment: components["schemas"]["CommentDto"] | null;
+        };
+        CommentTargetDto: {
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            /** @example /events/3f1c… */
+            route: string;
+        };
+        MyCommentDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            rating: number | null;
+            /** @example Amfi 2 çabuk doluyor, erken gelmenizi öneririm. */
+            body: string;
+            /**
+             * @example [
+             *       "CONTENT",
+             *       "SPEAKERS"
+             *     ]
+             */
+            tags: string[];
+            /** @example 12 */
+            helpfulCount: number;
+            /** @description İzleyen "faydalı" dedi mi */
+            helpful: boolean;
+            /** @description İzleyenin kendi yorumu mu */
+            mine: boolean;
+            edited: boolean;
+            /** @description Moderatör kaldırdı (yalnızca yazar görür) */
+            hidden: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            author: components["schemas"]["CommentAuthorDto"];
+            /**
+             * @description Yayındaki cevap sayısı
+             * @example 2
+             */
+            replyCount: number;
+            /** @description Eskiden yeniye ilk cevaplar (en fazla 20); fazlası GET /comments/:id/replies */
+            replies: components["schemas"]["CommentReplyDto"][];
+            /** @description Kayıt yayından kalktıysa boş */
+            target: components["schemas"]["CommentTargetDto"] | null;
+            hiddenReason: string | null;
+        };
+        ReplyInputDto: {
+            body: string;
+        };
+        CreateCommentDto: {
+            /** @description Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik) */
+            rating?: number | null;
+            /** @description Puan verilmediyse zorunlu */
+            body?: string;
+            /** @description packages/shared → COMMENT_TAGS[targetType] içinden */
+            tags?: string[];
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+        };
+        UpdateCommentDto: {
+            /** @description Etkinlik dışında zorunlu. Düzenlerken null: puanı kaldır (yalnızca etkinlik) */
+            rating?: number | null;
+            /** @description Puan verilmediyse zorunlu */
+            body?: string;
+            /** @description packages/shared → COMMENT_TAGS[targetType] içinden */
+            tags?: string[];
+        };
+        HelpfulDto: {
+            helpful: boolean;
+            /** @example 13 */
+            helpfulCount: number;
+        };
+        CommentAdminAuthorDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        CommentAdminDto: {
+            /** Format: uuid */
+            id: string;
+            targetType: components["schemas"]["CommentTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            target: components["schemas"]["CommentTargetDto"] | null;
+            rating: number | null;
+            body: string;
+            tags: string[];
+            helpfulCount: number;
+            author: components["schemas"]["CommentAdminAuthorDto"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            editedAt: string | null;
+            /** Format: date-time */
+            hiddenAt: string | null;
+            hiddenReason: string | null;
+            /** @description Şikayet eşiğiyle kendiliğinden gizlendi */
+            autoHidden: boolean;
+            /** @description İnceleme bekleyen şikayet sayısı */
+            openReportCount: number;
+        };
+        HideTargetDto: {
+            reason: string;
+        };
+        ReportReceiptDto: {
+            /** @description Bu içeriği daha önce şikayet etmiştin; yeni kayıt açılmadı */
+            alreadyReported: boolean;
+        };
+        /** @enum {string} */
+        ReportTargetType: "COMMENT" | "REPLY" | "LISTING";
+        /** @enum {string} */
+        ReportReason: "INSULT" | "SPAM" | "MISINFORMATION" | "PERSONAL_INFO" | "OTHER";
+        CreateReportDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            reason: components["schemas"]["ReportReason"];
+            /** @description "Diğer" seçildiyse en az 10 karakter */
+            note?: string;
+        };
+        /** @enum {string} */
+        ReportStatus: "OPEN" | "ACTIONED" | "DISMISSED";
+        ReasonCountDto: {
+            reason: components["schemas"]["ReportReason"];
+            count: number;
+        };
+        /** @enum {string} */
+        ReportTargetState: "VISIBLE" | "HIDDEN" | "DELETED";
+        ReportPreviewDto: {
+            /** @example Yapay Zekâ ve Kariyer Söyleşisi */
+            title: string;
+            body: string;
+            rating: number | null;
+            /** Format: uuid */
+            authorId: string | null;
+            authorName: string | null;
+            /** @example /events/3f1c… */
+            route: string | null;
+            state: components["schemas"]["ReportTargetState"];
+            /** @description Şikayet eşiğini geçip kendiliğinden gizlendi */
+            autoHidden: boolean;
+            hiddenReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ReportGroupDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            status: components["schemas"]["ReportStatus"];
+            /** @description Bu durumdaki şikayet sayısı */
+            reportCount: number;
+            reasons: components["schemas"]["ReasonCountDto"][];
+            /** Format: date-time */
+            firstReportedAt: string;
+            /** Format: date-time */
+            lastReportedAt: string;
+            preview: components["schemas"]["ReportPreviewDto"] | null;
+        };
+        ReportItemDto: {
+            /** Format: uuid */
+            id: string;
+            reason: components["schemas"]["ReportReason"];
+            note: string | null;
+            status: components["schemas"]["ReportStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            resolution: string | null;
+        };
+        ReportDetailDto: {
+            targetType: components["schemas"]["ReportTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            preview: components["schemas"]["ReportPreviewDto"] | null;
+            /** @description İnceleme bekleyen şikayet sayısı */
+            openCount: number;
+            reports: components["schemas"]["ReportItemDto"][];
+        };
+        DismissReportsDto: {
+            /** @description Moderatörün notu */
+            note?: string;
+        };
+        /** @enum {string} */
+        PlaceCategory: "FACULTY" | "LIBRARY" | "FOOD" | "TRANSIT" | "ATM" | "HEALTH" | "SPORTS" | "DORM" | "OTHER";
+        PlaceSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Merkez Yemekhane */
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            /** @example Rektörlüğün arkası */
+            locationHint: string | null;
+        };
+        PlaceTourDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+        };
+        PlaceDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Merkez Yemekhane */
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            /** @example Rektörlüğün arkası */
+            locationHint: string | null;
+            description: string;
+            /** @example 11:30–14:00, 16:30–19:00 · Hafta içi */
+            openingHours: string | null;
+            /** @example (0424) 237 00 00 */
+            phone: string | null;
+            photos: string[];
+            /** @description Bu mekandan geçen yayındaki turlar */
+            tours: components["schemas"]["PlaceTourDto"][];
+        };
+        PlaceAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            lat: number;
+            lng: number;
+            locationHint: string | null;
+            description: string;
+            openingHours: string | null;
+            phone: string | null;
+            photos: string[];
+            isActive: boolean;
+            /** @description Kaç turda durak */
+            tourCount: number;
+            updatedAt: string;
+        };
+        CreatePlaceDto: {
+            name: string;
+            category: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat: number;
+            /** @example 39.1981 */
+            lng: number;
+            description?: string;
+            locationHint?: string | null;
+            openingHours?: string | null;
+            /** @example (0424) 237 00 00 */
+            phone?: string | null;
+            photos?: string[];
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdatePlaceDto: {
+            name?: string;
+            category?: components["schemas"]["PlaceCategory"];
+            /** @example 38.6772 */
+            lat?: number;
+            /** @example 39.1981 */
+            lng?: number;
+            description?: string;
+            locationHint?: string | null;
+            openingHours?: string | null;
+            /** @example (0424) 237 00 00 */
+            phone?: string | null;
+            photos?: string[];
+            /** @default true */
+            isActive: boolean;
+        };
+        TourSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+            /** @example Yeni gelenler için olmazsa olmazlar */
+            summary: string;
+            coverUrl: string | null;
+            /** @description "Önerilen" rozeti */
+            isFeatured: boolean;
+            /** @example 6 */
+            stopCount: number;
+            /**
+             * @description Duraklar arası kuş uçuşu toplam (metre)
+             * @example 2100
+             */
+            distanceMeters: number;
+            /**
+             * @description Girilen süre; yoksa yürüme + durak başına birkaç dakika
+             * @example 35
+             */
+            durationMinutes: number;
+        };
+        TourStopDto: {
+            /** @example 1 */
+            position: number;
+            /** @example Öğrenci İşleri zemin katta, sağ koridorda. */
+            note: string;
+            place: components["schemas"]["PlaceSummaryDto"];
+        };
+        TourDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example İlk gün turu */
+            title: string;
+            /** @example Yeni gelenler için olmazsa olmazlar */
+            summary: string;
+            coverUrl: string | null;
+            /** @description "Önerilen" rozeti */
+            isFeatured: boolean;
+            /** @example 6 */
+            stopCount: number;
+            /**
+             * @description Duraklar arası kuş uçuşu toplam (metre)
+             * @example 2100
+             */
+            distanceMeters: number;
+            /**
+             * @description Girilen süre; yoksa yürüme + durak başına birkaç dakika
+             * @example 35
+             */
+            durationMinutes: number;
+            description: string;
+            stops: components["schemas"]["TourStopDto"][];
+        };
+        TourAdminStopDto: {
+            position: number;
+            note: string;
+            place: components["schemas"]["PlaceSummaryDto"];
+            /** @description Mekan pasife alındıysa uygulamada bu durak atlanır */
+            placeActive: boolean;
+        };
+        TourAdminDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            summary: string;
+            description: string;
+            coverUrl: string | null;
+            /** @description Elle girilen süre */
+            durationMinutes: number | null;
+            /** @description Uygulamada görünen süre (girilen ya da hesaplanan) */
+            effectiveMinutes: number;
+            distanceMeters: number;
+            isFeatured: boolean;
+            isPublished: boolean;
+            sortOrder: number;
+            stops: components["schemas"]["TourAdminStopDto"][];
+            updatedAt: string;
+        };
+        TourStopInputDto: {
+            /**
+             * Format: uuid
+             * @description Harita noktası
+             */
+            placeId: string;
+            note?: string;
+        };
+        CreateTourDto: {
+            title: string;
+            summary?: string;
+            description?: string;
+            coverUrl?: string | null;
+            /** @description Boşsa hesaplanır */
+            durationMinutes?: number | null;
+            /** @default false */
+            isFeatured: boolean;
+            /**
+             * @description Yayımlamak için en az 2 aktif durak
+             * @default false
+             */
+            isPublished: boolean;
+            /** @default 0 */
+            sortOrder: number;
+            /** @description Sırayla duraklar; verilirse eskilerin yerine geçer */
+            stops?: components["schemas"]["TourStopInputDto"][];
+        };
+        UpdateTourDto: {
+            title?: string;
+            summary?: string;
+            description?: string;
+            coverUrl?: string | null;
+            /** @description Boşsa hesaplanır */
+            durationMinutes?: number | null;
+            /** @default false */
+            isFeatured: boolean;
+            /**
+             * @description Yayımlamak için en az 2 aktif durak
+             * @default false
+             */
+            isPublished: boolean;
+            /** @default 0 */
+            sortOrder: number;
+            /** @description Sırayla duraklar; verilirse eskilerin yerine geçer */
+            stops?: components["schemas"]["TourStopInputDto"][];
+        };
+        /**
+         * @description OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi
+         * @enum {string}
+         */
+        MenuDayStatus: "OPEN" | "CLOSED" | "NOT_PUBLISHED";
+        /** @enum {string} */
+        MealType: "LUNCH" | "DINNER";
+        /** @enum {string} */
+        DishCategory: "SOUP" | "MAIN" | "SIDE" | "SALAD" | "DESSERT" | "DRINK";
+        MenuDishDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Etli kuru fasulye */
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            /** @example 410 */
+            calories: number | null;
+            isVegetarian: boolean;
+            /**
+             * @description Puan yoksa boş
+             * @example 4.6
+             */
+            average: number | null;
+            /** @example 64 */
+            ratingCount: number;
+        };
+        MenuMealDto: {
+            type: components["schemas"]["MealType"];
+            /** @example 11:30–14:00 */
+            hours: string;
+            /**
+             * @description Bilinen kalorilerin toplamı
+             * @example 980
+             */
+            totalCalories: number;
+            items: components["schemas"]["MenuDishDto"][];
+        };
+        /**
+         * @description UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş
+         * @enum {string}
+         */
+        MenuSource: "MANUAL" | "UNIEVI";
+        MenuDayDto: {
+            /** @example 2026-11-23 */
+            date: string;
+            /**
+             * @description 1 pazartesi … 7 pazar
+             * @example 1
+             */
+            weekday: number;
+            isToday: boolean;
+            /** @description OPEN: yemek var · CLOSED: tatil/hafta sonu · NOT_PUBLISHED: menü henüz girilmedi */
+            status: components["schemas"]["MenuDayStatus"];
+            /** @example Cumhuriyet Bayramı */
+            closedReason: string | null;
+            meals: components["schemas"]["MenuMealDto"][];
+            /** @description UNIEVI: Üniversite Evi sitesindeki haftalık menüden okundu · MANUAL: panelden girildi · menü yoksa boş */
+            source: components["schemas"]["MenuSource"] | null;
+            /**
+             * Format: date-time
+             * @description Üniversite Evi sitesinde en son kontrol edildiği an
+             */
+            syncedAt: string | null;
+        };
+        MenuWeekDto: {
+            /**
+             * @description Pazartesi
+             * @example 2026-11-23
+             */
+            weekStart: string;
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @description Pazartesiden pazara 7 gün */
+            days: components["schemas"]["MenuDayDto"][];
+            /**
+             * @description Menünün okunduğu Üniversite Evi sayfası
+             * @example https://unievi.firat.edu.tr/tr
+             */
+            sourceUrl: string;
+        };
+        ServedOnDto: {
+            /** @example 2026-11-23 */
+            date: string;
+            type: components["schemas"]["MealType"];
+        };
+        DishDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories: number | null;
+            isVegetarian: boolean;
+            /** @description Bugün veya daha önce */
+            lastServed: components["schemas"]["ServedOnDto"] | null;
+            /** @description Bugünden sonra ilk */
+            nextServed: components["schemas"]["ServedOnDto"] | null;
+        };
+        SaveMenuDayDto: {
+            /** @description Doluysa o gün yemekhane kapalı (öğünler silinir) */
+            closedReason?: string | null;
+            /** @description Öğle yemekleri (sırayla); boşsa öğle yok */
+            lunch: string[];
+            /** @description Akşam yemekleri (sırayla); boşsa akşam yok */
+            dinner: string[];
+        };
+        CopyWeekDto: {
+            /**
+             * @description Kopyalanacak haftanın herhangi bir günü
+             * @example 2026-11-16
+             */
+            from: string;
+            /**
+             * @description Hedef haftanın herhangi bir günü
+             * @example 2026-11-23
+             */
+            to: string;
+        };
+        ImportResultDto: {
+            /** @example 20 */
+            meals: number;
+            /** @example 10 */
+            days: number;
+            /** @description Katalogda olmadığı için yeni eklenen yemekler */
+            createdDishes: string[];
+        };
+        ImportMenuDto: {
+            /**
+             * @description Her satır: tarih;öğün;yemek1;yemek2;… (tarih 2026-11-23 veya 23.11.2026, öğün Öğle/Akşam)
+             * @example 2026-11-23;Öğle;Mercimek çorbası;Etli kuru fasulye;Pirinç pilavı;Ayran
+             */
+            csv: string;
+        };
+        MenuSyncDayDto: {
+            /** @example 2026-10-20 */
+            date: string;
+            /** @description Bu günün menüsü değişti mi (aynıysa yeniden yazılmaz) */
+            changed: boolean;
+            /**
+             * @example [
+             *       "Yayla çorbası",
+             *       "Orman kebap"
+             *     ]
+             */
+            dishes: string[];
+        };
+        MenuSyncResultDto: {
+            /**
+             * @description Özetlenen gün: bugün sitedeyse bugün, değilse sitedeki ilk gün
+             * @example 2026-10-20
+             */
+            date: string;
+            /** @example https://unievi.firat.edu.tr/tr */
+            source: string;
+            /** @description Menü değişti mi (aynıysa yeniden yazılmaz) */
+            changed: boolean;
+            /**
+             * @example [
+             *       "Mercimek çorbası",
+             *       "Biber dolması"
+             *     ]
+             */
+            dishes: string[];
+            /** @description Katalogda olmadığı için yeni eklenen yemekler */
+            createdDishes: string[];
+            /** @description Sitedeki bütün günler (haftalık menü) */
+            days: components["schemas"]["MenuSyncDayDto"][];
+        };
+        DishAdminDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories: number | null;
+            isVegetarian: boolean;
+            /** @description Kaç öğünde çıktı */
+            servedCount: number;
+            average: number | null;
+            ratingCount: number;
+        };
+        CreateDishDto: {
+            name: string;
+            category: components["schemas"]["DishCategory"];
+            calories?: number | null;
+            /** @default false */
+            isVegetarian: boolean;
+        };
+        UpdateDishDto: {
+            name?: string;
+            category?: components["schemas"]["DishCategory"];
+            calories?: number | null;
+            /** @default false */
+            isVegetarian: boolean;
+        };
+        MenuSettingsDto: {
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @example 11:30–14:00 */
+            lunchHours: string;
+            /** @example 16:30–19:00 */
+            dinnerHours: string;
+        };
+        UpdateMenuSettingsDto: {
+            /** @example 4500 */
+            studentPriceKurus: number;
+            /** @example 9000 */
+            staffPriceKurus: number;
+            /** @example 11:30–14:00 */
+            lunchHours: string;
+            /** @example 16:30–19:00 */
+            dinnerHours: string;
+        };
+        /** @enum {string} */
+        BusinessCategory: "FOOD" | "STATIONERY" | "SPORTS" | "ENTERTAINMENT" | "SERVICES" | "OTHER";
+        BusinessDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+            description: string;
+            /** @example 38.6748 */
+            lat: number | null;
+            /** @example 39.2225 */
+            lng: number | null;
+            /** @example 0424 000 00 00 */
+            phone: string | null;
+            /** @example 09:00–23:00 */
+            openingHours: string | null;
+            /** @description Giriş yapan kullanıcı bu işletmeyi yönetebilir mi */
+            canManage: boolean;
+        };
+        UpdateBusinessInfoDto: {
+            description?: string;
+            address?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        BusinessSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+        };
+        CampaignSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+        };
+        ManagedCampaignDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+            status: components["schemas"]["ApprovalStatus"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+        };
+        CampaignDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            description: string;
+            /**
+             * @example [
+             *       "Geçerli öğrenci kimliği göstermek zorunludur."
+             *     ]
+             */
+            conditions: string[];
+            /**
+             * @description Yalnızca giriş yapana döner; boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code: string | null;
+            /** @description Kod var ama misafir olduğu için gizlendi */
+            codeHidden: boolean;
+            status: components["schemas"]["ApprovalStatus"];
+            /** @description Süresi doldu (veya işletme erken bitirdi) */
+            ended: boolean;
+            /** @description Onaylı ama henüz başlamadı */
+            upcoming: boolean;
+            /** @description Giriş yapan bu kampanyayı yönetebilir mi */
+            canManage: boolean;
+            /** @description Yalnızca yöneticiye döner */
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            business: components["schemas"]["BusinessDto"];
+            /** @description Giriş yapan "Hatırlat" dedi mi */
+            reminding: boolean;
+        };
+        CreateCampaignDto: {
+            /** Format: uuid */
+            businessId: string;
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            description?: string;
+            conditions?: string[];
+            /**
+             * @description Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /**
+             * @description true: kaydedip hemen onaya gönder
+             * @default false
+             */
+            submit: boolean;
+        };
+        UpdateCampaignDto: {
+            title?: string;
+            /** @example %20 */
+            discountLabel?: string;
+            description?: string;
+            conditions?: string[];
+            /**
+             * @description Büyük harf, rakam ve tire (4–16); boşsa öğrenci kimliği yeterli
+             * @example FIRAT20
+             */
+            code?: string | null;
+            coverUrl?: string | null;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        ReminderDto: {
+            reminding: boolean;
+            /** @description Kampanya başlayınca bildirim gelecek */
+            startReminder: boolean;
+            /** @description Bitmesine bir gün kala bildirim gelecek */
+            endReminder: boolean;
+        };
+        BusinessOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        BusinessAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Kahve Durağı */
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            logoUrl: string | null;
+            /** @example Çarşı, Elazığ */
+            address: string;
+            description: string;
+            /** @example 38.6748 */
+            lat: number | null;
+            /** @example 39.2225 */
+            lng: number | null;
+            /** @example 0424 000 00 00 */
+            phone: string | null;
+            /** @example 09:00–23:00 */
+            openingHours: string | null;
+            /** @description Giriş yapan kullanıcı bu işletmeyi yönetebilir mi */
+            canManage: boolean;
+            isActive: boolean;
+            owners: components["schemas"]["BusinessOwnerDto"][];
+            /** @description Bütün kampanyaları (silinenler hariç) */
+            campaignCount: number;
+        };
+        CreateBusinessDto: {
+            name: string;
+            category: components["schemas"]["BusinessCategory"];
+            address: string;
+            /** @default true */
+            isActive: boolean;
+            description?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        UpdateBusinessDto: {
+            name?: string;
+            category?: components["schemas"]["BusinessCategory"];
+            address?: string;
+            /** @default true */
+            isActive: boolean;
+            description?: string;
+            lat?: number | null;
+            lng?: number | null;
+            /** @example 0424 000 00 00 */
+            phone?: string | null;
+            /** @example 09:00–23:00 */
+            openingHours?: string | null;
+            logoUrl?: string | null;
+        };
+        SetBusinessOwnersDto: {
+            userIds: string[];
+        };
+        CampaignCreatorDto: {
+            fullName: string;
+            email: string;
+        };
+        CampaignAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Tüm sıcak içeceklerde */
+            title: string;
+            /** @example %20 */
+            discountLabel: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @description Bitişine 3 günden az kaldı */
+            endingSoon: boolean;
+            business: components["schemas"]["BusinessSummaryDto"];
+            status: components["schemas"]["ApprovalStatus"];
+            rejectReason: string | null;
+            /** Format: date-time */
+            submittedAt: string | null;
+            description: string;
+            conditions: string[];
+            code: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            createdBy: components["schemas"]["CampaignCreatorDto"] | null;
+        };
+        CampaignReasonDto: {
+            reason: string;
+        };
+        /** @enum {string} */
+        DormType: "KYK" | "PRIVATE";
+        /** @enum {string} */
+        DormGender: "FEMALE" | "MALE";
+        DormPriceDto: {
+            /**
+             * @description Aylık en düşük (kuruş)
+             * @example 100000
+             */
+            minKurus: number;
+            /**
+             * @description Aylık en yüksek (kuruş)
+             * @example 159000
+             */
+            maxKurus: number;
+        };
+        DormSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+        };
+        /** @enum {string} */
+        DormPriceBand: "UNDER_2000" | "FROM_2000_TO_10000" | "OVER_10000";
+        /**
+         * @description Son güncelleme talebinin durumu; hiç talep yoksa boş
+         * @enum {string}
+         */
+        DormRevisionStatus: "PENDING" | "APPROVED" | "REJECTED";
+        ManagedDormDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            /** @description Son güncelleme talebinin durumu; hiç talep yoksa boş */
+            lastRevisionStatus: components["schemas"]["DormRevisionStatus"] | null;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+        };
+        DormRoomDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example 2 kişilik */
+            name: string;
+            /** @example Banyolu, çalışma masalı */
+            description: string;
+            capacity: number | null;
+            /** @description Aylık (kuruş); boşsa "Fiyat için arayın" */
+            priceKurus: number | null;
+            /** @description Boş yer; boşsa bilinmiyor */
+            isAvailable: boolean | null;
+        };
+        KykTierPriceDto: {
+            /** @example 1 */
+            tier: number;
+            /** @example 100000 */
+            priceKurus: number;
+        };
+        KykTariffDto: {
+            /** @example 2026-2027 */
+            period: string;
+            /** @example Basında yer alan tarife */
+            source: string;
+            /** @description false: resmî olarak kesinleşmedi (uygulamada uyarı görünür) */
+            isOfficial: boolean;
+            note: string;
+            tiers: components["schemas"]["KykTierPriceDto"][];
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        DormDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            capacity: number | null;
+            /** @description packages/shared → DORM_AMENITIES */
+            amenities: string[];
+            photos: string[];
+            /** @description KYK ücret tipi (1–6) */
+            kykTier: number | null;
+            priceNote: string | null;
+            priceSource: string | null;
+            rooms: components["schemas"]["DormRoomDto"][];
+            /** @description KYK yurdunda ücret tarifesi */
+            kykTariff: components["schemas"]["KykTariffDto"] | null;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta
+             */
+            placeId: string | null;
+            /** @description Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici) */
+            canManage: boolean;
+        };
+        DormSavedDto: {
+            saved: boolean;
+        };
+        DormEditableSnapshotDto: {
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            amenities: string[];
+            priceNote: string | null;
+            hasVacancy: boolean | null;
+            photos: string[];
+            /** @description Talepte id boş gelir */
+            rooms: components["schemas"]["DormRoomDto"][];
+        };
+        DormPersonDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Ayşe Yılmaz */
+            fullName: string;
+            /** @example ayse.yilmaz@firat.edu.tr */
+            email: string;
+        };
+        DormRevisionDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            dormId: string;
+            dormName: string;
+            dormType: components["schemas"]["DormType"];
+            dormGender: components["schemas"]["DormGender"];
+            status: components["schemas"]["DormRevisionStatus"];
+            /** @description Önerilen bilgiler */
+            changes: components["schemas"]["DormEditableSnapshotDto"];
+            /** @description Yurdun şu anki (onaylı) bilgileri — karşılaştırma için */
+            current: components["schemas"]["DormEditableSnapshotDto"];
+            author: components["schemas"]["DormPersonDto"] | null;
+            rejectReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            reviewedAt: string | null;
+        };
+        DormManageDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            /** @description Uygulamada görünen (onaylı) bilgiler */
+            current: components["schemas"]["DormEditableSnapshotDto"];
+            /** @description Son talep; bekliyorsa form onun bilgileriyle açılır */
+            latestRevision: components["schemas"]["DormRevisionDto"] | null;
+        };
+        DormRoomInputDto: {
+            /** @example 2 kişilik */
+            name: string;
+            /** @example Banyolu, çalışma masalı */
+            description?: string;
+            capacity?: number | null;
+            /** @description Aylık (kuruş) */
+            priceKurus?: number | null;
+            isAvailable?: boolean | null;
+        };
+        SubmitDormRevisionDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+        };
+        DormAdminDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Sare Ana KYK Kız Öğrenci Yurdu */
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            /**
+             * @description Kampüs merkezine kuş uçuşu (metre)
+             * @example 1100
+             */
+            distanceMeters: number;
+            coverUrl: string | null;
+            /** @description Boşsa fiyat bilinmiyor */
+            price: components["schemas"]["DormPriceDto"] | null;
+            /** @description Fiyat KYK tarifesinden geliyor ve tarife resmî değilse true (uygulamada "kesinleşmedi" notu) */
+            priceUnofficial: boolean;
+            /** Format: date-time */
+            pricesUpdatedAt: string | null;
+            hasVacancy: boolean | null;
+            rating: number | null;
+            ratingCount: number;
+            /** @description Giriş yapan öğrenci kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            phone: string | null;
+            email: string | null;
+            website: string | null;
+            capacity: number | null;
+            /** @description packages/shared → DORM_AMENITIES */
+            amenities: string[];
+            photos: string[];
+            /** @description KYK ücret tipi (1–6) */
+            kykTier: number | null;
+            priceNote: string | null;
+            priceSource: string | null;
+            rooms: components["schemas"]["DormRoomDto"][];
+            /** @description KYK yurdunda ücret tarifesi */
+            kykTariff: components["schemas"]["KykTariffDto"] | null;
+            /**
+             * Format: uuid
+             * @description Haritadaki nokta
+             */
+            placeId: string | null;
+            /** @description Giriş yapan kişi bu yurdun yetkilisi (ya da yönetici) */
+            canManage: boolean;
+            isActive: boolean;
+            managers: components["schemas"]["DormPersonDto"][];
+            /** Format: uuid */
+            pendingRevisionId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        KykTierInputDto: {
+            /** @enum {number} */
+            tier: 1 | 2 | 3 | 4 | 5 | 6;
+            /**
+             * @description Aylık (kuruş)
+             * @example 100000
+             */
+            priceKurus: number;
+        };
+        UpdateKykTariffDto: {
+            /** @example 2026-2027 */
+            period: string;
+            /** @example GSB duyurusu */
+            source: string;
+            isOfficial: boolean;
+            note?: string;
+            /** @description Tip 1–6, her biri bir kez */
+            tiers: components["schemas"]["KykTierInputDto"][];
+        };
+        CreateDormDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+            name: string;
+            type: components["schemas"]["DormType"];
+            gender: components["schemas"]["DormGender"];
+            address?: string | null;
+            /** @example 38.6747 */
+            lat: number;
+            /** @example 39.1847 */
+            lng: number;
+            capacity?: number | null;
+            /** @enum {number|null} */
+            kykTier?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+            /** @example Yurdun web sitesi */
+            priceSource?: string | null;
+            /** Format: uuid */
+            placeId?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        UpdateDormDto: {
+            description?: string;
+            /** @example (0424) 247 52 79 */
+            phone?: string | null;
+            email?: string | null;
+            website?: string | null;
+            amenities?: ("WIFI" | "MEALS" | "SECURITY" | "STUDY_ROOM" | "LAUNDRY" | "PRIVATE_BATH" | "SHUTTLE" | "CAFETERIA" | "GYM" | "HEATING")[];
+            /** @example 10 ay sözleşme · depozito 1 aylık */
+            priceNote?: string | null;
+            hasVacancy?: boolean | null;
+            /** @description Fotoğraf adresleri (https) */
+            photos?: string[];
+            rooms?: components["schemas"]["DormRoomInputDto"][];
+            name?: string;
+            type?: components["schemas"]["DormType"];
+            gender?: components["schemas"]["DormGender"];
+            address?: string | null;
+            /** @example 38.6747 */
+            lat?: number;
+            /** @example 39.1847 */
+            lng?: number;
+            capacity?: number | null;
+            /** @enum {number|null} */
+            kykTier?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+            /** @example Yurdun web sitesi */
+            priceSource?: string | null;
+            /** Format: uuid */
+            placeId?: string | null;
+            /** @default true */
+            isActive: boolean;
+        };
+        SetDormManagersDto: {
+            userIds: string[];
+        };
+        RejectDormRevisionDto: {
+            reason: string;
+        };
+        /** @enum {string} */
+        ListingKind: "ITEM" | "ROOMMATE" | "LOST";
+        /** @enum {string} */
+        ItemCondition: "NEW" | "LIKE_NEW" | "GOOD" | "FAIR";
+        /** @enum {string} */
+        LostType: "LOST" | "FOUND";
+        /** @enum {string} */
+        RoommateGender: "FEMALE" | "MALE" | "ANY";
+        ListingSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+        };
+        /** @enum {string} */
+        ListingStatus: "ACTIVE" | "CLOSED" | "EXPIRED" | "REMOVED";
+        MyListingDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            status: components["schemas"]["ListingStatus"];
+            viewCount: number;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            hiddenReason: string | null;
+        };
+        ListingOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example Elif Şahin */
+            fullName: string;
+            avatarUrl: string | null;
+            /** @example Bilgisayar Mühendisliği */
+            department: string | null;
+            /** @description packages/shared → CLASS_YEARS */
+            classYear: string | null;
+            /** @description Yayındaki ilan sayısı */
+            activeListingCount: number;
+        };
+        /** @enum {string} */
+        ContactMethod: "PHONE" | "WHATSAPP" | "EMAIL";
+        ListingContactDto: {
+            method: components["schemas"]["ContactMethod"];
+            /** @example 05324182764 */
+            phone: string | null;
+            /** @example elif.sahin@firat.edu.tr */
+            email: string | null;
+        };
+        ListingDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            photos: string[];
+            viewCount: number;
+            status: components["schemas"]["ListingStatus"];
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            owner: components["schemas"]["ListingOwnerDto"];
+            /** @description Yalnızca giriş yapanlara; misafirde boş */
+            contact: components["schemas"]["ListingContactDto"] | null;
+            /** @description Giriş yapan kişinin kendi ilanı */
+            isMine: boolean;
+            /** @description Kaldırıldıysa gerekçe (yalnızca sahibine) */
+            hiddenReason: string | null;
+        };
+        CreateListingDto: {
+            kind: components["schemas"]["ListingKind"];
+            title: string;
+            description?: string;
+            /** @description Kuruş */
+            priceKurus?: number | null;
+            condition?: components["schemas"]["ItemCondition"] | null;
+            lostType?: components["schemas"]["LostType"] | null;
+            roommateGender?: components["schemas"]["RoommateGender"] | null;
+            location: string;
+            /** @description POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak */
+            photos?: string[];
+            contactMethod: components["schemas"]["ContactMethod"];
+            /**
+             * @description Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)
+             * @example 0532 418 27 64
+             */
+            contactPhone?: string | null;
+        };
+        UpdateListingDto: {
+            title?: string;
+            description?: string;
+            /** @description Kuruş */
+            priceKurus?: number | null;
+            condition?: components["schemas"]["ItemCondition"] | null;
+            lostType?: components["schemas"]["LostType"] | null;
+            roommateGender?: components["schemas"]["RoommateGender"] | null;
+            location?: string;
+            /** @description POST /media/uploads ile yüklenen fotoğrafların fileUrl adresleri; ilki kapak */
+            photos?: string[];
+            contactMethod?: components["schemas"]["ContactMethod"];
+            /**
+             * @description Telefon ve WhatsApp tercihinde zorunlu (cep telefonu)
+             * @example 0532 418 27 64
+             */
+            contactPhone?: string | null;
+        };
+        ListingSavedDto: {
+            saved: boolean;
+        };
+        ListingInterestDto: {
+            /** @description İlan sahibine bu sefer bildirim gitti mi (kişi başına bir kez) */
+            notified: boolean;
+        };
+        ListingAdminOwnerDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+        };
+        ListingAdminDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListingKind"];
+            /** @example Çalışma masası ve sandalye */
+            title: string;
+            /** @description Kuruş. Eşyada fiyat (0: ücretsiz), ev arkadaşında aylık kira payı */
+            priceKurus: number | null;
+            condition: components["schemas"]["ItemCondition"] | null;
+            lostType: components["schemas"]["LostType"] | null;
+            roommateGender: components["schemas"]["RoommateGender"] | null;
+            /** @example Üniversite Mah. */
+            location: string;
+            coverUrl: string | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Giriş yapan kişi kaydetmiş mi */
+            saved: boolean;
+            description: string;
+            photos: string[];
+            status: components["schemas"]["ListingStatus"];
+            viewCount: number;
+            owner: components["schemas"]["ListingAdminOwnerDto"];
+            contact: components["schemas"]["ListingContactDto"];
+            /** @description Açık şikayet sayısı */
+            openReportCount: number;
+            hiddenReason: string | null;
+            /** @description Şikayet eşiğiyle kendiliğinden gizlendi (karar bekliyor) */
+            autoHidden: boolean;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            closedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
         };
     };
     responses: never;
@@ -277,6 +5253,4487 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["LinkDto"];
+                    };
+                };
+            };
+        };
+    };
+    SearchController_search: {
+        parameters: {
+            query: {
+                q: string;
+                type?: components["schemas"]["SearchType"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SearchResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["AnnouncementCategory"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStaffAnnouncementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AnnouncementsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStaffAnnouncementDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["AnnouncementCategory"];
+                /** @description Başlık, birim veya metinde ara */
+                search?: string;
+                status?: components["schemas"]["AnnouncementStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAnnouncementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AnnouncementsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAnnouncementDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_department: {
+        parameters: {
+            query?: {
+                /** @description Çekip yenileme: site 1 dakikadan eski okunduysa hemen okunur */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentFeedDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_university: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description APP: panelden yayımlananlar · WEB: firat.edu.tr · ALL (varsayılan): ikisi tarih sırasıyla */
+                source?: "ALL" | "APP" | "WEB";
+                /** @description Verilirse yalnızca o kategorideki panel duyuruları gelir */
+                category?: components["schemas"]["AnnouncementCategory"];
+                /** @description Çekip yenileme: firat.edu.tr 1 dakikadan eski okunduysa hemen okunur */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UniversityFeedItemDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["WebAnnouncementDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsAdminController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementFeedAdminDto"][];
+                    };
+                };
+            };
+        };
+    };
+    AnnouncementFeedsAdminController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AnnouncementFeedAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_unreadCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UnreadCountDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsController_registerDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDeviceDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_unregisterDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsAdminController_stats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationStatsDto"];
+                    };
+                };
+            };
+        };
+    };
+    NotificationsAdminController_broadcast: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BroadcastDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BroadcastResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_verifyEmail: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SessionDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_resendVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_login: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SessionDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_refresh: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TokensDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_forgotPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CodeSentDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_verifyResetCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ResetTokenDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuthController_resetPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_changePassword: {
+        parameters: {
+            query?: never;
+            header: {
+                "user-agent": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TokensDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersController_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PublicProfileDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya e-postada arar */
+                search?: string;
+                role?: components["schemas"]["Role"];
+                status?: "active" | "suspended" | "unverified";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_setRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRolesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_suspend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuspendUserDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    UsersAdminController_unsuspend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AuditLogsAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Önekle arar: "events." hepsini getirir */
+                action?: string;
+                targetType?: string;
+                targetId?: string;
+                actorId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuditLogDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_departmentList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"][];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProfileDto"];
+                    };
+                };
+            };
+        };
+    };
+    ProfileController_deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProfileController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProfileDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDepartmentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"];
+                    };
+                };
+            };
+        };
+    };
+    DepartmentsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DepartmentsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDepartmentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DepartmentDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_createUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMediaUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MediaUploadTargetDto"];
+                    };
+                };
+            };
+        };
+    };
+    MediaController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose: string;
+                year: string;
+                month: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf (image/jpeg, image/png, image/webp) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommunitiesController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya açıklamada ara */
+                search?: string;
+                category?: components["schemas"]["CommunityCategory"];
+                /** @description Yalnızca takip ettiklerim (giriş gerekir) */
+                following?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunitySummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunitySummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_updateInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommunityInfoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_follow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FollowDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesController_unfollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FollowDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommunityDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommunitiesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommunityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommunitiesAdminController_setManagers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCommunityManagersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommunityAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["EventCategory"];
+                /** @description İstanbul saatine göre tarih aralığı */
+                range?: "today" | "week" | "weekend" | "month";
+                /** @description Yalnızca bu topluluğun etkinlikleri */
+                communityId?: string;
+                scope?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEventDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_joined: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                scope?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_managed: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                communityId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedEventDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EventsManageController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEventDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_attend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendanceDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsController_leave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendanceDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_attendees: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya bölümde ara */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendeeDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsManageController_checkIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckInDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AttendeeDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ApprovalStatus"];
+                communityId?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    EventsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EventAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_list: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                targetType: components["schemas"]["CommentTargetType"];
+                targetId: string;
+                /** @description new: en yeni · helpful: en faydalı · high/low: puana göre */
+                order?: components["schemas"]["CommentSort"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_summary: {
+        parameters: {
+            query: {
+                targetType: components["schemas"]["CommentTargetType"];
+                targetId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentSummaryDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyCommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_byAuthor: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+            };
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyCommentDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_removeReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                replyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommentsController_updateReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                replyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CommentsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_helpful: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpfulDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_unhelpful: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpfulDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_listReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"][];
+                    };
+                };
+            };
+        };
+    };
+    CommentsController_reply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentReplyDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                targetType?: components["schemas"]["CommentTargetType"];
+                /** @description Yalnızca bu kaydın yorumları */
+                targetId?: string;
+                /** @description Boşsa hepsi */
+                status?: "visible" | "hidden";
+                /** @description Yorum metninde, yazar adında veya e-postasında ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideTargetDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CommentsAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommentAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportReceiptDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ReportStatus"];
+                targetType?: components["schemas"]["ReportTargetType"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportGroupDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideTargetDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissReportsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: components["schemas"]["ReportTargetType"];
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetailDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesController_list: {
+        parameters: {
+            query?: {
+                category?: components["schemas"]["PlaceCategory"];
+                /** @description Adında veya tarifinde ara (Türkçe harf duyarsız) */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceSummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    PlacesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya tarifte ara */
+                search?: string;
+                category?: components["schemas"]["PlaceCategory"];
+                /** @description true: yalnızca aktifler, false: yalnızca pasifler */
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePlaceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    PlacesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlacesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlaceAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourSummaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    ToursController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Başlıkta ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTourDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    ToursAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ToursAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTourDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TourAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuController_week: {
+        parameters: {
+            query?: {
+                /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
+                date?: string;
+                /** @description Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir) */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuController_dish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_week: {
+        parameters: {
+            query?: {
+                /** @description Haftanın herhangi bir günü (İstanbul); boşsa bu hafta */
+                date?: string;
+                /** @description Çekip yenileme: bu haftaysa Üniversite Evi sitesi hemen okunur (en fazla 2 dakikada bir) */
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_saveDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveMenuDayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuDayDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_copyWeek: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyWeekDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuWeekDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_importCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportMenuDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSyncResultDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_dishes: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Adında ara */
+                search?: string;
+                category?: components["schemas"]["DishCategory"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_createDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDishDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_removeDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MenuAdminController_updateDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDishDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DishAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    MenuAdminController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMenuSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MenuSettingsDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"][];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessInfoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                category?: components["schemas"]["BusinessCategory"];
+                /** @description Yalnızca bu işletmenin kampanyaları */
+                businessId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCampaignDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_managed: {
+        parameters: {
+            query: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                businessId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedCampaignDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CampaignsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_remind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReminderDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_unremind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReminderDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsController_end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBusinessDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BusinessesAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    BusinessesAdminController_setOwners: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetBusinessOwnersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BusinessAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: components["schemas"]["ApprovalStatus"];
+                businessId?: string;
+                /** @description Başlık veya işletme adında ara */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    CampaignsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CampaignAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                type?: components["schemas"]["DormType"];
+                gender?: components["schemas"]["DormGender"];
+                /** @description Aylık fiyat aralığı; fiyatı bilinmeyen yurtlar bu süzgeçte çıkmaz */
+                price?: components["schemas"]["DormPriceBand"];
+                /** @description Yalnızca kaydettiklerim (giriş gerekir) */
+                saved?: boolean;
+                /** @description Haritadaki noktaya bağlı yurt */
+                placeId?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+                /** @description distance (varsayılan): kampüse yakın önce · price: ucuz önce */
+                order?: "distance" | "price";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_managed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ManagedDormDto"][];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_unsave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_manage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormManageDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsController_submitRevision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitDormRevisionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description Ad veya adreste ara */
+                search?: string;
+                type?: components["schemas"]["DormType"];
+                /** @description true: aktifler, false: pasifler */
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDormDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_tariff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["KykTariffDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_updateTariff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateKykTariffDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["KykTariffDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DormsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDormDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormsAdminController_setManagers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetDormManagersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                status?: "PENDING" | "APPROVED" | "REJECTED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
+                    };
+                };
+            };
+        };
+    };
+    DormRevisionsAdminController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectDormRevisionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DormRevisionDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                kind?: components["schemas"]["ListingKind"];
+                /** @description Başlık, açıklama veya konumda ara */
+                search?: string;
+                /** @description Yalnızca kaydettiklerim (giriş gerekir) */
+                saved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSummaryDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateListingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_mine: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                /** @description active: yayında · closed: kapanan, süresi dolan, kaldırılan */
+                state?: "active" | "closed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ListingsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateListingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_close: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_republish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_unsave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingSavedDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsController_interest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingInterestDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsAdminController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Alan adı; azalan sıra için başına - koyun */
+                sort?: string;
+                kind?: components["schemas"]["ListingKind"];
+                status?: components["schemas"]["ListingStatus"];
+                /** @description Başlık, açıklama, konum veya ilan sahibi */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingAdminDto"][];
+                        meta: components["schemas"]["PaginationMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    ListingsAdminController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ListingAdminDto"];
                     };
                 };
             };

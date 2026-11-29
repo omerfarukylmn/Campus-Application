@@ -14,10 +14,14 @@ Bu dosyayı yalnızca baş mimar (Claude oturumu) ve backend lead (Üye 2) PR il
 
 ## 1. Proje özeti
 
-Kampüs uygulaması: anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
+Kampüs Cepte (Fırat Üniversitesi kampüs uygulaması): anasayfa ve önemli linkler, yemekhane, etkinlikler (topluluk yöneticisi ekler, admin onaylar), topluluklar,
 öğrenci indirim ve kampanyaları, katmanlı kampüs haritası, yurtlar (devlet + özel, fiyatlarıyla), ilanlar (ev eşyası, ev arkadaşı,
 kayıp eşya), kampüs turları, ortak yorum ve puan sistemi, profil, bildirimler, arama.
-Roller (packages/shared → Role): GUEST, STUDENT, COMMUNITY_MANAGER, BUSINESS, MODERATOR, ADMIN. ADMIN her şeye erişir.
+Roller (packages/shared → Role): STUDENT, STAFF, MODERATOR, ADMIN. ADMIN her şeye erişir. Misafir (giriş yapmamış) rol değildir.
+Kayıtta numaralı adres (220260007@) STUDENT, isimli adres (ad.soyad@) STAFF olur (`registrationRoleOf`). STAFF kendi bölümünün
+öğrencilerine duyuru yazar (Bölümüm sekmesi); öğrenciye özel işler (ev arkadaşı ilanı, sınıf bilgisi) personelde yoktur.
+Topluluk, işletme ve yurt yöneticiliği rol değil **görevdir**: kişi o kayda atanır (community_managers, business_owners,
+dorm_managers) ve yalnızca o kaydı yönetir. Yetki bu tablolardan okunur; mobilde görevler `useDuties()` ile gelir.
 
 ## 2. Teknoloji — eğitim verine güvenme, sürümler yeni
 
@@ -62,10 +66,10 @@ notifications, places, tours, menu, campaigns, dorms, comments, reports, listing
 | Üye 1 | Ömer Faruk Yelman    | links, announcements, search, bildirim ekranları    | Proje yöneticisi, tasarım sistemi      | mobile/src/components/ui, mobile/src/theme, mobile/src/i18n/index.ts ve tr/common.json, admin/src/layout, admin/src/core, admin/package.json                                                                           |
 | Üye 2 | Tayyar Efe İnce      | auth, users, roles, profile                         | Backend lead                           | api/src/common, api/src/app.*, api/src/prisma, api/src/config, packages/shared, prisma/schema/base.prisma, AGENTS.md, .github/ (workflows hariç), kök package.json, pnpm-lock.yaml, api/package.json, api/.env.example |
 | Üye 3 | Metin Deder          | communities, events, notifications (backend + push) | Push bildirim altyapısı                | —                                                                                                                                                                                                                      |
-| Üye 4 | Gurbet Fidan         | places, tours                                       | Mobil mimari lead, mağaza yayını (EAS) | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json, mobile/package.json, mobile/.env.example                                                                              |
+| Üye 4 | Gurbet Fidan         | places, tours                                       | Mobil mimari lead, mağaza yayını (EAS) | mobile/src/core, mobile/src/app/_layout.tsx, mobile/src/app/(tabs)/_layout.tsx, mobile/app.json, mobile/app.config.ts, mobile/eas.json, mobile/package.json, mobile/.env.example                                       |
 | Üye 5 | Helin Mengüoğlu      | menu, campaigns                                     | —                                      | —                                                                                                                                                                                                                      |
 | Üye 6 | Maral Lizge Çalışkan | dorms, comments, reports                            | Test ve kalite lead                    | test yapılandırmaları (vitest.config*)                                                                                                                                                                                 |
-| Üye 7 | Elif Gül             | listings, media, health                             | DevOps (Docker, CI, sunucu)            | .github/workflows/ (CI), docker-compose.yml                                                                                                                                                                            |
+| Üye 7 | Elif Gül             | listings, media, health                             | DevOps (Docker, CI, sunucu)            | .github/workflows/ (CI), docker-compose.yml, deploy/, api/Dockerfile, .dockerignore                                                                                                                                    |
 
 Kodda sahipler “Sahibi: Üye N” olarak yazılır; kişi değişirse yalnızca bu tablo ve CODEOWNERS güncellenir.
 
@@ -116,6 +120,8 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 - Modül içeriği: `<modul>.module.ts`, `<modul>.controller.ts`, gerekirse `<modul>-admin.controller.ts`, `<modul>.service.ts`,
   `<modul>.errors.ts`, `dto/`, `<modul>.service.spec.ts`. Kalıp: `src/modules/links`.
 - Ortak parçalar `../../common/index.js`'ten alınır: `Roles`, `Public`, `CurrentUser`, `AppException`, `AuditService`, `Paginated`, `PaginationQueryDto`.
+- Herkese görünen kullanıcı metni (yorum, cevap, ilan başlığı/açıklaması) kaydedilmeden önce
+  `ContentModerationService.assertClean([...])` ile denetlenir (küfür/hakaret → 400 `CONTENT_REJECTED`).
 - Her uç nokta varsayılan olarak giriş ister. Herkese açık uç noktaya `@Public()`, rol kısıtına `@Roles(Role.X)` koy; kendi guard'ını yazma.
 - Controller ince olur: doğrulama, yetki, servis çağrısı. İş mantığı serviste.
 - Girdi doğrulama class-validator DTO'larıyla; bilinmeyen alanlar otomatik reddedilir.
@@ -126,6 +132,11 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
 - Yorum ve puan yalnızca comments modülüyle, `targetType + targetId` üzerinden; kendi yorum tablonu açma.
 - Fotoğraflar media modülünün presign uç noktasıyla yüklenir; dosya API'den geçmez.
 - Onay, silme ve rol değişikliği `AuditService.log({ action: '<modul>.<islem>', ... })` ile kaydedilir.
+- Bildirim göndermek: modülün `imports`'una `NotificationsModule` ekle, sonra
+  `notifications.notify([userId], { type: NotificationType.EVENT, title, body, route: '/events/<id>' })`.
+  Kullanıcı o türü Ayarlar'dan kapattıysa gitmez; kutuya yazılır ve telefona push gider. Kendi bildirim tablonu açma.
+- Aramaya katılmak: `SearchModule`'ü içe aktar, `<modul>-search.provider.ts` yaz (örnek: `links-search.provider.ts`,
+  `announcements-search.provider.ts`). Aranan kayıtlarda `searchText = foldSearchText(başlık + ...)` sakla (Türkçe harf duyarsız).
 - Yeni ortam değişkeni gerekiyorsa değişiklik talebine yaz (src/config/env.ts + .env.example birlikte değişir).
 
 ## 9. Veritabanı (Prisma)
@@ -149,7 +160,7 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
   - Eylem: Button, ActionButton, IconButton, LikeButton, Fab, PressableScale
   - Form: TextField, SearchBar, Select, Chip, FilterChips, Tabs, Segmented, Switch, Checkbox, RadioMark
   - Gösterim: Badge, StatusBadge, Avatar, Rating, CountUp, CountText, Photo, ImageCard
-  - Durum ve pencere: Skeleton, EmptyState, ErrorState, Sheet, useSnackbar
+  - Durum ve pencere: Skeleton, EmptyState, ErrorState, Banner, Sheet, Dialog, useSnackbar
 - Eksik bileşeni kendi feature klasöründe geçici yaz ve Üye 1'e değişiklik talebi aç.
 - Simgeler yalnızca `lucide-react-native`'den (`<Heart size={20} color={colors.text} />`); @expo/vector-icons kullanma.
 - Animasyon yalnızca Reanimated 4 ile ve `useTheme().motion` tokenlarıyla (süre, eğri, yay). Paylaşılan değer `.get()` ile
@@ -158,6 +169,8 @@ GitHub kendi PR'ını onaylamana izin vermez; PR'ını eşin onaylar.
   ekranın üstünde yüzer. LargeTitleScreen bunu kendisi yapar.
 - Her veri ekranında yükleniyor (Skeleton), boş (EmptyState), hata (ErrorState + tekrar dene) durumu ve çekip yenileme bulunur.
 - Rol kontrolü `useAuth().hasRole(...)` ile yalnızca arayüzü gizler; asıl kontrol backend'dedir.
+  Misafir (`useAuth().isGuest`) giriş isteyen bir işleme basarsa `router.push('/login')` ile giriş ekranına gönderilir.
+  Oturum açılınca/kapanınca yönlendirme kök yerleşimdeki `Stack.Protected` ile kendiliğinden olur; ekranlar yönlendirme yazmaz.
 - Erişilebilirlik: dokunma alanı en az 44, anlamlı `accessibilityLabel`.
 - `ios/` ve `android/` klasörleri üretilir; elle oluşturma veya düzenleme.
 

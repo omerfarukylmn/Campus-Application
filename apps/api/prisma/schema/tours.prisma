@@ -4,3 +4,45 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Kampüs turu: sıralı duraklar (harita noktaları). Admin yazar; yayımlanınca uygulamada görünür.
+model Tour {
+  id              String    @id @default(uuid()) @db.Uuid
+  title           String
+  /// Listede başlığın altındaki kısa cümle
+  summary         String    @default("")
+  description     String    @default("")
+  coverUrl        String?   @map("cover_url")
+  /// Boşsa yürüme süresi + durak başına birkaç dakika olarak hesaplanır
+  durationMinutes Int?      @map("duration_minutes")
+  /// "Önerilen" rozeti
+  isFeatured      Boolean   @default(false) @map("is_featured")
+  isPublished     Boolean   @default(false) @map("is_published")
+  sortOrder       Int       @default(0) @map("sort_order")
+  searchText      String    @map("search_text")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  stops TourStop[]
+
+  @@index([deletedAt, isPublished])
+  @@map("tours")
+}
+
+model TourStop {
+  id       String @id @default(uuid()) @db.Uuid
+  tourId   String @map("tour_id") @db.Uuid
+  placeId  String @map("place_id") @db.Uuid
+  /// 1'den başlayan sıra
+  position Int
+  /// Bu durakta anlatılan (rehber metni)
+  note     String @default("")
+
+  tour  Tour  @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  place Place @relation(fields: [placeId], references: [id], onDelete: Restrict)
+
+  @@unique([tourId, position])
+  @@index([placeId])
+  @@map("tour_stops")
+}

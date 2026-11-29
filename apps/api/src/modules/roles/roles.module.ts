@@ -1,11 +1,17 @@
 import { Module } from '@nestjs/common';
+import { NotificationsModule } from '../notifications/notifications.module.js';
+import { DutyNotifier } from './duty-notifier.service.js';
+import { RolesService } from './roles.service.js';
 
 /**
  * roles modülü — Sahibi: Üye 2
- * Rol yardımcıları ve topluluk yöneticisi ataması
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Rol atama (admin ekranı users modülünde) ve rol/görev verilince haber verme (DutyNotifier).
+ * Topluluk, işletme ve yurt yöneticiliği rol değil görevdir; ilgili modül atamadan sonra
+ * DutyNotifier.dutyGranted() çağırır.
  */
-@Module({})
+@Module({
+  imports: [NotificationsModule],
+  providers: [RolesService, DutyNotifier],
+  exports: [RolesService, DutyNotifier],
+})
 export class RolesModule {}

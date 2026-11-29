@@ -1,11 +1,16 @@
 import { Module } from '@nestjs/common';
+import { SearchRegistry } from './search-registry.service.js';
+import { SearchController } from './search.controller.js';
+import { SearchService } from './search.service.js';
 
 /**
  * search modülü — Sahibi: Üye 1
- * Tüm modüllerde tek arama
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Tüm modüllerde tek arama. Modüller kendi arama sağlayıcısını yazar (bkz. SearchProvider) ve
+ * bu modülü imports'a ekleyip SearchRegistry'ye kaydeder; arama modülü diğer modülleri tanımaz.
  */
-@Module({})
+@Module({
+  controllers: [SearchController],
+  providers: [SearchRegistry, SearchService],
+  exports: [SearchRegistry],
+})
 export class SearchModule {}

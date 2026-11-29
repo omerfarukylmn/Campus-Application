@@ -1,0 +1,22 @@
+# Docker derleme bağlamı (deploy/ altındaki imajlar depo kökünden derlenir) — Sahibi: Üye 7
+# Yalnızca imajlara giren dosyalar gönderilsin; yerel kurulum ve gizli dosyalar asla girmesin.
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+**/*.tsbuildinfo
+**/coverage
+.git
+.github
+.cursor
+.vscode
+.idea
+design
+apps/api/uploads
+apps/api/src/generated
+apps/mobile/*
+!apps/mobile/package.json
+deploy/.env
+**/*.log
+**/.DS_Store

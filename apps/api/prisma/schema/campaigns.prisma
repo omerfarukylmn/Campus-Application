@@ -4,3 +4,103 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → BUSINESS_CATEGORIES ile aynıdır
+enum BusinessCategory {
+  FOOD
+  STATIONERY
+  SPORTS
+  ENTERTAINMENT
+  SERVICES
+  OTHER
+}
+
+/// Kampanya veren işletme. Admin ekler ve sahiplerini atar (business_owners; ayrı bir rol yoktur).
+model Business {
+  id           String           @id @default(uuid()) @db.Uuid
+  name         String           @unique
+  category     BusinessCategory
+  description  String           @default("")
+  address      String
+  lat          Float?
+  lng          Float?
+  phone        String?
+  /// "09:00–23:00"
+  openingHours String?          @map("opening_hours")
+  logoUrl      String?          @map("logo_url")
+  isActive     Boolean          @default(true) @map("is_active")
+  searchText   String           @map("search_text")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+  deletedAt    DateTime?        @map("deleted_at")
+
+  owners    BusinessOwner[]
+  campaigns Campaign[]
+
+  @@index([deletedAt, isActive])
+  @@map("businesses")
+}
+
+model BusinessOwner {
+  businessId String   @map("business_id") @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([businessId, userId])
+  @@index([userId])
+  @@map("business_owners")
+}
+
+/// Öğrenci kampanyası. İşletme sahibi yazar, SKS onaylar (DRAFT → PENDING → APPROVED | REJECTED).
+/// Onaylı kampanya startsAt ≤ şimdi < endsAt aralığında listelenir.
+model Campaign {
+  id            String         @id @default(uuid()) @db.Uuid
+  businessId    String         @map("business_id") @db.Uuid
+  createdById   String?        @map("created_by_id") @db.Uuid
+  title         String
+  /// Rozetteki kısa indirim: "%20", "2 bilet"
+  discountLabel String         @map("discount_label")
+  description   String         @default("")
+  conditions    String[]       @default([])
+  /// İndirim kodu (QR'da da bu yazar); boşsa öğrenci kimliği göstermek yeterli
+  code          String?
+  coverUrl      String?        @map("cover_url")
+  startsAt      DateTime       @map("starts_at")
+  endsAt        DateTime       @map("ends_at")
+  status        ApprovalStatus @default(DRAFT)
+  submittedAt   DateTime?      @map("submitted_at")
+  reviewedAt    DateTime?      @map("reviewed_at")
+  rejectReason  String?        @map("reject_reason")
+  searchText    String         @map("search_text")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  deletedAt     DateTime?      @map("deleted_at")
+
+  business  Business           @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  createdBy User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  reminders CampaignReminder[]
+
+  @@index([status, endsAt])
+  @@index([businessId, createdAt])
+  @@map("campaigns")
+}
+
+/// "Hatırlat" diyen öğrenci: kampanya başlarken ve bitmesine bir gün kala bildirim alır.
+/// Gönderilen bildirimin anı yazılır; aynı bildirim ikinci kez gitmez.
+model CampaignReminder {
+  campaignId      String    @map("campaign_id") @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  startNotifiedAt DateTime? @map("start_notified_at")
+  endNotifiedAt   DateTime? @map("end_notified_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, userId])
+  @@index([userId])
+  @@map("campaign_reminders")
+}

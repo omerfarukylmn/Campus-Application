@@ -1,11 +1,16 @@
 import { Module } from '@nestjs/common';
+import { MediaController } from './media.controller.js';
+import { MediaService } from './media.service.js';
 
 /**
  * media modülü — Sahibi: Üye 7
- * Fotoğraf yükleme (S3/MinIO presign)
- *
- * Controller, servis, DTO ve testler bu klasöre eklenir; kalıp için src/modules/links'e bakın.
- * Bu modül app.module.ts'e zaten kayıtlıdır, o dosyayı değiştirmeyin.
+ * Fotoğraf yükleme. Depo .env'deki MEDIA_DRIVER ile seçilir: local (sunucunun diski, varsayılan)
+ * veya s3 (Cloudflare R2, AWS S3; telefon dosyayı önceden imzalanmış adresle doğrudan gönderir).
+ * Fotoğraf kullanan modüller MediaModule'ü içe aktarıp MediaService.claim() ile denetler.
  */
-@Module({})
+@Module({
+  controllers: [MediaController],
+  providers: [MediaService],
+  exports: [MediaService],
+})
 export class MediaModule {}

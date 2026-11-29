@@ -4,13 +4,19 @@
  * değişiklik talebi açın; iki dosya aynı PR'da değişir.
  */
 
+/**
+ * Dört rol. Topluluk, işletme ve yurt yöneticiliği rol değil görevdir (UserDuties): kişi o kayda
+ * atanınca yalnızca o kaydı yönetir. Giriş yapmamış kullanıcı (misafir) bir rol değildir.
+ */
 export const Role = {
-  GUEST: 'GUEST',
   STUDENT: 'STUDENT',
-  COMMUNITY_MANAGER: 'COMMUNITY_MANAGER',
-  BUSINESS: 'BUSINESS',
   MODERATOR: 'MODERATOR',
   ADMIN: 'ADMIN',
+  /**
+   * Üniversite personeli (akademik/idari): kayıtta isimli adres personel olur. Kendi bölümünün
+   * öğrencilerine duyuru yazar; yemekhanede personel fiyatı, profilde rozet.
+   */
+  STAFF: 'STAFF',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
 
@@ -23,7 +29,7 @@ export const ApprovalStatus = {
 } as const;
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus];
 
-/** Yorum, puan ve şikayetin bağlanabildiği kayıt türleri. */
+/** Yorum, puan ve şikayetin bağlanabildiği kayıt türleri. MEAL: yemekhane yemeği (Dish). */
 export const TargetType = {
   MEAL: 'MEAL',
   EVENT: 'EVENT',
@@ -31,7 +37,11 @@ export const TargetType = {
   DORM: 'DORM',
   LISTING: 'LISTING',
   CAMPAIGN: 'CAMPAIGN',
+  /** İşletme (kampanya sahibi); puan ve yorumlar işletmeye bağlanır */
+  BUSINESS: 'BUSINESS',
   TOUR: 'TOUR',
   COMMENT: 'COMMENT',
+  /** Yoruma yazılan cevap: yalnızca şikayet ve gizleme için (cevaba yorum yazılmaz) */
+  REPLY: 'REPLY',
 } as const;
 export type TargetType = (typeof TargetType)[keyof typeof TargetType];

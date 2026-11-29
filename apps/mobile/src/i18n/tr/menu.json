@@ -1,3 +1,57 @@
 {
-  "title": "Yemekhane"
+  "title": "Yemekhane",
+  "daily": "Günlük",
+  "weekly": "Haftalık",
+  "thisWeek": "Bu hafta",
+  "prevWeek": "Önceki hafta",
+  "nextWeek": "Sonraki hafta",
+  "weekdays": ["", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+  "closed": "Kapalı",
+  "prices": "Öğrenci {{student}} · Personel {{staff}}",
+  "pricesStaff": "Personel fiyatın {{staff}} · Öğrenci {{student}}",
+  "meals": {
+    "LUNCH": "Öğle yemeği",
+    "DINNER": "Akşam yemeği"
+  },
+  "mealShort": {
+    "LUNCH": "Öğle",
+    "DINNER": "Akşam"
+  },
+  "kcal": "{{count}} kcal",
+  "vegetarian": "Vejetaryen",
+  "closedTitle": "Yemekhane kapalı",
+  "closedTodayTitle": "Bugün yemekhane kapalı",
+  "notPublishedTitle": "Menü henüz açıklanmadı",
+  "notPublishedToday": "Üniversite Evi bugünün menüsünü henüz yayımlamadı. Yayımlanınca burada görünür; aşağı çekip yenileyebilirsin.",
+  "notPublishedFuture": "Üniversite Evi bu günün menüsünü henüz yayımlamadı; haftalık menü yayımlanınca burada görünür.",
+  "notPublishedPast": "Bu günün menüsü kaydedilmedi.",
+  "goMonday": "Pazartesiye git",
+  "dishCount": "{{count}} çeşit",
+  "categories": {
+    "SOUP": "Çorba",
+    "MAIN": "Ana yemek",
+    "SIDE": "Yan yemek",
+    "SALAD": "Salata",
+    "DESSERT": "Tatlı",
+    "DRINK": "İçecek"
+  },
+  "dish": {
+    "title": "Yemek",
+    "rateTitle": "Bu yemeği puanla",
+    "rateHint": "Yıldıza dokun, istersen yorum ekle",
+    "notServed": "Bu yemek henüz menüde çıkmadı; çıktıktan sonra puanlayabilirsin.",
+    "lastServed": "Son çıktığı gün",
+    "nextServed": "Sıradaki",
+    "servedOn": "{{meal}} · {{date}}"
+  },
+  "home": {
+    "closed": "Bugün kapalı",
+    "notPublished": "Menü yakında",
+    "done": "Bugünlük bitti"
+  },
+  "source": {
+    "title": "Üniversite Evi'nden alındı",
+    "checked": "{{time}} kontrol edildi",
+    "site": "Siteyi açmak için dokun"
+  }
 }

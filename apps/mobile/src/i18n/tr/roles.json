@@ -1,3 +1,83 @@
 {
-  "title": "Roller"
+  "title": "Roller",
+  "names": {
+    "STUDENT": "Öğrenci",
+    "STAFF": "Personel",
+    "MODERATOR": "Moderatör",
+    "ADMIN": "Yönetici"
+  },
+  "descriptions": {
+    "STUDENT": "İlan verir, etkinliğe katılır, yorum yapar; kayıtta numaralı adres",
+    "STAFF": "Bölümüne duyuru yazar, yemekhanede personel fiyatı; kayıtta isimli adres",
+    "MODERATOR": "Onay bekleyenleri ve şikayetleri yönetir",
+    "ADMIN": "Her şeye erişir: duyurular, üyeler, panel"
+  },
+  "admin": {
+    "section": "Yönetim",
+    "title": "Yönetim",
+    "open": "Yönetim",
+    "openHint": "Onaylar, şikayetler, duyurular ve üyeler",
+    "waiting": "{{count}} iş bekliyor",
+    "approvals": "Onay bekleyenler",
+    "approvalsCount": "{{count}} kayıt bekliyor",
+    "reports": "Şikayetler",
+    "reportsCount": "{{count}} açık şikayet",
+    "none": "Bekleyen yok",
+    "announcements": "Duyurular",
+    "announcementsHint": "Yaz, yayımla, sabitle",
+    "users": "Üyeler",
+    "usersHint": "Ara, askıya al, rol ver",
+    "content": "İçerik",
+    "people": "Üyeler ve duyurular",
+    "panelHint": "İşletme, yurt, menü ve harita gibi ayrıntılı işler yönetim panelinde."
+  },
+  "approvals": {
+    "title": "Onay bekleyenler",
+    "tabs": {
+      "events": "Etkinlikler",
+      "campaigns": "Kampanyalar",
+      "dorms": "Yurtlar"
+    },
+    "emptyTitle": "Bekleyen kayıt yok",
+    "emptyText": "Yeni bir paylaşım onaya gelince bildirim alırsın.",
+    "submitted": "{{date}} gönderildi",
+    "pendingBanner": "Bu kayıt onay bekliyor. İnceleyip onayla ya da gerekçesini yazarak reddet.",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "approved": "Onaylandı; sahibine bildirim gitti.",
+    "rejected": "Reddedildi; gerekçe sahibine gitti.",
+    "rejectTitle": "Neden reddediyorsun?",
+    "rejectIntro": "Gerekçe sahibine bildirim olarak gider; düzeltip yeniden gönderebilir.",
+    "reason": "Gerekçe",
+    "reasonPlaceholder": "Örn. Tarih ve salon bilgisi eksik, lütfen ekleyip yeniden gönder.",
+    "reasonError": "Gerekçe en az {{min}} karakter olmalı.",
+    "cancel": "Vazgeç",
+    "open": "Ayrıntıları aç",
+    "dorm": {
+      "title": "Yurt güncellemesi",
+      "by": "{{name}} gönderdi · {{date}}",
+      "changed": "Değişenler",
+      "noChange": "Görünür bir değişiklik yok.",
+      "before": "Şu an",
+      "after": "Önerilen",
+      "yes": "Boş yer var",
+      "no": "Boş yer yok",
+      "unknown": "Belirtilmemiş",
+      "empty": "—",
+      "photos": "{{count}} fotoğraf",
+      "room": "{{name}}: {{price}}",
+      "callForPrice": "fiyat için aranmalı",
+      "fields": {
+        "description": "Açıklama",
+        "phone": "Telefon",
+        "email": "E-posta",
+        "website": "Web sitesi",
+        "amenities": "Olanaklar",
+        "priceNote": "Fiyat notu",
+        "hasVacancy": "Boş yer",
+        "photos": "Fotoğraflar",
+        "rooms": "Odalar ve fiyatlar"
+      }
+    }
+  }
 }

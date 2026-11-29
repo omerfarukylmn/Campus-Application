@@ -11,8 +11,8 @@ export function configureApp(app: INestApplication): void {
 
 export function buildOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
-    .setTitle('Kampüs API')
-    .setDescription('Kampüs mobil uygulaması ve yönetim paneli için REST API')
+    .setTitle('Kampüs Cepte API')
+    .setDescription('Kampüs Cepte mobil uygulaması ve yönetim paneli için REST API')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

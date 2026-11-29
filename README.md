@@ -1,6 +1,6 @@
-# Kampüs Uygulaması
+# Kampüs Cepte
 
-7 kişilik ekibin geliştirdiği kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
+7 kişilik ekibin geliştirdiği Fırat Üniversitesi kampüs mobil uygulaması: REST API, mobil uygulama ve web yönetim paneli tek depoda.
 
 | Klasör               | İçerik                               | Teknoloji                                 |
 | -------------------- | ------------------------------------ | ----------------------------------------- |
@@ -10,6 +10,7 @@
 | `packages/shared`    | Ortak enum, tip ve biçimlendiriciler | TypeScript                                |
 | `packages/api-types` | Swagger'dan üretilen API tipleri     | openapi-typescript                        |
 | `design/make`        | Figma Make tasarım kodu (örnek)      | yalnızca okunur, uygulamaya girmez        |
+| `deploy`             | Sunucu kurulumu ve yayın rehberi     | Docker Compose, Caddy (HTTPS)             |
 
 ## Ekip
 
@@ -32,14 +33,14 @@ ChatGPT veya Gemini kullanıyorsanız dosyanın içeriğini proje/Gem talimatlar
 
 - Node.js 22 (`nvm use`)
 - pnpm 10: `corepack enable`
-- Docker Desktop (PostgreSQL, Redis, MinIO için)
+- Docker Desktop (PostgreSQL ve e-posta yakalayıcı Mailpit için)
 - Telefonda deneme için Expo Go uygulaması
 
 ## Kurulum
 
 ```bash
 pnpm install                     # bağımlılıklar + ortak paket derlemesi + Prisma istemcisi
-docker compose up -d             # PostgreSQL (PostGIS), Redis, MinIO
+docker compose up -d             # PostgreSQL (PostGIS), Mailpit
 cp apps/api/.env.example apps/api/.env
 cp apps/mobile/.env.example apps/mobile/.env
 cp apps/admin/.env.example apps/admin/.env
@@ -55,16 +56,26 @@ pnpm --filter api db:seed        # örnek veri
 ```bash
 pnpm dev:api       # http://localhost:3000/api/v1 · Swagger: http://localhost:3000/api/docs
 pnpm dev:admin     # http://localhost:5173
-pnpm dev:mobile    # QR kodu Expo Go ile okutun
+pnpm dev:mobile    # karekodu Expo Go ile okutun (bkz. Telefonda deneme)
 ```
 
-Auth modülü hazır olana kadar giriş için geliştirme token'ı kullanın:
+Örnek veriyle (`pnpm --filter api db:seed`) şu yerel hesaplar gelir; hepsinin şifresi `kampus2026`:
 
-```bash
-pnpm --filter api dev-token ADMIN
-```
+| E-posta                        | Rol                           |
+| ------------------------------ | ----------------------------- |
+| `admin@firat.edu.tr`           | Yönetici                      |
+| `omerfarukyelman@firat.edu.tr` | Yönetici + öğrenci + personel |
+| `moderator@firat.edu.tr`       | Moderatör + öğrenci           |
+| `kulup@firat.edu.tr`           | Öğrenci, topluluk yöneticisi  |
+| `isletme@firat.edu.tr`         | Öğrenci, işletme sahibi       |
+| `personel@firat.edu.tr`        | Personel                      |
+| `ayse.yilmaz@firat.edu.tr`     | Öğrenci                       |
+| `mert.kaya@firat.edu.tr`       | Öğrenci                       |
+| `zeynep.demir@firat.edu.tr`    | Öğrenci                       |
 
-Çıkan token'ı Swagger'daki **Authorize** butonuna veya admin panelinin giriş ekranına yapıştırın.
+Kayıt ve şifre sıfırlama kodları gerçek e-postaya gitmez; `docker compose` ile gelen Mailpit'e düşer:
+http://localhost:8025. Swagger'da denemek için `POST /auth/login` yanıtındaki `accessToken`'ı **Authorize**
+butonuna yapıştırın (hızlı test token'ı: `pnpm --filter api dev-token ADMIN`).
 
 ## Depo ayarları (bir kez, depo sahibi)
 
@@ -106,8 +117,45 @@ GitHub kişinin kendi PR'ını onaylamasına izin vermediği için `CODEOWNERS`'
 - Bileşen vitrini: uygulamayı geliştirme modunda açın, Anasayfa'nın en altındaki **Bileşen vitrini** butonuna basın
   (rota `/dev/components`). Bütün butonlar, formlar, alt sayfa ve animasyonlar orada denenir; yayın sürümünde görünmez.
 
+## Telefonda deneme (Expo Go)
+
+Deneyecek herkes telefonuna **Expo Go**'yu kurar (App Store / Google Play). API, panel ve uygulama tek bir
+bilgisayarda çalışır; telefonlar ona bağlanır. Herkes aynı veritabanını kullanır.
+
+**Aynı Wi-Fi'deyseniz** (ayar gerekmez, telefon API'yi kendisi bulur):
+
+```bash
+docker compose up -d
+pnpm dev:api        # 1. pencere
+pnpm dev:mobile     # 2. pencere → çıkan karekodu okutun (iPhone: Kamera, Android: Expo Go)
+```
+
+Okul Wi-Fi'si cihazların birbirini görmesini engelleyebilir; o zaman hepiniz (bilgisayar dahil) bir telefonun
+kişisel erişim noktasına bağlanın.
+
+**Farklı yerlerdeyseniz** (bilgisayar internete tünelle açılır; açık kaldığı sürece çalışır):
+
+```bash
+brew install cloudflared   # bir kez
+pnpm phone                 # API, panel ve uygulamayı açar; karekodu ve panel adresini yazar
+```
+
+Karekodun ekran görüntüsünü veya `exp://` ile başlayan adresi arkadaşlarınıza gönderin. Adresler her açılışta değişir.
+Kayıt kodları gerçek e-postaya gitmez, http://localhost:8025 adresine düşer (koda bakıp arkadaşınıza iletin ya da
+`apps/api/.env` içindeki `SMTP_URL`'e Brevo bilgisini yazın: [deploy/README.md](deploy/README.md) → 1.3).
+Expo Go'da telefon bildirimi (push) denenemez; bildirimler uygulamadaki bildirim kutusunda görünür.
+
+## Yayın (sunucu ve mağaza)
+
+Sunucu kurulumu (API + panel, HTTPS), Brevo e-posta ayarı, Android APK ve iOS TestFlight derlemesi adım adım:
+**[deploy/README.md](deploy/README.md)**. Sunucuda `db:seed` yalnızca gerçek verileri (bölümler, linkler, harita,
+turlar, yurtlar) yükler; örnek hesaplar gelmez. İlk yönetici `create-admin` komutuyla açılır.
+
 ## Sorun giderme
 
+- **`role "kampus" does not exist` veya `P1010`:** API, Docker'daki değil bilgisayarda kurulu başka bir PostgreSQL'e
+  bağlanıyordur. Docker'daki veritabanı 5433 portundadır; `apps/api/.env` içindeki `DATABASE_URL` `localhost:5433`
+  olmalı. Ardından `docker compose up -d` ve `pnpm --filter api db:migrate`.
 - **Telefon API'ye ulaşamıyor:** `apps/mobile/.env` içinde `localhost` yerine bilgisayarınızın yerel IP adresini yazın.
   Android emülatörü için `http://10.0.2.2:3000/api/v1`.
 - **`prisma generate` hata veriyor:** `pnpm install`'ı internet bağlantısı olan bir ağda tekrar çalıştırın; Prisma ilk kurulumda

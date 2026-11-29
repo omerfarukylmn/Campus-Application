@@ -1,3 +1,23 @@
 {
-  "title": "Kampüs turları"
+  "title": "Kampüs turları",
+  "intro": "Kampüsü duraklarla keşfet; her durakta kısa bir anlatım var.",
+  "featured": "Önerilen",
+  "minutes": "{{count}} dk",
+  "stops": "{{count}} durak",
+  "emptyTitle": "Henüz tur yok",
+  "emptyText": "Turlar eklendiğinde burada görünecek.",
+  "detailTitle": "Tur",
+  "notFound": "Bu tur yayından kaldırılmış.",
+  "backToList": "Turlara dön",
+  "stopOf": "Durak {{current}}/{{total}}",
+  "start": "Turu başlat",
+  "next": "Sonraki durak",
+  "previous": "Önceki",
+  "finish": "Turu bitir",
+  "finished": "Tur tamamlandı. Yorumunu bekliyoruz!",
+  "directions": "Yol tarifi",
+  "share": "Paylaş",
+  "shareText": "{{title}}: {{stops}} durak, {{minutes}} dk. Kampüs Cepte'de!",
+  "about": "Tur hakkında",
+  "route": "Duraklar"
 }

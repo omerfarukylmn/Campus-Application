@@ -1,19 +1,51 @@
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
 
 /**
- * links örnek verisi — Sahibi: Üye 1. Tekrar çalıştırılabilir: tablo doluysa dokunmaz.
- * Adresler örnektir; Üye 1 üniversitenin gerçek adresleriyle günceller.
+ * links verisi — Sahibi: Üye 1. Tekrar çalıştırılabilir: başlığa göre bulunur, adresler güncellenir.
+ * Adresler Fırat Üniversitesi'nin resmi adresleridir (Ekim 2026). Panelden eklenen başka linklere dokunmaz.
+ * Ulaşım: Elazığ Belediyesi'nin "Elazığ Ulaşım" uygulaması (otobüs saatleri ve duraklar). Android'de
+ * uygulama yüklüyse doğrudan açılır (mobil: features/links/open-link.ts), değilse Google Play sayfası;
+ * iPhone'da App Store sayfası açılır, uygulama yüklüyse oradan "Aç" denir.
  */
-export async function seedLinks(prisma: PrismaClient): Promise<void> {
-  if ((await prisma.link.count()) > 0) return;
+const LINKS = [
+  {
+    title: 'OBS',
+    url: 'https://jasig.firat.edu.tr/cas/login?service=https://obs.firat.edu.tr/oibs/std',
+    icon: 'school',
+  },
+  { title: 'UZEM', url: 'https://dbs.firat.edu.tr/', icon: 'laptop' },
+  { title: 'Kütüphane', url: 'https://kutuphanedb.firat.edu.tr/', icon: 'library' },
+  {
+    title: 'Akademik takvim',
+    url: 'https://tarih.firat.edu.tr/files/181/2026-2027%20AKADEM%C4%B0K%20TAKV%C4%B0M%C4%B0.pdf',
+    icon: 'calendar',
+  },
+  // Üniversite e-postası (@firat.edu.tr): web posta, üniversite hesabıyla (CAS) açılır
+  { title: 'E-posta', url: 'https://posta.firat.edu.tr/', icon: 'mail' },
+  {
+    title: 'Ulaşım',
+    url: 'https://play.google.com/store/apps/details?id=com.asis.elazigulasim',
+    iosUrl: 'https://apps.apple.com/tr/app/elaz%C4%B1%C4%9F-ula%C5%9F%C4%B1m/id1128652035',
+    androidUrl: 'https://play.google.com/store/apps/details?id=com.asis.elazigulasim',
+    icon: 'bus',
+  },
+];
 
-  await prisma.link.createMany({
-    data: [
-      { title: 'OBS', url: 'https://www.firat.edu.tr', icon: 'school', sortOrder: 0 },
-      { title: 'UZEM', url: 'https://www.firat.edu.tr', icon: 'laptop', sortOrder: 1 },
-      { title: 'Kütüphane', url: 'https://www.firat.edu.tr', icon: 'library', sortOrder: 2 },
-      { title: 'Akademik takvim', url: 'https://www.firat.edu.tr', icon: 'calendar', sortOrder: 3 },
-      { title: 'E-posta', url: 'https://www.firat.edu.tr', icon: 'mail', sortOrder: 4 },
-    ],
-  });
+export async function seedLinks(prisma: PrismaClient): Promise<void> {
+  for (const [sortOrder, link] of LINKS.entries()) {
+    const data = {
+      url: link.url,
+      iosUrl: link.iosUrl ?? null,
+      androidUrl: link.androidUrl ?? null,
+      icon: link.icon,
+      sortOrder,
+      isActive: true,
+    };
+    const existing = await prisma.link.findFirst({ where: { title: link.title } });
+    if (existing) {
+      await prisma.link.update({ where: { id: existing.id }, data });
+    } else {
+      await prisma.link.create({ data: { title: link.title, ...data } });
+    }
+  }
 }

@@ -43,6 +43,8 @@ export default function LinksPage() {
         : {
             title: link.title,
             url: link.url,
+            iosUrl: link.iosUrl,
+            androidUrl: link.androidUrl,
             icon: link.icon ?? undefined,
             sortOrder: link.sortOrder,
             isActive: link.isActive,
@@ -54,7 +56,11 @@ export default function LinksPage() {
     try {
       await saveLink.mutateAsync({
         id: editing === 'new' ? undefined : editing?.id,
-        input: values,
+        input: {
+          ...values,
+          iosUrl: values.iosUrl?.trim() || null,
+          androidUrl: values.androidUrl?.trim() || null,
+        },
       });
       message.success('Link kaydedildi');
       setEditing(null);
@@ -149,7 +155,27 @@ export default function LinksPage() {
           <Form.Item label="Adres" name="url" rules={[{ required: true, type: 'url' }]}>
             <Input placeholder="https://" />
           </Form.Item>
-          <Form.Item label="İkon adı" name="icon">
+          <Form.Item
+            label="iPhone adresi (isteğe bağlı)"
+            name="iosUrl"
+            extra="Doluysa iPhone'da bu açılır. Ör. App Store'daki uygulama sayfası."
+            rules={[{ type: 'url' }]}
+          >
+            <Input placeholder="https://apps.apple.com/..." />
+          </Form.Item>
+          <Form.Item
+            label="Android adresi (isteğe bağlı)"
+            name="androidUrl"
+            extra="Doluysa Android'de bu açılır. Ör. Google Play'deki uygulama sayfası."
+            rules={[{ type: 'url' }]}
+          >
+            <Input placeholder="https://play.google.com/store/apps/details?id=..." />
+          </Form.Item>
+          <Form.Item
+            label="İkon adı"
+            name="icon"
+            extra="school, laptop, library, calendar, mail, food, bus"
+          >
             <Input placeholder="school" />
           </Form.Item>
           <Form.Item label="Sıra" name="sortOrder">

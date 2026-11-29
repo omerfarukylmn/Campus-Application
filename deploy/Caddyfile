@@ -1,0 +1,33 @@
+# Caddy: HTTPS sertifikası (Let's Encrypt) otomatik alınır ve yenilenir. Sahibi: Üye 7
+# Alan adları deploy/.env içindeki API_DOMAIN ve ADMIN_DOMAIN'den gelir; ikisi de sunucunun IP
+# adresini göstermeli ve 80/443 kapıları açık olmalı.
+
+(guvenlik) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# API (mobil uygulama ve panel buraya bağlanır)
+{$API_DOMAIN} {
+	import guvenlik
+	encode zstd gzip
+	# Fotoğraf yüklemeleri en fazla 10 MB; biraz pay bırakılır
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy api:3000
+}
+
+# Yönetim paneli (tek sayfalık uygulama: bilinmeyen yollar index.html'e düşer)
+{$ADMIN_DOMAIN} {
+	import guvenlik
+	header X-Frame-Options "DENY"
+	encode zstd gzip
+	root * /srv/admin
+	try_files {path} /index.html
+	file_server
+}

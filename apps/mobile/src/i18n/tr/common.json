@@ -1,5 +1,5 @@
 {
-  "appName": "Kampüs",
+  "appName": "Kampüs Cepte",
   "tabs": {
     "home": "Anasayfa",
     "map": "Harita",
@@ -11,14 +11,21 @@
     "greeting": "Merhaba",
     "quickAccess": "Hızlı erişim",
     "importantLinks": "Önemli linkler",
-    "searchPlaceholder": "Etkinlik, mekan, ilan ara",
+    "searchPlaceholder": "Etkinlik, mekan, duyuru ara",
     "upcomingEvents": "Yaklaşan etkinlikler",
     "campaigns": "Kampanyalar",
+    "dorms": "Yurtlar",
     "announcements": "Duyurular",
     "seeAll": "Tümü",
     "todayMenu": "{{meal}} · {{price}}",
     "lunch": "Öğle",
-    "dinner": "Akşam"
+    "dinner": "Akşam",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "noEvent": "Yaklaşan etkinlik yok",
+    "noEventCaption": "Etkinliklere göz at",
+    "noUpcoming": "Yaklaşan etkinlik yok",
+    "upcomingError": "Etkinlikler yüklenemedi"
   },
   "comingSoon": "Bu ekranı {{owner}} geliştirecek.",
   "retry": "Tekrar dene",
@@ -38,5 +45,9 @@
     "PENDING": "Onay bekliyor",
     "APPROVED": "Onaylandı",
     "REJECTED": "Reddedildi"
+  },
+  "loadMore": "Daha fazla göster",
+  "moderation": {
+    "assistant": "Kampüs Asistanı"
   }
 }

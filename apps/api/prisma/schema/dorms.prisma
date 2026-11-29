@@ -4,3 +4,158 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Değerler packages/shared → DORM_TYPES ile aynıdır
+enum DormType {
+  /// Devlet yurdu (GSB / Kredi ve Yurtlar)
+  KYK
+  /// Özel ya da vakıf yurdu
+  PRIVATE
+}
+
+/// Değerler packages/shared → DORM_GENDERS ile aynıdır
+enum DormGender {
+  FEMALE
+  MALE
+}
+
+/**
+ * Yurt. Yönetici panelden ekler; özel yurdun yetkilileri (dorm_managers) bilgi ve fiyat güncellemesini
+ * onaya gönderir (DormRevision). Uygulamada her zaman onaylanmış son bilgiler görünür.
+ */
+model Dorm {
+  id              String     @id @default(uuid()) @db.Uuid
+  name            String     @unique
+  type            DormType
+  gender          DormGender
+  description     String     @default("")
+  address         String?
+  lat             Float
+  lng             Float
+  phone           String?
+  email           String?
+  website         String?
+  /// Toplam yatak sayısı
+  capacity        Int?
+  /// packages/shared → DORM_AMENITIES
+  amenities       String[]   @default([])
+  photos          String[]   @default([])
+  /// KYK yurdunun ücret tipi (1–6); boşsa KYK tarifesinin tamamı (en düşük–en yüksek) gösterilir
+  kykTier         Int?       @map("kyk_tier")
+  /// "10 ay sözleşme · depozito 1 aylık" gibi fiyat açıklaması
+  priceNote       String?    @map("price_note")
+  /// Fiyatın kaynağı: "Yurt yetkilisi", "Yurdun web sitesi" ...
+  priceSource     String?    @map("price_source")
+  pricesUpdatedAt DateTime?  @map("prices_updated_at")
+  /// Boş yer var mı; boşsa bilinmiyor
+  hasVacancy      Boolean?   @map("has_vacancy")
+  /// Haritadaki nokta (places). İlişki tanımlanmadı: places modülüne dokunulmasın diye yalnızca kimlik.
+  placeId         String?    @unique @map("place_id") @db.Uuid
+  isActive        Boolean    @default(true) @map("is_active")
+  /// Türkçe duyarsız arama için ad + adres (foldSearchText)
+  searchText      String     @map("search_text")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+  deletedAt       DateTime?  @map("deleted_at")
+
+  rooms     DormRoom[]
+  managers  DormManager[]
+  revisions DormRevision[]
+  saves     SavedDorm[]
+
+  @@index([deletedAt, isActive, type])
+  @@map("dorms")
+}
+
+/// Yurdun oda tipi ve aylık fiyatı (özel yurtlar; KYK'da fiyat tariften gelir)
+model DormRoom {
+  id          String   @id @default(uuid()) @db.Uuid
+  dormId      String   @map("dorm_id") @db.Uuid
+  /// "2 kişilik", "Tek kişilik banyolu"
+  name        String
+  description String   @default("")
+  capacity    Int?
+  /// Aylık, kuruş; boşsa "Fiyat için arayın"
+  priceKurus  Int?     @map("price_kurus")
+  /// Boş yer var mı; boşsa bilinmiyor
+  isAvailable Boolean? @map("is_available")
+  sortOrder   Int      @default(0) @map("sort_order")
+
+  dorm Dorm @relation(fields: [dormId], references: [id], onDelete: Cascade)
+
+  @@index([dormId, sortOrder])
+  @@map("dorm_rooms")
+}
+
+/// Yurt yetkilisi (ayrı bir rol yoktur; görev bu satırdır). Yönetici panelden atar.
+model DormManager {
+  dormId    String   @map("dorm_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  dorm Dorm @relation(fields: [dormId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([dormId, userId])
+  @@index([userId])
+  @@map("dorm_managers")
+}
+
+/**
+ * Yurt yetkilisinin gönderdiği güncelleme (bilgiler + oda tipleri ve fiyatlar). Yönetici ya da moderatör
+ * onaylayınca yurda uygulanır; reddedilirse gerekçesi yetkiliye gider. Bir yurdun aynı anda tek
+ * bekleyen güncellemesi olur (yenisi gönderilirse eskisinin yerini alır).
+ */
+model DormRevision {
+  id           String         @id @default(uuid()) @db.Uuid
+  dormId       String         @map("dorm_id") @db.Uuid
+  authorId     String?        @map("author_id") @db.Uuid
+  status       ApprovalStatus @default(PENDING)
+  /// Önerilen bilgiler: { description, phone, email, website, amenities, priceNote, hasVacancy, rooms[] }
+  changes      Json
+  rejectReason String?        @map("reject_reason")
+  reviewedAt   DateTime?      @map("reviewed_at")
+  reviewedById String?        @map("reviewed_by_id") @db.Uuid
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  dorm   Dorm  @relation(fields: [dormId], references: [id], onDelete: Cascade)
+  author User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([dormId, createdAt])
+  @@map("dorm_revisions")
+}
+
+/// Öğrencinin kaydettiği (kalpli) yurtlar
+model SavedDorm {
+  userId    String   @map("user_id") @db.Uuid
+  dormId    String   @map("dorm_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dorm Dorm @relation(fields: [dormId], references: [id], onDelete: Cascade)
+
+  @@id([userId, dormId])
+  @@index([dormId])
+  @@map("saved_dorms")
+}
+
+/**
+ * KYK ücret tarifesi (tek satır, id = 1). Bütün KYK yurtları için geçerlidir; yönetici panelden
+ * günceller. isOfficial false ise uygulamada "resmî olarak kesinleşmedi" uyarısı görünür.
+ */
+model KykTariff {
+  id         Int      @id @default(1)
+  /// Aylık ücret (kuruş): [{ tier: 1, priceKurus: 100000 }, ...]
+  tiers      Json
+  /// "2026-2027"
+  period     String
+  /// Kaynak ("GSB duyurusu", "Basında yer alan tarife")
+  source     String
+  isOfficial Boolean  @default(false) @map("is_official")
+  note       String   @default("")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("kyk_tariff")
+}

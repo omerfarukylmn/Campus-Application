@@ -4,3 +4,120 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+enum AnnouncementCategory {
+  ACADEMIC
+  CAMPUS
+  DINING
+  CAREER
+  TRANSPORT
+}
+
+/**
+ * Uygulama duyuruları. Yönetici herkese duyuru yayımlar (Üniversite sekmesi; bildirim herkese).
+ * Personel kendi bölümünün öğrencilerine yazar: departmentId dolu olur, duyuru o bölümün
+ * "Bölümüm" sekmesinde görünür, bildirim yalnızca o bölümün öğrencilerine gider.
+ */
+model Announcement {
+  id           String               @id @default(uuid()) @db.Uuid
+  title        String
+  /// Düz metin; paragraflar boş satırla ayrılır
+  body         String
+  category     AnnouncementCategory
+  /// Yayımlayan birim (Öğrenci İşleri, SKS Daire Başkanlığı ...)
+  unit         String
+  isPinned     Boolean              @default(false) @map("is_pinned")
+  /// Boşsa taslak, gelecekteyse zamanlanmış; geldiğinde kendiliğinden yayına girer
+  publishedAt  DateTime?            @map("published_at")
+  /// Bu andan sonra listede görünmez
+  expiresAt    DateTime?            @map("expires_at")
+  /// "Önemli tarihler" kutusu: [{ label, value }]
+  keyDates     Json                 @default("[]") @map("key_dates")
+  /// Ekler: [{ name, url }]
+  attachments  Json                 @default("[]")
+  /// Yayına girdiğinde herkese bildirim gönderilsin mi
+  notify       Boolean              @default(false)
+  /// Bildirimin gönderildiği an (iki kez gönderilmesin diye)
+  notifiedAt   DateTime?            @map("notified_at")
+  /// Türkçe duyarsız arama için başlık + birim + metin (packages/shared → foldSearchText)
+  searchText   String               @map("search_text")
+  /// Duyuruyu yazan personel (yöneticinin panelden yazdıklarında boş)
+  authorId     String?              @map("author_id") @db.Uuid
+  /// Bölüm duyurusu: yalnızca bu bölümün "Bölümüm" sekmesinde görünür ve bu bölüme bildirilir
+  departmentId String?              @map("department_id") @db.Uuid
+  createdAt    DateTime             @default(now()) @map("created_at")
+  updatedAt    DateTime             @updatedAt @map("updated_at")
+  deletedAt    DateTime?            @map("deleted_at")
+
+  author     User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@index([deletedAt, publishedAt])
+  @@index([notify, notifiedAt])
+  @@index([departmentId, publishedAt])
+  @@index([authorId])
+  @@map("announcements")
+}
+
+enum AnnouncementFeedKind {
+  /// Bölüm sitesi (https://bilgisayarmf.firat.edu.tr/announcements-all)
+  DEPARTMENT
+  /// Üniversitenin ana sitesi (https://www.firat.edu.tr/tr/page/announcement)
+  UNIVERSITY
+}
+
+/**
+ * Duyuruları okunan web sitesi. Anahtar sitenin adresidir (bilgisayarmf.firat.edu.tr); aynı siteyi
+ * kullanan bölümler (Biyoloji, Moleküler Biyoloji) tek kaynağı paylaşır. Site yalnızca okunur.
+ */
+model AnnouncementFeed {
+  /// Sitenin host adı: "bilgisayarmf.firat.edu.tr", "www.firat.edu.tr"
+  key             String               @id
+  kind            AnnouncementFeedKind
+  /// Duyuru listesinin ilk sayfası
+  url             String
+  /// Son okuma denemesi (başarılı ya da değil)
+  lastSyncedAt    DateTime?            @map("last_synced_at")
+  lastSuccessAt   DateTime?            @map("last_success_at")
+  /// Son denemede site okunamadıysa nedeni
+  lastError       String?              @map("last_error")
+  /// Bir öğrencinin bu kaynağı en son açtığı an; uzun süre açılmayan site arka planda okunmaz
+  lastRequestedAt DateTime?            @map("last_requested_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  items ExternalAnnouncement[]
+
+  @@map("announcement_feeds")
+}
+
+/// Bölüm ya da üniversite sitesinden okunan duyuru (kopyası; asıl duyuru sitededir).
+model ExternalAnnouncement {
+  id              String    @id @default(uuid()) @db.Uuid
+  feedKey         String    @map("feed_key")
+  /// Sitedeki duyuru numarası (announcements-detail/53881 → 53881)
+  sourceId        Int       @map("source_id")
+  /// Duyurunun sitedeki adresi
+  url             String
+  title           String
+  /// Listedeki kısa metin
+  summary         String    @default("")
+  imageUrl        String?   @map("image_url")
+  /// Sitedeki tarih (saat yoksa o günün 12:00'si, İstanbul)
+  publishedAt     DateTime  @map("published_at")
+  /// Ayrıntı sayfasından okunan düz metin; ilk açılışta doldurulur
+  body            String?
+  /// Ekler ve bağlantılar: [{ name, url }]
+  attachments     Json      @default("[]")
+  detailFetchedAt DateTime? @map("detail_fetched_at")
+  /// Türkçe duyarsız arama için başlık + kısa metin (foldSearchText)
+  searchText      String    @map("search_text")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  feed AnnouncementFeed @relation(fields: [feedKey], references: [key], onDelete: Cascade)
+
+  @@unique([feedKey, sourceId])
+  @@index([feedKey, publishedAt])
+  @@map("external_announcements")
+}

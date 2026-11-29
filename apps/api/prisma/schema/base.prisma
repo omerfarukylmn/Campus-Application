@@ -17,13 +17,16 @@ datasource db {
   provider = "postgresql"
 }
 
+/// Dört rol. Topluluk, işletme ve yurt yöneticiliği rol değil görevdir: kişi o kayda atanınca
+/// (community_managers, business_owners, dorm_managers) yalnızca o kaydı yönetir.
+/// Giriş yapmamış kullanıcı (misafir) bir rol değildir; veritabanında tutulmaz.
 enum Role {
-  GUEST
   STUDENT
-  COMMUNITY_MANAGER
-  BUSINESS
   MODERATOR
   ADMIN
+  /// Üniversite personeli (akademik/idari). Kayıtta isimli adres (ad.soyad@) personel olur.
+  /// Kendi bölümünün öğrencilerine duyuru yazar; yemekhanede personel fiyatı, profilde rozet.
+  STAFF
 }
 
 enum ApprovalStatus {
@@ -42,21 +45,75 @@ enum TargetType {
   CAMPAIGN
   TOUR
   COMMENT
+  /// İşletme (kampanya veren); puan ve yorumlar işletmeye bağlanır
+  BUSINESS
+  /// Bir yoruma yazılan cevap (yalnızca şikayet ve gizleme için; cevaba yorum yazılmaz)
+  REPLY
 }
 
 model User {
-  id              String    @id @default(uuid()) @db.Uuid
-  email           String    @unique
-  passwordHash    String    @map("password_hash")
-  fullName        String    @map("full_name")
-  isEmailVerified Boolean   @default(false) @map("is_email_verified")
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
-  deletedAt       DateTime? @map("deleted_at")
+  id                String    @id @default(uuid()) @db.Uuid
+  /// Küçük harfe çevrilmiş @firat.edu.tr adresi (normalizeEmail)
+  email             String    @unique
+  passwordHash      String    @map("password_hash")
+  fullName          String    @map("full_name")
+  isEmailVerified   Boolean   @default(false) @map("is_email_verified")
+  /// KVKK aydınlatma metninin onaylandığı an (kayıtta zorunlu)
+  kvkkAcceptedAt    DateTime? @map("kvkk_accepted_at")
+  /// Üst üste hatalı giriş sayısı; başarılı girişte sıfırlanır (auth)
+  failedLoginCount  Int       @default(0) @map("failed_login_count")
+  lockedUntil       DateTime? @map("locked_until")
+  lastLoginAt       DateTime? @map("last_login_at")
+  passwordChangedAt DateTime? @map("password_changed_at")
+  /// Admin tarafından askıya alındıysa dolu; askıdaki kullanıcı giriş yapamaz (users)
+  suspendedAt       DateTime? @map("suspended_at")
+  suspendReason     String?   @map("suspend_reason")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  /// Hesap silindiğinde dolar; kişisel bilgiler aynı anda temizlenir (profile)
+  deletedAt         DateTime? @map("deleted_at")
 
-  roles     UserRole[]
-  auditLogs AuditLog[]
+  roles               UserRole[]
+  auditLogs           AuditLog[]
+  // auth
+  refreshTokens       RefreshToken[]
+  emailCodes          EmailCode[]
+  // profile
+  profile             Profile?
+  // announcements (personelin yazdığı bölüm duyuruları)
+  announcements       Announcement[]
+  // notifications
+  notifications       Notification[]
+  deviceTokens        DeviceToken[]
+  notificationSetting NotificationSetting?
+  // communities
+  managedCommunities  CommunityManager[]
+  followedCommunities CommunityFollower[]
+  // events
+  createdEvents       Event[]
+  eventAttendances    EventAttendee[]
+  // comments
+  comments            Comment[]
+  commentHelpfulVotes CommentHelpfulVote[]
+  commentReplies      CommentReply[]
+  // reports
+  reports             Report[]
+  // campaigns
+  ownedBusinesses     BusinessOwner[]
+  createdCampaigns    Campaign[]
+  campaignReminders   CampaignReminder[]
+  // dorms
+  managedDorms        DormManager[]
+  dormRevisions       DormRevision[]
+  savedDorms          SavedDorm[]
+  // listings, media
+  listings            Listing[]
+  savedListings       SavedListing[]
+  listingViews        ListingView[]
+  listingInterests    ListingInterest[]
+  mediaUploads        MediaUpload[]
 
+  @@index([createdAt])
   @@map("users")
 }
 

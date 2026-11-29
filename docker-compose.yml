@@ -1,33 +1,29 @@
-# Yerel geliştirme servisleri: `docker compose up -d`
+# Yerel geliştirme servisleri: `docker compose up -d` — Sahibi: Üye 7
+# Hepsi hem Intel hem Apple Silicon (M1/M2/M3) Mac'te ve Windows'ta çalışır.
 services:
+  # PostgreSQL 17 + PostGIS 3.5. Resmi postgis/postgis imajı yalnızca Intel (amd64) için yayımlanıyor;
+  # bu imaj aynı sürümün ARM destekli (Apple Silicon) derlemesidir.
   postgres:
-    image: postgis/postgis:17-3.5
+    image: imresamu/postgis:17-3.5-alpine
     environment:
       POSTGRES_USER: kampus
       POSTGRES_PASSWORD: kampus
       POSTGRES_DB: kampus
+    # Bilgisayarda ayrıca kurulu bir PostgreSQL varsa 5432'yi o kullanır; çakışmasın diye 5433
     ports:
-      - '5432:5432'
+      - '5433:5432'
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7-alpine
+  # Geliştirmede gönderilen e-postaları yakalar: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
     ports:
-      - '6379:6379'
+      - '1025:1025'
+      - '8025:8025'
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: kampus
-      MINIO_ROOT_PASSWORD: kampus-secret
-    ports:
-      - '9000:9000'
-      - '9001:9001'
-    volumes:
-      - minio-data:/data
+  # Fotoğraflar geliştirmede apps/api/uploads klasörüne yazılır (MEDIA_DRIVER=local); ayrı servis gerekmez.
+  # Sunucu kurulumu bu dosyayla değil, deploy/docker-compose.yml ile yapılır.
 
 volumes:
   postgres-data:
-  minio-data:

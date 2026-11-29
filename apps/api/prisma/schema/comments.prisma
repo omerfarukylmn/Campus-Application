@@ -4,3 +4,74 @@
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Bir kullanıcının bir kayda (etkinlik, yemek, yurt ...) yazdığı tek yorum ve puan.
+/// Kişi yorumunu silip yeniden yazarsa aynı satır yeniden kullanılır (benzersiz anahtar korunur).
+model Comment {
+  id           String     @id @default(uuid()) @db.Uuid
+  targetType   TargetType @map("target_type")
+  targetId     String     @map("target_id") @db.Uuid
+  authorId     String     @map("author_id") @db.Uuid
+  /// 1–5; etkinlikte isteğe bağlı (packages/shared → COMMENT_RULES)
+  rating       Int?
+  body         String     @default("")
+  /// "Neleri beğendin?" etiketleri (packages/shared → COMMENT_TAGS)
+  tags         String[]   @default([])
+  helpfulCount Int        @default(0) @map("helpful_count")
+  editedAt     DateTime?  @map("edited_at")
+  /// Moderatör kaldırdıysa ya da şikayet eşiğini geçip kendiliğinden gizlendiyse dolu
+  hiddenAt     DateTime?  @map("hidden_at")
+  hiddenReason String?    @map("hidden_reason")
+  /// Gizleyen moderatör; hiddenAt dolu ve bu boşsa şikayet eşiğiyle otomatik gizlendi
+  hiddenById   String?    @map("hidden_by_id") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  deletedAt    DateTime?  @map("deleted_at")
+
+  author       User                 @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  helpfulVotes CommentHelpfulVote[]
+  replies      CommentReply[]
+
+  @@unique([targetType, targetId, authorId])
+  @@index([targetType, targetId, createdAt])
+  @@index([authorId, createdAt])
+  @@index([hiddenAt])
+  @@map("comments")
+}
+
+/// "Faydalı" oyu: kişi başına yorum başına bir tane
+model CommentHelpfulVote {
+  commentId String   @map("comment_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([commentId, userId])
+  @@index([userId])
+  @@map("comment_helpful_votes")
+}
+
+/// Bir yoruma yazılan cevap (tek seviye: cevaba cevap yazılmaz). Yorumun sahibine bildirim gider.
+/// Gizleme ve şikayet yorumlarla aynı kurallarla çalışır (TargetType.REPLY).
+model CommentReply {
+  id           String    @id @default(uuid()) @db.Uuid
+  commentId    String    @map("comment_id") @db.Uuid
+  authorId     String    @map("author_id") @db.Uuid
+  body         String
+  editedAt     DateTime? @map("edited_at")
+  hiddenAt     DateTime? @map("hidden_at")
+  hiddenReason String?   @map("hidden_reason")
+  hiddenById   String?   @map("hidden_by_id") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([commentId, createdAt])
+  @@index([authorId, createdAt])
+  @@map("comment_replies")
+}

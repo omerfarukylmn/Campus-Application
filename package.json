@@ -11,6 +11,8 @@
     "dev:api": "pnpm --filter api start:dev",
     "dev:admin": "pnpm --filter admin dev",
     "dev:mobile": "pnpm --filter mobile start",
+    "phone": "bash scripts/phone-test.sh",
+    "sinif": "bash scripts/class-demo.sh",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",

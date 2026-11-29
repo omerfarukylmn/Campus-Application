@@ -1,6 +1,69 @@
 // =============================================================================
 // notifications.prisma — Sahibi: Üye 3
-// Bildirim merkezi, cihaz token'ları, FCM push
+// Bildirim merkezi, cihaz token'ları, Expo push
 // Bu modülün modelleri yalnızca bu dosyaya yazılır. Kalıp için links.prisma'ya bakın.
 // Başka bir dosyadaki modelle ilişki gerekiyorsa karşı taraf için değişiklik talebi açın.
 // =============================================================================
+
+/// Bildirimin konusu; kullanıcı SYSTEM dışındakileri Ayarlar'dan kapatabilir.
+enum NotificationType {
+  ANNOUNCEMENT
+  EVENT
+  COMMUNITY
+  LISTING
+  MENU
+  CAMPAIGN
+  COMMENT
+  SYSTEM
+}
+
+/// Kullanıcının bildirim kutusundaki bir kayıt. Push gönderilse de gönderilmese de burada durur.
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  body      String
+  /// Dokununca açılacak uygulama içi yol (ör. /announcements/<id>)
+  route     String?
+  readAt    DateTime?        @map("read_at")
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+/// Telefonun Expo push adresi. Aynı telefona başka kullanıcı girerse kayıt ona geçer.
+model DeviceToken {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  /// ExponentPushToken[...]
+  token      String   @unique
+  /// ios | android
+  platform   String
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("device_tokens")
+}
+
+/// Kullanıcının bildirim tercihleri. Kayıt yoksa her şey açıktır.
+model NotificationSetting {
+  userId        String             @id @map("user_id") @db.Uuid
+  /// Kapatılan türler (SYSTEM kapatılamaz)
+  disabledTypes NotificationType[] @default([]) @map("disabled_types")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_settings")
+}

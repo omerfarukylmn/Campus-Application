@@ -9,10 +9,11 @@ import {
   Mail,
   Utensils,
 } from 'lucide-react-native';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Appear, EmptyState, ErrorState, PressableScale, Skeleton } from '@/components/ui';
 import { useTheme } from '@/theme';
+import { openLink } from './open-link';
 import { type Link, useLinks } from './use-links';
 
 /** API'deki ikon adı → ikon. Bilinmeyen ad için zincir ikonu. */
@@ -56,7 +57,7 @@ export function LinkGrid() {
             <PressableScale
               accessibilityRole="link"
               accessibilityLabel={link.title}
-              onPress={() => void Linking.openURL(link.url)}
+              onPress={() => void openLink(link)}
               scaleTo={motion.pressScale.button}
               style={[styles.link, { gap: spacing.sm, paddingTop: spacing.sm }]}
             >
