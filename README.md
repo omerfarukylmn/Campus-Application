@@ -21,7 +21,7 @@
 | Üye 4 | Gurbet Fidan         | @4613GURBET      | Harita, turlar                                                                         | Mobil mimari lead, mağaza yayını  |
 | Üye 5 | Helin Mengüoğlu      | @HelinMengulogul | Yemekhane, indirim ve kampanyalar                                                      | —                                 |
 | Üye 6 | Maral Lizge Çalışkan | @marallizge      | Yurtlar, yorum ve puan, şikayet/moderasyon                                             | Test ve kalite lead               |
-| Üye 7 | Elif Gül Söylemez            | @elif-12      | İlanlar (ev eşyası, ev arkadaşı, kayıp eşya), fotoğraf yükleme, sunucu sağlık kontrolü | DevOps (Docker, CI, sunucu)       |
+| Üye 7 | Elif Gül Söylemez    | @elif-12         | İlanlar (ev eşyası, ev arkadaşı, kayıp eşya), fotoğraf yükleme, sunucu sağlık kontrolü | DevOps (Docker, CI, sunucu)       |
 
 **Kod yazmadan önce `AGENTS.md` dosyasını okuyun.** Klasör sahipliği, isimlendirme, API sözleşmesi ve yapay zeka
 araçlarının uyacağı kurallar oradadır. Kullandığınız yapay zeka aracı bu dosyayı otomatik okur
