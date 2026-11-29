@@ -61,9 +61,17 @@ pnpm dev:mobile    # karekodu Expo Go ile okutun (bkz. Telefonda deneme)
 
 Örnek veriyle (`pnpm --filter api db:seed`) şu yerel hesaplar gelir; hepsinin şifresi `kampus2026`:
 
-| E-posta                    | Rol                 |
-| -------------------------- | ------------------- |
-           |
+| E-posta                        | Rol                           |
+| ------------------------------ | ----------------------------- |
+| `admin@firat.edu.tr`           | Yönetici                      |
+| `omerfarukyelman@firat.edu.tr` | Yönetici + öğrenci + personel |
+| `moderator@firat.edu.tr`       | Moderatör + öğrenci           |
+| `kulup@firat.edu.tr`           | Öğrenci, topluluk yöneticisi  |
+| `isletme@firat.edu.tr`         | Öğrenci, işletme sahibi       |
+| `personel@firat.edu.tr`        | Personel                      |
+| `ayse.yilmaz@firat.edu.tr`     | Öğrenci                       |
+| `mert.kaya@firat.edu.tr`       | Öğrenci                       |
+| `zeynep.demir@firat.edu.tr`    | Öğrenci                       |
 
 Kayıt ve şifre sıfırlama kodları gerçek e-postaya gitmez; `docker compose` ile gelen Mailpit'e düşer:
 http://localhost:8025. Swagger'da denemek için `POST /auth/login` yanıtındaki `accessToken`'ı **Authorize**
