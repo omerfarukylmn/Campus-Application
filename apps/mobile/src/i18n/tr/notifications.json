@@ -18,7 +18,8 @@
       "LISTING": "İlan mesajları",
       "MENU": "Günün menüsü",
       "CAMPAIGN": "Kampanyalar",
-      "COMMENT": "Yorum yanıtları"
+      "COMMENT": "Yorum yanıtları",
+      "ACADEMIC": "Akademik takvim"
     },
     "hints": {
       "ANNOUNCEMENT": "Üniversitenin resmi duyuruları",
@@ -27,7 +28,8 @@
       "LISTING": "İlanınla ilgilenen olduğunda",
       "MENU": "Her sabah yemekhane menüsü",
       "CAMPAIGN": "Öğrenci indirimleri ve kampanyalar",
-      "COMMENT": "Yorumuna yanıt veya beğeni geldiğinde"
+      "COMMENT": "Yorumuna yanıt veya beğeni geldiğinde",
+      "ACADEMIC": "Final, bütünleme ve ders kaydından bir gün önce"
     },
     "system": "Güvenlik ve sistem bildirimleri her zaman gelir.",
     "saveError": "Tercih kaydedilemedi",

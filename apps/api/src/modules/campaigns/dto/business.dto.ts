@@ -8,10 +8,10 @@ import {
   IsString,
   IsUrl,
   Length,
-  Matches,
   MaxLength,
   ValidateIf,
 } from 'class-validator';
+import { TrPhone } from '../../../common/index.js';
 import type { Business } from '../../../generated/prisma/client.js';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
@@ -81,11 +81,9 @@ export class UpdateBusinessInfoDto {
   @IsLongitude()
   lng?: number | null;
 
-  @ApiPropertyOptional({ type: String, nullable: true, example: '0424 000 00 00' })
+  @ApiPropertyOptional({ type: String, nullable: true, example: '0424 237 00 00' })
   @IsOptional()
-  @ValidateIf((_, value) => value !== null)
-  @Transform(trim)
-  @Matches(/^[0-9 +()-]{7,20}$/, { message: 'Telefon numarası geçersiz' })
+  @TrPhone()
   phone?: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, example: '09:00–23:00' })

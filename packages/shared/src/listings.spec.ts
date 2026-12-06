@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatTrMobile, formatTrMobileInput, normalizeTrMobile, whatsappUrl } from './listings.js';
+import { formatTrMobile, formatTrMobileInput, normalizeTrMobile, whatsappUrl } from './phone.js';
 
 describe('ilan telefon yardımcıları', () => {
   it('farklı yazımları 05xx biçimine çevirir', () => {

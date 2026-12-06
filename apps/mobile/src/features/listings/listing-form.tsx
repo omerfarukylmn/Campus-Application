@@ -376,7 +376,19 @@ export function ListingForm({
             placeholder={t('listings.form.phonePlaceholder')}
             keyboardType="phone-pad"
             value={phone}
-            onChangeText={(text) => setPhone(formatTrMobileInput(text))}
+            onChangeText={(text) => {
+              const next = formatTrMobileInput(text);
+              setPhone(next);
+              // 11 hane yazılınca hemen söyle: 0500 000 00 00 gibi uydurma numara kabul edilmez
+              const complete = next.replace(/\D/g, '').length === 11;
+              setErrors((e) => ({
+                ...e,
+                phone:
+                  complete && !normalizeTrMobile(next)
+                    ? t('listings.form.errors.phone')
+                    : undefined,
+              }));
+            }}
             error={errors.phone}
             shakeKey={shake}
             maxLength={20}

@@ -1,0 +1,91 @@
+{
+  "title": "Akademik takvim",
+  "subtitle": "Fırat Üniversitesi {{year}}",
+  "terms": {
+    "FALL": "Güz dönemi",
+    "SPRING": "Bahar dönemi",
+    "SUMMER": "Yaz okulu"
+  },
+  "kinds": {
+    "TERM": "Ders dönemi",
+    "REGISTRATION": "Ders kaydı",
+    "ADD_DROP": "Ekle-bırak",
+    "MIDTERM": "Ara sınav",
+    "MAKEUP": "Mazeret sınavı",
+    "FINAL": "Final",
+    "RESIT": "Bütünleme",
+    "SINGLE_COURSE": "Tek ders sınavı",
+    "HOLIDAY": "Resmi tatil",
+    "OTHER": "Diğer"
+  },
+  "phase": {
+    "CLASSES": "Ders dönemi",
+    "EXAMS": "Sınav dönemi",
+    "BREAK": "Dönem arası"
+  },
+  "termWeek": "{{term}} · {{week}}. hafta",
+  "daysLeftInTerm": "Derslerin bitmesine {{count}} gün var",
+  "lastDay": "Bugün derslerin son günü",
+  "weekLabel": "{{week}}. hafta",
+  "percent": "%{{value}}",
+  "breakNext": "{{title}}: {{date}}",
+  "cards": {
+    "exam": "Sınava",
+    "holiday": "Tatile",
+    "final": "Finallere"
+  },
+  "days": "gün",
+  "ongoing": "Sürüyor",
+  "today": "Bugün",
+  "tomorrow": "Yarın",
+  "inDays": "{{count}} gün sonra",
+  "daysShort": "{{count}} gün",
+  "estimated": "tahmini",
+  "none": "Planlanmış tarih yok",
+  "upcoming": "Yaklaşan tarihler",
+  "showPast": "Geçen tarihleri göster ({{count}})",
+  "hidePast": "Geçen tarihleri gizle",
+  "source": "Kaynak: Fırat Üniversitesi {{year}} genel akademik takvimi (Tıp ve Diş Hekimliği fakülteleri hariç). Ara ve mazeret sınavlarının günlerini bölümler belirler.",
+  "openSource": "Resmi takvimi aç",
+  "emptyTitle": "Takvim henüz eklenmedi",
+  "emptyText": "Akademik takvim yayınlanınca burada görünecek.",
+  "edit": "Takvimi düzenle",
+  "home": {
+    "next": "Sıradaki: {{title}}",
+    "a11y": "Akademik takvimi aç"
+  },
+  "admin": {
+    "title": "Takvimi düzenle",
+    "intro": "Fırat Üniversitesi takvimi değişirse buradan düzelt. Final, bütünleme, ders kaydı ve ekle-bırak tarihlerinden bir gün önce herkese bildirim gider (tahmini tarihlere gitmez).",
+    "new": "Yeni tarih",
+    "editTitle": "Tarihi düzenle",
+    "newTitle": "Yeni tarih",
+    "fields": {
+      "title": "Başlık",
+      "titlePlaceholder": "Örn. Final sınavları",
+      "kind": "Tür",
+      "term": "Dönem",
+      "noTerm": "Dönemsiz (resmi tatil)",
+      "start": "Başlangıç",
+      "end": "Bitiş",
+      "datePlaceholder": "GG.AA.YYYY",
+      "endHelper": "Tek günse boş bırak",
+      "estimated": "Tahmini (günleri bölümler belirler)",
+      "note": "Not",
+      "notePlaceholder": "Örn. 13 ve 14. haftalarda"
+    },
+    "errors": {
+      "title": "En az 3 karakterlik bir başlık yaz.",
+      "kind": "Tür seç.",
+      "date": "Tarihi GG.AA.YYYY biçiminde yaz.",
+      "order": "Bitiş başlangıçtan önce olamaz."
+    },
+    "save": "Kaydet",
+    "delete": "Sil",
+    "deleteTitle": "Bu tarih silinsin mi?",
+    "deleteText": "{{title}} takvimden kalkar.",
+    "keep": "Vazgeç",
+    "saved": "Takvim güncellendi",
+    "deleted": "Tarih silindi"
+  }
+}

@@ -2,7 +2,8 @@
  * Veri yükleyici: pnpm --filter api db:seed
  * Bütün modüllerin seed fonksiyonları burada ÖNCEDEN KAYITLIDIR; bu dosyayı değiştirmeyin,
  * kendi prisma/seed/<modul>.ts dosyanızı doldurun.
- * - Gerçek veriler (bölümler, linkler, harita, turlar, yurtlar, uygulama duyuruları) her ortamda yüklenir.
+ * - Gerçek veriler (bölümler, linkler, harita, turlar, yurtlar, uygulama duyuruları, akademik takvim)
+ *   her ortamda yüklenir.
  * - Örnek hesaplar ve içerikler (topluluk, etkinlik, menü, kampanya, ilan, yorum) yalnızca
  *   geliştirmede yüklenir; NODE_ENV=production iken atlanır (ilk yönetici: pnpm --filter api create-admin).
  */
@@ -22,6 +23,7 @@ import { seedDorms } from './dorms.js';
 import { seedListings } from './listings.js';
 import { seedComments } from './comments.js';
 import { seedReports } from './reports.js';
+import { seedAcademicCalendar } from './academic-calendar.js';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error('DATABASE_URL tanımlı değil (apps/api/.env)');
@@ -40,6 +42,7 @@ const referenceSeeds = [
   named('seedPlaces', seedPlaces),
   named('seedTours', seedTours),
   named('seedDorms', seedDorms),
+  named('seedAcademicCalendar', seedAcademicCalendar),
 ];
 
 /** Örnek hesaplar ve içerikler — yalnızca geliştirme. Sıra: önce kullanıcılar, yorumlar en sonda. */

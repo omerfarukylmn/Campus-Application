@@ -26,14 +26,13 @@ import {
   IsUrl,
   IsUUID,
   Length,
-  Matches,
   Max,
   MaxLength,
   Min,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
-import { PaginationQueryDto } from '../../../common/index.js';
+import { PaginationQueryDto, TrPhone } from '../../../common/index.js';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 /** Boş yazı null olur (alanı temizlemek için) */
@@ -41,7 +40,6 @@ const trimOrNull = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || null : value;
 const toBoolean = ({ value }: { value: unknown }) =>
   value === 'true' ? true : value === 'false' ? false : value;
-const PHONE = /^[0-9 +()-]{7,30}$/;
 
 export class DormRoomInputDto {
   @ApiProperty({ example: '2 kişilik', maxLength: DORM_RULES.ROOM_NAME_MAX })
@@ -92,11 +90,9 @@ export class DormEditableDto {
   @MaxLength(DORM_RULES.DESCRIPTION_MAX)
   description?: string;
 
-  @ApiPropertyOptional({ type: String, nullable: true, example: '(0424) 247 52 79' })
+  @ApiPropertyOptional({ type: String, nullable: true, example: '0424 247 52 79' })
   @IsOptional()
-  @Transform(trimOrNull)
-  @ValidateIf((_, v) => v !== null)
-  @Matches(PHONE, { message: 'Telefon numarası geçersiz' })
+  @TrPhone()
   phone?: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true })

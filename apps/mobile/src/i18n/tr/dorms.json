@@ -127,6 +127,7 @@
     "vacancyNo": "Yok",
     "description": "Yurt hakkında",
     "phone": "Telefon",
+    "phonePlaceholder": "0424 247 52 79",
     "email": "E-posta",
     "website": "Web sitesi",
     "websitePlaceholder": "https://",
@@ -148,7 +149,7 @@
     "submit": "Onaya gönder",
     "sent": "Gönderildi; onaylanınca uygulamada görünecek",
     "errors": {
-      "phone": "Telefon numarası geçersiz",
+      "phone": "Geçerli bir telefon numarası yaz (ör. 0424 247 52 79 ya da 0532 418 27 64).",
       "email": "E-posta adresi geçersiz",
       "website": "Adres https:// ile başlamalı",
       "roomName": "Oda tipinin adını yaz",

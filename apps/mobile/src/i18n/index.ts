@@ -25,6 +25,7 @@ import comments from './tr/comments.json';
 import reports from './tr/reports.json';
 import listings from './tr/listings.json';
 import media from './tr/media.json';
+import calendar from './tr/calendar.json';
 
 void i18n.use(initReactI18next).init({
   lng: 'tr',
@@ -52,6 +53,7 @@ void i18n.use(initReactI18next).init({
         reports,
         listings,
         media,
+        calendar,
       },
     },
   },

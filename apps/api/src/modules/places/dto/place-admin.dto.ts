@@ -12,11 +12,10 @@ import {
   IsString,
   IsUrl,
   Length,
-  Matches,
   MaxLength,
   ValidateIf,
 } from 'class-validator';
-import { PaginationQueryDto } from '../../../common/index.js';
+import { PaginationQueryDto, TrPhone } from '../../../common/index.js';
 import type { Place } from '../../../generated/prisma/client.js';
 import { toPlaceSummaryDto } from './place.dto.js';
 
@@ -86,11 +85,9 @@ export class CreatePlaceDto {
   @MaxLength(PLACE_RULES.HOURS_MAX)
   openingHours?: string | null;
 
-  @ApiPropertyOptional({ type: String, nullable: true, example: '(0424) 237 00 00' })
+  @ApiPropertyOptional({ type: String, nullable: true, example: '0424 237 00 00' })
   @IsOptional()
-  @ValidateIf((_, value) => value !== null)
-  @Transform(trim)
-  @Matches(/^[0-9 +()-]{7,30}$/, { message: 'Telefon numarası geçersiz' })
+  @TrPhone()
   phone?: string | null;
 
   @ApiPropertyOptional({ type: [String], maxItems: PLACE_RULES.PHOTOS_MAX })

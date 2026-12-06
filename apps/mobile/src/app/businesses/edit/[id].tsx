@@ -1,4 +1,4 @@
-import { CAMPAIGN_RULES } from '@kampus/shared';
+import { CAMPAIGN_RULES, formatTrPhoneInput, normalizeTrPhone } from '@kampus/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,8 +15,6 @@ import {
 } from '@/components/ui';
 import { type Business, useBusiness, useUpdateBusiness } from '@/features/campaigns/api';
 import { useTheme } from '@/theme';
-
-const PHONE = /^[0-9 +()-]{7,20}$/;
 
 /** İşletme bilgilerini düzenle (sahibi) — Sahibi: Üye 5. Ad ve tür panelden değişir. */
 export default function EditBusinessScreen() {
@@ -51,7 +49,8 @@ function EditForm({ business }: { business: Business }) {
   const save = useUpdateBusiness(business.id);
   const [description, setDescription] = useState(business.description);
   const [address, setAddress] = useState(business.address);
-  const [phone, setPhone] = useState(business.phone ?? '');
+  // Yazarken maske: yalnızca rakam; 0424 237 00 00, 0532 418 27 64 ya da 444 12 34
+  const [phone, setPhone] = useState(formatTrPhoneInput(business.phone ?? ''));
   const [hours, setHours] = useState(business.openingHours ?? '');
   const [errors, setErrors] = useState<{ address?: string; phone?: string }>({});
 
@@ -59,9 +58,7 @@ function EditForm({ business }: { business: Business }) {
     const next = {
       address: address.trim().length < 3 ? t('campaigns.infoForm.errors.address') : undefined,
       phone:
-        phone.trim() && !PHONE.test(phone.trim())
-          ? t('campaigns.infoForm.errors.phone')
-          : undefined,
+        phone.trim() && !normalizeTrPhone(phone) ? t('campaigns.infoForm.errors.phone') : undefined,
     };
     setErrors(next);
     if (next.address || next.phone) return;
@@ -116,8 +113,9 @@ function EditForm({ business }: { business: Business }) {
         <TextField
           label={t('campaigns.infoForm.phone')}
           keyboardType="phone-pad"
+          placeholder={t('campaigns.infoForm.phonePlaceholder')}
           value={phone}
-          onChangeText={setPhone}
+          onChangeText={(text) => setPhone(formatTrPhoneInput(text))}
           error={errors.phone}
           maxLength={20}
         />

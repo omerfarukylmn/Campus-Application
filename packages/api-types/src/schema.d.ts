@@ -2401,6 +2401,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/academic-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Akademik takvim (ders dönemleri, sınavlar, kayıt tarihleri, tatiller) */
+        get: operations["AcademicCalendarController_find"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/academic-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bir yılın bütün kayıtları */
+        get: operations["AcademicCalendarAdminController_find"];
+        put?: never;
+        /** Takvime kayıt ekle */
+        post: operations["AcademicCalendarAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/academic-calendar/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takvim kaydını sil */
+        delete: operations["AcademicCalendarAdminController_remove"];
+        options?: never;
+        head?: never;
+        /** Takvim kaydını güncelle */
+        patch: operations["AcademicCalendarAdminController_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2815,7 +2868,7 @@ export interface components {
             lastRequestedAt: string | null;
         };
         /** @enum {string} */
-        NotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "SYSTEM";
+        NotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "SYSTEM" | "ACADEMIC";
         NotificationDto: {
             /** Format: uuid */
             id: string;
@@ -2839,7 +2892,7 @@ export interface components {
             count: number;
         };
         /** @enum {string} */
-        ConfigurableNotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT";
+        ConfigurableNotificationType: "ANNOUNCEMENT" | "EVENT" | "COMMUNITY" | "LISTING" | "MENU" | "CAMPAIGN" | "COMMENT" | "ACADEMIC";
         NotificationSettingsDto: {
             /**
              * @example [
@@ -3909,7 +3962,7 @@ export interface components {
             description?: string;
             locationHint?: string | null;
             openingHours?: string | null;
-            /** @example (0424) 237 00 00 */
+            /** @example 0424 237 00 00 */
             phone?: string | null;
             photos?: string[];
             /** @default true */
@@ -3925,7 +3978,7 @@ export interface components {
             description?: string;
             locationHint?: string | null;
             openingHours?: string | null;
-            /** @example (0424) 237 00 00 */
+            /** @example 0424 237 00 00 */
             phone?: string | null;
             photos?: string[];
             /** @default true */
@@ -4300,7 +4353,7 @@ export interface components {
             address?: string;
             lat?: number | null;
             lng?: number | null;
-            /** @example 0424 000 00 00 */
+            /** @example 0424 237 00 00 */
             phone?: string | null;
             /** @example 09:00–23:00 */
             openingHours?: string | null;
@@ -4483,7 +4536,7 @@ export interface components {
             description?: string;
             lat?: number | null;
             lng?: number | null;
-            /** @example 0424 000 00 00 */
+            /** @example 0424 237 00 00 */
             phone?: string | null;
             /** @example 09:00–23:00 */
             openingHours?: string | null;
@@ -4498,7 +4551,7 @@ export interface components {
             description?: string;
             lat?: number | null;
             lng?: number | null;
-            /** @example 0424 000 00 00 */
+            /** @example 0424 237 00 00 */
             phone?: string | null;
             /** @example 09:00–23:00 */
             openingHours?: string | null;
@@ -4753,7 +4806,7 @@ export interface components {
         };
         SubmitDormRevisionDto: {
             description?: string;
-            /** @example (0424) 247 52 79 */
+            /** @example 0424 247 52 79 */
             phone?: string | null;
             email?: string | null;
             website?: string | null;
@@ -4846,7 +4899,7 @@ export interface components {
         };
         CreateDormDto: {
             description?: string;
-            /** @example (0424) 247 52 79 */
+            /** @example 0424 247 52 79 */
             phone?: string | null;
             email?: string | null;
             website?: string | null;
@@ -4877,7 +4930,7 @@ export interface components {
         };
         UpdateDormDto: {
             description?: string;
-            /** @example (0424) 247 52 79 */
+            /** @example 0424 247 52 79 */
             phone?: string | null;
             email?: string | null;
             website?: string | null;
@@ -5108,6 +5161,81 @@ export interface components {
             closedAt: string | null;
             /** Format: date-time */
             createdAt: string;
+        };
+        /** @enum {string} */
+        AcademicEventKind: "TERM" | "REGISTRATION" | "ADD_DROP" | "MIDTERM" | "MAKEUP" | "FINAL" | "RESIT" | "SINGLE_COURSE" | "HOLIDAY" | "OTHER";
+        AcademicEventDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example 2026-2027 */
+            academicYear: string;
+            /** @enum {string|null} */
+            term: "FALL" | "SPRING" | "SUMMER" | null;
+            kind: components["schemas"]["AcademicEventKind"];
+            /** @example Final sınavları */
+            title: string;
+            /**
+             * @description İlk gün (İstanbul takvimi)
+             * @example 2027-01-04
+             */
+            startDate: string;
+            /**
+             * @description Son gün (tek günlükse başlangıçla aynı)
+             * @example 2027-01-17
+             */
+            endDate: string;
+            /** @description Günleri bölümler belirler; ekranda "tahmini" yazar */
+            estimated: boolean;
+            /** @example 13. ve 14. haftalarda, bölümlerin belirlediği günlerde */
+            note: string | null;
+        };
+        AcademicCalendarDto: {
+            /**
+             * @description Gösterilen akademik yıl
+             * @example 2026-2027
+             */
+            academicYear: string;
+            /**
+             * @description Takvimi olan yıllar (yeniden eskiye)
+             * @example [
+             *       "2026-2027"
+             *     ]
+             */
+            years: string[];
+            /** @description Başlangıç tarihine göre sıralı */
+            events: components["schemas"]["AcademicEventDto"][];
+        };
+        CreateAcademicEventDto: {
+            /** @example 2026-2027 */
+            academicYear: string;
+            /** @enum {string|null} */
+            term?: "FALL" | "SPRING" | "SUMMER" | null;
+            kind: components["schemas"]["AcademicEventKind"];
+            /** @example Final sınavları */
+            title: string;
+            /** @example 2027-01-04 */
+            startDate: string;
+            /** @example 2027-01-17 */
+            endDate: string;
+            /** @default false */
+            estimated: boolean;
+            note?: string | null;
+        };
+        UpdateAcademicEventDto: {
+            /** @example 2026-2027 */
+            academicYear?: string;
+            /** @enum {string|null} */
+            term?: "FALL" | "SPRING" | "SUMMER" | null;
+            kind?: components["schemas"]["AcademicEventKind"];
+            /** @example Final sınavları */
+            title?: string;
+            /** @example 2027-01-04 */
+            startDate?: string;
+            /** @example 2027-01-17 */
+            endDate?: string;
+            /** @default false */
+            estimated: boolean;
+            note?: string | null;
         };
     };
     responses: never;
@@ -9734,6 +9862,125 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["ListingAdminDto"];
+                    };
+                };
+            };
+        };
+    };
+    AcademicCalendarController_find: {
+        parameters: {
+            query?: {
+                /** @description Verilmezse bugünün akademik yılı */
+                year?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcademicCalendarDto"];
+                    };
+                };
+            };
+        };
+    };
+    AcademicCalendarAdminController_find: {
+        parameters: {
+            query?: {
+                /** @description Verilmezse bugünün akademik yılı */
+                year?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcademicCalendarDto"];
+                    };
+                };
+            };
+        };
+    };
+    AcademicCalendarAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAcademicEventDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcademicEventDto"];
+                    };
+                };
+            };
+        };
+    };
+    AcademicCalendarAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AcademicCalendarAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAcademicEventDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcademicEventDto"];
                     };
                 };
             };
