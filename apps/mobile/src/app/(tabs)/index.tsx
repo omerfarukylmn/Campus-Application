@@ -19,6 +19,8 @@ import { useNextEvent } from '@/features/events/use-next-event';
 import { WelcomeCard } from '@/features/home/welcome-card';
 import { LinkGrid } from '@/features/links/link-grid';
 import { linksKeys } from '@/features/links/use-links';
+import { academicCalendarKeys } from '@/features/academic-calendar/api';
+import { AcademicCalendarHomeCard } from '@/features/academic-calendar/home-card';
 import { menuKeys } from '@/features/menu/api';
 import { useTodayMenu } from '@/features/menu/use-today-menu';
 import { notificationsKeys, useUnreadCount } from '@/features/notifications/api';
@@ -50,8 +52,8 @@ function Section({
 /**
  * Anasayfa — Sahibi: Üye 1 · ÖRNEK EKRAN (Figma Make → React Native aktarımı)
  * Kaynak tasarım: design/make/src/kampus/Home.tsx. Ekran yalnızca @/components/ui bileşenleri ve tema tokenlarıyla kurulur.
- * Bütün bloklar API'den: menü (menu), etkinlikler, linkler, kampanyalar (campaigns), yurtlar, duyurular
- * ve bildirim sayısı.
+ * Bütün bloklar API'den: menü (menu), akademik takvim, etkinlikler, linkler, kampanyalar (campaigns),
+ * yurtlar, duyurular ve bildirim sayısı.
  */
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -71,6 +73,7 @@ export default function HomeScreen() {
         menuKeys.all,
         campaignsKeys.all,
         dormsKeys.all,
+        academicCalendarKeys.all,
       ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
     ),
   );
@@ -118,30 +121,34 @@ export default function HomeScreen() {
       </Appear>
 
       <Appear index={2}>
+        <AcademicCalendarHomeCard />
+      </Appear>
+
+      <Appear index={3}>
         <Section title={t('common.home.upcomingEvents')} onSeeAll={() => router.push('/events')}>
           <UpcomingEventsStrip />
         </Section>
       </Appear>
 
-      <Appear index={3}>
+      <Appear index={4}>
         <Section title={t('common.home.importantLinks')}>
           <LinkGrid />
         </Section>
       </Appear>
 
-      <Appear index={4}>
+      <Appear index={5}>
         <Section title={t('common.home.campaigns')} onSeeAll={() => router.push('/campaigns')}>
           <HomeCampaignsStrip />
         </Section>
       </Appear>
 
-      <Appear index={5}>
+      <Appear index={6}>
         <Section title={t('common.home.dorms')} onSeeAll={() => router.push('/dorms')}>
           <HomeDormsStrip />
         </Section>
       </Appear>
 
-      <Appear index={6}>
+      <Appear index={7}>
         <Section
           title={t('common.home.announcements')}
           onSeeAll={() => router.push('/announcements')}

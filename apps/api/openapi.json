@@ -9610,6 +9610,217 @@
           "admin/listings"
         ]
       }
+    },
+    "/api/v1/academic-calendar": {
+      "get": {
+        "operationId": "AcademicCalendarController_find",
+        "parameters": [
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "description": "Verilmezse bugünün akademik yılı",
+            "schema": {
+              "example": "2026-2027",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AcademicCalendarDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Akademik takvim (ders dönemleri, sınavlar, kayıt tarihleri, tatiller)",
+        "tags": [
+          "academic-calendar"
+        ]
+      }
+    },
+    "/api/v1/admin/academic-calendar": {
+      "get": {
+        "operationId": "AcademicCalendarAdminController_find",
+        "parameters": [
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "description": "Verilmezse bugünün akademik yılı",
+            "schema": {
+              "example": "2026-2027",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AcademicCalendarDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Bir yılın bütün kayıtları",
+        "tags": [
+          "admin/academic-calendar"
+        ]
+      },
+      "post": {
+        "operationId": "AcademicCalendarAdminController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAcademicEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AcademicEventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Takvime kayıt ekle",
+        "tags": [
+          "admin/academic-calendar"
+        ]
+      }
+    },
+    "/api/v1/admin/academic-calendar/{id}": {
+      "patch": {
+        "operationId": "AcademicCalendarAdminController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAcademicEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AcademicEventDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Takvim kaydını güncelle",
+        "tags": [
+          "admin/academic-calendar"
+        ]
+      },
+      "delete": {
+        "operationId": "AcademicCalendarAdminController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Takvim kaydını sil",
+        "tags": [
+          "admin/academic-calendar"
+        ]
+      }
     }
   },
   "info": {
@@ -10866,7 +11077,8 @@
           "MENU",
           "CAMPAIGN",
           "COMMENT",
-          "SYSTEM"
+          "SYSTEM",
+          "ACADEMIC"
         ]
       },
       "NotificationDto": {
@@ -10938,7 +11150,8 @@
           "LISTING",
           "MENU",
           "CAMPAIGN",
-          "COMMENT"
+          "COMMENT",
+          "ACADEMIC"
         ]
       },
       "NotificationSettingsDto": {
@@ -14249,7 +14462,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "(0424) 237 00 00"
+            "example": "0424 237 00 00"
           },
           "photos": {
             "maxItems": 6,
@@ -14310,7 +14523,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "(0424) 237 00 00"
+            "example": "0424 237 00 00"
           },
           "photos": {
             "maxItems": 6,
@@ -15376,7 +15589,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "0424 000 00 00"
+            "example": "0424 237 00 00"
           },
           "openingHours": {
             "type": "string",
@@ -15913,7 +16126,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "0424 000 00 00"
+            "example": "0424 237 00 00"
           },
           "openingHours": {
             "type": "string",
@@ -15968,7 +16181,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "0424 000 00 00"
+            "example": "0424 237 00 00"
           },
           "openingHours": {
             "type": "string",
@@ -16875,7 +17088,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "(0424) 247 52 79"
+            "example": "0424 247 52 79"
           },
           "email": {
             "type": "string",
@@ -17206,7 +17419,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "(0424) 247 52 79"
+            "example": "0424 247 52 79"
           },
           "email": {
             "type": "string",
@@ -17336,7 +17549,7 @@
           "phone": {
             "type": "string",
             "nullable": true,
-            "example": "(0424) 247 52 79"
+            "example": "0424 247 52 79"
           },
           "email": {
             "type": "string",
@@ -18245,6 +18458,219 @@
           "closedAt",
           "createdAt"
         ]
+      },
+      "AcademicEventKind": {
+        "type": "string",
+        "enum": [
+          "TERM",
+          "REGISTRATION",
+          "ADD_DROP",
+          "MIDTERM",
+          "MAKEUP",
+          "FINAL",
+          "RESIT",
+          "SINGLE_COURSE",
+          "HOLIDAY",
+          "OTHER"
+        ]
+      },
+      "AcademicEventDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academicYear": {
+            "type": "string",
+            "example": "2026-2027"
+          },
+          "term": {
+            "type": "string",
+            "enum": [
+              "FALL",
+              "SPRING",
+              "SUMMER"
+            ],
+            "nullable": true
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AcademicEventKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Final sınavları"
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2027-01-04",
+            "description": "İlk gün (İstanbul takvimi)"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2027-01-17",
+            "description": "Son gün (tek günlükse başlangıçla aynı)"
+          },
+          "estimated": {
+            "type": "boolean",
+            "description": "Günleri bölümler belirler; ekranda \"tahmini\" yazar"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "example": "13. ve 14. haftalarda, bölümlerin belirlediği günlerde"
+          }
+        },
+        "required": [
+          "id",
+          "academicYear",
+          "term",
+          "kind",
+          "title",
+          "startDate",
+          "endDate",
+          "estimated",
+          "note"
+        ]
+      },
+      "AcademicCalendarDto": {
+        "type": "object",
+        "properties": {
+          "academicYear": {
+            "type": "string",
+            "example": "2026-2027",
+            "description": "Gösterilen akademik yıl"
+          },
+          "years": {
+            "example": [
+              "2026-2027"
+            ],
+            "description": "Takvimi olan yıllar (yeniden eskiye)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {
+            "description": "Başlangıç tarihine göre sıralı",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AcademicEventDto"
+            }
+          }
+        },
+        "required": [
+          "academicYear",
+          "years",
+          "events"
+        ]
+      },
+      "CreateAcademicEventDto": {
+        "type": "object",
+        "properties": {
+          "academicYear": {
+            "type": "string",
+            "example": "2026-2027"
+          },
+          "term": {
+            "type": "string",
+            "enum": [
+              "FALL",
+              "SPRING",
+              "SUMMER"
+            ],
+            "nullable": true
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AcademicEventKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Final sınavları",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2027-01-04"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2027-01-17"
+          },
+          "estimated": {
+            "type": "boolean",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "academicYear",
+          "kind",
+          "title",
+          "startDate",
+          "endDate"
+        ]
+      },
+      "UpdateAcademicEventDto": {
+        "type": "object",
+        "properties": {
+          "academicYear": {
+            "type": "string",
+            "example": "2026-2027"
+          },
+          "term": {
+            "type": "string",
+            "enum": [
+              "FALL",
+              "SPRING",
+              "SUMMER"
+            ],
+            "nullable": true
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AcademicEventKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Final sınavları",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2027-01-04"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2027-01-17"
+          },
+          "estimated": {
+            "type": "boolean",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 200
+          }
+        }
       }
     }
   }

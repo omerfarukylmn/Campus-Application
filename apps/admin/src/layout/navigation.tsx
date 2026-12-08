@@ -1,5 +1,6 @@
 import {
   ApartmentOutlined,
+  CalendarOutlined,
   CheckCircleOutlined,
   CoffeeOutlined,
   CompassOutlined,
@@ -87,6 +88,13 @@ export const NAV_ITEMS: NavItem[] = [
     owner: 'Üye 1',
     icon: <NotificationOutlined />,
     page: lazy(() => import('../pages/announcements')),
+  },
+  {
+    path: '/academic-calendar',
+    label: 'Akademik takvim',
+    owner: 'Üye 1',
+    icon: <CalendarOutlined />,
+    page: lazy(() => import('../pages/academic-calendar')),
   },
   {
     path: '/places',

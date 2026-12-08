@@ -3,8 +3,10 @@ import {
   DORM_RULES,
   type DormAmenity,
   formatDateTr,
+  formatTrPhoneInput,
   isDormAmenity,
   kurusToTlInput,
+  normalizeTrPhone,
   parseTlToKurus,
 } from '@kampus/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -36,7 +38,6 @@ import {
 import { DORM_AMENITY_ICON } from '@/features/dorms/amenity';
 import { useTheme } from '@/theme';
 
-const PHONE = /^[0-9 +()-]{7,30}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const URL = /^https?:\/\/\S+\.\S+$/;
 
@@ -113,7 +114,8 @@ function EditForm({ manage }: { manage: DormManage }) {
     start.hasVacancy === null ? 'unknown' : start.hasVacancy ? 'yes' : 'no',
   );
   const [description, setDescription] = useState(start.description);
-  const [phone, setPhone] = useState(start.phone ?? '');
+  // Yazarken maske: yalnızca rakam; 0424 237 00 00, 0532 418 27 64 ya da 444 12 34
+  const [phone, setPhone] = useState(formatTrPhoneInput(start.phone ?? ''));
   const [email, setEmail] = useState(start.email ?? '');
   const [website, setWebsite] = useState(start.website ?? '');
   const [priceNote, setPriceNote] = useState(start.priceNote ?? '');
@@ -131,7 +133,7 @@ function EditForm({ manage }: { manage: DormManage }) {
 
   const send = () => {
     const nextErrors = {
-      phone: phone.trim() && !PHONE.test(phone.trim()) ? t('dorms.edit.errors.phone') : undefined,
+      phone: phone.trim() && !normalizeTrPhone(phone) ? t('dorms.edit.errors.phone') : undefined,
       email: email.trim() && !EMAIL.test(email.trim()) ? t('dorms.edit.errors.email') : undefined,
       website:
         website.trim() && !URL.test(website.trim()) ? t('dorms.edit.errors.website') : undefined,
@@ -306,11 +308,12 @@ function EditForm({ manage }: { manage: DormManage }) {
         />
         <TextField
           label={t('dorms.edit.phone')}
+          placeholder={t('dorms.edit.phonePlaceholder')}
           keyboardType="phone-pad"
           value={phone}
-          onChangeText={setPhone}
+          onChangeText={(text) => setPhone(formatTrPhoneInput(text))}
           error={errors.phone}
-          maxLength={30}
+          maxLength={20}
         />
         <TextField
           label={t('dorms.edit.email')}

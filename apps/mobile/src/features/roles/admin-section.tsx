@@ -1,6 +1,6 @@
 import { Role } from '@kampus/shared';
 import { useRouter } from 'expo-router';
-import { ClipboardCheck, Flag, Megaphone, Users } from 'lucide-react-native';
+import { CalendarRange, ClipboardCheck, Flag, Megaphone, Users } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { AppText, Badge, ListGroup, ListRow } from '@/components/ui';
@@ -76,6 +76,15 @@ export function AdminSection() {
             title={t('roles.admin.users')}
             subtitle={t('roles.admin.usersHint')}
             onPress={() => router.push('/admin/users')}
+          />
+        ) : null}
+        {admin ? (
+          <ListRow
+            icon={CalendarRange}
+            tone="primary"
+            title={t('roles.admin.calendar')}
+            subtitle={t('roles.admin.calendarHint')}
+            onPress={() => router.push('/admin/academic-calendar')}
           />
         ) : null}
       </ListGroup>

@@ -4,6 +4,9 @@
  * bir işlem gelirse ham adı gösterilir. Yeni bir işlem eklenince buraya da bir satır eklenir.
  */
 export const AUDIT_ACTION_LABELS: Record<string, string> = {
+  'academic-calendar.create': 'Akademik takvime tarih eklendi',
+  'academic-calendar.update': 'Akademik takvim güncellendi',
+  'academic-calendar.delete': 'Akademik takvimden tarih silindi',
   'announcements.create': 'Duyuru eklendi',
   'announcements.update': 'Duyuru güncellendi',
   'announcements.delete': 'Duyuru silindi',
@@ -65,6 +68,7 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
 
 /** İşlem kaydındaki hedef türleri (süzgeç için) */
 export const AUDIT_TARGET_LABELS: Record<string, string> = {
+  ACADEMIC_EVENT: 'Akademik takvim',
   ANNOUNCEMENT: 'Duyuru',
   BUSINESS: 'İşletme',
   CAMPAIGN: 'Kampanya',

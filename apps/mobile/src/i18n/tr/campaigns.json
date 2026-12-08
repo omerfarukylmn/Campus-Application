@@ -126,12 +126,13 @@
     "description": "Tanıtım",
     "address": "Adres",
     "phone": "Telefon",
+    "phonePlaceholder": "0424 237 00 00",
     "openingHours": "Çalışma saatleri",
     "openingHoursPlaceholder": "09:00–23:00",
     "save": "Kaydet",
     "errors": {
       "address": "Adres en az 3 karakter olmalı.",
-      "phone": "Telefon numarası geçersiz."
+      "phone": "Geçerli bir telefon numarası yaz (ör. 0424 237 00 00 ya da 0532 418 27 64)."
     },
     "nameNote": "İşletme adı ve türü SKS tarafından değiştirilir."
   },

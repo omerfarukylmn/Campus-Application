@@ -1,0 +1,61 @@
+// =============================================================================
+// academic-calendar.prisma — Sahibi: Üye 1
+// Akademik takvim: ders dönemleri, sınavlar, kayıt tarihleri ve resmi tatiller.
+// Veri Fırat Üniversitesi'nin genel akademik takviminden gelir (prisma/seed/academic-calendar.ts);
+// yönetici panelden ve telefondan düzeltir.
+// =============================================================================
+
+/// Kaydın türü: anasayfa kartı, sayaçlar ve hatırlatmalar türe göre seçilir
+enum AcademicEventKind {
+  /// Ders dönemi (başlangıç–bitiş): hafta ve ilerleme bundan hesaplanır
+  TERM
+  /// Ders kaydı ve harç ödeme
+  REGISTRATION
+  /// Ders ekle-bırak
+  ADD_DROP
+  /// Ara sınavlar
+  MIDTERM
+  /// Mazeret sınavları
+  MAKEUP
+  /// Yarıyıl sonu (final) sınavları
+  FINAL
+  /// Bütünleme sınavları
+  RESIT
+  /// Tek ders sınavı
+  SINGLE_COURSE
+  /// Resmi tatil
+  HOLIDAY
+  /// Son başvuru tarihleri ve diğerleri
+  OTHER
+}
+
+/// Yarıyıl
+enum AcademicTerm {
+  FALL
+  SPRING
+  SUMMER
+}
+
+/// Takvimdeki bir tarih ya da tarih aralığı (gün olarak; saat tutulmaz)
+model AcademicEvent {
+  id             String            @id @default(uuid()) @db.Uuid
+  /// "2026-2027"
+  academicYear   String            @map("academic_year")
+  /// Ait olduğu yarıyıl; resmi tatillerde boş
+  term           AcademicTerm?
+  kind           AcademicEventKind
+  title          String
+  startDate      DateTime          @map("start_date") @db.Date
+  endDate        DateTime          @map("end_date") @db.Date
+  /// Günleri bölümler belirler (ör. mazeret sınavları 13–14. hafta); ekranda "tahmini" yazar
+  estimated      Boolean           @default(false)
+  note           String?
+  /// Bir gün önceki hatırlatma gönderildi (aynı anda çalışan ikinci sunucu tekrar göndermez)
+  reminderSentAt DateTime?         @map("reminder_sent_at")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@index([startDate])
+  @@index([academicYear])
+  @@map("academic_events")
+}

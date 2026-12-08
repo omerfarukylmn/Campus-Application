@@ -12,3 +12,4 @@ export * from './moderation/content-moderation.service.js';
 export * from './pagination/paginated.js';
 export * from './pagination/pagination-query.dto.js';
 export * from './swagger/api-response.decorators.js';
+export * from './validation/tr-phone.decorator.js';

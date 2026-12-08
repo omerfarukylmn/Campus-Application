@@ -104,6 +104,7 @@ export default function RootLayout() {
                 <Stack.Screen name="dorms/index" options={noHeader} />
                 <Stack.Screen name="dorms/[id]" options={noHeader} />
                 <Stack.Screen name="listings/[id]" options={noHeader} />
+                <Stack.Screen name="calendar/index" options={noHeader} />
               </Stack.Protected>
               <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="profile/edit" options={noHeader} />
@@ -133,6 +134,7 @@ export default function RootLayout() {
                 <Stack.Screen name="admin/announcements/[id]" options={noHeader} />
                 <Stack.Screen name="admin/users/index" options={noHeader} />
                 <Stack.Screen name="admin/users/[id]" options={noHeader} />
+                <Stack.Screen name="admin/academic-calendar" options={noHeader} />
               </Stack.Protected>
             </Stack>
           </SnackbarProvider>

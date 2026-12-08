@@ -1,3 +1,4 @@
+export * from './academic-calendar.js';
 export * from './api.js';
 export * from './auth.js';
 export * from './campaigns.js';
@@ -9,5 +10,6 @@ export * from './listings.js';
 export * from './media.js';
 export * from './menu.js';
 export * from './modules.js';
+export * from './phone.js';
 export * from './places.js';
 export * from './search.js';

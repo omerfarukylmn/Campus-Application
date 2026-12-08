@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  GraduationCap,
   Info,
   type LucideIcon,
   Megaphone,
@@ -22,6 +23,7 @@ export const NOTIFICATION_STYLE: Record<NotificationType, { icon: LucideIcon; to
   CAMPAIGN: { icon: Tag, tone: 'primary' },
   COMMENT: { icon: MessageCircle, tone: 'success' },
   SYSTEM: { icon: Info, tone: 'neutral' },
+  ACADEMIC: { icon: GraduationCap, tone: 'tertiary' },
 };
 
 /** Ayarlar'da gösterilen, kullanıcının kapatabildiği türler (sırasıyla) */
@@ -33,4 +35,5 @@ export const CONFIGURABLE_TYPES: ConfigurableNotificationType[] = [
   'MENU',
   'CAMPAIGN',
   'COMMENT',
+  'ACADEMIC',
 ];
